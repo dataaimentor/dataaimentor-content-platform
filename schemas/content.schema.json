@@ -47,6 +47,15 @@
     "assets": { "type": "object" },
     "created_at": { "type": "string" },
     "updated_at": { "type": "string" },
-    "published_at": { "type": ["string", "null"] }
+    "published_at": { "type": ["string", "null"] },
+    "content_title": { "type": "string" },
+    "content_format": { "type": "string" },
+    "instagram_media_id": { "type": ["string", "null"] },
+    "associated_guide_id": { "type": ["string", "null"] },
+    "associated_pdf_filename": { "type": ["string", "null"] },
+    "associated_pdf_path": { "type": ["string", "null"] },
+    "associated_pdf_url": { "type": ["string", "null"] },
+    "lead_magnet_enabled": { "type": "boolean" },
+    "comment_trigger_enabled": { "type": "boolean" }
   }
 }

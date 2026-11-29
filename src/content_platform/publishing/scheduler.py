@@ -8,6 +8,7 @@ from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from content_platform.core.event_manager import EventManager
+from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockError, ContentLockManager
 from content_platform.publishing.executor import execute_single_publish
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
@@ -37,6 +38,7 @@ class PublishingScheduler:
         slots_ist: tuple[str, ...] = ("08:00", "19:00"),
         history: PublicationHistory | None = None,
         lock_manager: ContentLockManager | None = None,
+        registry: ContentRegistry | None = None,
     ) -> None:
         self.queue = queue
         self.events = events
@@ -46,6 +48,7 @@ class PublishingScheduler:
         self.slots_ist = slots_ist
         self.history = history or PublicationHistory(queue.state)
         self.lock_manager = lock_manager or ContentLockManager(queue.state.data_dir / "locks")
+        self.registry = registry or ContentRegistry(queue.state)
 
     @staticmethod
     def now_ist() -> datetime:
@@ -167,6 +170,7 @@ class PublishingScheduler:
                     default_provider=self.default_provider,
                     auto_publish=True,
                     exec_time=ref,
+                    registry=self.registry,
                 )
                 results.append(res)
             except ContentLockError as exc:

@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import Any
 
 from content_platform.core.event_manager import EventManager
+from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
 from content_platform.publishing.executor import execute_single_publish
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
@@ -32,6 +33,7 @@ class ManualPublisher:
         meta_adapter: MetaPublishingAdapter | None = None,
         zapier_adapter: ZapierPublishingAdapter | None = None,
         default_provider: str = "meta",
+        registry: ContentRegistry | None = None,
     ) -> None:
         self.queue = queue
         self.history = history
@@ -40,6 +42,7 @@ class ManualPublisher:
         self.meta_adapter = meta_adapter
         self.zapier_adapter = zapier_adapter
         self.default_provider = default_provider
+        self.registry = registry or ContentRegistry(queue.state)
 
     @staticmethod
     def _effective_auto(auto_publish: bool) -> bool:
@@ -78,6 +81,7 @@ class ManualPublisher:
             default_provider=self.default_provider,
             auto_publish=True,
             exec_time=now_ist,
+            registry=self.registry,
         )
 
     def publish_scheduled_early(
@@ -103,6 +107,7 @@ class ManualPublisher:
             auto_publish=True,
             exec_time=now_ist,
             extra_updates={"published_early": True},
+            registry=self.registry,
         )
 
     def duplicate_and_publish_now(
@@ -133,4 +138,5 @@ class ManualPublisher:
             auto_publish=True,
             exec_time=now_ist,
             source_content_id=source_content_id,
+            registry=self.registry,
         )
