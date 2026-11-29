@@ -1,0 +1,70 @@
+{
+  "content_id": "cnt-0f5fbd9dff",
+  "title": "Python Generators vs Lists for Streaming ETL",
+  "content_format": "carousel",
+  "topic": "Python Generators vs Lists for Streaming ETL",
+  "category": "Python",
+  "created_at": "2026-11-29T22:04:58.988776+00:00",
+  "updated_at": "2026-11-29T22:04:58.988776+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "file_manifest": [
+    {
+      "filename": "content.md",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\content.md",
+      "size_bytes": 1428,
+      "sha256": "887ee7e0d74b3f7a3c4624a0ff2877a9765ec957954e73b3f9eb33a42dd21a42"
+    },
+    {
+      "filename": "caption.md",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\caption.md",
+      "size_bytes": 409,
+      "sha256": "260f3cc9b6b59fb0681508034e5ee84011647bad7abcc40121e89f32668a9e5f"
+    },
+    {
+      "filename": "slide_01.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_01.png",
+      "size_bytes": 60553,
+      "sha256": "47d5d644026412d345a5edc5b0df8feadb4ed5f8ff44ef08f8de18e5eaa29fc5"
+    },
+    {
+      "filename": "slide_02.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_02.png",
+      "size_bytes": 76348,
+      "sha256": "f67d377a90a1f9361bdc069a89d8f245bbfff611124d6d9adb0b3553c4d386df"
+    },
+    {
+      "filename": "slide_03.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_03.png",
+      "size_bytes": 57963,
+      "sha256": "5441b6398f9d37541ade1b6a9e9f8b48adf5d889bd20c07ed360bb132d674574"
+    },
+    {
+      "filename": "slide_04.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_04.png",
+      "size_bytes": 51187,
+      "sha256": "6c9435ed4adf2140c0455678e43a9425281dcab6337f0567f7e4be513302f3f7"
+    },
+    {
+      "filename": "slide_05.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_05.png",
+      "size_bytes": 60138,
+      "sha256": "956a727354f42791e7a0e97e18b834aeee9447a8f5caeffa88bc5ce8afc9e38d"
+    },
+    {
+      "filename": "slide_06.png",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\carousels\\2026\\11\\cnt-0f5fbd9dff\\slide_06.png",
+      "size_bytes": 59019,
+      "sha256": "875dfcd0a154c0a26f714b2c01db2f6b88d3be09247ae98665cc1f582819bd2e"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-80ebe203688f",
+    "task-e979986c8dc9"
+  ]
+}
