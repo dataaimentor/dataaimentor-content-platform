@@ -20,6 +20,7 @@ def main() -> None:
         default=["reel", "carousel", "guide"],
         choices=["reel", "carousel", "guide"],
     )
+    parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
     args = parser.parse_args()
 
     cfg = load_platform_config()
@@ -29,6 +30,7 @@ def main() -> None:
         category=args.category,
         pillar=args.pillar,
         formats=args.formats,
+        guide_target_pages=args.target_pages,
     )
     print(json.dumps(result, indent=2))
 
