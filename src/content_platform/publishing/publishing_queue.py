@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import threading
+import uuid
 from datetime import datetime, timezone
 from typing import Any
 
@@ -16,6 +18,7 @@ class PublishingQueue:
 
     def __init__(self, state_manager: StateManager) -> None:
         self.state = state_manager
+        self._queue_lock = threading.RLock()
 
     def _load(self) -> dict[str, Any]:
         return self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
@@ -35,40 +38,41 @@ class PublishingQueue:
         max_retries: int = 3,
     ) -> dict[str, Any]:
         """Add a QA-approved content package to the local queue awaiting human approval."""
-        data = self._load()
-        queue = data.setdefault("queue", [])
-        for existing in queue:
-            if existing["content_id"] == content_id:
-                return existing
+        with self._queue_lock:
+            data = self._load()
+            queue = data.setdefault("queue", [])
+            for existing in queue:
+                if existing["content_id"] == content_id:
+                    return existing
 
-        entry: dict[str, Any] = {
-            "content_id": content_id,
-            "idempotency_key": f"pub-{content_id}-{hash_text(content_id)[:8]}",
-            "format": content_format,
-            "provider": provider,
-            "caption": caption,
-            "hashtags": hashtags,
-            "media_paths": media_paths,
-            "media_urls": [],
-            "scheduled_date": scheduled_date,
-            "scheduled_at": scheduled_date,
-            "approval_status": "awaiting_approval",
-            "publishing_status": "pending",
-            "creation_id": None,
-            "instagram_media_id": None,
-            "permalink": None,
-            "published_at": None,
-            "webhook_delivery_status": None,
-            "retry_count": 0,
-            "max_retries": max_retries,
-            "last_error": None,
-            "error_details": None,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-        }
-        queue.append(entry)
-        self._save(data)
-        return entry
+            entry: dict[str, Any] = {
+                "content_id": content_id,
+                "idempotency_key": f"pub-{content_id}-{hash_text(content_id)[:8]}",
+                "format": content_format,
+                "provider": provider,
+                "caption": caption,
+                "hashtags": hashtags,
+                "media_paths": media_paths,
+                "media_urls": [],
+                "scheduled_date": scheduled_date,
+                "scheduled_at": scheduled_date,
+                "approval_status": "awaiting_approval",
+                "publishing_status": "pending",
+                "creation_id": None,
+                "instagram_media_id": None,
+                "permalink": None,
+                "published_at": None,
+                "webhook_delivery_status": None,
+                "retry_count": 0,
+                "max_retries": max_retries,
+                "last_error": None,
+                "error_details": None,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }
+            queue.append(entry)
+            self._save(data)
+            return entry
 
     def get_item(self, content_id: str) -> dict[str, Any] | None:
         """Fetch a single queue item by content_id."""
@@ -84,29 +88,74 @@ class PublishingQueue:
         provider: str | None = None,
     ) -> dict[str, Any]:
         """Explicitly mark a queued item as approved by a human reviewer."""
-        data = self._load()
-        for entry in data.get("queue", []):
-            if entry["content_id"] == content_id:
-                entry["approval_status"] = "approved"
-                entry["approved_by"] = reviewer
-                entry["approved_at"] = datetime.now(timezone.utc).isoformat()
-                entry["updated_at"] = datetime.now(timezone.utc).isoformat()
-                if provider is not None:
-                    entry["provider"] = provider
-                self._save(data)
-                return entry
+        with self._queue_lock:
+            data = self._load()
+            for entry in data.get("queue", []):
+                if entry["content_id"] == content_id:
+                    entry["approval_status"] = "approved"
+                    entry["approved_by"] = reviewer
+                    entry["approved_at"] = datetime.now(timezone.utc).isoformat()
+                    entry["updated_at"] = datetime.now(timezone.utc).isoformat()
+                    if provider is not None:
+                        entry["provider"] = provider
+                    self._save(data)
+                    return entry
         raise KeyError(f"Queue item not found: {content_id}")
 
     def update_item(self, content_id: str, **updates: Any) -> dict[str, Any]:
-        """Update fields on an existing queue item atomically."""
-        data = self._load()
-        for entry in data.get("queue", []):
-            if entry["content_id"] == content_id:
-                entry.update(updates)
-                entry["updated_at"] = datetime.now(timezone.utc).isoformat()
-                self._save(data)
-                return entry
+        """Update fields on a single existing queue item atomically without touching others."""
+        with self._queue_lock:
+            data = self._load()
+            for entry in data.get("queue", []):
+                if entry["content_id"] == content_id:
+                    entry.update(updates)
+                    entry["updated_at"] = datetime.now(timezone.utc).isoformat()
+                    self._save(data)
+                    return dict(entry)
         raise KeyError(f"Queue item not found: {content_id}")
+
+    def duplicate_for_immediate_publish(
+        self,
+        source_content_id: str,
+        new_content_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Create an independent unscheduled copy of an existing item for manual Publish Now."""
+        with self._queue_lock:
+            data = self._load()
+            queue = data.setdefault("queue", [])
+            source = next((i for i in queue if i["content_id"] == source_content_id), None)
+            if source is None:
+                raise KeyError(f"Source queue item not found: {source_content_id}")
+
+            copy_id = new_content_id or f"{source_content_id}-manual-{uuid.uuid4().hex[:6]}"
+            now = datetime.now(timezone.utc).isoformat()
+            copy_entry: dict[str, Any] = {
+                **dict(source),
+                "content_id": copy_id,
+                "source_content_id": source_content_id,
+                "idempotency_key": f"pub-{copy_id}-{hash_text(copy_id)[:8]}",
+                "publication_mode": "manual",
+                "scheduled_date": None,
+                "scheduled_at": None,
+                "publishing_status": "pending",
+                "creation_id": None,
+                "instagram_media_id": None,
+                "permalink": None,
+                "published_at": None,
+                "webhook_delivery_status": None,
+                "retry_count": 0,
+                "last_error": None,
+                "error_details": None,
+                "created_at": now,
+                "updated_at": now,
+            }
+            queue.append(copy_entry)
+            self._save(data)
+            return dict(copy_entry)
+
+    def cancel_item(self, content_id: str) -> dict[str, Any]:
+        """Mark a queue item as cancelled so the scheduler skips it."""
+        return self.update_item(content_id, publishing_status="cancelled")
 
     def list_queue(self, approval_status: str | None = None) -> list[dict[str, Any]]:
         """List queued items, optionally filtered by approval_status."""

@@ -8,8 +8,11 @@ import sys
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.publishing.content_lock import ContentLockManager
+from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.monitor import build_publication_report
+from content_platform.publishing.publication_history import PublicationHistory
 from content_platform.publishing.publishing_queue import PublishingQueue
 from content_platform.publishing.scheduler import PublishingScheduler
 from content_platform.publishing.zapier_adapter import ZapierPublishingAdapter
@@ -22,8 +25,11 @@ def main() -> None:
     parser.add_argument("--report", action="store_true", help="Print publication monitoring report")
     parser.add_argument("--validate-meta", action="store_true", help="Validate Meta credentials against Graph API")
     parser.add_argument("--run-scheduler", action="store_true", help="Run one deterministic scheduler pass")
+    parser.add_argument("--publish-now", metavar="CONTENT_ID", help="Additive manual publish for an unscheduled item")
+    parser.add_argument("--publish-early", metavar="CONTENT_ID", help="Option A: publish a scheduled item early")
+    parser.add_argument("--duplicate-publish-now", metavar="CONTENT_ID", help="Option B: duplicate scheduled item and publish copy now")
     parser.add_argument("--live-test", metavar="CONTENT_ID", help="Manually live-test publishing a single approved item")
-    parser.add_argument("--confirm-live", action="store_true", help="Explicit confirmation required for --live-test")
+    parser.add_argument("--confirm-live", action="store_true", help="Explicit confirmation required for manual/live publish")
     args = parser.parse_args()
 
     cfg = load_platform_config()
@@ -34,6 +40,8 @@ def main() -> None:
     sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
     events = EventManager(sm)
     queue = PublishingQueue(sm)
+    history = PublicationHistory(sm)
+    locks = ContentLockManager(cfg.resolve_path("data_dir") / "locks")
     resolver = MediaURLResolver(cfg.resolve_path("storage_dir"))
 
     meta_adapter = MetaPublishingAdapter(
@@ -70,6 +78,29 @@ def main() -> None:
         print(json.dumps(res, indent=2))
         return
 
+    manual_pub = ManualPublisher(
+        queue=queue,
+        history=history,
+        events=events,
+        lock_manager=locks,
+        meta_adapter=meta_adapter,
+        zapier_adapter=zapier_adapter,
+        default_provider=pub_cfg.get("default_provider", "meta"),
+    )
+
+    if args.publish_now or args.publish_early or args.duplicate_publish_now:
+        if not args.confirm_live or not cfg.auto_publish:
+            print("Refusing manual publish: requires --confirm-live and AUTO_PUBLISH=true.", file=sys.stderr)
+            sys.exit(2)
+        if args.publish_now:
+            res = manual_pub.publish_now(args.publish_now, auto_publish=True)
+        elif args.publish_early:
+            res = manual_pub.publish_scheduled_early(args.publish_early, auto_publish=True)
+        else:
+            res = manual_pub.duplicate_and_publish_now(args.duplicate_publish_now, auto_publish=True)
+        print(json.dumps(res, indent=2))
+        return
+
     if args.run_scheduler:
         scheduler = PublishingScheduler(
             queue=queue,
@@ -78,6 +109,8 @@ def main() -> None:
             zapier_adapter=zapier_adapter,
             default_provider=pub_cfg.get("default_provider", "meta"),
             slots_ist=tuple(sched_cfg.get("slots_ist", ["08:00", "19:00"])),
+            history=history,
+            lock_manager=locks,
         )
         summary = scheduler.run_once(auto_publish=cfg.auto_publish)
         print(json.dumps(summary, indent=2))
