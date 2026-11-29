@@ -1,0 +1,49 @@
+{
+  "audited_at": "2026-11-29T21:53:14.644019+00:00",
+  "live_credentials_present": {
+    "GITHUB_TOKEN": false,
+    "GROQ_API_KEY": false,
+    "OPENROUTER_API_KEY": false
+  },
+  "configured_aliases": {
+    "default_reasoning": "mock-reasoning",
+    "default_qa": "mock-qa",
+    "default_fast": "mock-fast"
+  },
+  "e2e_topic": "Advanced PySpark Performance Optimization",
+  "e2e_items_generated": 3,
+  "e2e_archive_counts": {
+    "reels": 1,
+    "carousels": 1,
+    "guides": 1,
+    "research": 1,
+    "content_plans": 1
+  },
+  "qa_rejection_checks": {
+    "broken_python_rejected": true,
+    "unsupported_claim_rejected": true
+  },
+  "agents": {
+    "research_agent": {
+      "status": "MOCK ONLY",
+      "orchestrator_integration": "WORKING",
+      "output_consumed_downstream": true
+    },
+    "content_strategy_agent": {
+      "status": "MOCK ONLY",
+      "orchestrator_integration": "WORKING",
+      "output_consumed_downstream": true
+    },
+    "technical_qa_agent": {
+      "status": "MOCK ONLY",
+      "deterministic_checks": "WORKING",
+      "orchestrator_integration": "WORKING",
+      "output_consumed_downstream": true
+    },
+    "reliability_agent": {
+      "status": "MOCK ONLY",
+      "orchestrator_integration": "WORKING",
+      "output_consumed_downstream": true
+    }
+  }
+}

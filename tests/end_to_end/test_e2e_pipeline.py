@@ -18,6 +18,7 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
             "data_dir": str(tmp_path / "data"),
             "output_dir": str(tmp_path / "output"),
             "storage_dir": str(tmp_path / "output" / "storage"),
+            "archive_dir": str(tmp_path / "archive"),
         },
     }
     cfg = replace(base_cfg, settings=settings)

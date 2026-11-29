@@ -26,6 +26,7 @@ from content_platform.quality.quality_gate import QualityGate
 from content_platform.renderers.carousel_renderer import CarouselRenderer
 from content_platform.renderers.pdf_renderer import PDFRenderer
 from content_platform.renderers.reel_renderer import ReelRenderer
+from content_platform.storage.archive_manager import ArchiveManager
 from content_platform.storage.local_storage import LocalStorage
 from content_platform.utils.config_loader import PlatformConfig
 
@@ -62,6 +63,12 @@ class ContentPipeline:
         self.registry = ContentRegistry(self.state)
         self.quality_gate = QualityGate(self.qa_agent, config.quality_rules)
         self.storage = LocalStorage(config.resolve_path("storage_dir"), self.state)
+        archive_path = (
+            Path(config.settings["paths"]["archive_dir"])
+            if "archive_dir" in config.settings.get("paths", {})
+            else config.root_dir / "archive"
+        )
+        self.archive = ArchiveManager(archive_path)
         self.pub_queue = PublishingQueue(self.state)
 
         self.reel_gen = ReelGenerator(self.state)
@@ -89,19 +96,31 @@ class ContentPipeline:
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         formats = formats or ["reel"]
-        _, research_res = self.orchestrator.execute_task(
+        t_res, research_res = self.orchestrator.execute_task(
             "research_agent",
             "research_topic",
             {"topic": topic, "category": category},
         )
         brief = research_res.data
 
-        _, strategy_res = self.orchestrator.execute_task(
+        t_strat, strategy_res = self.orchestrator.execute_task(
             "content_strategy_agent",
             "plan_content",
             {"brief": brief},
         )
         strategy = strategy_res.data
+        agent_exec_ids = [t_res["task_id"], t_strat["task_id"]]
+
+        # Archive research brief and strategy plan
+        try:
+            self.archive.archive_research(brief, agent_execution_ids=[t_res["task_id"]])
+        except FileExistsError:
+            pass
+        plan_id = f"plan_{brief['brief_id']}_{t_strat['task_id'][-6:]}"
+        self.archive.archive_content_plan(
+            plan_id,
+            {"plan_id": plan_id, "topic": topic, "brief_id": brief["brief_id"], "strategy": strategy, "formats": formats},
+        )
 
         output_root = self.config.resolve_path("output_dir")
         results: dict[str, Any] = {"brief": brief, "strategy": strategy, "items": []}
@@ -169,6 +188,44 @@ class ContentPipeline:
                 qa_history=[{"approved": True, "score": gate.overall_score}],
                 assets={"stored": [r["path"] for r in stored_records]},
             )
+            self.archive.archive_report(
+                "quality_assurance",
+                f"{cid}_qa.json",
+                {"content_id": cid, "format": fmt, "approved": gate.approved, "score": gate.overall_score, "report": gate.qa_report},
+            )
+
+            if fmt == "reel":
+                archive_dir = self.archive.archive_reel(
+                    content_id=cid,
+                    spec=spec,
+                    caption_text=caption_info["caption"],
+                    video_path=rendered["video"],
+                    cover_path=rendered["cover"],
+                    audio_path=rendered["audio"],
+                    category=category,
+                    quality_score=gate.overall_score,
+                    agent_execution_ids=agent_exec_ids,
+                )
+            elif fmt == "carousel":
+                archive_dir = self.archive.archive_carousel(
+                    content_id=cid,
+                    spec=spec,
+                    caption_text=caption_info["caption"],
+                    slide_paths=slide_paths,
+                    category=category,
+                    quality_score=gate.overall_score,
+                    agent_execution_ids=agent_exec_ids,
+                )
+            else:
+                archive_dir = self.archive.archive_guide(
+                    content_id=cid,
+                    spec=spec,
+                    pdf_path=pdf_path,
+                    category=category,
+                    quality_score=gate.overall_score,
+                    agent_execution_ids=agent_exec_ids,
+                )
+
             results["items"].append(
                 {
                     "content_id": cid,
@@ -177,6 +234,7 @@ class ContentPipeline:
                     "qa_score": gate.overall_score,
                     "queue_status": queue_entry["approval_status"],
                     "media_paths": [r["path"] for r in stored_records],
+                    "archive_dir": str(archive_dir),
                 }
             )
 
@@ -201,7 +259,25 @@ class ContentPipeline:
                 lead_magnet_enabled=True,
                 comment_trigger_enabled=True,
             )
+            self.archive.link_reel_and_guide(
+                reel_id=approved_reel["content_id"],
+                guide_id=approved_guide["content_id"],
+                pdf_url=direct_url,
+            )
             approved_reel["associated_guide_id"] = approved_guide["content_id"]
             approved_reel["associated_pdf_url"] = direct_url
+
+        # Step 5: Model Reliability Agent evaluation of pipeline telemetry
+        t_rel, rel_res = self.orchestrator.execute_task(
+            "reliability_agent",
+            "evaluate_pipeline_health",
+            {"health_summary": self.health.get_summary()},
+        )
+        self.archive.archive_report(
+            "model_evaluations",
+            f"eval_{t_rel['task_id']}.json",
+            {"task_id": t_rel["task_id"], "health_summary": self.health.get_summary(), "evaluation": rel_res.data},
+        )
+        results["reliability"] = rel_res.data
 
         return results
