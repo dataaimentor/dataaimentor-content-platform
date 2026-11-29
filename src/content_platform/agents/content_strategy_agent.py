@@ -1,0 +1,51 @@
+"""Agent 2: Content Strategy and Planning Agent."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from content_platform.agents.base_agent import BaseAgent
+
+
+class ContentStrategyAgent(BaseAgent):
+    """Converts research briefs into structured content strategy recommendations."""
+
+    name = "content_strategy_agent"
+    output_schema = None
+
+    def build_prompts(self, payload: dict[str, Any]) -> tuple[str, str]:
+        brief = payload.get("brief", {})
+        system_prompt = (
+            "You are content_strategy_agent for Data AI Mentor. Convert the research brief into a "
+            "structured content plan with format, archetype, hook, learning_objective, and companion_formats."
+        )
+        user_prompt = (
+            f"Topic: {brief.get('topic', '')}\n"
+            f"Category: {brief.get('category', '')}\n"
+            f"Difficulty: {brief.get('difficulty', 'intermediate')}\n"
+            f"Learning Objective: {brief.get('learning_objective', '')}\n"
+            "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats."
+        )
+        return system_prompt, user_prompt
+
+    def postprocess(self, output: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
+        required = ("recommended_format", "archetype", "hook", "learning_objective")
+        for key in required:
+            if not output.get(key):
+                raise ValueError(f"Strategy output missing required field: {key}")
+        return output
+
+    def deterministic_fallback(self, payload: dict[str, Any]) -> dict[str, Any]:
+        brief = payload.get("brief", {})
+        topic = brief.get("topic", "Data Engineering Concept")
+        return {
+            "recommended_format": "reel",
+            "archetype": payload.get("archetype", "concept_explanation"),
+            "hook": f"How {topic} prevents silent failures in production.",
+            "target_audience": brief.get("target_audience", "Data and AI Engineers"),
+            "learning_objective": brief.get(
+                "learning_objective", f"Explain the core mechanics of {topic}."
+            ),
+            "companion_formats": ["carousel", "guide"],
+            "rationale": "Deterministic strategy fallback.",
+        }
