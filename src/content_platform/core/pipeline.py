@@ -1,0 +1,180 @@
+"""End-to-end sequential content production pipeline."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from content_platform.agents.content_strategy_agent import ContentStrategyAgent
+from content_platform.agents.reliability_agent import ReliabilityAgent
+from content_platform.agents.research_agent import ResearchAgent
+from content_platform.agents.technical_qa_agent import TechnicalQAAgent
+from content_platform.core.event_manager import EventManager
+from content_platform.core.orchestrator import Orchestrator
+from content_platform.core.state_manager import StateManager
+from content_platform.core.task_manager import TaskManager
+from content_platform.generators.caption_generator import CaptionGenerator
+from content_platform.generators.carousel_generator import CarouselGenerator
+from content_platform.generators.guide_generator import GuideGenerator
+from content_platform.generators.reel_generator import ReelGenerator
+from content_platform.intelligence.content_registry import ContentRegistry
+from content_platform.models.inference_gateway import InferenceGateway
+from content_platform.models.model_health import ModelHealthTracker
+from content_platform.models.model_router import ModelRouter
+from content_platform.publishing.publishing_queue import PublishingQueue
+from content_platform.quality.quality_gate import QualityGate
+from content_platform.renderers.carousel_renderer import CarouselRenderer
+from content_platform.renderers.pdf_renderer import PDFRenderer
+from content_platform.renderers.reel_renderer import ReelRenderer
+from content_platform.storage.local_storage import LocalStorage
+from content_platform.utils.config_loader import PlatformConfig
+
+
+class ContentPipeline:
+    """Wires all platform subsystems into a deterministic, auditable pipeline."""
+
+    def __init__(self, config: PlatformConfig, gateway: InferenceGateway | None = None) -> None:
+        self.config = config
+        self.state = StateManager(
+            data_dir=config.resolve_path("data_dir"),
+            schemas_dir=config.resolve_path("schemas_dir"),
+        )
+        self.tasks = TaskManager(self.state)
+        self.events = EventManager(self.state)
+        self.health = ModelHealthTracker(self.state)
+        self.gateway = gateway or InferenceGateway(ModelRouter(config.models), self.health)
+
+        self.research_agent = ResearchAgent(self.gateway, self.state, config.agents)
+        self.strategy_agent = ContentStrategyAgent(self.gateway, self.state, config.agents)
+        self.qa_agent = TechnicalQAAgent(self.gateway, self.state, config.agents)
+        self.reliability_agent = ReliabilityAgent(self.gateway, self.state, config.agents)
+
+        self.orchestrator = Orchestrator(
+            self.tasks,
+            self.events,
+            {
+                "research_agent": self.research_agent,
+                "content_strategy_agent": self.strategy_agent,
+                "technical_qa_agent": self.qa_agent,
+                "reliability_agent": self.reliability_agent,
+            },
+        )
+        self.registry = ContentRegistry(self.state)
+        self.quality_gate = QualityGate(self.qa_agent, config.quality_rules)
+        self.storage = LocalStorage(config.resolve_path("storage_dir"), self.state)
+        self.pub_queue = PublishingQueue(self.state)
+
+        self.reel_gen = ReelGenerator(self.state)
+        self.carousel_gen = CarouselGenerator(self.state)
+        self.guide_gen = GuideGenerator(self.state)
+        self.caption_gen = CaptionGenerator()
+
+        templates_dir = config.resolve_path("templates_dir")
+        reel_cfg = config.settings["rendering"]["reel"]
+        self.reel_renderer = ReelRenderer(
+            templates_dir / "reels" / "reel_template.html",
+            fps=int(reel_cfg["fps"]),
+            tts_voice=reel_cfg["tts_voice"],
+            tts_rate=reel_cfg["tts_rate"],
+        )
+        self.carousel_renderer = CarouselRenderer(config.root_dir / "fonts")
+        self.pdf_renderer = PDFRenderer(templates_dir / "guides" / "guide_template.html")
+
+    def run_for_topic(
+        self,
+        topic: str,
+        category: str,
+        pillar: str,
+        formats: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
+        formats = formats or ["reel"]
+        _, research_res = self.orchestrator.execute_task(
+            "research_agent",
+            "research_topic",
+            {"topic": topic, "category": category},
+        )
+        brief = research_res.data
+
+        _, strategy_res = self.orchestrator.execute_task(
+            "content_strategy_agent",
+            "plan_content",
+            {"brief": brief},
+        )
+        strategy = strategy_res.data
+
+        output_root = self.config.resolve_path("output_dir")
+        results: dict[str, Any] = {"brief": brief, "strategy": strategy, "items": []}
+
+        for fmt in formats:
+            reg_item = self.registry.register_item(
+                topic=brief["topic"],
+                category=category,
+                pillar=pillar,
+                content_format=fmt,
+                difficulty=brief["difficulty"],
+                learning_objective=brief["learning_objective"],
+                sources=brief["official_references"],
+                status="researched",
+            )
+            cid = reg_item["content_id"]
+
+            if fmt == "reel":
+                spec = self.reel_gen.generate(cid, brief, strategy)
+                rendered = self.reel_renderer.render(spec, output_root / "reels" / cid)
+                media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
+                media_paths = [str(rendered["video"]), str(rendered["cover"])]
+            elif fmt == "carousel":
+                spec = self.carousel_gen.generate(cid, brief)
+                slide_paths = self.carousel_renderer.render(spec, output_root / "carousels" / cid)
+                media_assets = {"slides": [str(p) for p in slide_paths]}
+                media_paths = [str(p) for p in slide_paths]
+            elif fmt == "guide":
+                spec = self.guide_gen.generate(cid, brief)
+                pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / f"{cid}.pdf")
+                media_assets = {"pdf": str(pdf_path)}
+                media_paths = [str(pdf_path)]
+            else:
+                raise ValueError(f"Unsupported format: {fmt}")
+
+            gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
+            if not gate.approved:
+                self.registry.update_item(
+                    cid,
+                    status="qa_blocked",
+                    qa_score=gate.overall_score,
+                    qa_history=[{"approved": False, "blockers": gate.blockers}],
+                )
+                results["items"].append({"content_id": cid, "format": fmt, "approved": False, "blockers": gate.blockers})
+                continue
+
+            stored_records = []
+            for idx, mpath in enumerate(media_paths):
+                stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
+
+            caption_info = self.caption_gen.generate(spec, category=category)
+            queue_entry = self.pub_queue.enqueue(
+                content_id=cid,
+                content_format=fmt,
+                caption=caption_info["caption"],
+                hashtags=caption_info["hashtags"],
+                media_paths=[r["path"] for r in stored_records],
+            )
+            self.registry.update_item(
+                cid,
+                status="awaiting_approval",
+                qa_score=gate.overall_score,
+                qa_history=[{"approved": True, "score": gate.overall_score}],
+                assets={"stored": [r["path"] for r in stored_records]},
+            )
+            results["items"].append(
+                {
+                    "content_id": cid,
+                    "format": fmt,
+                    "approved": True,
+                    "qa_score": gate.overall_score,
+                    "queue_status": queue_entry["approval_status"],
+                    "media_paths": [r["path"] for r in stored_records],
+                }
+            )
+        return results
