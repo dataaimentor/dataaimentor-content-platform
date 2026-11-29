@@ -1,0 +1,48 @@
+name: Manual Content Generation (Preview Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic to generate"
+        type: string
+        default: "Python Generators vs Lists for Streaming ETL"
+      category:
+        description: "Category"
+        type: string
+        default: "Python"
+      pillar:
+        description: "Pillar (Data Engineering or AI Engineering)"
+        type: string
+        default: "Data Engineering"
+
+concurrency:
+  group: platform-content-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+          pip install -e .
+          python -m playwright install chromium --with-deps
+      - name: Run pipeline (preview only, AUTO_PUBLISH=false)
+        env:
+          AUTO_PUBLISH: "false"
+        run: >
+          python scripts/run_pipeline.py
+          --topic "${{ inputs.topic }}"
+          --category "${{ inputs.category }}"
+          --pillar "${{ inputs.pillar }}"
+          --formats reel carousel guide
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-content-preview
+          path: output/storage/
