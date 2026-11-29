@@ -1,4 +1,4 @@
-"""Local publishing preparation queue with explicit human approval workflow."""
+"""Local publishing preparation queue with explicit human approval and reconciliation state."""
 
 from __future__ import annotations
 
@@ -6,10 +6,11 @@ from datetime import datetime, timezone
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
+from content_platform.utils.hashing import hash_text
 
 
 class PublishingQueue:
-    """Manages publication-ready packages awaiting human approval."""
+    """Manages publication-ready packages awaiting human approval and scheduling."""
 
     QUEUE_FILE = "registry/publishing_queue.json"
 
@@ -19,6 +20,9 @@ class PublishingQueue:
     def _load(self) -> dict[str, Any]:
         return self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
 
+    def _save(self, data: dict[str, Any]) -> None:
+        self.state.write_json_atomic(self.QUEUE_FILE, data)
+
     def enqueue(
         self,
         content_id: str,
@@ -27,6 +31,8 @@ class PublishingQueue:
         hashtags: list[str],
         media_paths: list[str],
         scheduled_date: str | None = None,
+        provider: str = "meta",
+        max_retries: int = 3,
     ) -> dict[str, Any]:
         """Add a QA-approved content package to the local queue awaiting human approval."""
         data = self._load()
@@ -35,24 +41,48 @@ class PublishingQueue:
             if existing["content_id"] == content_id:
                 return existing
 
-        entry = {
+        entry: dict[str, Any] = {
             "content_id": content_id,
+            "idempotency_key": f"pub-{content_id}-{hash_text(content_id)[:8]}",
             "format": content_format,
+            "provider": provider,
             "caption": caption,
             "hashtags": hashtags,
             "media_paths": media_paths,
+            "media_urls": [],
             "scheduled_date": scheduled_date,
+            "scheduled_at": scheduled_date,
             "approval_status": "awaiting_approval",
             "publishing_status": "pending",
-            "external_post_id": None,
+            "creation_id": None,
+            "instagram_media_id": None,
+            "permalink": None,
+            "published_at": None,
+            "webhook_delivery_status": None,
+            "retry_count": 0,
+            "max_retries": max_retries,
+            "last_error": None,
             "error_details": None,
             "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat(),
         }
         queue.append(entry)
-        self.state.write_json_atomic(self.QUEUE_FILE, data)
+        self._save(data)
         return entry
 
-    def approve(self, content_id: str, reviewer: str = "human") -> dict[str, Any]:
+    def get_item(self, content_id: str) -> dict[str, Any] | None:
+        """Fetch a single queue item by content_id."""
+        for entry in self._load().get("queue", []):
+            if entry["content_id"] == content_id:
+                return entry
+        return None
+
+    def approve(
+        self,
+        content_id: str,
+        reviewer: str = "human",
+        provider: str | None = None,
+    ) -> dict[str, Any]:
         """Explicitly mark a queued item as approved by a human reviewer."""
         data = self._load()
         for entry in data.get("queue", []):
@@ -60,7 +90,21 @@ class PublishingQueue:
                 entry["approval_status"] = "approved"
                 entry["approved_by"] = reviewer
                 entry["approved_at"] = datetime.now(timezone.utc).isoformat()
-                self.state.write_json_atomic(self.QUEUE_FILE, data)
+                entry["updated_at"] = datetime.now(timezone.utc).isoformat()
+                if provider is not None:
+                    entry["provider"] = provider
+                self._save(data)
+                return entry
+        raise KeyError(f"Queue item not found: {content_id}")
+
+    def update_item(self, content_id: str, **updates: Any) -> dict[str, Any]:
+        """Update fields on an existing queue item atomically."""
+        data = self._load()
+        for entry in data.get("queue", []):
+            if entry["content_id"] == content_id:
+                entry.update(updates)
+                entry["updated_at"] = datetime.now(timezone.utc).isoformat()
+                self._save(data)
                 return entry
         raise KeyError(f"Queue item not found: {content_id}")
 

@@ -46,6 +46,7 @@ python scripts/system_health.py
 - [AGENTS.md](AGENTS.md) — Agent responsibilities, schemas, and graceful degradation
 - [MODEL_STRATEGY.md](MODEL_STRATEGY.md) — Provider-independent gateway, licensing, and cost control
 - [CONTENT_PIPELINE.md](CONTENT_PIPELINE.md) — End-to-end content lifecycle
+- [PUBLISHING.md](PUBLISHING.md) — Meta Graph API, Zapier fallback, and IST scheduling setup
 - [QUALITY_STANDARDS.md](QUALITY_STANDARDS.md) — Deterministic, factual, media, and AI QA gates
 - [SECURITY.md](SECURITY.md) — Secrets handling, permissions, and publishing safety
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Local and GitHub Actions setup

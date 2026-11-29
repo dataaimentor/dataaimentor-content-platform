@@ -1,4 +1,4 @@
-"""Instagram publishing adapter interface (disabled by default)."""
+"""Base publishing adapter interface."""
 
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ class BasePublishingAdapter(ABC):
 
 
 class InstagramAdapter(BasePublishingAdapter):
-    """Future Instagram Graph API adapter, strictly guarded by publishing safety."""
+    """Backward-compatible wrapper enforcing publishing safety."""
 
     def publish(self, queue_item: dict[str, Any], auto_publish: bool = False) -> dict[str, Any]:
         assert_publishing_allowed(queue_item, auto_publish_setting=auto_publish)
         raise NotImplementedError(
-            "Live Instagram Graph API publishing is intentionally not connected yet."
+            "Use MetaPublishingAdapter for Meta Graph API publishing."
         )

@@ -1,0 +1,96 @@
+"""CLI for scheduled publishing, credential validation, monitoring, and manual live testing."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from content_platform.core.event_manager import EventManager
+from content_platform.core.state_manager import StateManager
+from content_platform.publishing.meta_adapter import MetaPublishingAdapter
+from content_platform.publishing.monitor import build_publication_report
+from content_platform.publishing.publishing_queue import PublishingQueue
+from content_platform.publishing.scheduler import PublishingScheduler
+from content_platform.publishing.zapier_adapter import ZapierPublishingAdapter
+from content_platform.storage.media_url_resolver import MediaURLResolver
+from content_platform.utils.config_loader import load_platform_config
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Data AI Mentor Instagram Publishing CLI")
+    parser.add_argument("--report", action="store_true", help="Print publication monitoring report")
+    parser.add_argument("--validate-meta", action="store_true", help="Validate Meta credentials against Graph API")
+    parser.add_argument("--run-scheduler", action="store_true", help="Run one deterministic scheduler pass")
+    parser.add_argument("--live-test", metavar="CONTENT_ID", help="Manually live-test publishing a single approved item")
+    parser.add_argument("--confirm-live", action="store_true", help="Explicit confirmation required for --live-test")
+    args = parser.parse_args()
+
+    cfg = load_platform_config()
+    pub_cfg = cfg.settings.get("publishing", {})
+    sched_cfg = pub_cfg.get("schedule", {})
+    meta_cfg = pub_cfg.get("meta", {})
+
+    sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
+    events = EventManager(sm)
+    queue = PublishingQueue(sm)
+    resolver = MediaURLResolver(cfg.resolve_path("storage_dir"))
+
+    meta_adapter = MetaPublishingAdapter(
+        login_flow=meta_cfg.get("login_flow"),
+        api_version=meta_cfg.get("api_version"),
+        poll_interval_seconds=float(meta_cfg.get("poll_interval_seconds", 5)),
+        poll_timeout_seconds=float(meta_cfg.get("poll_timeout_seconds", 180)),
+        share_to_feed=bool(meta_cfg.get("share_to_feed", True)),
+        media_url_resolver=resolver,
+    )
+    zapier_adapter = ZapierPublishingAdapter(media_url_resolver=resolver)
+
+    if args.validate_meta:
+        info = meta_adapter.validate_credentials()
+        print(json.dumps({"meta_credentials_valid": True, "account": info}, indent=2))
+        return
+
+    if args.live_test:
+        if not args.confirm_live or not cfg.auto_publish:
+            print(
+                "Refusing live test: requires both --confirm-live and AUTO_PUBLISH=true.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        item = queue.get_item(args.live_test)
+        if not item:
+            print(f"Queue item not found: {args.live_test}", file=sys.stderr)
+            sys.exit(1)
+        provider = item.get("provider", pub_cfg.get("default_provider", "meta"))
+        if provider == "meta":
+            res = meta_adapter.publish(item, auto_publish=True)
+        else:
+            res = zapier_adapter.publish(item, auto_publish=True)
+        print(json.dumps(res, indent=2))
+        return
+
+    if args.run_scheduler:
+        scheduler = PublishingScheduler(
+            queue=queue,
+            events=events,
+            meta_adapter=meta_adapter,
+            zapier_adapter=zapier_adapter,
+            default_provider=pub_cfg.get("default_provider", "meta"),
+            slots_ist=tuple(sched_cfg.get("slots_ist", ["08:00", "19:00"])),
+        )
+        summary = scheduler.run_once(auto_publish=cfg.auto_publish)
+        print(json.dumps(summary, indent=2))
+
+    if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
+        report = build_publication_report(
+            queue=queue,
+            default_provider=pub_cfg.get("default_provider", "meta"),
+            daily_posts_target=int(sched_cfg.get("daily_posts_target", 2)),
+            target_buffer_days=int(sched_cfg.get("approved_buffer_days", 7)),
+        )
+        print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
