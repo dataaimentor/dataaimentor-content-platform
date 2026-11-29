@@ -93,6 +93,7 @@ class ContentPipeline:
         category: str,
         pillar: str,
         formats: list[str] | None = None,
+        guide_target_pages: int = 3,
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         formats = formats or ["reel"]
@@ -149,7 +150,7 @@ class ContentPipeline:
                 media_assets = {"slides": [str(p) for p in slide_paths]}
                 media_paths = [str(p) for p in slide_paths]
             elif fmt == "guide":
-                spec = self.guide_gen.generate(cid, brief)
+                spec = self.guide_gen.generate(cid, brief, target_pages=guide_target_pages)
                 slug = "".join(c if c.isalnum() else "-" for c in topic.lower()).strip("-")[:48]
                 pdf_filename = f"{slug}-{cid}.pdf"
                 pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / pdf_filename)

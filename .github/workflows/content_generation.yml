@@ -15,6 +15,10 @@ on:
         description: "Pillar (Data Engineering or AI Engineering)"
         type: string
         default: "Data Engineering"
+      target_pages:
+        description: "Target PDF guide page count"
+        type: number
+        default: 20
 
 concurrency:
   group: platform-content-generation
@@ -31,10 +35,10 @@ jobs:
           python-version: "3.11"
       - run: |
           pip install -r requirements.txt
-          pip install -e .
           python -m playwright install chromium --with-deps
       - name: Run pipeline (preview only, AUTO_PUBLISH=false)
         env:
+          PYTHONPATH: src
           AUTO_PUBLISH: "false"
         run: >
           python scripts/run_pipeline.py
@@ -42,7 +46,10 @@ jobs:
           --category "${{ inputs.category }}"
           --pillar "${{ inputs.pillar }}"
           --formats reel carousel guide
+          --target-pages "${{ inputs.target_pages }}"
       - uses: actions/upload-artifact@v4
         with:
           name: generated-content-preview
-          path: output/storage/
+          path: |
+            output/storage/
+            archive/

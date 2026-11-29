@@ -58,6 +58,14 @@ class PDFRenderer:
             f"<li>{html.escape(r['title'])}: <a href='{html.escape(r['url'])}'>{html.escape(r['url'])}</a></li>"
             for r in spec.get("references", [])
         )
+        # Group Exercises + Summary + References into a single final page
+        closing_html = (
+            f"<section>"
+            f"<h2>Practical Exercises</h2><ul>{exercises_html}</ul>"
+            f"<h2>Revision Summary</h2><ul>{summary_html}</ul>"
+            f"<h2>Official References</h2><ul>{refs_html}</ul>"
+            f"</section>"
+        )
 
         replacements = {
             "{{TITLE}}": html.escape(spec["title"]),
@@ -65,10 +73,10 @@ class PDFRenderer:
             "{{DIFFICULTY}}": html.escape(spec["difficulty"].title()),
             "{{LEARNING_OBJECTIVE}}": html.escape(spec["learning_objective"]),
             "{{TOC_ITEMS}}": toc_items,
-            "{{SECTIONS_HTML}}": "\n".join(sections_html_parts),
-            "{{EXERCISES_HTML}}": exercises_html,
-            "{{SUMMARY_HTML}}": summary_html,
-            "{{REFERENCES_HTML}}": refs_html,
+            "{{SECTIONS_HTML}}": "\n".join(sections_html_parts) + "\n" + closing_html,
+            "{{EXERCISES_HTML}}": "",
+            "{{SUMMARY_HTML}}": "",
+            "{{REFERENCES_HTML}}": "",
         }
         rendered = template
         for key, val in replacements.items():
