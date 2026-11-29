@@ -1,0 +1,761 @@
+{
+  "total": 60,
+  "plan": [
+    {
+      "day": 1,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Python Generators vs Lists for Streaming ETL",
+      "category": "Python",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Stream large datasets with constant memory using Python yield generators.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 1,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Model Context Protocol (MCP) Tools vs Resources",
+      "category": "MCP",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Distinguish executable MCP tools from read-only context resources.",
+      "companion_formats": []
+    },
+    {
+      "day": 2,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "SQL QUALIFY Clause for Clean Window Filtering",
+      "category": "SQL",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Filter window function results directly using QUALIFY without nested CTEs.",
+      "companion_formats": []
+    },
+    {
+      "day": 2,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Combine lexical keyword matching with dense embeddings using Reciprocal Rank Fusion.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 3,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "PySpark Broadcast Joins vs Shuffle Joins",
+      "category": "PySpark",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Eliminate expensive shuffles by broadcasting small lookup tables in PySpark.",
+      "companion_formats": []
+    },
+    {
+      "day": 3,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Enforce deterministic JSON schemas instead of fragile regex parsing on LLM outputs.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 4,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Apache Spark Adaptive Query Execution Explained",
+      "category": "Apache Spark",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Understand how Spark AQE dynamically coalesces partitions and handles skew.",
+      "companion_formats": []
+    },
+    {
+      "day": 4,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "ReAct Agent Loop: Thought, Action, Observation",
+      "category": "AI Agents",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Trace how tool-calling agents reason, invoke tools, and recover from errors.",
+      "companion_formats": []
+    },
+    {
+      "day": 5,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "Databricks Delta Lake Liquid Clustering",
+      "category": "Databricks",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Replace rigid partitioning and Z-ordering with Delta Liquid Clustering.",
+      "companion_formats": []
+    },
+    {
+      "day": 5,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Chunking Strategies for Technical Documentation RAG",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Use heading-aware and semantic chunking to preserve code and context boundaries.",
+      "companion_formats": []
+    },
+    {
+      "day": 6,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Snowflake Dynamic Tables vs Streams and Tasks",
+      "category": "Snowflake",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Choose between declarative Dynamic Tables and imperative Streams + Tasks.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 6,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "HNSW vs IVF Flat Indexing in Vector Databases",
+      "category": "Vector Databases",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Balance recall, query latency, and memory footprint in vector index selection.",
+      "companion_formats": []
+    },
+    {
+      "day": 7,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
+      "category": "Microsoft Fabric",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Unify cross-cloud data without copying files using OneLake Shortcuts.",
+      "companion_formats": []
+    },
+    {
+      "day": 7,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Separate retrieval recall metrics from generator faithfulness checks.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 8,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "BigQuery Partitioning vs Clustering Cost Control",
+      "category": "BigQuery",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Reduce BigQuery bytes scanned by combining date partitioning with clustering.",
+      "companion_formats": []
+    },
+    {
+      "day": 8,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "category": "Agentic Workflows",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Know when to use fixed state-machine routing instead of open-ended planning.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 9,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "Airflow Dynamic Task Mapping for Fan-Out Pipelines",
+      "category": "Airflow",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Generate parallel Airflow tasks dynamically at runtime using expand().",
+      "companion_formats": []
+    },
+    {
+      "day": 9,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "Preventing Prompt Injection in Tool-Calling Agents",
+      "category": "AI Agents",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Enforce least-privilege tool permissions and separate untrusted data from instructions.",
+      "companion_formats": []
+    },
+    {
+      "day": 10,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Idempotent Pipeline Design with MERGE Upserts",
+      "category": "ETL and ELT",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Make batch data pipelines safe to re-run without creating duplicate rows.",
+      "companion_formats": []
+    },
+    {
+      "day": 10,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Semantic Caching to Cut LLM Latency and Token Spend",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Cache embedding-similar queries with strict TTLs and similarity thresholds.",
+      "companion_formats": []
+    },
+    {
+      "day": 11,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "SCD Type 2 Implementation Patterns in SQL",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Track historical dimension changes accurately with effective_from and effective_to.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 11,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Reranking Retrieved Chunks with Cross-Encoders",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Improve top-k precision by rescoring bi-encoder candidates with a cross-encoder.",
+      "companion_formats": []
+    },
+    {
+      "day": 12,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "Handling Late-Arriving Data in Event Pipelines",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Use event-time watermarks and reprocessing windows for late events.",
+      "companion_formats": []
+    },
+    {
+      "day": 12,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "Context Window Management and Compaction Patterns",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Prevent context rot in long agent runs using structured summarization.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 13,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Parquet Row Groups and Predicate Pushdown",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Speed up analytical reads by sizing Parquet row groups for predicate pushdown.",
+      "companion_formats": []
+    },
+    {
+      "day": 13,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "Building Idempotent AI Automation Pipelines",
+      "category": "AI Automation",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Use task IDs and state checkpoints so AI jobs can resume safely after failures.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 14,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "Python Pydantic Validation at Ingestion Boundaries",
+      "category": "Python",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Catch malformed upstream records early using strict Pydantic schemas.",
+      "companion_formats": []
+    },
+    {
+      "day": 14,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Function Calling Schema Design for Fewer Tool Errors",
+      "category": "AI Agents",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Write concise parameter descriptions and enums that reduce invalid tool calls.",
+      "companion_formats": []
+    },
+    {
+      "day": 15,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "SQL Indexing: B-Tree vs Covering Indexes",
+      "category": "SQL",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Avoid extra heap lookups by including queried columns in covering indexes.",
+      "companion_formats": []
+    },
+    {
+      "day": 15,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Choose RAG for fresh knowledge and fine-tuning for style or domain format.",
+      "companion_formats": []
+    },
+    {
+      "day": 16,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Azure Data Factory vs Azure Databricks for ELT",
+      "category": "Azure",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Select the right Azure service for orchestration versus distributed compute.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 16,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "Metadata Filtering in Vector Databases",
+      "category": "Vector Databases",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Scope vector search by tenant, date, or category before similarity scoring.",
+      "companion_formats": []
+    },
+    {
+      "day": 17,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
+      "category": "Google Cloud Platform",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Isolate poison-pill messages using Pub/Sub dead-letter subscriptions.",
+      "companion_formats": []
+    },
+    {
+      "day": 17,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Multi-Agent Handoffs with Shared State Contracts",
+      "category": "Agentic Workflows",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Pass validated JSON artifacts between agents instead of raw chat transcripts.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 18,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "Delta Lake Time Travel and Vacuum Retention",
+      "category": "Databricks",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Query historical table snapshots and configure safe VACUUM retention.",
+      "companion_formats": []
+    },
+    {
+      "day": 18,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "Quantization Basics: FP16 vs INT8 vs 4-Bit GGUF",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Run local open-weight models efficiently by understanding quantization trade-offs.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 19,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "PySpark UDFs vs Native Spark SQL Functions",
+      "category": "PySpark",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Avoid Python serialization overhead by preferring built-in Spark SQL expressions.",
+      "companion_formats": []
+    },
+    {
+      "day": 19,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Guardrails: Deterministic Checks Before LLM Judges",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Run fast regex, AST, and schema checks before invoking expensive model judges.",
+      "companion_formats": []
+    },
+    {
+      "day": 20,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Define clear data quality contracts across Bronze, Silver, and Gold layers.",
+      "companion_formats": []
+    },
+    {
+      "day": 20,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "MCP Server Security: Sandboxing Local Tool Execution",
+      "category": "MCP",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Restrict filesystem and shell scopes when exposing local tools over MCP.",
+      "companion_formats": []
+    },
+    {
+      "day": 21,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "Data Contracts Between Producers and Consumers",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Prevent breaking schema changes using versioned data contracts in CI.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 21,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "LLM Tokenization Pitfalls with Numbers and Code",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Understand why subword tokenizers struggle with character counting and arithmetic.",
+      "companion_formats": []
+    },
+    {
+      "day": 22,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Change Data Capture with Debezium and Kafka",
+      "category": "ETL and ELT",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Stream row-level database changes from transaction logs without polling.",
+      "companion_formats": []
+    },
+    {
+      "day": 22,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "Human-in-the-Loop Approval Gates for AI Actions",
+      "category": "AI Automation",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Require explicit human approval before external writes, deletes, or publishing.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 23,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "SQL CTEs vs Temporary Tables for Query Readability",
+      "category": "SQL",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Know when CTEs inline vs when materializing a temp table avoids recomputation.",
+      "companion_formats": []
+    },
+    {
+      "day": 23,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Designing Observability for Agentic Systems",
+      "category": "System Design",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Log trace IDs, tool latencies, token counts, and fallback triggers.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 24,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Snowflake Micro-Partitions and Clustering Keys",
+      "category": "Snowflake",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Optimize pruning on multi-terabyte Snowflake tables with clustering keys.",
+      "companion_formats": []
+    },
+    {
+      "day": 24,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "AI Engineering Careers: Building Verifiable Portfolio Projects",
+      "category": "AI Engineering Careers",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Demonstrate evaluation harnesses, tests, and failure handling over toy notebooks.",
+      "companion_formats": []
+    },
+    {
+      "day": 25,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Airflow Deferrable Operators to Free Worker Slots",
+      "category": "Airflow",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Use asyncio triggerers so long-running sensors do not block worker slots.",
+      "companion_formats": []
+    },
+    {
+      "day": 25,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "GraphRAG vs Vector RAG for Multi-Hop Questions",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Use entity-relationship graphs when answers span disconnected documents.",
+      "companion_formats": []
+    },
+    {
+      "day": 26,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "Python Context Managers for Safe Resource Cleanup",
+      "category": "Python",
+      "pillar": "Data Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Guarantee file and connection closure using the with statement and contextlib.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 26,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "practical_code_demo",
+      "topic": "Streaming Server-Sent Events (SSE) for AI UX",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Stream incremental tokens cleanly with proper timeout and disconnect handling.",
+      "companion_formats": []
+    },
+    {
+      "day": 27,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "tool_comparison",
+      "topic": "Designing Partition Keys to Prevent Data Skew",
+      "category": "System Design",
+      "pillar": "Data Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Identify hot keys and apply salting or composite keys to balance partitions.",
+      "companion_formats": []
+    },
+    {
+      "day": 27,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "real_world_scenario",
+      "topic": "Embedding Model Drift and Re-Indexing Pipelines",
+      "category": "Vector Databases",
+      "pillar": "AI Engineering",
+      "difficulty": "advanced",
+      "learning_objective": "Version vector collections so embedding model upgrades never mix incompatible spaces.",
+      "companion_formats": [
+        "guide"
+      ]
+    },
+    {
+      "day": 28,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "concept_explanation",
+      "topic": "Data Engineering Interview: Designing a Deduplication Job",
+      "category": "Data Engineering Interviews",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Compare ROW_NUMBER(), DISTINCT ON, and Bloom filters in interview scenarios.",
+      "companion_formats": []
+    },
+    {
+      "day": 28,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "mistake_vs_correct",
+      "topic": "Testing LLM Applications with Deterministic Mocks",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "difficulty": "beginner",
+      "learning_objective": "Keep CI fast and free by mocking provider adapters while testing schemas.",
+      "companion_formats": [
+        "carousel"
+      ]
+    },
+    {
+      "day": 29,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "interview_question",
+      "topic": "Apache Iceberg Hidden Partitioning Explained",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Query Iceberg tables by timestamp without needing redundant partition columns.",
+      "companion_formats": []
+    },
+    {
+      "day": 29,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "step_by_step_tutorial",
+      "topic": "Rate-Limit Backoff and Provider Fallback Design",
+      "category": "System Design",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Handle HTTP 429s gracefully with explicit non-paid fallback chains.",
+      "companion_formats": []
+    },
+    {
+      "day": 30,
+      "slot": 1,
+      "format": "reel",
+      "archetype": "architecture_explanation",
+      "topic": "Backfilling Partitioned Pipelines Safely",
+      "category": "ETL and ELT",
+      "pillar": "Data Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Run historical backfills with concurrency limits and partition overwrites.",
+      "companion_formats": []
+    },
+    {
+      "day": 30,
+      "slot": 2,
+      "format": "reel",
+      "archetype": "myth_vs_fact",
+      "topic": "AI Agents Memory: Episodic vs Semantic State",
+      "category": "AI Agents",
+      "pillar": "AI Engineering",
+      "difficulty": "intermediate",
+      "learning_objective": "Separate short-term task state from long-term curated knowledge stores.",
+      "companion_formats": []
+    }
+  ]
+}

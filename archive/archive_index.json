@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-11-29T22:00:22.828976+00:00",
+  "reels": [],
+  "carousels": [],
+  "guides": [],
+  "research": [],
+  "content_plans": [
+    {
+      "plan_id": "sample_30_day_plan",
+      "created_at": "2026-11-29T22:00:22.828917+00:00",
+      "path": "archive\\content_plans\\2026\\11\\sample_30_day_plan.json"
+    }
+  ]
+}
