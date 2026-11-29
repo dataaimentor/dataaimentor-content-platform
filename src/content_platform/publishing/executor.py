@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from content_platform.core.event_manager import EventManager
+from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.publication_history import PublicationHistory
@@ -63,6 +64,7 @@ def execute_single_publish(
     exec_time: datetime | None = None,
     extra_updates: dict[str, Any] | None = None,
     source_content_id: str | None = None,
+    registry: ContentRegistry | None = None,
 ) -> dict[str, Any]:
     """Execute publication for a single content_id under per-content lock."""
     now_dt = exec_time or datetime.now(timezone.utc)
@@ -111,6 +113,15 @@ def execute_single_publish(
                 if extra_updates:
                     updates.update(extra_updates)
                 queue.update_item(content_id, **updates)
+                if registry is not None and pub_res.get("instagram_media_id"):
+                    try:
+                        registry.set_instagram_media_id(
+                            content_id,
+                            pub_res["instagram_media_id"],
+                            published_at=updates["published_at"],
+                        )
+                    except KeyError:
+                        pass
                 final_status = "published"
             elif provider == "zapier":
                 if zapier_adapter is None:

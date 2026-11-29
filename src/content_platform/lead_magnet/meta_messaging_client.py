@@ -1,0 +1,126 @@
+"""Official Meta Instagram Messaging API client for comment Private Replies."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Callable
+
+from content_platform.utils.logging import redact_secrets
+
+# Transport: (method, url, headers, json_body_dict, timeout) -> (status_code, response_dict)
+MessagingTransport = Callable[[str, str, dict[str, str], dict[str, Any], int], tuple[int, dict[str, Any]]]
+
+RATE_LIMIT_CODES = {4, 17, 32, 613}
+AUTH_ERROR_CODES = {10, 102, 190, 200}
+
+
+class MetaMessagingError(RuntimeError):
+    """Base error for Meta Private Reply API failures."""
+
+    def __init__(self, message: str, transient: bool = False, error_code: int | None = None) -> None:
+        super().__init__(redact_secrets(message))
+        self.transient = transient
+        self.error_code = error_code
+
+
+def default_messaging_transport(
+    method: str,
+    url: str,
+    headers: dict[str, str],
+    body: dict[str, Any],
+    timeout: int,
+) -> tuple[int, dict[str, Any]]:
+    """Send JSON request using stdlib urllib.request."""
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers=headers,
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            parsed = {"error": {"message": raw}}
+        return exc.code, parsed
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise MetaMessagingError(f"Network/timeout error calling Meta Messaging API: {exc}", transient=True) from exc
+
+
+class MetaMessagingClient:
+    """Sends Instagram Private Replies (comment_id -> DM) via official Meta Messaging API."""
+
+    def __init__(
+        self,
+        access_token: str | None = None,
+        login_flow: str | None = None,
+        api_version: str | None = None,
+        page_id: str | None = None,
+        transport: MessagingTransport | None = None,
+        max_retries: int = 2,
+        sleep_fn: Callable[[float], None] | None = None,
+    ) -> None:
+        self._access_token = (
+            access_token if access_token is not None else os.environ.get("META_ACCESS_TOKEN", "")
+        ).strip()
+        self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "instagram_login")).strip().lower()
+        self.api_version = (api_version or os.environ.get("META_API_VERSION", "v21.0")).strip()
+        self.page_id = (page_id if page_id is not None else os.environ.get("META_PAGE_ID", "")).strip()
+        self.transport = transport or default_messaging_transport
+        self.max_retries = max_retries
+        self.sleep_fn = sleep_fn or time.sleep
+
+    def _endpoint_url(self) -> str:
+        if self.login_flow == "facebook_login":
+            if not self.page_id:
+                raise MetaMessagingError("META_PAGE_ID is required when META_LOGIN_FLOW=facebook_login.")
+            return f"https://graph.facebook.com/{self.api_version}/{self.page_id}/messages"
+        return f"https://graph.instagram.com/{self.api_version}/me/messages"
+
+    def send_private_reply(self, comment_id: str, message_text: str, timeout: int = 20) -> dict[str, Any]:
+        """Send a Private Reply DM to the author of comment_id with transient retry handling."""
+        if not self._access_token:
+            raise MetaMessagingError("META_ACCESS_TOKEN is not configured.")
+        if not comment_id:
+            raise MetaMessagingError("comment_id is required for private reply.")
+
+        url = self._endpoint_url()
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self._access_token}",
+        }
+        payload = {
+            "recipient": {"comment_id": comment_id},
+            "message": {"text": message_text},
+        }
+
+        last_exc: MetaMessagingError | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                status, body = self.transport("POST", url, headers, payload, timeout)
+                if status >= 400 or "error" in body:
+                    err = body.get("error", {})
+                    code = err.get("code")
+                    msg = redact_secrets(str(err.get("message", f"HTTP {status}")))
+                    transient = status == 429 or status >= 500 or code in RATE_LIMIT_CODES
+                    raise MetaMessagingError(
+                        f"Meta Messaging error (HTTP {status}, code={code}): {msg}",
+                        transient=transient,
+                        error_code=code,
+                    )
+                return {"message_id": body.get("message_id"), "recipient_id": body.get("recipient_id"), "attempts": attempt + 1}
+            except MetaMessagingError as exc:
+                last_exc = exc
+                if not exc.transient or attempt >= self.max_retries:
+                    raise
+                self.sleep_fn(0.5 * (attempt + 1))
+
+        raise last_exc or MetaMessagingError("Unknown Meta Messaging failure")

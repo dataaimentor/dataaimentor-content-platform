@@ -131,7 +131,9 @@ class ContentPipeline:
                 media_paths = [str(p) for p in slide_paths]
             elif fmt == "guide":
                 spec = self.guide_gen.generate(cid, brief)
-                pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / f"{cid}.pdf")
+                slug = "".join(c if c.isalnum() else "-" for c in topic.lower()).strip("-")[:48]
+                pdf_filename = f"{slug}-{cid}.pdf"
+                pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / pdf_filename)
                 media_assets = {"pdf": str(pdf_path)}
                 media_paths = [str(pdf_path)]
             else:
@@ -177,4 +179,29 @@ class ContentPipeline:
                     "media_paths": [r["path"] for r in stored_records],
                 }
             )
+
+        # Explicitly associate generated Guide PDF with generated Reel (if both succeeded)
+        approved_reel = next((i for i in results["items"] if i["format"] == "reel" and i.get("approved")), None)
+        approved_guide = next((i for i in results["items"] if i["format"] == "guide" and i.get("approved")), None)
+        if approved_reel and approved_guide:
+            guide_path = Path(approved_guide["media_paths"][0])
+            pdf_filename = guide_path.name
+            base_url = (
+                self.config.settings.get("lead_magnet", {})
+                .get("github_pages_guides_base_url", "https://dataaimentor.github.io/guides")
+                .rstrip("/")
+            )
+            direct_url = f"{base_url}/{pdf_filename}"
+            self.registry.associate_pdf(
+                reel_content_id=approved_reel["content_id"],
+                guide_id=approved_guide["content_id"],
+                pdf_filename=pdf_filename,
+                pdf_path=str(guide_path),
+                pdf_url=direct_url,
+                lead_magnet_enabled=True,
+                comment_trigger_enabled=True,
+            )
+            approved_reel["associated_guide_id"] = approved_guide["content_id"]
+            approved_reel["associated_pdf_url"] = direct_url
+
         return results
