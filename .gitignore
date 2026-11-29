@@ -25,6 +25,14 @@ output/guides/**/*.pdf
 output/reports/*.json
 !output/**/.gitkeep
 
+# Archive binary media (keep lightweight metadata.json, *.md, reports, and archive_index.json in Git)
+archive/**/*.mp4
+archive/**/*.mp3
+archive/**/*.wav
+archive/**/*.png
+archive/**/*.jpg
+archive/**/*.pdf
+
 # Local runtime logs & temp files
 *.log
 *.tmp

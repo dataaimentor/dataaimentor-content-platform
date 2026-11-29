@@ -67,7 +67,19 @@ def test_all_four_agents_via_orchestrator(tmp_path: Path) -> None:
     t3, r3 = orch.execute_task(
         "technical_qa_agent",
         "review_content",
-        {"format": "reel", "content_spec": {"topic": "SQL Window Functions", "references": ["https://postgresql.org"]}},
+        {
+            "format": "reel",
+            "content_spec": {
+                "topic": "SQL Window Functions",
+                "learning_objective": "Understand SQL window functions.",
+                "references": ["https://postgresql.org"],
+                "scenes": [
+                    {"narration": "Hook narration"},
+                    {"narration": "Concept narration"},
+                    {"narration": "CTA narration"},
+                ],
+            },
+        },
     )
     assert t3["status"] == "COMPLETED"
     assert r3.data["approval_recommendation"] == "approve"

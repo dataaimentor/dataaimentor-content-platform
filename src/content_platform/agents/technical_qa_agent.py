@@ -5,6 +5,23 @@ from __future__ import annotations
 from typing import Any
 
 from content_platform.agents.base_agent import BaseAgent
+from content_platform.quality.deterministic_checks import run_deterministic_checks
+from content_platform.quality.factual_checks import run_factual_checks
+
+DEFAULT_FACTUAL_RULES: dict[str, Any] = {
+    "factual_integrity": {
+        "require_sources": True,
+        "block_unsupported_percentages": True,
+        "forbidden_unverified_phrases": [
+            "10x faster",
+            "100x faster",
+            "99.9% accurate",
+            "guaranteed to",
+            "always faster than",
+            "never fails",
+        ],
+    }
+}
 
 
 class TechnicalQAAgent(BaseAgent):
@@ -31,6 +48,16 @@ class TechnicalQAAgent(BaseAgent):
         )
         return system_prompt, user_prompt
 
+    @staticmethod
+    def _run_code_and_factual_checks(payload: dict[str, Any]) -> list[str]:
+        spec = payload.get("content_spec", {})
+        fmt = payload.get("format", "reel")
+        rules = payload.get("quality_rules") or DEFAULT_FACTUAL_RULES
+        blockers: list[str] = []
+        blockers.extend(run_deterministic_checks(fmt, spec))
+        blockers.extend(run_factual_checks(spec, rules))
+        return list(dict.fromkeys(blockers))
+
     def postprocess(self, output: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
         for field in (
             "overall_score",
@@ -43,6 +70,13 @@ class TechnicalQAAgent(BaseAgent):
                 raise ValueError(f"QA output missing required field: {field}")
         output.setdefault("critical_blockers", [])
         output.setdefault("suggested_corrections", [])
+
+        det_blockers = self._run_code_and_factual_checks(payload)
+        if det_blockers:
+            output["critical_blockers"] = list(dict.fromkeys([*output["critical_blockers"], *det_blockers]))
+            output["approval_recommendation"] = "reject"
+            output["overall_score"] = min(float(output["overall_score"]), 4.0)
+            output["technical_correctness_score"] = min(float(output["technical_correctness_score"]), 4.0)
         return output
 
     def determine_status(self, output: dict[str, Any]) -> str:
@@ -51,16 +85,15 @@ class TechnicalQAAgent(BaseAgent):
         return "COMPLETED"
 
     def deterministic_fallback(self, payload: dict[str, Any]) -> dict[str, Any]:
-        spec = payload.get("content_spec", {})
-        has_refs = bool(spec.get("references"))
-        blockers = [] if has_refs else ["Missing official references."]
+        blockers = self._run_code_and_factual_checks(payload)
+        approved = len(blockers) == 0
         return {
-            "overall_score": 8.0 if has_refs else 4.0,
-            "technical_correctness_score": 8.0,
+            "overall_score": 8.0 if approved else 3.5,
+            "technical_correctness_score": 8.0 if approved else 3.0,
             "educational_clarity_score": 8.0,
-            "evidence_quality_score": 8.0 if has_refs else 3.0,
+            "evidence_quality_score": 8.0 if approved else 3.0,
             "critical_blockers": blockers,
-            "suggested_corrections": [],
-            "approval_recommendation": "approve" if has_refs else "reject",
-            "notes": "Deterministic QA fallback review.",
+            "suggested_corrections": blockers if not approved else [],
+            "approval_recommendation": "approve" if approved else "reject",
+            "notes": "Deterministic QA review.",
         }
