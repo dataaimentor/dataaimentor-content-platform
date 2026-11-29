@@ -1,0 +1,105 @@
+"""Unit tests for all four specialized agents and the orchestrator."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from content_platform.agents.content_strategy_agent import ContentStrategyAgent
+from content_platform.agents.reliability_agent import ReliabilityAgent
+from content_platform.agents.research_agent import ResearchAgent
+from content_platform.agents.technical_qa_agent import TechnicalQAAgent
+from content_platform.core.event_manager import EventManager
+from content_platform.core.orchestrator import Orchestrator
+from content_platform.core.state_manager import StateManager
+from content_platform.core.task_manager import TaskManager
+from content_platform.models.inference_gateway import InferenceGateway
+from content_platform.models.model_router import ModelRouter
+from content_platform.models.provider_adapters import MockProviderAdapter
+from content_platform.utils.config_loader import load_platform_config
+
+
+def _build_orchestrator(tmp_path: Path, disable_research: bool = False, custom_mock=None) -> Orchestrator:
+    cfg = load_platform_config()
+    agent_cfg = dict(cfg.agents)
+    if disable_research:
+        agent_cfg = {
+            "agents": {
+                **cfg.agents["agents"],
+                "research_agent": {**cfg.agents["agents"]["research_agent"], "enabled": False},
+            }
+        }
+
+    sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
+    tm = TaskManager(sm)
+    em = EventManager(sm)
+    router = ModelRouter(cfg.models)
+    adapters = {"mock": MockProviderAdapter(custom_handler=custom_mock)} if custom_mock else None
+    gateway = InferenceGateway(router=router, adapters=adapters)
+
+    agents = {
+        "research_agent": ResearchAgent(gateway, sm, agent_cfg),
+        "content_strategy_agent": ContentStrategyAgent(gateway, sm, agent_cfg),
+        "technical_qa_agent": TechnicalQAAgent(gateway, sm, agent_cfg),
+        "reliability_agent": ReliabilityAgent(gateway, sm, agent_cfg),
+    }
+    return Orchestrator(tm, em, agents)
+
+
+def test_all_four_agents_via_orchestrator(tmp_path: Path) -> None:
+    orch = _build_orchestrator(tmp_path)
+
+    t1, r1 = orch.execute_task(
+        "research_agent",
+        "research_topic",
+        {"topic": "SQL Window Functions", "category": "SQL"},
+    )
+    assert t1["status"] == "COMPLETED"
+    assert r1.success and r1.data["topic"] == "SQL Window Functions"
+
+    t2, r2 = orch.execute_task(
+        "content_strategy_agent",
+        "plan_content",
+        {"brief": r1.data},
+    )
+    assert t2["status"] == "COMPLETED"
+    assert r2.data["recommended_format"] == "reel"
+
+    t3, r3 = orch.execute_task(
+        "technical_qa_agent",
+        "review_content",
+        {"format": "reel", "content_spec": {"topic": "SQL Window Functions", "references": ["https://postgresql.org"]}},
+    )
+    assert t3["status"] == "COMPLETED"
+    assert r3.data["approval_recommendation"] == "approve"
+
+    t4, r4 = orch.execute_task(
+        "reliability_agent",
+        "check_health",
+        {"health_summary": {"mock-reasoning": {"calls": 3, "success_rate": 1.0}}},
+    )
+    assert t4["status"] == "COMPLETED"
+    assert r4.data["status"] == "healthy"
+
+
+def test_disabled_agent_degrades_gracefully(tmp_path: Path) -> None:
+    orch = _build_orchestrator(tmp_path, disable_research=True)
+    task, res = orch.execute_task(
+        "research_agent",
+        "research_topic",
+        {"topic": "Airflow DAG Idempotency", "category": "Airflow"},
+    )
+    assert task["status"] == "COMPLETED"
+    assert res.success and res.used_fallback is True
+    assert res.data["topic"] == "Airflow DAG Idempotency"
+
+
+def test_invalid_model_output_triggers_fallback(tmp_path: Path) -> None:
+    orch = _build_orchestrator(tmp_path, custom_mock=lambda _m, _s, _u: "not valid json")
+    task, res = orch.execute_task(
+        "research_agent",
+        "research_topic",
+        {"topic": "Databricks Delta Lake", "category": "Databricks"},
+    )
+    assert task["status"] == "NEEDS_REVIEW"
+    assert res.success and res.used_fallback is True
+    assert res.error is not None

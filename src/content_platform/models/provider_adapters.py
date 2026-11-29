@@ -85,10 +85,47 @@ class MockProviderAdapter(BaseProviderAdapter):
         )
 
     def _default_response(self, system_prompt: str, user_prompt: str) -> str:
+        sys_lower = system_prompt.lower()
         prompt_lower = (system_prompt + "\n" + user_prompt).lower()
         today = datetime.now(timezone.utc).date().isoformat()
 
-        if "research_agent" in prompt_lower or "research brief" in prompt_lower:
+        if "technical_qa_agent" in sys_lower or "technical qa" in sys_lower:
+            return json.dumps(
+                {
+                    "overall_score": 8.8,
+                    "technical_correctness_score": 9.0,
+                    "educational_clarity_score": 8.7,
+                    "evidence_quality_score": 8.6,
+                    "critical_blockers": [],
+                    "suggested_corrections": [],
+                    "approval_recommendation": "approve",
+                    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found.",
+                }
+            )
+
+        if "content_strategy_agent" in sys_lower or "content strategy" in sys_lower:
+            return json.dumps(
+                {
+                    "recommended_format": "reel",
+                    "archetype": "mistake_vs_correct",
+                    "hook": "Stop loading million-row ETL files into Python lists.",
+                    "target_audience": "Data Engineers building Python ingestion jobs",
+                    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+                    "companion_formats": ["carousel", "guide"],
+                    "rationale": "High practical value for daily pipeline reliability.",
+                }
+            )
+
+        if "reliability_agent" in sys_lower or "model reliability" in sys_lower:
+            return json.dumps(
+                {
+                    "status": "healthy",
+                    "recommended_action": "none",
+                    "notes": "All configured free-tier and mock providers are operating within thresholds.",
+                }
+            )
+
+        if "research_agent" in sys_lower or "research brief" in prompt_lower:
             topic = "Python Generators vs Lists for Memory-Efficient ETL"
             if "topic:" in prompt_lower:
                 for line in user_prompt.splitlines():
@@ -143,42 +180,6 @@ class MockProviderAdapter(BaseProviderAdapter):
                     "confidence_level": "high",
                     "version_caveats": ["Applies to Python 3.8+."],
                     "checked_at": today,
-                }
-            )
-
-        if "content_strategy_agent" in prompt_lower or "content strategy" in prompt_lower:
-            return json.dumps(
-                {
-                    "recommended_format": "reel",
-                    "archetype": "mistake_vs_correct",
-                    "hook": "Stop loading million-row ETL files into Python lists.",
-                    "target_audience": "Data Engineers building Python ingestion jobs",
-                    "learning_objective": "Use Python generators to stream records without materializing full lists.",
-                    "companion_formats": ["carousel", "guide"],
-                    "rationale": "High practical value for daily pipeline reliability.",
-                }
-            )
-
-        if "technical_qa_agent" in prompt_lower or "technical qa" in prompt_lower:
-            return json.dumps(
-                {
-                    "overall_score": 8.8,
-                    "technical_correctness_score": 9.0,
-                    "educational_clarity_score": 8.7,
-                    "evidence_quality_score": 8.6,
-                    "critical_blockers": [],
-                    "suggested_corrections": [],
-                    "approval_recommendation": "approve",
-                    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found.",
-                }
-            )
-
-        if "reliability_agent" in prompt_lower or "model reliability" in prompt_lower:
-            return json.dumps(
-                {
-                    "status": "healthy",
-                    "recommended_action": "none",
-                    "notes": "All configured free-tier and mock providers are operating within thresholds.",
                 }
             )
 
