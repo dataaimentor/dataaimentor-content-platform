@@ -1,0 +1,113 @@
+{
+  "cost_control": {
+    "allow_paid_fallback": false,
+    "pause_nonurgent_on_quota_exhaustion": true,
+    "prefer_free_tier_and_open_source": true
+  },
+  "aliases": {
+    "default_reasoning": "mock-reasoning",
+    "default_qa": "mock-qa",
+    "default_fast": "mock-fast"
+  },
+  "providers": {
+    "mock": {
+      "enabled": true,
+      "requires_api_key": false,
+      "is_free_tier": true,
+      "base_url": "local://mock"
+    },
+    "github_models": {
+      "enabled": true,
+      "requires_api_key": true,
+      "api_key_env": "GITHUB_TOKEN",
+      "is_free_tier": true,
+      "base_url": "https://models.inference.ai.azure.com"
+    },
+    "groq": {
+      "enabled": true,
+      "requires_api_key": true,
+      "api_key_env": "GROQ_API_KEY",
+      "is_free_tier": true,
+      "base_url": "https://api.groq.com/openai/v1"
+    },
+    "openrouter": {
+      "enabled": true,
+      "requires_api_key": true,
+      "api_key_env": "OPENROUTER_API_KEY",
+      "is_free_tier": true,
+      "base_url": "https://openrouter.ai/api/v1"
+    },
+    "ollama": {
+      "enabled": true,
+      "requires_api_key": false,
+      "base_url_env": "OLLAMA_BASE_URL",
+      "default_base_url": "http://localhost:11434",
+      "is_free_tier": true
+    }
+  },
+  "models": {
+    "mock-reasoning": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "mock-qa": {
+      "provider": "mock",
+      "model_id": "mock-qa-v1",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "mock-fast": {
+      "provider": "mock",
+      "model_id": "mock-fast-v1",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "model_id": "gpt-4o-mini",
+      "license_category": "proprietary",
+      "license_name": "Proprietary (GitHub Models Free Tier)",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "groq-llama-3.3-70b"
+    },
+    "groq-llama-3.3-70b": {
+      "provider": "groq",
+      "model_id": "llama-3.3-70b-versatile",
+      "license_category": "open_weight",
+      "license_name": "Llama 3.3 Community License",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "ollama-qwen2.5-7b"
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "model_id": "qwen/qwen-2.5-72b-instruct:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "ollama-qwen2.5-7b"
+    },
+    "ollama-qwen2.5-7b": {
+      "provider": "ollama",
+      "model_id": "qwen2.5:7b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    }
+  }
+}

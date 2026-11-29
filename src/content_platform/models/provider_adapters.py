@@ -1,0 +1,308 @@
+"""Provider adapters for mock, OpenAI-compatible free tiers, and local Ollama."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Any, Callable
+
+
+class ProviderError(RuntimeError):
+    """Base error for model provider failures."""
+
+
+class RateLimitError(ProviderError):
+    """Raised when a provider returns HTTP 429 or quota exhaustion."""
+
+
+class AuthenticationError(ProviderError):
+    """Raised when a provider API key is missing or rejected."""
+
+
+@dataclass(frozen=True)
+class ProviderResponse:
+    """Normalized response from any model provider."""
+
+    content: str
+    provider: str
+    model_id: str
+    latency_ms: float
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+
+
+class BaseProviderAdapter(ABC):
+    """Abstract interface for LLM provider adapters."""
+
+    @abstractmethod
+    def generate(
+        self,
+        model_id: str,
+        system_prompt: str,
+        user_prompt: str,
+        timeout_seconds: int = 30,
+        expect_json: bool = True,
+    ) -> ProviderResponse:
+        """Generate a completion from the provider."""
+
+
+class MockProviderAdapter(BaseProviderAdapter):
+    """Deterministic mock adapter for offline testing and CI."""
+
+    def __init__(
+        self,
+        custom_handler: Callable[[str, str, str], str] | None = None,
+    ) -> None:
+        self.custom_handler = custom_handler
+
+    def generate(
+        self,
+        model_id: str,
+        system_prompt: str,
+        user_prompt: str,
+        timeout_seconds: int = 30,
+        expect_json: bool = True,
+    ) -> ProviderResponse:
+        start = time.perf_counter()
+        if self.custom_handler is not None:
+            content = self.custom_handler(model_id, system_prompt, user_prompt)
+        else:
+            content = self._default_response(system_prompt, user_prompt)
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        return ProviderResponse(
+            content=content,
+            provider="mock",
+            model_id=model_id,
+            latency_ms=round(elapsed_ms, 2),
+            prompt_tokens=max(1, len(user_prompt) // 4),
+            completion_tokens=max(1, len(content) // 4),
+        )
+
+    def _default_response(self, system_prompt: str, user_prompt: str) -> str:
+        prompt_lower = (system_prompt + "\n" + user_prompt).lower()
+        today = datetime.now(timezone.utc).date().isoformat()
+
+        if "research_agent" in prompt_lower or "research brief" in prompt_lower:
+            topic = "Python Generators vs Lists for Memory-Efficient ETL"
+            if "topic:" in prompt_lower:
+                for line in user_prompt.splitlines():
+                    if line.lower().startswith("topic:"):
+                        topic = line.split(":", 1)[1].strip() or topic
+                        break
+            return json.dumps(
+                {
+                    "brief_id": f"brief-{abs(hash(topic)) % 100000:05d}",
+                    "topic": topic,
+                    "category": "Python",
+                    "target_audience": "Junior to intermediate Data and AI Engineers",
+                    "learning_objective": f"Understand how {topic} works in production pipelines and when to apply it.",
+                    "difficulty": "intermediate",
+                    "key_concepts": [
+                        "Lazy evaluation with yield",
+                        "Constant memory footprint per item",
+                        "Single-pass iterator exhaustion",
+                    ],
+                    "technical_explanation": (
+                        "Python generators produce items lazily one at a time using the yield keyword, "
+                        "avoiding full materialization in memory. Unlike lists, a generator cannot be indexed "
+                        "or iterated twice without recreating it."
+                    ),
+                    "practical_example": {
+                        "language": "python",
+                        "code": (
+                            "def stream_rows(rows):\n"
+                            "    for row in rows:\n"
+                            "        if row.get('active'):\n"
+                            "            yield row['id']\n\n"
+                            "ids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\n"
+                            "print(ids)"
+                        ),
+                        "explanation": "Filters active records lazily and only materializes matching IDs at the sink.",
+                        "expected_output": "[1]",
+                    },
+                    "common_mistakes": [
+                        "Trying to iterate over the same generator object twice.",
+                        "Calling len() directly on a generator instead of a sized collection.",
+                    ],
+                    "official_references": [
+                        {
+                            "title": "Python Glossary - Generator",
+                            "url": "https://docs.python.org/3/glossary.html#term-generator",
+                            "checked_at": today,
+                            "version_note": "Python 3.11+",
+                        }
+                    ],
+                    "recommended_formats": ["reel", "carousel", "guide"],
+                    "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+                    "confidence_level": "high",
+                    "version_caveats": ["Applies to Python 3.8+."],
+                    "checked_at": today,
+                }
+            )
+
+        if "content_strategy_agent" in prompt_lower or "content strategy" in prompt_lower:
+            return json.dumps(
+                {
+                    "recommended_format": "reel",
+                    "archetype": "mistake_vs_correct",
+                    "hook": "Stop loading million-row ETL files into Python lists.",
+                    "target_audience": "Data Engineers building Python ingestion jobs",
+                    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+                    "companion_formats": ["carousel", "guide"],
+                    "rationale": "High practical value for daily pipeline reliability.",
+                }
+            )
+
+        if "technical_qa_agent" in prompt_lower or "technical qa" in prompt_lower:
+            return json.dumps(
+                {
+                    "overall_score": 8.8,
+                    "technical_correctness_score": 9.0,
+                    "educational_clarity_score": 8.7,
+                    "evidence_quality_score": 8.6,
+                    "critical_blockers": [],
+                    "suggested_corrections": [],
+                    "approval_recommendation": "approve",
+                    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found.",
+                }
+            )
+
+        if "reliability_agent" in prompt_lower or "model reliability" in prompt_lower:
+            return json.dumps(
+                {
+                    "status": "healthy",
+                    "recommended_action": "none",
+                    "notes": "All configured free-tier and mock providers are operating within thresholds.",
+                }
+            )
+
+        return json.dumps({"status": "ok", "message": "Mock response"})
+
+
+class OpenAICompatibleAdapter(BaseProviderAdapter):
+    """Adapter for OpenAI-compatible chat completions endpoints (GitHub Models, Groq, OpenRouter)."""
+
+    def __init__(self, provider_name: str, base_url: str, api_key_env: str) -> None:
+        self.provider_name = provider_name
+        self.base_url = base_url.rstrip("/")
+        self.api_key_env = api_key_env
+
+    def generate(
+        self,
+        model_id: str,
+        system_prompt: str,
+        user_prompt: str,
+        timeout_seconds: int = 30,
+        expect_json: bool = True,
+    ) -> ProviderResponse:
+        api_key = os.environ.get(self.api_key_env, "").strip()
+        if not api_key:
+            raise AuthenticationError(
+                f"Missing API key in environment variable {self.api_key_env} for {self.provider_name}"
+            )
+
+        url = f"{self.base_url}/chat/completions"
+        payload: dict[str, Any] = {
+            "model": model_id,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.2,
+        }
+        if expect_json:
+            payload["response_format"] = {"type": "json_object"}
+
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+            method="POST",
+        )
+        start = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                raise RateLimitError(f"{self.provider_name} rate limit exceeded (HTTP 429)") from exc
+            if exc.code in (401, 403):
+                raise AuthenticationError(f"{self.provider_name} authentication failed (HTTP {exc.code})") from exc
+            raise ProviderError(f"{self.provider_name} HTTP error {exc.code}") from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise ProviderError(f"{self.provider_name} network/timeout error: {exc}") from exc
+
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        choices = body.get("choices", [])
+        if not choices:
+            raise ProviderError(f"{self.provider_name} returned no choices")
+        content = choices[0].get("message", {}).get("content", "")
+        usage = body.get("usage", {})
+        return ProviderResponse(
+            content=content,
+            provider=self.provider_name,
+            model_id=model_id,
+            latency_ms=round(elapsed_ms, 2),
+            prompt_tokens=int(usage.get("prompt_tokens", 0)),
+            completion_tokens=int(usage.get("completion_tokens", 0)),
+        )
+
+
+class OllamaAdapter(BaseProviderAdapter):
+    """Adapter for local Ollama /api/chat endpoint."""
+
+    def __init__(self, base_url: str = "http://localhost:11434") -> None:
+        self.base_url = base_url.rstrip("/")
+
+    def generate(
+        self,
+        model_id: str,
+        system_prompt: str,
+        user_prompt: str,
+        timeout_seconds: int = 60,
+        expect_json: bool = True,
+    ) -> ProviderResponse:
+        url = f"{self.base_url}/api/chat"
+        payload: dict[str, Any] = {
+            "model": model_id,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "stream": False,
+        }
+        if expect_json:
+            payload["format"] = "json"
+
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        start = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+            raise ProviderError(f"Ollama error: {exc}") from exc
+
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        content = body.get("message", {}).get("content", "")
+        return ProviderResponse(
+            content=content,
+            provider="ollama",
+            model_id=model_id,
+            latency_ms=round(elapsed_ms, 2),
+            prompt_tokens=int(body.get("prompt_eval_count", 0)),
+            completion_tokens=int(body.get("eval_count", 0)),
+        )

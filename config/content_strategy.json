@@ -1,0 +1,57 @@
+{
+  "daily_reels_target": 2,
+  "planning_horizon_days": 30,
+  "total_planned_reels": 60,
+  "pillars": [
+    "Data Engineering",
+    "AI Engineering"
+  ],
+  "categories": [
+    "Data Engineering",
+    "Python",
+    "SQL",
+    "PySpark",
+    "Apache Spark",
+    "Databricks",
+    "Snowflake",
+    "Microsoft Fabric",
+    "Azure",
+    "Google Cloud Platform",
+    "BigQuery",
+    "Airflow",
+    "Data Warehousing",
+    "ETL and ELT",
+    "GenAI",
+    "RAG",
+    "Vector Databases",
+    "AI Agents",
+    "MCP",
+    "LLM Engineering",
+    "Agentic Workflows",
+    "AI Automation",
+    "Cloud Architecture",
+    "System Design",
+    "Data Engineering Interviews",
+    "AI Engineering Careers"
+  ],
+  "difficulty_mix": {
+    "beginner": 0.30,
+    "intermediate": 0.50,
+    "advanced": 0.20
+  },
+  "reel_archetypes": [
+    "concept_explanation",
+    "mistake_vs_correct",
+    "interview_question",
+    "step_by_step_tutorial",
+    "architecture_explanation",
+    "myth_vs_fact",
+    "practical_code_demo",
+    "tool_comparison",
+    "real_world_scenario"
+  ],
+  "deduplication": {
+    "similarity_threshold": 0.72,
+    "cooldown_days": 30
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTask",
+  "type": "object",
+  "required": [
+    "task_id",
+    "created_at",
+    "agent_name",
+    "task_type",
+    "input_ref",
+    "output_ref",
+    "attempt_count",
+    "max_retries",
+    "status",
+    "error"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 3 },
+    "idempotency_key": { "type": "string" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "agent_name": { "type": "string", "minLength": 2 },
+    "task_type": { "type": "string", "minLength": 2 },
+    "input_ref": { "type": ["string", "object"] },
+    "output_ref": { "type": ["string", "object", "null"] },
+    "attempt_count": { "type": "integer", "minimum": 0 },
+    "max_retries": { "type": "integer", "minimum": 0 },
+    "status": {
+      "type": "string",
+      "enum": ["CREATED", "QUEUED", "RUNNING", "COMPLETED", "FAILED", "BLOCKED", "NEEDS_REVIEW"]
+    },
+    "error": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuideSpec",
+  "type": "object",
+  "required": [
+    "content_id",
+    "title",
+    "subtitle",
+    "difficulty",
+    "learning_objective",
+    "sections",
+    "exercises",
+    "summary",
+    "references"
+  ],
+  "properties": {
+    "content_id": { "type": "string" },
+    "title": { "type": "string", "minLength": 5 },
+    "subtitle": { "type": "string", "minLength": 5 },
+    "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "learning_objective": { "type": "string", "minLength": 10 },
+    "sections": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["heading", "body"],
+        "properties": {
+          "heading": { "type": "string", "minLength": 3 },
+          "body": { "type": "string", "minLength": 30 },
+          "code": { "type": "string" },
+          "language": { "type": "string" },
+          "expected_output": { "type": "string" },
+          "callout": { "type": "string" }
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["prompt", "hint"],
+        "properties": {
+          "prompt": { "type": "string", "minLength": 10 },
+          "hint": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    "summary": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string" }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

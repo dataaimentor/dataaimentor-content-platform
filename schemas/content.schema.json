@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContentRegistryItem",
+  "type": "object",
+  "required": [
+    "content_id",
+    "topic",
+    "pillar",
+    "format",
+    "difficulty",
+    "learning_objective",
+    "status",
+    "sources",
+    "qa_score",
+    "assets",
+    "created_at",
+    "published_at"
+  ],
+  "properties": {
+    "content_id": { "type": "string", "minLength": 3 },
+    "topic": { "type": "string", "minLength": 3 },
+    "category": { "type": "string" },
+    "pillar": { "type": "string", "enum": ["Data Engineering", "AI Engineering"] },
+    "format": { "type": "string", "enum": ["reel", "carousel", "guide"] },
+    "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "learning_objective": { "type": "string", "minLength": 10 },
+    "concept_fingerprint": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "researched", "generated", "qa_passed", "qa_blocked", "awaiting_approval", "approved", "published"]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url", "checked_at"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "checked_at": { "type": "string" },
+          "source_type": { "type": "string" }
+        }
+      }
+    },
+    "qa_score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+    "qa_history": { "type": "array" },
+    "assets": { "type": "object" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "published_at": { "type": ["string", "null"] }
+  }
+}

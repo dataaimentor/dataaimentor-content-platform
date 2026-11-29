@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchBrief",
+  "type": "object",
+  "required": [
+    "brief_id",
+    "topic",
+    "category",
+    "target_audience",
+    "learning_objective",
+    "difficulty",
+    "key_concepts",
+    "technical_explanation",
+    "practical_example",
+    "common_mistakes",
+    "official_references",
+    "recommended_formats",
+    "differentiation",
+    "confidence_level",
+    "checked_at"
+  ],
+  "properties": {
+    "brief_id": { "type": "string", "minLength": 3 },
+    "topic": { "type": "string", "minLength": 3 },
+    "category": { "type": "string", "minLength": 2 },
+    "target_audience": { "type": "string", "minLength": 3 },
+    "learning_objective": { "type": "string", "minLength": 10 },
+    "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "key_concepts": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "technical_explanation": { "type": "string", "minLength": 40 },
+    "practical_example": {
+      "type": "object",
+      "required": ["language", "code", "explanation"],
+      "properties": {
+        "language": { "type": "string" },
+        "code": { "type": "string", "minLength": 10 },
+        "explanation": { "type": "string", "minLength": 10 },
+        "expected_output": { "type": "string" }
+      }
+    },
+    "common_mistakes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "official_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "url", "checked_at"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "checked_at": { "type": "string" },
+          "version_note": { "type": "string" }
+        }
+      }
+    },
+    "recommended_formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["reel", "carousel", "guide"] }
+    },
+    "differentiation": { "type": "string", "minLength": 5 },
+    "confidence_level": { "type": "string", "enum": ["high", "medium", "low"] },
+    "version_caveats": { "type": "array", "items": { "type": "string" } },
+    "checked_at": { "type": "string" }
+  }
+}

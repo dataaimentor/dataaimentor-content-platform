@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Generated Media & Outputs (do not commit large binaries)
+output/reels/**/*.mp4
+output/reels/**/*.mp3
+output/reels/**/*.wav
+output/reels/**/*.jpg
+output/reels/**/*.png
+output/carousels/**/*.png
+output/guides/**/*.pdf
+output/reports/*.json
+!output/**/.gitkeep
+
+# Local runtime logs & temp files
+*.log
+*.tmp
+.tmp/

@@ -1,0 +1,40 @@
+{
+  "brand_name": "Data AI Mentor",
+  "handle": "@dataaimentor",
+  "auto_publish": false,
+  "require_human_approval": true,
+  "paths": {
+    "data_dir": "data",
+    "schemas_dir": "schemas",
+    "templates_dir": "templates",
+    "output_dir": "output",
+    "storage_dir": "output/storage"
+  },
+  "rendering": {
+    "reel": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "tts_voice": "en-US-AndrewNeural",
+      "tts_rate": "+8%"
+    },
+    "carousel": {
+      "width": 1080,
+      "height": 1350,
+      "min_slides": 4,
+      "max_slides": 10
+    },
+    "guide": {
+      "page_size": "A4",
+      "print_background": true
+    }
+  },
+  "storage": {
+    "backend": "local",
+    "r2_enabled": false
+  },
+  "orchestrator": {
+    "mode": "sequential",
+    "stop_on_critical_failure": true
+  }
+}
