@@ -1,0 +1,109 @@
+"""Curated technical topic discovery with deduplication filtering."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from content_platform.intelligence.topic_deduplication import TopicDeduplicator
+
+# 64 distinct, practical Data Engineering & AI Engineering topics
+CURATED_TOPIC_BANK: list[dict[str, str]] = [
+    # Data Engineering (32)
+    {"topic": "Python Generators vs Lists for Streaming ETL", "category": "Python", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Stream large datasets with constant memory using Python yield generators."},
+    {"topic": "SQL QUALIFY Clause for Clean Window Filtering", "category": "SQL", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Filter window function results directly using QUALIFY without nested CTEs."},
+    {"topic": "PySpark Broadcast Joins vs Shuffle Joins", "category": "PySpark", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Eliminate expensive shuffles by broadcasting small lookup tables in PySpark."},
+    {"topic": "Apache Spark Adaptive Query Execution Explained", "category": "Apache Spark", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Understand how Spark AQE dynamically coalesces partitions and handles skew."},
+    {"topic": "Databricks Delta Lake Liquid Clustering", "category": "Databricks", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Replace rigid partitioning and Z-ordering with Delta Liquid Clustering."},
+    {"topic": "Snowflake Dynamic Tables vs Streams and Tasks", "category": "Snowflake", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Choose between declarative Dynamic Tables and imperative Streams + Tasks."},
+    {"topic": "Microsoft Fabric OneLake Shortcuts Architecture", "category": "Microsoft Fabric", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Unify cross-cloud data without copying files using OneLake Shortcuts."},
+    {"topic": "BigQuery Partitioning vs Clustering Cost Control", "category": "BigQuery", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Reduce BigQuery bytes scanned by combining date partitioning with clustering."},
+    {"topic": "Airflow Dynamic Task Mapping for Fan-Out Pipelines", "category": "Airflow", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Generate parallel Airflow tasks dynamically at runtime using expand()."},
+    {"topic": "Idempotent Pipeline Design with MERGE Upserts", "category": "ETL and ELT", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Make batch data pipelines safe to re-run without creating duplicate rows."},
+    {"topic": "SCD Type 2 Implementation Patterns in SQL", "category": "Data Warehousing", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Track historical dimension changes accurately with effective_from and effective_to."},
+    {"topic": "Handling Late-Arriving Data in Event Pipelines", "category": "Data Engineering", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Use event-time watermarks and reprocessing windows for late events."},
+    {"topic": "Parquet Row Groups and Predicate Pushdown", "category": "Data Engineering", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Speed up analytical reads by sizing Parquet row groups for predicate pushdown."},
+    {"topic": "Python Pydantic Validation at Ingestion Boundaries", "category": "Python", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Catch malformed upstream records early using strict Pydantic schemas."},
+    {"topic": "SQL Indexing: B-Tree vs Covering Indexes", "category": "SQL", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Avoid extra heap lookups by including queried columns in covering indexes."},
+    {"topic": "Azure Data Factory vs Azure Databricks for ELT", "category": "Azure", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Select the right Azure service for orchestration versus distributed compute."},
+    {"topic": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion", "category": "Google Cloud Platform", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Isolate poison-pill messages using Pub/Sub dead-letter subscriptions."},
+    {"topic": "Delta Lake Time Travel and Vacuum Retention", "category": "Databricks", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Query historical table snapshots and configure safe VACUUM retention."},
+    {"topic": "PySpark UDFs vs Native Spark SQL Functions", "category": "PySpark", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Avoid Python serialization overhead by preferring built-in Spark SQL expressions."},
+    {"topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries", "category": "Data Warehousing", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Define clear data quality contracts across Bronze, Silver, and Gold layers."},
+    {"topic": "Data Contracts Between Producers and Consumers", "category": "Data Engineering", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Prevent breaking schema changes using versioned data contracts in CI."},
+    {"topic": "Change Data Capture with Debezium and Kafka", "category": "ETL and ELT", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Stream row-level database changes from transaction logs without polling."},
+    {"topic": "SQL CTEs vs Temporary Tables for Query Readability", "category": "SQL", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Know when CTEs inline vs when materializing a temp table avoids recomputation."},
+    {"topic": "Snowflake Micro-Partitions and Clustering Keys", "category": "Snowflake", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Optimize pruning on multi-terabyte Snowflake tables with clustering keys."},
+    {"topic": "Airflow Deferrable Operators to Free Worker Slots", "category": "Airflow", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Use asyncio triggerers so long-running sensors do not block worker slots."},
+    {"topic": "Python Context Managers for Safe Resource Cleanup", "category": "Python", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Guarantee file and connection closure using the with statement and contextlib."},
+    {"topic": "Designing Partition Keys to Prevent Data Skew", "category": "System Design", "pillar": "Data Engineering", "difficulty": "advanced", "learning_objective": "Identify hot keys and apply salting or composite keys to balance partitions."},
+    {"topic": "Data Engineering Interview: Designing a Deduplication Job", "category": "Data Engineering Interviews", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Compare ROW_NUMBER(), DISTINCT ON, and Bloom filters in interview scenarios."},
+    {"topic": "Apache Iceberg Hidden Partitioning Explained", "category": "Data Warehousing", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Query Iceberg tables by timestamp without needing redundant partition columns."},
+    {"topic": "Backfilling Partitioned Pipelines Safely", "category": "ETL and ELT", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Run historical backfills with concurrency limits and partition overwrites."},
+    {"topic": "Cloud Architecture: Object Storage vs Block Storage", "category": "Cloud Architecture", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Understand throughput, latency, and cost trade-offs between S3/R2 and EBS."},
+    {"topic": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming", "category": "Data Engineering Interviews", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Justify latency SLAs and operational complexity in architecture interviews."},
+    # AI Engineering (32)
+    {"topic": "Model Context Protocol (MCP) Tools vs Resources", "category": "MCP", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Distinguish executable MCP tools from read-only context resources."},
+    {"topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity", "category": "RAG", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Combine lexical keyword matching with dense embeddings using Reciprocal Rank Fusion."},
+    {"topic": "Structured Outputs with JSON Schema for Reliable Agents", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Enforce deterministic JSON schemas instead of fragile regex parsing on LLM outputs."},
+    {"topic": "ReAct Agent Loop: Thought, Action, Observation", "category": "AI Agents", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Trace how tool-calling agents reason, invoke tools, and recover from errors."},
+    {"topic": "Chunking Strategies for Technical Documentation RAG", "category": "RAG", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Use heading-aware and semantic chunking to preserve code and context boundaries."},
+    {"topic": "HNSW vs IVF Flat Indexing in Vector Databases", "category": "Vector Databases", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Balance recall, query latency, and memory footprint in vector index selection."},
+    {"topic": "Evaluating RAG Pipelines with Faithfulness and Recall", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Separate retrieval recall metrics from generator faithfulness checks."},
+    {"topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner", "category": "Agentic Workflows", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Know when to use fixed state-machine routing instead of open-ended planning."},
+    {"topic": "Preventing Prompt Injection in Tool-Calling Agents", "category": "AI Agents", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Enforce least-privilege tool permissions and separate untrusted data from instructions."},
+    {"topic": "Semantic Caching to Cut LLM Latency and Token Spend", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Cache embedding-similar queries with strict TTLs and similarity thresholds."},
+    {"topic": "Reranking Retrieved Chunks with Cross-Encoders", "category": "RAG", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Improve top-k precision by rescoring bi-encoder candidates with a cross-encoder."},
+    {"topic": "Context Window Management and Compaction Patterns", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Prevent context rot in long agent runs using structured summarization."},
+    {"topic": "Building Idempotent AI Automation Pipelines", "category": "AI Automation", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Use task IDs and state checkpoints so AI jobs can resume safely after failures."},
+    {"topic": "Function Calling Schema Design for Fewer Tool Errors", "category": "AI Agents", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Write concise parameter descriptions and enums that reduce invalid tool calls."},
+    {"topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree", "category": "GenAI", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Choose RAG for fresh knowledge and fine-tuning for style or domain format."},
+    {"topic": "Metadata Filtering in Vector Databases", "category": "Vector Databases", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Scope vector search by tenant, date, or category before similarity scoring."},
+    {"topic": "Multi-Agent Handoffs with Shared State Contracts", "category": "Agentic Workflows", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Pass validated JSON artifacts between agents instead of raw chat transcripts."},
+    {"topic": "Quantization Basics: FP16 vs INT8 vs 4-Bit GGUF", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Run local open-weight models efficiently by understanding quantization trade-offs."},
+    {"topic": "Guardrails: Deterministic Checks Before LLM Judges", "category": "GenAI", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Run fast regex, AST, and schema checks before invoking expensive model judges."},
+    {"topic": "MCP Server Security: Sandboxing Local Tool Execution", "category": "MCP", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Restrict filesystem and shell scopes when exposing local tools over MCP."},
+    {"topic": "LLM Tokenization Pitfalls with Numbers and Code", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Understand why subword tokenizers struggle with character counting and arithmetic."},
+    {"topic": "Human-in-the-Loop Approval Gates for AI Actions", "category": "AI Automation", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Require explicit human approval before external writes, deletes, or publishing."},
+    {"topic": "Designing Observability for Agentic Systems", "category": "System Design", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Log trace IDs, tool latencies, token counts, and fallback triggers."},
+    {"topic": "AI Engineering Careers: Building Verifiable Portfolio Projects", "category": "AI Engineering Careers", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Demonstrate evaluation harnesses, tests, and failure handling over toy notebooks."},
+    {"topic": "GraphRAG vs Vector RAG for Multi-Hop Questions", "category": "RAG", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Use entity-relationship graphs when answers span disconnected documents."},
+    {"topic": "Streaming Server-Sent Events (SSE) for AI UX", "category": "GenAI", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Stream incremental tokens cleanly with proper timeout and disconnect handling."},
+    {"topic": "Embedding Model Drift and Re-Indexing Pipelines", "category": "Vector Databases", "pillar": "AI Engineering", "difficulty": "advanced", "learning_objective": "Version vector collections so embedding model upgrades never mix incompatible spaces."},
+    {"topic": "Testing LLM Applications with Deterministic Mocks", "category": "LLM Engineering", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Keep CI fast and free by mocking provider adapters while testing schemas."},
+    {"topic": "Rate-Limit Backoff and Provider Fallback Design", "category": "System Design", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Handle HTTP 429s gracefully with explicit non-paid fallback chains."},
+    {"topic": "AI Agents Memory: Episodic vs Semantic State", "category": "AI Agents", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Separate short-term task state from long-term curated knowledge stores."},
+    {"topic": "Evaluating Code-Generating Agents with AST and Tests", "category": "Agentic Workflows", "pillar": "AI Engineering", "difficulty": "intermediate", "learning_objective": "Verify generated code with syntax parsing and unit test execution."},
+    {"topic": "AI Engineering Careers: Data Foundations Before Agents", "category": "AI Engineering Careers", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Understand why clean data pipelines and schemas determine AI reliability."},
+]
+
+
+class TopicDiscovery:
+    """Selects fresh, non-duplicate topics balanced across Data & AI Engineering."""
+
+    def __init__(self, deduplicator: TopicDeduplicator | None = None) -> None:
+        self.dedup = deduplicator or TopicDeduplicator()
+
+    def discover_topics(
+        self,
+        existing_items: list[dict[str, Any]],
+        limit: int = 10,
+        pillar: str | None = None,
+    ) -> list[dict[str, str]]:
+        """Return up to `limit` non-duplicate candidate topics."""
+        results: list[dict[str, str]] = []
+        seen = list(existing_items)
+
+        for candidate in CURATED_TOPIC_BANK:
+            if pillar and candidate["pillar"] != pillar:
+                continue
+            check = self.dedup.check(
+                candidate["topic"],
+                candidate["learning_objective"],
+                seen,
+            )
+            if not check.is_duplicate:
+                results.append(dict(candidate))
+                seen.append(candidate)
+                if len(results) >= limit:
+                    break
+        return results
