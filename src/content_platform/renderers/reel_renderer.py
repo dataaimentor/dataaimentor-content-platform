@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import html
 import math
+import os
+import shutil
 import struct
 import subprocess
 import wave
@@ -33,12 +35,16 @@ class ReelRenderer:
         tts_voice: str = "en-US-AndrewNeural",
         tts_rate: str = "+18%",
         logo_path: Path | None = None,
+        tts_backend: str | None = None,
+        piper_model_path: str | None = None,
     ) -> None:
         self.template_path = Path(template_path)
         self.fps = fps
         self.tts_voice = tts_voice
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
+        self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
+        self.piper_model_path = (piper_model_path or os.environ.get("PIPER_VOICE_MODEL", "")).strip()
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
     def _select_template(self, spec: dict[str, Any]) -> Path:
@@ -110,8 +116,30 @@ class ReelRenderer:
             out = out.replace(k, v)
         return out
 
+    def _synthesize_piper_wav(self, script: str, wav_path: Path) -> bool:
+        """Synthesize voiceover using open-source Piper TTS (.onnx model) if configured."""
+        piper_exe = shutil.which("piper")
+        if not piper_exe or not self.piper_model_path or not Path(self.piper_model_path).exists():
+            return False
+        try:
+            subprocess.run(
+                [piper_exe, "--model", self.piper_model_path, "--output_file", str(wav_path)],
+                input=script,
+                text=True,
+                check=True,
+                capture_output=True,
+            )
+            return wav_path.exists() and wav_path.stat().st_size > 1000
+        except Exception as exc:
+            logger.warning("Piper TTS failed (%s); falling back.", exc)
+            return False
+
     def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
-        """Synthesize voiceover with edge-tts, falling back to a soft tone WAV if offline."""
+        """Synthesize voiceover with Piper (open-source) or edge-tts, with WAV fallback."""
+        wav_path = audio_path.with_suffix(".wav")
+        if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
+            return wav_path
+
         try:
             async def _run() -> None:
                 comm = edge_tts.Communicate(script, voice=self.tts_voice, rate=self.tts_rate)
@@ -123,7 +151,6 @@ class ReelRenderer:
         except Exception as exc:
             logger.warning("edge-tts failed (%s); generating fallback WAV audio.", exc)
 
-        wav_path = audio_path.with_suffix(".wav")
         self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
         return wav_path
 
