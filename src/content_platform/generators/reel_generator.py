@@ -8,7 +8,7 @@ from content_platform.core.state_manager import StateManager
 
 
 class ReelGenerator:
-    """Generates structured Reel specs from a ResearchBrief and strategy."""
+    """Generates structured Reel specs (standard or deep >30s explainer) from a ResearchBrief."""
 
     SCHEMA_FILE = "reel.schema.json"
 
@@ -20,8 +20,9 @@ class ReelGenerator:
         content_id: str,
         brief: dict[str, Any],
         strategy: dict[str, Any] | None = None,
+        deep_mode: bool = False,
     ) -> dict[str, Any]:
-        """Build and validate a ReelSpec from a research brief."""
+        """Build and validate a ReelSpec. Set deep_mode=True for >30s deep explainer Reels."""
         strategy = strategy or {}
         topic = brief["topic"]
         archetype = strategy.get("archetype", "concept_explanation")
@@ -31,45 +32,117 @@ class ReelGenerator:
         concepts = brief.get("key_concepts", [])
         refs = [r["url"] for r in brief.get("official_references", []) if r.get("url")]
 
-        scenes: list[dict[str, Any]] = [
-            {
-                "scene_type": "hook",
-                "headline": topic,
-                "body": hook,
-                "narration": f"{hook} Let's break down {topic} in under a minute.",
-                "duration_sec": 4.0,
-            },
-            {
-                "scene_type": "concept",
-                "headline": "How It Works",
-                "body": brief["technical_explanation"][:220],
-                "narration": brief["technical_explanation"],
-                "duration_sec": 6.0,
-            },
-            {
-                "scene_type": "code",
-                "headline": "Practical Example",
-                "body": example.get("explanation", "Concrete implementation example."),
-                "code": example.get("code", "# Example"),
-                "language": example.get("language", "python"),
-                "narration": f"Here is how it looks in practice. {example.get('explanation', '')}",
-                "duration_sec": 6.0,
-            },
-            {
-                "scene_type": "takeaway",
-                "headline": "Avoid This Mistake" if mistakes else "Key Takeaway",
-                "body": mistakes[0] if mistakes else (concepts[0] if concepts else brief["learning_objective"]),
-                "narration": f"Watch out for this common pitfall: {mistakes[0]}" if mistakes else brief["learning_objective"],
-                "duration_sec": 4.5,
-            },
-            {
-                "scene_type": "cta",
-                "headline": "Save & Follow @dataaimentor",
-                "body": "Save this for your next pipeline review. Follow Data AI Mentor for daily Data & AI engineering lessons.",
-                "narration": "Save this post for reference and follow Data AI Mentor for more practical engineering breakdowns.",
-                "duration_sec": 3.5,
-            },
-        ]
+        if deep_mode:
+            scenes: list[dict[str, Any]] = [
+                {
+                    "scene_type": "hook",
+                    "headline": topic,
+                    "body": hook,
+                    "narration": f"{hook} Let's do a deep engineering breakdown of {topic} and why it matters in production.",
+                    "duration_sec": 4.5,
+                },
+                {
+                    "scene_type": "concept",
+                    "headline": "Why Naive Pipelines Break",
+                    "body": brief["technical_explanation"][:220],
+                    "narration": f"Here is the core problem. {brief['technical_explanation']}",
+                    "duration_sec": 6.5,
+                },
+                {
+                    "scene_type": "concept",
+                    "headline": "3 Core Engineering Pillars",
+                    "body": "Master these fundamentals before deploying to production:",
+                    "pillars": concepts[:3],
+                    "narration": (
+                        "There are three key concepts to internalize: "
+                        + ", ".join(concepts[:3])
+                        + "."
+                    ),
+                    "duration_sec": 6.5,
+                },
+                {
+                    "scene_type": "code",
+                    "headline": "Production Implementation",
+                    "body": example.get("explanation", "Concrete production pattern."),
+                    "code": example.get("code", "# Example"),
+                    "language": example.get("language", "python"),
+                    "narration": (
+                        f"Look at this implementation pattern. {example.get('explanation', '')} "
+                        f"When executed, it produces {example.get('expected_output', 'clean validated output')}."
+                    ),
+                    "duration_sec": 7.5,
+                },
+                {
+                    "scene_type": "comparison",
+                    "headline": "Common Production Pitfall",
+                    "body": mistakes[0] if mistakes else "Skipping input boundary validation.",
+                    "narration": (
+                        f"The most common mistake engineers make is: {mistakes[0]}"
+                        if mistakes
+                        else "Avoid skipping schema and boundary checks in production."
+                    ),
+                    "duration_sec": 5.5,
+                },
+                {
+                    "scene_type": "takeaway",
+                    "headline": "Production Checklist",
+                    "body": brief["learning_objective"],
+                    "pillars": [
+                        brief["learning_objective"],
+                        *brief.get("version_caveats", ["Verify against official docs."])[:2],
+                    ],
+                    "narration": f"Your key takeaway: {brief['learning_objective']}",
+                    "duration_sec": 5.5,
+                },
+                {
+                    "scene_type": "cta",
+                    "headline": "Comment GUIDE for Full PDF",
+                    "body": "Follow @dataaimentor and comment GUIDE to get the 20-page PDF breakdown.",
+                    "narration": "Save this deep dive, follow Data AI Mentor, and comment GUIDE to get the full 20-page PDF.",
+                    "duration_sec": 4.5,
+                },
+            ]
+        else:
+            scenes = [
+                {
+                    "scene_type": "hook",
+                    "headline": topic,
+                    "body": hook,
+                    "narration": f"{hook} Let's break down {topic} in under thirty seconds.",
+                    "duration_sec": 4.0,
+                },
+                {
+                    "scene_type": "concept",
+                    "headline": "Core Mechanics",
+                    "body": brief["technical_explanation"][:200],
+                    "pillars": concepts[:2],
+                    "narration": brief["technical_explanation"],
+                    "duration_sec": 6.0,
+                },
+                {
+                    "scene_type": "code",
+                    "headline": "Practical Example",
+                    "body": example.get("explanation", "Concrete implementation example."),
+                    "code": example.get("code", "# Example"),
+                    "language": example.get("language", "python"),
+                    "narration": f"Here is how it looks in practice. {example.get('explanation', '')}",
+                    "duration_sec": 6.0,
+                },
+                {
+                    "scene_type": "takeaway",
+                    "headline": "Avoid This Mistake" if mistakes else "Key Takeaway",
+                    "body": mistakes[0] if mistakes else brief["learning_objective"],
+                    "narration": f"Watch out for this pitfall: {mistakes[0]}" if mistakes else brief["learning_objective"],
+                    "duration_sec": 4.5,
+                },
+                {
+                    "scene_type": "cta",
+                    "headline": "Save & Follow @dataaimentor",
+                    "body": "Save this for your next pipeline review. Follow Data AI Mentor for daily Data & AI lessons.",
+                    "narration": "Save this post for reference and follow Data AI Mentor for more practical engineering breakdowns.",
+                    "duration_sec": 3.5,
+                },
+            ]
 
         voiceover = " ".join(s["narration"] for s in scenes)
         spec: dict[str, Any] = {

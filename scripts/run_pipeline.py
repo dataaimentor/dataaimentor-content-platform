@@ -6,12 +6,16 @@ import argparse
 import json
 
 from content_platform.core.pipeline import ContentPipeline
+from content_platform.core.state_manager import StateManager
+from content_platform.intelligence.content_registry import ContentRegistry
+from content_platform.intelligence.topic_discovery import TopicDiscovery
 from content_platform.utils.config_loader import load_platform_config
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Data AI Mentor content pipeline")
-    parser.add_argument("--topic", required=True, help="Technical topic to produce")
+    parser.add_argument("--topic", default="", help="Technical topic to produce")
+    parser.add_argument("--auto-topic", action="store_true", help="Pick next non-duplicate topic automatically")
     parser.add_argument("--category", default="Data Engineering", help="Topic category")
     parser.add_argument("--pillar", default="Data Engineering", choices=["Data Engineering", "AI Engineering"])
     parser.add_argument(
@@ -21,16 +25,32 @@ def main() -> None:
         choices=["reel", "carousel", "guide"],
     )
     parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
+    parser.add_argument("--deep-reel", action="store_true", help="Generate >30s deep explainer Reel")
     args = parser.parse_args()
 
     cfg = load_platform_config()
+    topic = args.topic.strip()
+    category = args.category
+    pillar = args.pillar
+
+    if args.auto_topic or not topic:
+        sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
+        reg = ContentRegistry(sm)
+        picked = TopicDiscovery().discover_topics(reg.list_items(), limit=1)
+        if not picked:
+            raise RuntimeError("No fresh non-duplicate topics available in TopicDiscovery.")
+        topic = picked[0]["topic"]
+        category = picked[0]["category"]
+        pillar = picked[0]["pillar"]
+
     pipeline = ContentPipeline(cfg)
     result = pipeline.run_for_topic(
-        topic=args.topic,
-        category=args.category,
-        pillar=args.pillar,
+        topic=topic,
+        category=category,
+        pillar=pillar,
         formats=args.formats,
         guide_target_pages=args.target_pages,
+        deep_reel=args.deep_reel,
     )
     print(json.dumps(result, indent=2))
 

@@ -66,3 +66,17 @@ def test_generators_and_renderers_produce_valid_media(tmp_path: Path) -> None:
     cap = CaptionGenerator().generate(reel_spec, category="Python")
     assert "#DataAIMentor" in cap["hashtags"]
     assert "Learning objective:" in cap["caption"]
+
+
+def test_deep_reel_exceeds_30s_and_20_page_guide_spec(tmp_path: Path) -> None:
+    cfg = load_platform_config()
+    sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
+    brief = _sample_brief(tmp_path)
+
+    deep_spec = ReelGenerator(sm).generate("cnt-deep-1", brief, deep_mode=True)
+    total_dur = sum(s["duration_sec"] for s in deep_spec["scenes"])
+    assert total_dur > 30.0
+    assert len(deep_spec["scenes"]) >= 7
+
+    guide_spec = GuideGenerator(sm).generate("cnt-g20", brief, target_pages=20)
+    assert len(guide_spec["sections"]) >= 18

@@ -1,0 +1,47 @@
+name: Daily Deep Explainer Reels >30s & 20-Page PDF (19:00 IST)
+
+on:
+  schedule:
+    # 13:30 UTC = 19:00 IST daily
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic override (leave blank to auto-pick)"
+        type: string
+        default: ""
+
+concurrency:
+  group: daily-deep-reels
+  cancel-in-progress: false
+
+jobs:
+  deep-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+      - name: Generate Deep >30s Explainer Reel + 20-Page PDF (AUTO_PUBLISH=false)
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "false"
+        run: >
+          python scripts/run_pipeline.py
+          --topic "${{ inputs.topic }}"
+          --auto-topic
+          --formats reel guide
+          --deep-reel
+          --target-pages 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-deep-reel-and-pdf-archive
+          path: |
+            archive/reels/
+            archive/guides/
+            archive/archive_index.json
