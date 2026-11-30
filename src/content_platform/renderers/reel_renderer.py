@@ -41,14 +41,22 @@ class ReelRenderer:
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
+    def _select_template(self, spec: dict[str, Any]) -> Path:
+        archetype = spec.get("archetype", "")
+        kinetic = self.template_path.parent / "reel_kinetic_dark.html"
+        if archetype in ("practical_code_demo", "architecture_explanation", "tool_comparison") and kinetic.exists():
+            return kinetic
+        return self.template_path
+
     def _render_scene_html(
         self,
         scene: dict[str, Any],
         topic: str,
         step_idx: int,
         total_steps: int,
+        template_file: Path | None = None,
     ) -> str:
-        template = self.template_path.read_text(encoding="utf-8")
+        template = (template_file or self.template_path).read_text(encoding="utf-8")
         code_section = ""
         if scene.get("code"):
             code_section = f"<pre class='code-block'>{html.escape(scene['code'])}</pre>"
@@ -67,6 +75,23 @@ class ReelRenderer:
 
         pct = int((step_idx / max(1, total_steps)) * 100)
         narration = scene.get("narration", "")
+        is_cta = scene.get("scene_type") == "cta"
+        if is_cta:
+            endcard = (
+                f"<div class='cta-endcard'>"
+                f"{logo_img}"
+                f"<div class='headline'>{html.escape(scene.get('headline', 'Follow @dataaimentor'))}</div>"
+                f"<div class='body-text'>{html.escape(scene.get('body', ''))}</div>"
+                f"<div class='follow-pill'>Follow @dataaimentor</div>"
+                f"</div>"
+            )
+        else:
+            endcard = (
+                f"<div class='headline'>{html.escape(scene.get('headline', ''))}</div>"
+                f"<div class='body-text'>{html.escape(scene.get('body', ''))}</div>"
+                f"{pillars_section}{code_section}"
+            )
+
         replacements = {
             "{{LOGO_IMG}}": logo_img,
             "{{SCENE_BADGE}}": html.escape(scene.get("scene_type", "concept").upper()),
@@ -74,6 +99,7 @@ class ReelRenderer:
             "{{BODY}}": html.escape(scene.get("body", "")),
             "{{PILLARS_SECTION}}": pillars_section,
             "{{CODE_SECTION}}": code_section,
+            "{{CTA_ENDCARD_OR_CONTENT}}": endcard,
             "{{NARRATION_SHORT}}": html.escape(narration[:140]),
             "{{PROGRESS_PCT}}": str(pct),
             "{{TOPIC_SHORT}}": html.escape(topic[:36]),
@@ -122,11 +148,12 @@ class ReelRenderer:
         total = len(scenes)
         scene_pngs: list[tuple[Path, float]] = []
 
+        template_file = self._select_template(spec)
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             page = browser.new_page(viewport={"width": self.WIDTH, "height": self.HEIGHT})
             for idx, scene in enumerate(scenes, start=1):
-                html_str = self._render_scene_html(scene, spec["topic"], idx, total)
+                html_str = self._render_scene_html(scene, spec["topic"], idx, total, template_file=template_file)
                 html_file = output_dir / f"scene_{idx}.html"
                 png_file = output_dir / f"scene_{idx}.png"
                 html_file.write_text(html_str, encoding="utf-8")

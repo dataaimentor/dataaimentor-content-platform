@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-34b76fec06",
+  "title": "PySpark Broadcast Joins vs Shuffle Joins",
+  "content_format": "reel",
+  "topic": "PySpark Broadcast Joins vs Shuffle Joins",
+  "category": "PySpark",
+  "created_at": "2026-11-30T19:34:51.144898+00:00",
+  "updated_at": "2026-11-30T19:34:51.144898+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\reels\\2026-11-30-pyspark-broadcast-joins-vs-shuffle-joins-6fec06\\script.md",
+      "size_bytes": 2464,
+      "sha256": "ea3ad24b59c472a1ea2cdd5e47d07e5f1ec0c7d4c2fb8300ba6928fc9d5a9607"
+    },
+    {
+      "filename": "caption.md",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\reels\\2026-11-30-pyspark-broadcast-joins-vs-shuffle-joins-6fec06\\caption.md",
+      "size_bytes": 386,
+      "sha256": "1acdcec21e84b1c514452cb84ebb1f8abf54959c85a62d0262b97fb70e2d7f9c"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\reels\\2026-11-30-pyspark-broadcast-joins-vs-shuffle-joins-6fec06\\video.mp4",
+      "size_bytes": 1042705,
+      "sha256": "61569bb14e86aec784d552407a17c9327eb28deee007e8f606436cec111b5b4e"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\reels\\2026-11-30-pyspark-broadcast-joins-vs-shuffle-joins-6fec06\\cover.jpg",
+      "size_bytes": 201896,
+      "sha256": "78b4a451ab40aa1493281d0963478e373ba42a55f7013542912a68d6e44550b1"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "C:\\Users\\vasis\\.gemini\\antigravity\\scratch\\dataaimentor-content-platform\\archive\\reels\\2026-11-30-pyspark-broadcast-joins-vs-shuffle-joins-6fec06\\audio.mp3",
+      "size_bytes": 346032,
+      "sha256": "baf855c11a5bc1285ba9b1a51bbfaa874f74d508158bb3de2edf82125b248579"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-f65ea9e657dd",
+    "task-7bfca792af94"
+  ]
+}

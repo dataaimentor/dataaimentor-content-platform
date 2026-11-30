@@ -117,6 +117,28 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
+  .cta-endcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: 20px 0;
+  }
+  .cta-endcard img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #5B32D6;
+  }
+  .follow-pill {
+    font-size: 32px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    background: #5B32D6;
+    color: #FFFFFF;
+  }
   .footer {
     display: flex;
     flex-direction: column;
@@ -165,11 +187,7 @@
     <div class="badge">{{SCENE_BADGE}}</div>
   </div>
   <div class="card">
-    <div class="headline">{{HEADLINE}}</div>
-    <div class="accent-line"></div>
-    <div class="body-text">{{BODY}}</div>
-    {{PILLARS_SECTION}}
-    {{CODE_SECTION}}
+    {{CTA_ENDCARD_OR_CONTENT}}
   </div>
   <div class="footer">
     <div class="subtitle-box">{{NARRATION_SHORT}}</div>
