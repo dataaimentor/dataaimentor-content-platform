@@ -1,0 +1,43 @@
+name: Daily Carousels (13:00 IST)
+
+on:
+  schedule:
+    # 07:30 UTC = 13:00 IST daily
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic override (leave blank to auto-pick)"
+        type: string
+        default: ""
+
+concurrency:
+  group: daily-carousels
+  cancel-in-progress: false
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+      - name: Generate Carousel (AUTO_PUBLISH=false)
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "false"
+        run: >
+          python scripts/run_pipeline.py
+          --topic "${{ inputs.topic }}"
+          --auto-topic
+          --formats carousel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-carousel-archive
+          path: |
+            archive/carousels/
+            archive/archive_index.json

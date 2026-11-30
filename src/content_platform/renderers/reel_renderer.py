@@ -31,12 +31,14 @@ class ReelRenderer:
         template_path: Path,
         fps: int = 24,
         tts_voice: str = "en-US-AndrewNeural",
-        tts_rate: str = "+8%",
+        tts_rate: str = "+18%",
+        logo_path: Path | None = None,
     ) -> None:
         self.template_path = Path(template_path)
         self.fps = fps
         self.tts_voice = tts_voice
         self.tts_rate = tts_rate
+        self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
     def _render_scene_html(
@@ -51,12 +53,28 @@ class ReelRenderer:
         if scene.get("code"):
             code_section = f"<pre class='code-block'>{html.escape(scene['code'])}</pre>"
 
+        pillars_section = ""
+        if scene.get("pillars"):
+            items = "".join(
+                f"<div class='pillar-item'>{html.escape(p)}</div>"
+                for p in scene["pillars"][:3]
+            )
+            pillars_section = f"<div class='pillar-list'>{items}</div>"
+
+        logo_img = ""
+        if self.logo_path and self.logo_path.exists():
+            logo_img = f"<img src='{html.escape(self.logo_path.resolve().as_uri())}' alt='Data AI Mentor' />"
+
         pct = int((step_idx / max(1, total_steps)) * 100)
+        narration = scene.get("narration", "")
         replacements = {
+            "{{LOGO_IMG}}": logo_img,
             "{{SCENE_BADGE}}": html.escape(scene.get("scene_type", "concept").upper()),
             "{{HEADLINE}}": html.escape(scene.get("headline", "")),
             "{{BODY}}": html.escape(scene.get("body", "")),
+            "{{PILLARS_SECTION}}": pillars_section,
             "{{CODE_SECTION}}": code_section,
+            "{{NARRATION_SHORT}}": html.escape(narration[:140]),
             "{{PROGRESS_PCT}}": str(pct),
             "{{TOPIC_SHORT}}": html.escape(topic[:36]),
             "{{STEP_LABEL}}": f"{step_idx}/{total_steps}",
@@ -148,11 +166,12 @@ class ReelRenderer:
             "-i", str(concat_file),
             "-i", str(audio_file),
             "-vf", f"scale={self.WIDTH}:{self.HEIGHT},fps={self.fps},format=yuv420p",
+            "-af", "apad",
             "-c:v", "libx264",
             "-preset", "veryfast",
             "-c:a", "aac",
             "-b:a", "128k",
-            "-shortest",
+            "-t", f"{total_duration:.2f}",
             str(video_path),
         ]
         subprocess.run(cmd, check=True, capture_output=True)

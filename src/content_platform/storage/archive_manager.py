@@ -104,6 +104,13 @@ class ArchiveManager:
         return f"{dt.year:04d}", f"{dt.month:02d}"
 
     @staticmethod
+    def _slugify(text: str, max_len: int = 42) -> str:
+        slug = "".join(c if c.isalnum() else "-" for c in text.lower()).strip("-")
+        while "--" in slug:
+            slug = slug.replace("--", "-")
+        return slug[:max_len].strip("-") or "item"
+
+    @staticmethod
     def _copy_with_manifest(src: Path, dest: Path) -> dict[str, Any]:
         shutil.copy2(src, dest)
         return {
@@ -113,9 +120,18 @@ class ArchiveManager:
             "sha256": hash_file(dest),
         }
 
-    def _prepare_item_dir(self, bucket: str, item_id: str, now: datetime | None = None) -> Path:
-        year, month = self._ym(now)
-        target_dir = self.root / bucket / year / month / item_id
+    def _prepare_item_dir(
+        self,
+        bucket: str,
+        item_id: str,
+        title: str = "",
+        now: datetime | None = None,
+    ) -> Path:
+        dt = now or datetime.now(timezone.utc)
+        date_str = dt.date().isoformat()
+        slug = self._slugify(title) if title else item_id
+        folder_name = f"{date_str}-{slug}-{item_id[-6:]}" if title else f"{date_str}-{item_id}"
+        target_dir = self.root / bucket / folder_name
         if target_dir.exists():
             raise DuplicateArchiveError(f"Archive directory already exists for {bucket}/{item_id}: {target_dir}")
         target_dir.mkdir(parents=True, exist_ok=False)
@@ -131,7 +147,7 @@ class ArchiveManager:
     ) -> Path:
         """Archive a research brief into archive/research/YYYY/MM/<brief_id>/."""
         brief_id = brief["brief_id"]
-        target_dir = self._prepare_item_dir("research", brief_id, now)
+        target_dir = self._prepare_item_dir("research", brief_id, title=brief.get("topic", ""), now=now)
         ts = (now or datetime.now(timezone.utc)).isoformat()
 
         md_lines = [
@@ -228,7 +244,7 @@ class ArchiveManager:
         now: datetime | None = None,
     ) -> Path:
         """Archive a complete Reel bundle under archive/reels/YYYY/MM/<content_id>/."""
-        target_dir = self._prepare_item_dir("reels", content_id, now)
+        target_dir = self._prepare_item_dir("reels", content_id, title=spec.get("topic", ""), now=now)
         ts = (now or datetime.now(timezone.utc)).isoformat()
 
         script_lines = [f"# {spec['topic']}", "", f"**Hook:** {spec.get('hook', '')}", ""]
@@ -307,7 +323,7 @@ class ArchiveManager:
         now: datetime | None = None,
     ) -> Path:
         """Archive a Carousel bundle under archive/carousels/YYYY/MM/<content_id>/."""
-        target_dir = self._prepare_item_dir("carousels", content_id, now)
+        target_dir = self._prepare_item_dir("carousels", content_id, title=spec.get("topic", ""), now=now)
         ts = (now or datetime.now(timezone.utc)).isoformat()
 
         lines = [f"# {spec['topic']}", ""]
@@ -383,7 +399,7 @@ class ArchiveManager:
         now: datetime | None = None,
     ) -> Path:
         """Archive a PDF Guide bundle under archive/guides/YYYY/MM/<content_id>/."""
-        target_dir = self._prepare_item_dir("guides", content_id, now)
+        target_dir = self._prepare_item_dir("guides", content_id, title=spec.get("title", ""), now=now)
         ts = (now or datetime.now(timezone.utc)).isoformat()
 
         lines = [f"# {spec['title']}", "", f"*{spec.get('subtitle', '')}*", ""]

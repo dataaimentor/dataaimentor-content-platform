@@ -94,6 +94,7 @@ class ContentPipeline:
         pillar: str,
         formats: list[str] | None = None,
         guide_target_pages: int = 3,
+        deep_reel: bool = False,
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         formats = formats or ["reel"]
@@ -140,7 +141,7 @@ class ContentPipeline:
             cid = reg_item["content_id"]
 
             if fmt == "reel":
-                spec = self.reel_gen.generate(cid, brief, strategy)
+                spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
                 rendered = self.reel_renderer.render(spec, output_root / "reels" / cid)
                 media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                 media_paths = [str(rendered["video"]), str(rendered["cover"])]
