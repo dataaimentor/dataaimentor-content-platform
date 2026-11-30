@@ -33,16 +33,16 @@ class ArchiveManager:
             "reels",
             "carousels",
             "guides",
-            "research",
-            "content_plans",
-            "captions",
-            "reports/agent_health",
-            "reports/quality_assurance",
-            "reports/model_evaluations",
-            "reports/publishing",
-            "logs/agents",
-            "logs/generation",
-            "logs/publishing",
+            "others/research",
+            "others/content_plans",
+            "others/captions",
+            "others/reports/agent_health",
+            "others/reports/quality_assurance",
+            "others/reports/model_evaluations",
+            "others/reports/publishing",
+            "others/logs/agents",
+            "others/logs/generation",
+            "others/logs/publishing",
         ):
             (self.root / sub).mkdir(parents=True, exist_ok=True)
 
@@ -147,7 +147,7 @@ class ArchiveManager:
     ) -> Path:
         """Archive a research brief into archive/research/YYYY/MM/<brief_id>/."""
         brief_id = brief["brief_id"]
-        target_dir = self._prepare_item_dir("research", brief_id, title=brief.get("topic", ""), now=now)
+        target_dir = self._prepare_item_dir("others/research", brief_id, title=brief.get("topic", ""), now=now)
         ts = (now or datetime.now(timezone.utc)).isoformat()
 
         md_lines = [
@@ -198,9 +198,9 @@ class ArchiveManager:
         return target_dir
 
     def archive_content_plan(self, plan_id: str, plan_data: dict[str, Any], now: datetime | None = None) -> Path:
-        """Archive a content plan JSON into archive/content_plans/YYYY/MM/."""
+        """Archive a content plan JSON into archive/others/content_plans/YYYY/MM/."""
         year, month = self._ym(now)
-        target = self.root / "content_plans" / year / month / f"{plan_id}.json"
+        target = self.root / "others" / "content_plans" / year / month / f"{plan_id}.json"
         if target.exists():
             raise DuplicateArchiveError(f"Content plan already archived: {target}")
         self._atomic_write_json(target, plan_data)
@@ -216,9 +216,9 @@ class ArchiveManager:
         return target
 
     def archive_caption(self, content_id: str, caption_text: str, now: datetime | None = None) -> Path:
-        """Archive caption markdown into archive/captions/YYYY/MM/."""
+        """Archive caption markdown into archive/others/captions/YYYY/MM/."""
         year, month = self._ym(now)
-        target_dir = self.root / "captions" / year / month
+        target_dir = self.root / "others" / "captions" / year / month
         target_dir.mkdir(parents=True, exist_ok=True)
         target = target_dir / f"{content_id}_caption.md"
         target.write_text(caption_text + "\n", encoding="utf-8")
@@ -487,7 +487,7 @@ class ArchiveManager:
             self._atomic_write_json(self.root / self.INDEX_FILE, idx)
 
     def archive_report(self, category: str, filename: str, report_data: dict[str, Any]) -> Path:
-        """Write an evaluation, QA, agent health, or publishing report under archive/reports/<category>/."""
-        target = self.root / "reports" / category / filename
+        """Write an evaluation, QA, agent health, or publishing report under archive/others/reports/<category>/."""
+        target = self.root / "others" / "reports" / category / filename
         self._atomic_write_json(target, report_data)
         return target
