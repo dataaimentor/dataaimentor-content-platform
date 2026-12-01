@@ -20,6 +20,9 @@ on:
         type: number
         default: 20
 
+permissions:
+  contents: write
+
 concurrency:
   group: platform-global-automation-state
   cancel-in-progress: false
@@ -53,6 +56,15 @@ jobs:
           --pillar "${{ inputs.pillar }}"
           --formats reel carousel guide
           --target-pages "${{ inputs.target_pages }}"
+      - name: Commit generated archive
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add -A data/registry/ archive/
+          # Persist the binary deliverables, not only their Markdown metadata.
+          git add -f archive/reels/*/video.mp4 archive/reels/*/cover.jpg archive/reels/*/audio.* archive/carousels/*/slide_*.png archive/guides/*/guide.pdf
+          git diff --staged --quiet || git commit -m "chore: archive manually generated content"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: generated-content-preview
