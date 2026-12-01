@@ -1,0 +1,16 @@
+{
+  "content_id": "cnt-24e0047269",
+  "format": "reel",
+  "approved": true,
+  "score": 8.8,
+  "report": {
+    "overall_score": 8.8,
+    "technical_correctness_score": 9.0,
+    "educational_clarity_score": 8.7,
+    "evidence_quality_score": 8.6,
+    "critical_blockers": [],
+    "suggested_corrections": [],
+    "approval_recommendation": "approve",
+    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+  }
+}
