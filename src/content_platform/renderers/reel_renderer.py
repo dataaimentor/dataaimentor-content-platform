@@ -168,7 +168,7 @@ class ReelRenderer:
                 frames.extend(struct.pack("<h", sample))
             wf.writeframes(bytes(frames))
 
-    def render(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Path]:
+    def render(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Any]:
         """Render scenes, synthesize audio, and encode 1080x1920 MP4 + cover.jpg."""
         output_dir.mkdir(parents=True, exist_ok=True)
         scenes = spec.get("scenes", [])
