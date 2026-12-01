@@ -24,7 +24,7 @@ from content_platform.utils.config_loader import load_platform_config
 
 
 def _test_config():
-    base_cfg = _test_config()
+    base_cfg = load_platform_config()
     models = copy.deepcopy(base_cfg.models)
     models["providers"]["mock"]["enabled"] = True
     models["cost_control"]["require_open_source_license"] = False
@@ -59,7 +59,7 @@ def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
 
 
 def test_1_each_agent_executes_independently(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
     gw = InferenceGateway(ModelRouter(cfg.models))
 
