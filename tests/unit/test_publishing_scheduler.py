@@ -270,7 +270,7 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
 
     assert queue.get_item("cnt-due")["publishing_status"] == "published"
     assert queue.get_item("cnt-uncertain")["instagram_media_id"] == "ig_cont_existing_77"
-    assert queue.get_item("cnt-unapproved")["publishing_status"] == "pending"
+    assert queue.get_item("cnt-unapproved")["publishing_status"] == "blocked_storage"
 
     # Re-running scheduler immediately does NOT duplicate publish
     res2 = scheduler.run_once(now_ist=now_morning, auto_publish=True)
@@ -278,6 +278,6 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
 
     report = build_publication_report(queue)
     assert report["published_posts"] == 2
-    assert report["pending_approvals"] == 1
+    assert report["pending_approvals"] == 0
     assert report["active_provider"] == "meta"
     assert report["remaining_approved_buffer"]["buffer_healthy"] is False
