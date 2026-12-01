@@ -195,7 +195,7 @@ class ContentPipeline:
                 enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
             )
             media_urls = [
-                r2.upload(Path(record["path"]), f"{cid}/{Path(record["path"]).name}")
+                r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
                 for record in stored_records
             ]
 
