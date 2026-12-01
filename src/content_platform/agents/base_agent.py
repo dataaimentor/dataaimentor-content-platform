@@ -82,11 +82,16 @@ class BaseAgent(ABC):
                     self.name,
                     validation_exc,
                 )
+                schema_text = (
+                    json.dumps(self.state.load_schema(self.output_schema), ensure_ascii=False, indent=2)
+                    if self.output_schema else "No named JSON Schema is configured; preserve all required agent fields."
+                )
                 repair_prompt = (
                     f"{user_prompt}\n\n"
                     "SCHEMA REPAIR REQUIRED: Your previous response was valid JSON but "
                     "failed validation. Return a corrected JSON object containing every "
                     "required field, with correct types and no markdown or commentary. "
+                    f"Required JSON schema: {schema_text}. "
                     f"Validation error: {validation_exc}. "
                     f"Previous JSON response: {json.dumps(raw_output, ensure_ascii=False)}"
                 )
