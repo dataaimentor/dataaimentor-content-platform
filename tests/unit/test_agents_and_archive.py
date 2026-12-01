@@ -91,7 +91,7 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     guide_entry = idx["guides"][0]
     car_entry = idx["carousels"][0]
 
-    # Verify Reel archive files + metadata.json + Reel-to-PDF association
+    # Verify Reel archive files + metadata.json. Mock QA must not create a lead-magnet link.
     reel_dir = Path(reel_entry["archive_dir"])
     assert (reel_dir / "script.md").exists()
     assert (reel_dir / "caption.md").exists()
@@ -99,8 +99,9 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     assert (reel_dir / "cover.jpg").exists()
     assert (reel_dir / "metadata.json").exists()
     reel_meta = json.loads((reel_dir / "metadata.json").read_text(encoding="utf-8"))
-    assert reel_meta["associated_guide_id"] == guide_entry["content_id"]
-    assert reel_meta["associated_pdf_url"].endswith(".pdf")
+    assert reel_meta["approval_status"] == "qa_blocked"
+    assert reel_meta["associated_guide_id"] is None
+    assert reel_meta["associated_pdf_url"] is None
     assert len(reel_meta["agent_execution_ids"]) == 2
 
     # Verify Carousel archive files
@@ -109,12 +110,13 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     assert (car_dir / "slide_01.png").exists()
     assert (car_dir / "metadata.json").exists()
 
-    # Verify Guide archive files + bidirectional link
+    # Verify Guide archive files remain available as an unapproved draft.
     guide_dir = Path(guide_entry["archive_dir"])
     assert (guide_dir / "guide.md").exists()
     assert (guide_dir / "guide.pdf").exists()
     guide_meta = json.loads((guide_dir / "metadata.json").read_text(encoding="utf-8"))
-    assert guide_meta["associated_reel_id"] == reel_entry["content_id"]
+    assert guide_meta["approval_status"] == "qa_blocked"
+    assert guide_meta["associated_reel_id"] is None
 
 
 def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Path) -> None:
