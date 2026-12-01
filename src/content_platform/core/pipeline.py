@@ -28,6 +28,7 @@ from content_platform.renderers.pdf_renderer import PDFRenderer
 from content_platform.renderers.reel_renderer import ReelRenderer
 from content_platform.storage.archive_manager import ArchiveManager
 from content_platform.storage.local_storage import LocalStorage
+from content_platform.storage.r2_storage import R2StorageAdapter
 from content_platform.utils.config_loader import PlatformConfig
 
 
@@ -171,9 +172,32 @@ class ContentPipeline:
                 results["items"].append({"content_id": cid, "format": fmt, "approved": False, "blockers": gate.blockers})
                 continue
 
+            # Meta carousel child containers require JPEG images. Keep PNG archives,
+            # but create RGB JPEG copies for the publishing package.
+            if fmt == "carousel":
+                from PIL import Image
+
+                jpeg_paths: list[str] = []
+                for idx, slide_path in enumerate(media_paths):
+                    jpeg_path = Path(slide_path).with_name(f"slide-{idx + 1:02d}.jpg")
+                    with Image.open(slide_path) as image:
+                        image.convert("RGB").save(jpeg_path, format="JPEG", quality=92, optimize=True)
+                    jpeg_paths.append(str(jpeg_path))
+                media_paths = jpeg_paths
+
             stored_records = []
             for idx, mpath in enumerate(media_paths):
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
+
+            # Only queue media after durable public hosting succeeds. Runner-local
+            # paths are not usable by a later GitHub Actions runner or Meta.
+            r2 = R2StorageAdapter(
+                enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
+            )
+            media_urls = [
+                r2.upload(Path(record["path"]), f"{cid}/{Path(record["path"]).name}")
+                for record in stored_records
+            ]
 
             caption_info = self.caption_gen.generate(spec, category=category)
             queue_entry = self.pub_queue.enqueue(
@@ -182,6 +206,11 @@ class ContentPipeline:
                 caption=caption_info["caption"],
                 hashtags=caption_info["hashtags"],
                 media_paths=[r["path"] for r in stored_records],
+            )
+            queue_entry = self.pub_queue.update_item(
+                cid,
+                media_urls=media_urls,
+                storage_status="uploaded",
             )
             self.registry.update_item(
                 cid,
