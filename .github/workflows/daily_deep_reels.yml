@@ -70,7 +70,7 @@ jobs:
                       if Path(record.get("archive_dir", "")).resolve() == folder.resolve():
                           record["assets"] = [keep_name] if (folder / keep_name).exists() else []
           if index_path.exists():
-              index_path.write_text(json.dumps(index, indent=2) + "\\n")
+              index_path.write_text(json.dumps(index, indent=2) + "\n")
           PY
       - name: Publish deep explainer Reel directly to Instagram
         if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
