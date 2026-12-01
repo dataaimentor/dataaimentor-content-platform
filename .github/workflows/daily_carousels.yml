@@ -108,7 +108,9 @@ jobs:
               published += 1
           if not candidates:
               raise SystemExit("Pipeline produced no Carousel item; refusing a silent publish run.")
-          print(f"Direct publish attempts completed: {published}")
+          if published == 0:
+              raise SystemExit("No content was published: every candidate was blocked or skipped. Check QA blockers; this is not a successful publish.")
+          print(f"Instagram publish commands completed: {published}")
           PY
       - name: Persist registry, archive, and publication state
         if: always()
@@ -116,7 +118,9 @@ jobs:
           set -euo pipefail
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add -A data/registry/ archive/carousels/ archive/archive_index.json
+          echo "Working tree before persistence:"
+          git status --short
+          git add -A data/registry/ archive/carousels/ archive/others/ archive/archive_index.json
           find archive/carousels -type f -name 'slide_*.png' -print0 | xargs -0 -r git add -f
           if git diff --cached --quiet; then
             echo "No registry or archive changes to persist."
@@ -125,15 +129,18 @@ jobs:
           git commit -m "chore: archive and publish daily carousel"
           # Other scheduled workflows can advance main while this run renders.
           # Rebase our archive commit before pushing instead of failing non-fast-forward.
+          # Generated QA/research/plan files and temporary outputs can remain
+          # outside the workflow-specific staging paths. Stash them so rebase
+          # always starts from a clean tree; committed archive files stay intact.
+          git stash push --include-untracked -m "workflow-persistence-temporaries"
           for attempt in 1 2 3; do
-            if git pull --rebase origin main; then
-              git push origin HEAD:main
-              exit 0
+            git fetch origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then exit 0; fi
             fi
             git rebase --abort || true
             if [ "$attempt" -lt 3 ]; then
               echo "Concurrent main update detected; retrying rebase ($attempt/3)."
-              git fetch origin main
             fi
           done
           echo "::error::Could not persist archive after three rebase attempts."

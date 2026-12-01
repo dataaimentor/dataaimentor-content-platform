@@ -69,8 +69,35 @@ class BaseAgent(ABC):
                 timeout_seconds=self.timeout_seconds,
                 max_retries=self.max_retries,
             )
-            processed = self.postprocess(raw_output, payload)
-            self._validate_output(processed)
+            try:
+                processed = self.postprocess(raw_output, payload)
+                self._validate_output(processed)
+            except (jsonschema.ValidationError, ValueError) as validation_exc:
+                # Small local models can return valid JSON while omitting required
+                # fields. Give the same model route one explicit schema-repair attempt
+                # before falling back to deterministic checks.
+                self.logger.warning(
+                    "Agent %s returned schema-invalid output (%s); retrying once with a repair prompt.",
+                    self.name,
+                    validation_exc,
+                )
+                repair_prompt = (
+                    f"{user_prompt}\n\n"
+                    "SCHEMA REPAIR REQUIRED: Your previous response was valid JSON but "
+                    "failed validation. Return a corrected JSON object containing every "
+                    "required field, with correct types and no markdown or commentary. "
+                    f"Validation error: {validation_exc}. "
+                    f"Previous JSON response: {json.dumps(raw_output, ensure_ascii=False)}"
+                )
+                raw_output, response = self.gateway.generate_json(
+                    model_alias=self.model_alias,
+                    system_prompt=system_prompt,
+                    user_prompt=repair_prompt,
+                    timeout_seconds=self.timeout_seconds,
+                    max_retries=self.max_retries,
+                )
+                processed = self.postprocess(raw_output, payload)
+                self._validate_output(processed)
             primary = self.gateway.router.resolve(self.model_alias)
             used_fallback = (
                 response.provider != primary.provider or response.model_id != primary.model_id

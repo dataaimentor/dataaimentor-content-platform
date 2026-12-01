@@ -98,6 +98,11 @@ class QualityGate:
             minimum = float(thresholds.get(threshold_name, default_minimum))
             if not 0.0 <= score <= 10.0:
                 blockers.append(f"{field_name}={score} is outside the valid 0-10 range.")
+            elif field_name == "overall_score" and score <= minimum:
+                blockers.append(
+                    f"overall_score {score} must be strictly greater than {minimum} "
+                    "(75/100) to approve."
+                )
             elif score < minimum:
                 blockers.append(f"{field_name} {score} below threshold {minimum}.")
 
