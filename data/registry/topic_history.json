@@ -40,6 +40,22 @@
       "learning_objective": "Understand the core mechanics and practical trade-offs of Apache Spark Adaptive Query Execution Explained.",
       "concept_fingerprint": "fb3c09d645abfffd",
       "recorded_at": "2026-12-01T20:41:59.201791+00:00"
+    },
+    {
+      "content_id": "cnt-c23d52381c",
+      "topic": "Databricks Delta Lake Liquid Clustering",
+      "category": "Databricks",
+      "learning_objective": "Understand the core mechanics and practical trade-offs of Databricks Delta Lake Liquid Clustering.",
+      "concept_fingerprint": "2cddb48264753e4f",
+      "recorded_at": "2026-12-01T20:48:23.421119+00:00"
+    },
+    {
+      "content_id": "cnt-9d81891f81",
+      "topic": "Databricks Delta Lake Liquid Clustering",
+      "category": "Databricks",
+      "learning_objective": "Understand the core mechanics and practical trade-offs of Databricks Delta Lake Liquid Clustering.",
+      "concept_fingerprint": "2cddb48264753e4f",
+      "recorded_at": "2026-12-01T20:48:57.669408+00:00"
     }
   ]
 }
