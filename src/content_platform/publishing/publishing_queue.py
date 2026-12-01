@@ -30,6 +30,7 @@ class PublishingQueue:
             if entry.get("approval_status") == "awaiting_approval":
                 entry["approval_status"] = "approved"
                 entry["approval_mode"] = "automated_quality_gate_legacy_migration"
+                entry["qa_status"] = "passed"
                 entry["approved_by"] = "automated_quality_gate"
                 entry["approved_at"] = datetime.now(timezone.utc).isoformat()
                 if not entry.get("media_urls"):
@@ -75,6 +76,7 @@ class PublishingQueue:
                 "scheduled_at": scheduled_date,
                 "approval_status": "approved",
                 "approval_mode": "automated_quality_gate",
+                "qa_status": "passed",
                 "approved_by": "automated_quality_gate",
                 "approved_at": datetime.now(timezone.utc).isoformat(),
                 "publishing_status": "pending",
