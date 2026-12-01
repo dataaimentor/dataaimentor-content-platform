@@ -1,15 +1,18 @@
-name: Daily Standard Reels (06:00 IST)
+name: Daily Standard Reels — Generate & Publish (06:00 IST)
 
 on:
   schedule:
-    # 00:30 UTC = 06:00 IST daily (generate ahead of 08:00 publish slot)
-    - cron: "30 0 * * *"
+    - cron: "30 0 * * *" # 06:00 IST daily
   workflow_dispatch:
     inputs:
       topic:
         description: "Optional topic override (leave blank to auto-pick)"
         type: string
         default: ""
+      live_publish:
+        description: "Allow Instagram publishing for this manual run"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,41 +25,98 @@ jobs:
   reel:
     if: vars.AUTO_GENERATE != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: |
+      - name: Install dependencies
+        run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
-      - name: Generate standard Reel (AUTO_PUBLISH=false)
+      - name: Generate and archive standard Reel
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          TOPIC: ${{ inputs.topic }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
-        run: >
-          python scripts/run_pipeline.py
-          --topic "${{ inputs.topic }}"
-          --auto-topic
-          --formats reel
-      - name: Commit archive outputs
+        run: |
+          python scripts/run_pipeline.py --topic "$TOPIC" --auto-topic --formats reel > pipeline_result.json
+      - name: Keep only final Reel in archive
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("archive")
+          index_path = root / "archive_index.json"
+          index = json.loads(index_path.read_text()) if index_path.exists() else {}
+          for folder in (root / "reels").glob("*"):
+              if not folder.is_dir():
+                  continue
+              for path in folder.iterdir():
+                  if path.is_file() and path.name != "video.mp4":
+                      path.unlink()
+              for record in index.get("reels", []):
+                  if Path(record.get("archive_dir", "")).resolve() == folder.resolve():
+                      record["assets"] = ["video.mp4"] if (folder / "video.mp4").exists() else []
+          if index_path.exists():
+              index_path.write_text(json.dumps(index, indent=2) + "\n")
+          PY
+      - name: Publish this Reel directly to Instagram
+        if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
+          PUBLIC_MEDIA_BASE_URL: ${{ vars.PUBLIC_MEDIA_BASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: |
+          if [ "$PUBLISH_PROVIDER" = "meta" ]; then python scripts/publish_scheduled.py --validate-meta; fi
+          python - <<'PY'
+          import json, subprocess, sys
+          result = json.load(open("pipeline_result.json", encoding="utf-8"))
+          candidates = [x for x in result.get("items", []) if x.get("format") == "reel"]
+          published = 0
+          for item in candidates:
+              if not item.get("approved"):
+                  print(f"QA blocked; not publishing {item.get('content_id')}: {item.get('qa_blockers')}")
+                  continue
+              if item.get("queue_status") != "approved":
+                  raise SystemExit(f"QA passed but publishing package is not ready: {item.get('content_id')} ({item.get('queue_status')})")
+              subprocess.run([sys.executable, "scripts/publish_scheduled.py", "--publish-now", item["content_id"], "--confirm-live"], check=True)
+              published += 1
+          if not candidates:
+              raise SystemExit("Pipeline produced no Reel item; refusing a silent publish run.")
+          print(f"Direct publish attempts completed: {published}")
+          PY
+      - name: Persist registry, archive, and publication state
+        if: always()
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add -A data/registry/ archive/reels/ archive/others/ archive/archive_index.json
-          # Media binaries are intentionally gitignored locally; force-add this archive's assets.
-          git add -f archive/reels/*/video.mp4 archive/reels/*/cover.jpg archive/reels/*/audio.*
-          git diff --staged --quiet || git commit -m "chore: archive daily standard reel"
+          git add -A data/registry/ archive/reels/ archive/archive_index.json
+          find archive/reels -type f -name 'video.mp4' -print0 | xargs -0 -r git add -f
+          git diff --staged --quiet || git commit -m "chore: archive and publish daily standard reel"
           git push
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: daily-reel-archive
+          name: daily-reel-final-output
           path: |
             archive/reels/
             archive/archive_index.json
