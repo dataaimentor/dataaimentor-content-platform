@@ -2,31 +2,31 @@
   "agents": {
     "research_agent": {
       "enabled": true,
-      "model_alias": "default_reasoning",
-      "timeout_seconds": 60,
-      "max_retries": 2,
-      "description": "Discovers technical topics and produces evidence-backed research briefs."
+      "model_alias": "research_agent_model",
+      "timeout_seconds": 90,
+      "max_retries": 1,
+      "description": "Independent research agent using Qwen3 235B; DeepSeek V3.1 is its dedicated open-source fallback."
     },
     "content_strategy_agent": {
       "enabled": true,
-      "model_alias": "default_reasoning",
-      "timeout_seconds": 45,
-      "max_retries": 2,
-      "description": "Converts research briefs into structured content plans and hooks."
+      "model_alias": "content_strategy_agent_model",
+      "timeout_seconds": 75,
+      "max_retries": 1,
+      "description": "Independent content strategy agent using Devstral 2; Mistral Small 3.1 is its dedicated open-source fallback."
     },
     "technical_qa_agent": {
       "enabled": true,
-      "model_alias": "default_qa",
-      "timeout_seconds": 45,
-      "max_retries": 2,
-      "description": "Independently evaluates technical accuracy, factual integrity, and educational clarity."
+      "model_alias": "technical_qa_agent_model",
+      "timeout_seconds": 90,
+      "max_retries": 1,
+      "description": "Independent technical QA agent using GPT-OSS 120B; DeepSeek R1 is its dedicated open-source fallback. Fallback QA cannot authorize publishing."
     },
     "reliability_agent": {
       "enabled": true,
-      "model_alias": "default_fast",
-      "timeout_seconds": 30,
+      "model_alias": "reliability_agent_model",
+      "timeout_seconds": 60,
       "max_retries": 1,
-      "description": "Monitors model providers, evaluates health, and recommends safe fallbacks."
+      "description": "Independent reliability agent using GPT-OSS 20B; Qwen3 4B is its dedicated open-source fallback."
     }
   }
 }
