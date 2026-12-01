@@ -37,6 +37,11 @@ def assert_publishing_allowed(
             "Publishing is disabled (AUTO_PUBLISH=false). All content remains queued."
         )
 
+    if queue_item.get("qa_status") != "passed":
+        raise PublishingBlockedError(
+            f"Content {queue_item.get('content_id')} has not passed the automated quality gate."
+        )
+
     if queue_item.get("publishing_status") == "published" or queue_item.get("instagram_media_id"):
         raise PublishingBlockedError(
             f"Content {queue_item.get('content_id')} is already published "
