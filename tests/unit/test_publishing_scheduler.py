@@ -10,6 +10,7 @@ import pytest
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import (
     MetaAuthError,
     MetaMediaProcessingError,
@@ -282,3 +283,15 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
     assert report["pending_approvals"] == 0
     assert report["active_provider"] == "meta"
     assert report["remaining_approved_buffer"]["buffer_healthy"] is False
+
+
+def test_manual_publisher_respects_explicit_global_kill_switch(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AUTO_PUBLISH", "false")
+    assert ManualPublisher._effective_auto(auto_publish=True) is False
+
+    monkeypatch.setenv("AUTO_PUBLISH", "true")
+    assert ManualPublisher._effective_auto(auto_publish=False) is True
+
+    monkeypatch.delenv("AUTO_PUBLISH")
+    assert ManualPublisher._effective_auto(auto_publish=True) is True
+    assert ManualPublisher._effective_auto(auto_publish=False) is False
