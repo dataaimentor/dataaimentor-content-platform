@@ -7,7 +7,7 @@ Every production agent has its own model alias, primary model, dedicated fallbac
 | Agent | Primary model | License | Dedicated fallback |
 |---|---|---|---|
 | Research & Content Intelligence | Qwen3 235B A22B | Apache-2.0 | DeepSeek V3.1 (MIT) |
-| Content Strategy & Planning | Mistral Small 3.1 24B | Apache-2.0 | Qwen3 4B (Apache-2.0) |
+| Content Strategy & Planning | Mistral Small 3.1 24B | Apache-2.0 | Qwen3 Next 80B (Apache-2.0) |
 | Technical QA | GPT-OSS 120B | Apache-2.0 | DeepSeek R1 0528 (MIT) |
 | Model Reliability | GPT-OSS 20B | Apache-2.0 | Qwen3 4B (Apache-2.0) |
 
