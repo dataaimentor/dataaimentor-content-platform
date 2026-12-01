@@ -65,7 +65,7 @@ jobs:
                   if Path(record.get("archive_dir", "")).resolve() == folder.resolve():
                       record["assets"] = ["video.mp4"] if (folder / "video.mp4").exists() else []
           if index_path.exists():
-              index_path.write_text(json.dumps(index, indent=2) + "\\n")
+              index_path.write_text(json.dumps(index, indent=2) + "\n")
           PY
       - name: Publish this Reel directly to Instagram
         if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
