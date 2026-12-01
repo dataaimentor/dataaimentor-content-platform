@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import mimetypes
 import os
+import urllib.error
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
@@ -68,4 +70,16 @@ class R2StorageAdapter:
                 Body=handle,
                 ContentType=content_type,
             )
-        return f"{self.public_base_url}/{quote(key, safe='/')}"
+        public_url = f"{self.public_base_url}/{quote(key, safe='/')}"
+        # Verify anonymous public reachability before recording the URL in the queue.
+        request = urllib.request.Request(public_url, method="HEAD")
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                if response.status < 200 or response.status >= 300:
+                    raise RuntimeError(f"R2 media URL is not publicly reachable (HTTP {response.status}).")
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise RuntimeError(
+                "R2 upload succeeded but the public media URL could not be verified. "
+                "Check the bucket public-access/custom-domain configuration."
+            ) from exc
+        return public_url
