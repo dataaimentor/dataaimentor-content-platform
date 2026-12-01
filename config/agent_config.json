@@ -12,7 +12,7 @@
       "model_alias": "content_strategy_agent_model",
       "timeout_seconds": 75,
       "max_retries": 1,
-      "description": "Independent content strategy agent using Mistral Small 3.1 24B; Qwen3 Next 80B is its dedicated open-source fallback."
+      "description": "Independent content strategy agent using Mistral Small 3.1 24B; Qwen3 4B is its dedicated open-source fallback."
     },
     "technical_qa_agent": {
       "enabled": true,
@@ -26,7 +26,7 @@
       "model_alias": "reliability_agent_model",
       "timeout_seconds": 60,
       "max_retries": 1,
-      "description": "Independent reliability agent using GPT-OSS 20B; Qwen3 4B is its dedicated open-source fallback."
+      "description": "Independent reliability agent using GPT-OSS 20B; Qwen3 Next 80B is its dedicated open-source fallback."
     }
   }
 }
