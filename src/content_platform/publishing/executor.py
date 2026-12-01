@@ -83,10 +83,10 @@ def execute_single_publish(
         provider = item.get("provider") or active_provider
         scheduled_ts = item.get("scheduled_at") or item.get("scheduled_date")
         reconciliation_log: list[dict[str, Any]] = []
-        was_uncertain = item.get("publishing_status") == "uncertain"
+        was_uncertain = item.get("publishing_status") in ("uncertain", "processing", "container_created") and bool(item.get("creation_id"))
 
         # Update only this content item
-        queue.update_item(content_id, publishing_status="processing")
+        queue.update_item(content_id, publishing_status="processing", publication_mode=publication_mode, attempt_started_at=exec_iso, last_error=None)
         try:
             pub_res: dict[str, Any] | None = None
             if provider == "meta":
