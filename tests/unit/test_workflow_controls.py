@@ -35,7 +35,9 @@ def test_daily_workflows_publish_their_own_generated_content() -> None:
     for relative, required in workflows.items():
         source = (ROOT / relative).read_text(encoding="utf-8")
         assert "vars.AUTO_PUBLISH == 'true'" in source
-        assert "inputs.live_publish" in source
+        assert "github.event_name == 'schedule'" in source
+        assert "github.event_name == 'workflow_dispatch' && inputs.live_publish" in source
+        assert "github.event_name != 'workflow_dispatch'" not in source
         assert "scripts/publish_scheduled.py" in source
         for token in required:
             assert token in source
