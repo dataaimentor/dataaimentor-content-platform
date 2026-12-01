@@ -1,4 +1,4 @@
-"""Local publishing preparation queue with explicit human approval and reconciliation state."""
+"""QA-approved publishing queue with durable media and reconciliation state."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from content_platform.utils.hashing import hash_text
 
 
 class PublishingQueue:
-    """Manages publication-ready packages awaiting human approval and scheduling."""
+    """Manages QA-approved publication packages and scheduling state."""
 
     QUEUE_FILE = "registry/publishing_queue.json"
 
@@ -21,7 +21,27 @@ class PublishingQueue:
         self._queue_lock = threading.RLock()
 
     def _load(self) -> dict[str, Any]:
-        return self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
+        data = self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
+        # Legacy entries awaiting human review have no trustworthy record that
+        # the current mandatory QA gate passed. Never manufacture QA approval
+        # during migration: quarantine them and regenerate/re-QA them instead.
+        changed = False
+        for entry in data.get("queue", []):
+            if entry.get("approval_status") == "awaiting_approval":
+                entry["approval_status"] = "blocked_legacy_qa"
+                entry["approval_mode"] = "legacy_quarantined_requires_regeneration"
+                entry["qa_status"] = "not_revalidated"
+                entry.pop("approved_by", None)
+                entry.pop("approved_at", None)
+                if entry.get("media_urls"):
+                    entry["publishing_status"] = "blocked_legacy_qa"
+                else:
+                    entry["storage_status"] = "blocked"
+                    entry["publishing_status"] = "blocked_storage"
+                changed = True
+        if changed:
+            self.state.write_json_atomic(self.QUEUE_FILE, data)
+        return data
 
     def _save(self, data: dict[str, Any]) -> None:
         self.state.write_json_atomic(self.QUEUE_FILE, data)
@@ -36,8 +56,10 @@ class PublishingQueue:
         scheduled_date: str | None = None,
         provider: str = "meta",
         max_retries: int = 3,
+        media_urls: list[str] | None = None,
+        qa_score: float | None = None,
     ) -> dict[str, Any]:
-        """Add a QA-approved content package to the local queue awaiting human approval."""
+        """Add a package that has already passed the pipeline mandatory QA gate."""
         with self._queue_lock:
             data = self._load()
             queue = data.setdefault("queue", [])
@@ -53,11 +75,17 @@ class PublishingQueue:
                 "caption": caption,
                 "hashtags": hashtags,
                 "media_paths": media_paths,
-                "media_urls": [],
+                "media_urls": media_urls or [],
+                "storage_status": "uploaded" if media_urls else "blocked",
+                "qa_score": qa_score,
                 "scheduled_date": scheduled_date,
                 "scheduled_at": scheduled_date,
-                "approval_status": "awaiting_approval",
-                "publishing_status": "pending",
+                "approval_status": "approved",
+                "approval_mode": "automated_quality_gate",
+                "qa_status": "passed",
+                "approved_by": "automated_quality_gate",
+                "approved_at": datetime.now(timezone.utc).isoformat(),
+                "publishing_status": "pending" if media_urls else "blocked_storage",
                 "creation_id": None,
                 "instagram_media_id": None,
                 "permalink": None,
@@ -87,7 +115,7 @@ class PublishingQueue:
         reviewer: str = "human",
         provider: str | None = None,
     ) -> dict[str, Any]:
-        """Explicitly mark a queued item as approved by a human reviewer."""
+        """Retain a compatibility approval method for existing queued records."""
         with self._queue_lock:
             data = self._load()
             for entry in data.get("queue", []):
@@ -108,6 +136,13 @@ class PublishingQueue:
             data = self._load()
             for entry in data.get("queue", []):
                 if entry["content_id"] == content_id:
+                    if "media_urls" in updates and "publishing_status" not in updates:
+                        if updates["media_urls"]:
+                            updates.setdefault("publishing_status", "pending")
+                            updates.setdefault("storage_status", "uploaded")
+                        else:
+                            updates.setdefault("publishing_status", "blocked_storage")
+                            updates.setdefault("storage_status", "blocked")
                     entry.update(updates)
                     entry["updated_at"] = datetime.now(timezone.utc).isoformat()
                     self._save(data)

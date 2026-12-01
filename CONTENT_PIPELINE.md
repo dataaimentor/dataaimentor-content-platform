@@ -11,4 +11,4 @@
    - **Carousels**: `CarouselRenderer` renders 1080×1350 PNG slides via Pillow with `Poppins` and `JetBrainsMono` fonts.
    - **Guides**: `PDFRenderer` renders `templates/guides/guide_template.html` to A4 PDF via Playwright Chromium.
 6. **Quality Gate**: `QualityGate.evaluate()` runs deterministic, factual, media, and AI QA checks. Blocked items are marked `qa_blocked` and cannot enter the publishing queue.
-7. **Storage & Queue**: Approved assets are hashed (`LocalStorage`) and enqueued in `PublishingQueue` with `approval_status: "awaiting_approval"`.
+7. **Storage & Queue**: QA-approved assets are hashed locally, carousel slides are converted to RGB JPEG, media is uploaded to public HTTPS Cloudflare R2, and queue entries are automatically approved. If R2 is unavailable, entries are marked `blocked_storage` and cannot be scheduled.

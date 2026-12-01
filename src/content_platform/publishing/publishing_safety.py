@@ -1,4 +1,4 @@
-"""Publishing safety guards enforcing AUTO_PUBLISH=false, human approval, and single provider."""
+"""Publishing safety guards enforcing the global kill switch and provider isolation."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ SUPPORTED_PROVIDERS = ("meta", "zapier")
 
 
 class PublishingBlockedError(RuntimeError):
-    """Raised when a publishing action violates safety, approval, or provider rules."""
+    """Raised when a publishing action violates global safety or provider rules."""
 
 
 def resolve_active_provider(configured_default: str = "meta") -> str:
@@ -27,20 +27,22 @@ def assert_publishing_allowed(
     auto_publish_setting: bool = False,
     expected_provider: str | None = None,
 ) -> None:
-    """Enforce AUTO_PUBLISH=true, explicit human approval, and single-provider isolation."""
-    env_flag = os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
-    if not (auto_publish_setting or env_flag):
+    """Require the runtime master switch; QA-approved queue items need no manual approval."""
+    env_value = os.environ.get("AUTO_PUBLISH")
+    # An explicitly configured false is an unconditional kill switch and cannot be
+    # overridden by a caller passing auto_publish=True.
+    enabled = auto_publish_setting if env_value is None else env_value.strip().lower() == "true"
+    if not enabled:
         raise PublishingBlockedError(
-            "Publishing is disabled (AUTO_PUBLISH=false). Content remains in preparation queue."
+            "Publishing is disabled (AUTO_PUBLISH=false). All content remains queued."
         )
 
-    if queue_item.get("approval_status") != "approved":
+    if queue_item.get("qa_status") != "passed":
         raise PublishingBlockedError(
-            f"Content {queue_item.get('content_id')} has approval_status={queue_item.get('approval_status')}; "
-            "explicit human approval is required."
+            f"Content {queue_item.get('content_id')} has not passed the automated quality gate."
         )
 
-    if queue_item.get("publishing_status") == "published":
+    if queue_item.get("publishing_status") == "published" or queue_item.get("instagram_media_id"):
         raise PublishingBlockedError(
             f"Content {queue_item.get('content_id')} is already published "
             f"(instagram_media_id={queue_item.get('instagram_media_id')})."
@@ -49,7 +51,6 @@ def assert_publishing_allowed(
     item_provider = queue_item.get("provider", "meta")
     if item_provider not in SUPPORTED_PROVIDERS:
         raise PublishingBlockedError(f"Invalid provider on queue item: {item_provider}")
-
     if expected_provider and item_provider != expected_provider:
         raise PublishingBlockedError(
             f"Queue item {queue_item.get('content_id')} is assigned to provider '{item_provider}', "

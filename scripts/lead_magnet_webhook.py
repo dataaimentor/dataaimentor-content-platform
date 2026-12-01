@@ -41,6 +41,7 @@ def build_handler_from_config() -> tuple[CommentToDMHandler, ContentRegistry, Le
         template_renderer=renderer,
         comment_automation_enabled=bool(lm_cfg.get("comment_automation_enabled", False)),
         lead_magnet_enabled=bool(lm_cfg.get("lead_magnet_enabled", False)),
+        master_automation_enabled=cfg.auto_publish,
     )
     return handler, registry, history
 

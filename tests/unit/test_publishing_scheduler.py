@@ -10,6 +10,7 @@ import pytest
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import (
     MetaAuthError,
     MetaMediaProcessingError,
@@ -181,6 +182,7 @@ def test_zapier_webhook_delivery_and_failures() -> None:
         "idempotency_key": "pub-cnt-z1",
         "format": "reel",
         "provider": "zapier",
+        "qa_status": "passed",
         "caption": "Hello",
         "media_urls": ["https://cdn.example.com/r.mp4"],
         "scheduled_at": "2026-11-30T08:00:00+05:30",
@@ -207,11 +209,12 @@ def test_zapier_webhook_delivery_and_failures() -> None:
     assert z_exc.value.transient is True
 
 
-def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> None:
+def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _sm, events, queue = _setup_queue(tmp_path)
 
     # 1. Unapproved item must NEVER be published
     queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"])
+    queue.update_item("cnt-unapproved", approval_status="awaiting_approval")
 
     # 2. Approved item due at 08:00 IST
     e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [])
@@ -260,6 +263,7 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> N
     # Note: cnt-due was auto-assigned 19:00 IST because 08:00 was already past 08:05;
     # set cnt-due to 08:00 IST to test due execution, and run at 08:05 IST
     queue.update_item("cnt-due", scheduled_at="2026-11-30T08:00:00+05:30")
+    monkeypatch.setenv("AUTO_PUBLISH", "true")
     res = scheduler.run_once(now_ist=now_morning, auto_publish=True)
     assert res["executed"] is True
     assert res["due_count"] == 2
@@ -268,7 +272,7 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> N
 
     assert queue.get_item("cnt-due")["publishing_status"] == "published"
     assert queue.get_item("cnt-uncertain")["instagram_media_id"] == "ig_cont_existing_77"
-    assert queue.get_item("cnt-unapproved")["publishing_status"] == "pending"
+    assert queue.get_item("cnt-unapproved")["publishing_status"] == "blocked_storage"
 
     # Re-running scheduler immediately does NOT duplicate publish
     res2 = scheduler.run_once(now_ist=now_morning, auto_publish=True)
@@ -276,6 +280,18 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> N
 
     report = build_publication_report(queue)
     assert report["published_posts"] == 2
-    assert report["pending_approvals"] == 1
+    assert report["pending_approvals"] == 0
     assert report["active_provider"] == "meta"
     assert report["remaining_approved_buffer"]["buffer_healthy"] is False
+
+
+def test_manual_publisher_respects_explicit_global_kill_switch(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AUTO_PUBLISH", "false")
+    assert ManualPublisher._effective_auto(auto_publish=True) is False
+
+    monkeypatch.setenv("AUTO_PUBLISH", "true")
+    assert ManualPublisher._effective_auto(auto_publish=False) is True
+
+    monkeypatch.delenv("AUTO_PUBLISH")
+    assert ManualPublisher._effective_auto(auto_publish=True) is True
+    assert ManualPublisher._effective_auto(auto_publish=False) is False

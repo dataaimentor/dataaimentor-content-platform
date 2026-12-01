@@ -26,7 +26,7 @@ except ZoneInfoNotFoundError:
 
 
 class PublishingScheduler:
-    """Schedules and executes approved posts at 08:00 and 19:00 IST independently per content_id."""
+    """Schedules and executes QA-approved posts at 08:00 and 19:00 IST independently per content_id."""
 
     def __init__(
         self,
@@ -63,7 +63,12 @@ class PublishingScheduler:
                 hour, minute = (int(x) for x in hm.split(":"))
                 candidate = datetime(day.year, day.month, day.day, hour, minute, tzinfo=IST)
                 if candidate <= start_ist:
-                    continue
+                    # A scheduled Actions run can start a few minutes after its
+                    # cron boundary. Keep the current slot eligible for a short
+                    # grace period so a freshly generated item can still publish.
+                    lateness = (start_ist - candidate).total_seconds()
+                    if candidate.date() != start_ist.date() or lateness > 600:
+                        continue
                 iso = candidate.isoformat()
                 if iso not in taken_isos:
                     slots.append(iso)
@@ -86,9 +91,10 @@ class PublishingScheduler:
             i
             for i in items
             if i.get("approval_status") == "approved"
+            and i.get("qa_status") == "passed"
             and not i.get("scheduled_at")
             and i.get("publication_mode") != "manual"
-            and i.get("publishing_status") not in ("published", "webhook_delivered", "cancelled")
+            and i.get("publishing_status") not in ("published", "webhook_delivered", "cancelled", "blocked_storage")
         ]
         if not unscheduled:
             return []
@@ -110,8 +116,10 @@ class PublishingScheduler:
         ref = now_ist or self.now_ist()
         due: list[dict[str, Any]] = []
         for item in self.queue.list_queue(approval_status="approved"):
+            if item.get("qa_status") != "passed":
+                continue
             status = item.get("publishing_status", "pending")
-            if status in ("published", "webhook_delivered", "processing", "cancelled"):
+            if status in ("published", "webhook_delivered", "processing", "cancelled", "blocked_storage"):
                 continue
             if item.get("published_early"):
                 continue
@@ -136,8 +144,9 @@ class PublishingScheduler:
         assign_slots: bool = True,
     ) -> dict[str, Any]:
         """Execute one deterministic scheduling pass with per-content locking."""
-        env_auto = os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
-        effective_auto = auto_publish or env_auto
+        env_value = os.environ.get("AUTO_PUBLISH")
+        # Explicit false is a hard stop. Without the variable, the caller config applies.
+        effective_auto = auto_publish if env_value is None else env_value.strip().lower() == "true"
         ref = now_ist or self.now_ist()
         active_provider = resolve_active_provider(self.default_provider)
 

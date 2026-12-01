@@ -234,7 +234,7 @@ class ArchiveManager:
         audio_path: Path,
         category: str,
         generation_status: str = "generated",
-        approval_status: str = "awaiting_approval",
+        approval_status: str = "approved",
         quality_score: float | None = None,
         associated_guide_id: str | None = None,
         associated_pdf_url: str | None = None,

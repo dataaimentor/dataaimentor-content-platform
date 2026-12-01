@@ -15,11 +15,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-carousels
+  group: platform-global-automation-state
   cancel-in-progress: false
 
 jobs:
   carousel:
+    if: vars.AUTO_PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,6 +34,11 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
         run: >
           python scripts/run_pipeline.py
           --topic "${{ inputs.topic }}"
@@ -42,7 +48,7 @@ jobs:
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add archive/carousels/ archive/others/ archive/archive_index.json
+          git add -A data/registry/ archive/carousels/ archive/others/ archive/archive_index.json
           git diff --staged --quiet || git commit -m "chore: archive daily carousel"
           git push
       - uses: actions/upload-artifact@v4
