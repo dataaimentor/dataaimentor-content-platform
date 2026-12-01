@@ -190,32 +190,50 @@ class ContentPipeline:
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
             queue_entry = {"approval_status": "not_applicable"}
-            if fmt in ("reel", "carousel"):
-                # Only social media is queued, and only after durable public hosting
-                # succeeds. Guide PDFs are lead magnets, not Instagram feed posts.
-                r2 = R2StorageAdapter(
-                    enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
-                )
-                media_urls = (
-                    [
+            public_media_urls: list[str] = []
+            storage_error: str | None = None
+            r2 = R2StorageAdapter(
+                enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
+            )
+
+            # Archive generation is independent of publishing. Upload failures must
+            # never discard the locally generated artifact or prevent its archive.
+            if r2.enabled:
+                try:
+                    public_media_urls = [
                         r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
                         for record in stored_records
                     ]
-                    if r2.enabled
-                    else []
-                )
-                caption_info = self.caption_gen.generate(spec, category=category)
-                queue_entry = self.pub_queue.enqueue(
-                    content_id=cid,
-                    content_format=fmt,
-                    caption=caption_info["caption"],
-                    hashtags=caption_info["hashtags"],
-                    media_paths=[r["path"] for r in stored_records],
-                    media_urls=media_urls,
-                    qa_score=gate.overall_score,
-                )
+                except Exception as exc:
+                    storage_error = str(exc)
+                    public_media_urls = []
+
+            caption_info = self.caption_gen.generate(spec, category=category)
+            if fmt in ("reel", "carousel"):
+                # Only create a publishable queue item after every media asset has
+                # a verified public HTTPS URL. AUTO_PUBLISH=false still generates,
+                # stores, and archives content; it simply cannot publish it.
+                if r2.enabled and len(public_media_urls) == len(stored_records):
+                    queue_entry = self.pub_queue.enqueue(
+                        content_id=cid,
+                        content_format=fmt,
+                        caption=caption_info["caption"],
+                        hashtags=caption_info["hashtags"],
+                        media_paths=[r["path"] for r in stored_records],
+                        media_urls=public_media_urls,
+                        qa_score=gate.overall_score,
+                    )
+                else:
+                    queue_entry = {
+                        "approval_status": "blocked_storage",
+                        "storage_error": storage_error or "R2 public media hosting is not configured.",
+                    }
+            elif fmt == "guide" and public_media_urls:
+                # The guide's direct URL is captured and associated only after the
+                # upload has passed the public HEAD reachability check.
+                guide_public_url = public_media_urls[0]
             else:
-                caption_info = self.caption_gen.generate(spec, category=category)
+                guide_public_url = None
             self.registry.update_item(
                 cid,
                 status="approved",
