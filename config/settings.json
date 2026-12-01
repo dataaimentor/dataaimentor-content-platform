@@ -30,8 +30,8 @@
     }
   },
   "storage": {
-    "backend": "local",
-    "r2_enabled": false
+    "backend": "r2",
+    "r2_enabled": true
   },
   "publishing": {
     "default_provider": "meta",
