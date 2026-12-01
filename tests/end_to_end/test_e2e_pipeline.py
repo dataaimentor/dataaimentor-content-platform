@@ -13,6 +13,7 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     base_cfg = load_platform_config()
     settings = {
         **base_cfg.settings,
+        "storage": {**base_cfg.settings.get("storage", {}), "r2_enabled": False},
         "paths": {
             **base_cfg.settings["paths"],
             "data_dir": str(tmp_path / "data"),
@@ -34,12 +35,14 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     assert len(result["items"]) == 3
     for item in result["items"]:
         assert item["approved"] is True
-        assert item["queue_status"] == "awaiting_approval"
+        assert item["queue_status"] == "approved"
         assert len(item["media_paths"]) >= 1
         for mpath in item["media_paths"]:
             assert Path(mpath).exists()
 
-    # Verify auto_publish remains false and queue items await human approval
+    # QA-approved items are queued automatically, but local-only media is blocked
+    # from publishing until durable R2 hosting is configured.
     assert cfg.auto_publish is False
-    queued = pipeline.pub_queue.list_queue(approval_status="awaiting_approval")
+    queued = pipeline.pub_queue.list_queue(approval_status="approved")
     assert len(queued) == 3
+    assert all(item["publishing_status"] == "blocked_storage" for item in queued)
