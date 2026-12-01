@@ -45,10 +45,10 @@ def main() -> None:
     resolver = MediaURLResolver(cfg.resolve_path("storage_dir"))
 
     meta_adapter = MetaPublishingAdapter(
-        login_flow=meta_cfg.get("login_flow"),
-        api_version=meta_cfg.get("api_version"),
-        poll_interval_seconds=float(meta_cfg.get("poll_interval_seconds", 5)),
-        poll_timeout_seconds=float(meta_cfg.get("poll_timeout_seconds", 180)),
+        login_flow=os.environ.get("META_LOGIN_FLOW", meta_cfg.get("login_flow")),
+        api_version=os.environ.get("META_API_VERSION", meta_cfg.get("api_version")),
+        poll_interval_seconds=float(meta_cfg.get("poll_interval_seconds", 60)),
+        poll_timeout_seconds=float(meta_cfg.get("poll_timeout_seconds", 300)),
         share_to_feed=bool(meta_cfg.get("share_to_feed", True)),
         media_url_resolver=resolver,
     )
