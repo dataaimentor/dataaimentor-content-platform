@@ -8,6 +8,12 @@ This repository researches technical topics, plans non-repetitive educational co
 
 Each daily production workflow owns its complete lifecycle: generate → QA → archive → publish its own approved Reel or Carousel directly to Instagram. The deep explainer workflow publishes its Reel and archives the companion PDF. There is no separate scheduled-publishing workflow.
 
+## Production model setup
+
+The four agents use separate Apache-2.0/MIT open-source models through OpenRouter's free routes. Before running a production workflow, add a GitHub Actions repository secret named `OPENROUTER_API_KEY`. Without this secret, the agents fall back to deterministic preview behavior and the QA gate blocks publishing. No paid model fallback is configured.
+
+See [MODEL_STRATEGY.md](MODEL_STRATEGY.md) for the per-agent model map and fallback policy.
+
 ## Quick Start
 
 ```bash
