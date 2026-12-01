@@ -219,7 +219,7 @@ class ContentPipeline:
             )
             self.registry.update_item(
                 cid,
-                status="awaiting_approval",
+                status="approved",
                 qa_score=gate.overall_score,
                 qa_history=[{"approved": True, "score": gate.overall_score}],
                 assets={"stored": [r["path"] for r in stored_records]},
