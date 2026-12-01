@@ -16,6 +16,14 @@
       "learning_objective": "Understand how SQL QUALIFY Clause for Clean Window Filtering works in production pipelines and when to apply it.",
       "concept_fingerprint": "798c367be6c316d4",
       "recorded_at": "2026-12-01T19:42:11.649720+00:00"
+    },
+    {
+      "content_id": "cnt-9d2de0d42d",
+      "topic": "PySpark Broadcast Joins vs Shuffle Joins",
+      "category": "PySpark",
+      "learning_objective": "Understand the core mechanics and practical trade-offs of PySpark Broadcast Joins vs Shuffle Joins.",
+      "concept_fingerprint": "89e73cc73bf85201",
+      "recorded_at": "2026-12-01T20:32:18.931996+00:00"
     }
   ]
 }
