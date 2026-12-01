@@ -158,3 +158,31 @@ def test_inference_gateway_failure_handling() -> None:
     )
     with pytest.raises(InferenceError):
         gateway.generate_json("test-mock", "sys", "usr", max_retries=1)
+
+def test_model_router_enforces_open_source_license_policy() -> None:
+    registry = {
+        "cost_control": {
+            "allow_paid_fallback": False,
+            "require_open_source_license": True,
+            "allowed_license_names": ["Apache-2.0", "MIT"],
+        },
+        "aliases": {},
+        "providers": {"openrouter": {"enabled": True}},
+        "models": {
+            "apache-model": {
+                "provider": "openrouter", "model_id": "open-model",
+                "license_category": "osi_approved", "license_name": "Apache-2.0",
+                "is_paid": False, "fallback": None,
+            },
+            "proprietary-model": {
+                "provider": "openrouter", "model_id": "closed-model",
+                "license_category": "proprietary", "license_name": "Proprietary",
+                "is_paid": False, "fallback": None,
+            },
+        },
+    }
+    router = ModelRouter(registry)
+    assert router.resolve("apache-model").model_id == "open-model"
+    with pytest.raises(ModelPolicyError):
+        router.resolve("proprietary-model")
+
