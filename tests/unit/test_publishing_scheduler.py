@@ -181,6 +181,7 @@ def test_zapier_webhook_delivery_and_failures() -> None:
         "idempotency_key": "pub-cnt-z1",
         "format": "reel",
         "provider": "zapier",
+        "qa_status": "passed",
         "caption": "Hello",
         "media_urls": ["https://cdn.example.com/r.mp4"],
         "scheduled_at": "2026-11-30T08:00:00+05:30",
