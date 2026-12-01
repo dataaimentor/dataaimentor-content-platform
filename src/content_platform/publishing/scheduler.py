@@ -88,7 +88,7 @@ class PublishingScheduler:
             if i.get("approval_status") == "approved"
             and not i.get("scheduled_at")
             and i.get("publication_mode") != "manual"
-            and i.get("publishing_status") not in ("published", "webhook_delivered", "cancelled")
+            and i.get("publishing_status") not in ("published", "webhook_delivered", "cancelled", "blocked_storage")
         ]
         if not unscheduled:
             return []
@@ -111,7 +111,7 @@ class PublishingScheduler:
         due: list[dict[str, Any]] = []
         for item in self.queue.list_queue(approval_status="approved"):
             status = item.get("publishing_status", "pending")
-            if status in ("published", "webhook_delivered", "processing", "cancelled"):
+            if status in ("published", "webhook_delivered", "processing", "cancelled", "blocked_storage"):
                 continue
             if item.get("published_early"):
                 continue
