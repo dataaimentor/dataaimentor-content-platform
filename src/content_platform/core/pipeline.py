@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -228,6 +229,7 @@ class ContentPipeline:
                         media_paths=[r["path"] for r in stored_records],
                         media_urls=public_media_urls,
                         qa_score=gate.overall_score,
+                        provider=os.environ.get(\"PUBLISH_PROVIDER\", self.config.settings.get(\"publishing\", {}).get(\"default_provider\", \"meta\")),
                     )
                 else:
                     queue_entry = {
