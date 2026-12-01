@@ -65,3 +65,38 @@ def test_pipeline_assigns_the_selected_provider_to_publish_queue_items() -> None
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
         assert "PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}" in source
+
+
+def test_each_agent_has_an_independent_open_source_model() -> None:
+    import json
+
+    registry = json.loads((ROOT / "config/model_registry.json").read_text(encoding="utf-8"))
+    agents = json.loads((ROOT / "config/agent_config.json").read_text(encoding="utf-8"))["agents"]
+    aliases = [agents[name]["model_alias"] for name in (
+        "research_agent", "content_strategy_agent", "technical_qa_agent", "reliability_agent"
+    )]
+    assert len(set(aliases)) == 4
+    primary_models = [registry["aliases"][alias] for alias in aliases]
+    assert len(set(primary_models)) == 4
+    for model_key in primary_models:
+        model = registry["models"][model_key]
+        assert model["provider"] == "openrouter"
+        assert model["is_paid"] is False
+        assert model["license_category"] == "osi_approved"
+        assert model["license_name"] in ("Apache-2.0", "MIT")
+        assert model["fallback"] in registry["models"]
+        fallback = registry["models"][model["fallback"]]
+        assert fallback["provider"] == "openrouter"
+        assert fallback["is_paid"] is False
+        assert fallback["license_name"] in ("Apache-2.0", "MIT")
+
+
+def test_generation_workflows_receive_openrouter_secret() -> None:
+    for relative in (
+        ".github/workflows/daily_reels.yml",
+        ".github/workflows/daily_carousels.yml",
+        ".github/workflows/daily_deep_reels.yml",
+        ".github/workflows/content_generation.yml",
+    ):
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" in source
