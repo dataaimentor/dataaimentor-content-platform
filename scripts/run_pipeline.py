@@ -33,7 +33,7 @@ def main() -> None:
     category = args.category
     pillar = args.pillar
 
-    if args.auto_topic or not topic:
+    if not topic:
         sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
         reg = ContentRegistry(sm)
         picked = TopicDiscovery().discover_topics(reg.list_items(), limit=1)
