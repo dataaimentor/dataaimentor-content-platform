@@ -22,7 +22,7 @@ def test_generation_workflows_do_not_depend_on_auto_publish() -> None:
 
 def test_manual_generation_commits_the_archive() -> None:
     source = (ROOT / ".github/workflows/content_generation.yml").read_text(encoding="utf-8")
-    assert "permissions:\\n  contents: write" in source
+    assert "permissions:\n  contents: write" in source
     assert "git add -A data/registry/ archive/" in source
     assert "git add -f archive/reels/*/video.mp4" in source
 
