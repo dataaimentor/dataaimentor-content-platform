@@ -18,7 +18,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: platform-global-automation-state
+  # Keep each content workflow independent; GitHub otherwise replaces an older pending run.
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
