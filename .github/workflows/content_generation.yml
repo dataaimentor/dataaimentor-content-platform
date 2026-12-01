@@ -21,11 +21,12 @@ on:
         default: 20
 
 concurrency:
-  group: platform-content-generation
+  group: platform-global-automation-state
   cancel-in-progress: false
 
 jobs:
   generate:
+    if: vars.AUTO_PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
