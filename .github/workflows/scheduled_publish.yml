@@ -54,12 +54,13 @@ jobs:
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
         run: |
+          python scripts/publish_scheduled.py --validate-meta
           python scripts/publish_scheduled.py --run-scheduler
           python scripts/publish_scheduled.py --report
       - name: Persist publishing state
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add data/registry/publishing_queue.json data/registry/publication_history.json data/registry/media_assets.json
+          git add -A data/registry/
           git diff --staged --quiet || git commit -m "chore: persist publishing queue and history"
           git push
