@@ -83,9 +83,18 @@ class QualityGate:
             "educational_clarity_score": ("min_clarity_score", 7.0),
             "evidence_quality_score": ("min_evidence_score", 7.0),
         }
-        overall = float(qa_data.get("overall_score", 0.0))
+        try:
+            overall = float(qa_data.get("overall_score", 0.0))
+        except (TypeError, ValueError):
+            overall = 0.0
+            blockers.append("Technical QA returned a non-numeric overall score.")
+
         for field_name, (threshold_name, default_minimum) in score_fields.items():
-            score = float(qa_data.get(field_name, 0.0))
+            try:
+                score = float(qa_data.get(field_name, 0.0))
+            except (TypeError, ValueError):
+                score = 0.0
+                blockers.append(f"Technical QA returned a non-numeric {field_name}.")
             minimum = float(thresholds.get(threshold_name, default_minimum))
             if not 0.0 <= score <= 10.0:
                 blockers.append(f"{field_name}={score} is outside the valid 0-10 range.")
