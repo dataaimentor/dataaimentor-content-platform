@@ -7,9 +7,9 @@ Every production agent has its own model alias, primary model, dedicated fallbac
 | Agent | Primary model | License | Dedicated fallback |
 |---|---|---|---|
 | Research & Content Intelligence | Qwen3 235B A22B | Apache-2.0 | DeepSeek V3.1 (MIT) |
-| Content Strategy & Planning | Mistral Small 3.1 24B | Apache-2.0 | Qwen3 Next 80B (Apache-2.0) |
+| Content Strategy & Planning | Mistral Small 3.1 24B | Apache-2.0 | Qwen3 4B (Apache-2.0) |
 | Technical QA | GPT-OSS 120B | Apache-2.0 | DeepSeek R1 0528 (MIT) |
-| Model Reliability | GPT-OSS 20B | Apache-2.0 | Qwen3 4B (Apache-2.0) |
+| Model Reliability | GPT-OSS 20B | Apache-2.0 | Qwen3 Next 80B (Apache-2.0) |
 
 All configured production model IDs use OpenRouter's `:free` routes and open-source licenses (Apache-2.0 or MIT). No Gemini, GPT-4, Llama Community License, or proprietary hosted model is selected by production aliases. The mock adapter is disabled in production configuration and is enabled only inside isolated unit-test fixtures.
 
