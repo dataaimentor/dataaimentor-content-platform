@@ -82,7 +82,7 @@ class BaseAgent(ABC):
                     validation_exc,
                 )
                 repair_prompt = (
-                    f"{user_prompt}\\n\\n"
+                    f"{user_prompt}\n\n"
                     "SCHEMA REPAIR REQUIRED: Your previous response was valid JSON but "
                     "failed validation. Return a corrected JSON object containing every "
                     "required field, with correct types and no markdown or commentary. "
