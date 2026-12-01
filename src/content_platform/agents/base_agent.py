@@ -62,7 +62,7 @@ class BaseAgent(ABC):
 
         try:
             system_prompt, user_prompt = self.build_prompts(payload)
-            raw_output, _resp = self.gateway.generate_json(
+            raw_output, response = self.gateway.generate_json(
                 model_alias=self.model_alias,
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
@@ -71,11 +71,17 @@ class BaseAgent(ABC):
             )
             processed = self.postprocess(raw_output, payload)
             self._validate_output(processed)
+            primary = self.gateway.router.resolve(self.model_alias)
+            used_fallback = (
+                response.provider != primary.provider or response.model_id != primary.model_id
+            )
+            status = "NEEDS_REVIEW" if used_fallback else self.determine_status(processed)
             return AgentResult(
                 agent_name=self.name,
                 success=True,
-                status=self.determine_status(processed),
+                status=status,
                 data=processed,
+                used_fallback=used_fallback,
             )
         except (InferenceError, jsonschema.ValidationError, ValueError) as exc:
             self.logger.warning("Agent %s failed (%s); attempting deterministic fallback.", self.name, exc)
