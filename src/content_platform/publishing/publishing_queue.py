@@ -134,6 +134,13 @@ class PublishingQueue:
             data = self._load()
             for entry in data.get("queue", []):
                 if entry["content_id"] == content_id:
+                    if "media_urls" in updates and "publishing_status" not in updates:
+                        if updates["media_urls"]:
+                            updates.setdefault("publishing_status", "pending")
+                            updates.setdefault("storage_status", "uploaded")
+                        else:
+                            updates.setdefault("publishing_status", "blocked_storage")
+                            updates.setdefault("storage_status", "blocked")
                     entry.update(updates)
                     entry["updated_at"] = datetime.now(timezone.utc).isoformat()
                     self._save(data)
