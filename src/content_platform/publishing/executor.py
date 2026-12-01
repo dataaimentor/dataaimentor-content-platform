@@ -35,6 +35,11 @@ def _reconcile_uncertain_meta(
             "checked_at": datetime.now(timezone.utc).isoformat(),
         }
     )
+    if code == "IN_PROGRESS":
+        # Resume polling the existing container. Never create a second container
+        # while Meta is still processing the first attempt.
+        meta_adapter.wait_for_container(creation_id)
+        code = "FINISHED"
     if code == "FINISHED":
         media_id = meta_adapter.publish_container(creation_id)
         details = meta_adapter.get_publication_details(media_id)
@@ -83,10 +88,16 @@ def execute_single_publish(
         provider = item.get("provider") or active_provider
         scheduled_ts = item.get("scheduled_at") or item.get("scheduled_date")
         reconciliation_log: list[dict[str, Any]] = []
-        was_uncertain = item.get("publishing_status") == "uncertain"
+        was_uncertain = item.get("publishing_status") in ("uncertain", "processing", "container_created") and bool(item.get("creation_id"))
 
         # Update only this content item
-        queue.update_item(content_id, publishing_status="processing")
+        queue.update_item(
+            content_id,
+            publishing_status="processing",
+            publication_mode=publication_mode,
+            attempt_started_at=exec_iso,
+            last_error=None,
+        )
         try:
             pub_res: dict[str, Any] | None = None
             if provider == "meta":

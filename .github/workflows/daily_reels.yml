@@ -55,29 +55,14 @@ jobs:
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
         run: |
-          python scripts/run_pipeline.py --topic "$TOPIC" --auto-topic --formats reel > pipeline_result.json
-      - name: Keep only final Reel in archive
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root = Path("archive")
-          index_path = root / "archive_index.json"
-          index = json.loads(index_path.read_text()) if index_path.exists() else {}
-          for folder in (root / "reels").glob("*"):
-              if not folder.is_dir():
-                  continue
-              for path in folder.iterdir():
-                  if path.is_file() and path.name != "video.mp4":
-                      path.unlink()
-              for record in index.get("reels", []):
-                  if Path(record.get("archive_dir", "")).resolve() == folder.resolve():
-                      record["assets"] = ["video.mp4"] if (folder / "video.mp4").exists() else []
-          if index_path.exists():
-              index_path.write_text(json.dumps(index, indent=2) + "\n")
-          PY
+          python scripts/run_pipeline.py --topic "$TOPIC" --auto-topic --topic-offset 0 --formats reel > pipeline_result.json
+      - name: Validate current run archive without deleting history
+        run: python scripts/validate_generated_archives.py pipeline_result.json
+      - name: Persist generated content and publication intent
+        if: success()
+        run: bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
       - name: Publish this Reel directly to Instagram
-        if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
+        if: vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live_publish))
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
@@ -114,37 +99,9 @@ jobs:
               raise SystemExit("No content was published: every candidate was blocked or skipped. Check QA blockers; this is not a successful publish.")
           print(f"Instagram publish commands completed: {published}")
           PY
-      - name: Persist registry, archive, and publication state
+      - name: Persist final registry, archive, and publication state
         if: always()
-        run: |
-          set -euo pipefail
-          git config user.name "dataaimentor-bot"
-          git config user.email "dataaimentor-bot@users.noreply.github.com"
-          echo "Working tree before persistence:"
-          git status --short
-          git add -A data/registry/ archive/reels/ archive/others/ archive/archive_index.json
-          find archive/reels -type f -name 'video.mp4' -print0 | xargs -0 -r git add -f
-          if git diff --cached --quiet; then
-            echo "No registry or archive changes to persist."
-            exit 0
-          fi
-          git commit -m "chore: archive and publish daily standard reel"
-          # Generated QA/research/plan files and temporary outputs can remain
-          # outside the workflow-specific staging paths. Stash them so rebase
-          # always starts from a clean tree; committed archive files stay intact.
-          git stash push --include-untracked -m "workflow-persistence-temporaries"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            if git rebase origin/main; then
-              if git push origin HEAD:main; then exit 0; fi
-            fi
-            git rebase --abort || true
-            if [ "$attempt" -lt 3 ]; then
-              echo "Concurrent main update detected; retrying ($attempt/3)."
-            fi
-          done
-          echo "::error::Could not persist archive after three attempts."
-          exit 1
+        run: bash scripts/persist_workflow_state.sh "chore: persist daily standard reel publication state"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
