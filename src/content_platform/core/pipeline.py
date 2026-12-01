@@ -162,15 +162,16 @@ class ContentPipeline:
                 raise ValueError(f"Unsupported format: {fmt}")
 
             gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
-            if not gate.approved:
+            qa_approved = gate.approved
+            # A failed or unavailable QA review must not erase generated work.
+            # Keep the artifact in the archive as qa_blocked, but never enqueue it.
+            if not qa_approved:
                 self.registry.update_item(
                     cid,
                     status="qa_blocked",
                     qa_score=gate.overall_score,
                     qa_history=[{"approved": False, "blockers": gate.blockers}],
                 )
-                results["items"].append({"content_id": cid, "format": fmt, "approved": False, "blockers": gate.blockers})
-                continue
 
             # Meta carousel child containers require JPEG images. Keep PNG archives,
             # but create RGB JPEG copies for the publishing package.
@@ -210,10 +211,11 @@ class ContentPipeline:
 
             caption_info = self.caption_gen.generate(spec, category=category)
             if fmt in ("reel", "carousel"):
-                # Only create a publishable queue item after every media asset has
-                # a verified public HTTPS URL. AUTO_PUBLISH=false still generates,
-                # stores, and archives content; it simply cannot publish it.
-                if r2.enabled and len(public_media_urls) == len(stored_records):
+                # Only QA-approved content with verified public URLs may enter the
+                # publishing queue. Drafts remain archived when QA or storage blocks.
+                if not qa_approved:
+                    queue_entry = {"approval_status": "blocked_qa", "blockers": gate.blockers}
+                elif r2.enabled and len(public_media_urls) == len(stored_records):
                     queue_entry = self.pub_queue.enqueue(
                         content_id=cid,
                         content_format=fmt,
@@ -236,15 +238,22 @@ class ContentPipeline:
                 guide_public_url = None
             self.registry.update_item(
                 cid,
-                status="approved",
+                status="approved" if qa_approved else "qa_blocked",
                 qa_score=gate.overall_score,
-                qa_history=[{"approved": True, "score": gate.overall_score}],
-                assets={"stored": [r["path"] for r in stored_records]},
+                qa_history=[{
+                    "approved": qa_approved,
+                    "score": gate.overall_score,
+                    "blockers": gate.blockers,
+                }],
+                assets={
+                    "stored": [r["path"] for r in stored_records],
+                    "public_urls": public_media_urls,
+                },
             )
             self.archive.archive_report(
                 "quality_assurance",
                 f"{cid}_qa.json",
-                {"content_id": cid, "format": fmt, "approved": gate.approved, "score": gate.overall_score, "report": gate.qa_report},
+                {"content_id": cid, "format": fmt, "approved": qa_approved, "score": gate.overall_score, "blockers": gate.blockers, "report": gate.qa_report},
             )
 
             if fmt == "reel":
@@ -283,7 +292,8 @@ class ContentPipeline:
                 {
                     "content_id": cid,
                     "format": fmt,
-                    "approved": True,
+                    "approved": qa_approved,
+                    "qa_blockers": gate.blockers,
                     "qa_score": gate.overall_score,
                     "queue_status": queue_entry["approval_status"],
                     "media_paths": [r["path"] for r in stored_records],
