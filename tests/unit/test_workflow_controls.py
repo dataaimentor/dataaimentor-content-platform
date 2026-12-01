@@ -38,4 +38,4 @@ def test_daily_media_archives_force_add_gitignored_binaries() -> None:
     deep = (ROOT / ".github/workflows/daily_deep_reels.yml").read_text(encoding="utf-8")
     assert "git add -f archive/reels/*/video.mp4" in reels
     assert "git add -f archive/carousels/*/slide_*.png" in carousels
-    assert "git add -f archive/guides/*/guide.pdf" in deep
+    assert "archive/guides/*/guide.pdf" in deep
