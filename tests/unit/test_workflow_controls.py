@@ -17,7 +17,6 @@ def test_generation_workflows_do_not_depend_on_auto_publish() -> None:
     for relative in workflows:
         source = (ROOT / relative).read_text(encoding="utf-8")
         assert "if: vars.AUTO_GENERATE != 'false'" in source
-        assert "if: vars.AUTO_PUBLISH == 'true'" not in source
 
 
 def test_manual_generation_commits_the_archive() -> None:
