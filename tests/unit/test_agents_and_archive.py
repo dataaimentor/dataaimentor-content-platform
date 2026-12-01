@@ -90,6 +90,9 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     reel_entry = idx["reels"][0]
     guide_entry = idx["guides"][0]
     car_entry = idx["carousels"][0]
+    assert reel_entry["quality_status"] == "blocked"
+    assert car_entry["quality_status"] == "blocked"
+    assert guide_entry["quality_status"] == "blocked"
 
     # Verify Reel archive files + metadata.json. Mock QA must not create a lead-magnet link.
     reel_dir = Path(reel_entry["archive_dir"])
