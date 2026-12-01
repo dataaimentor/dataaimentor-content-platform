@@ -288,21 +288,17 @@ class ContentPipeline:
                     "queue_status": queue_entry["approval_status"],
                     "media_paths": [r["path"] for r in stored_records],
                     "archive_dir": str(archive_dir),
+                    "public_url": public_media_urls[0] if fmt == "guide" and public_media_urls else None,
                 }
             )
 
-        # Explicitly associate generated Guide PDF with generated Reel (if both succeeded)
+        # Associate a lead magnet only when its PDF has a verified public URL.
         approved_reel = next((i for i in results["items"] if i["format"] == "reel" and i.get("approved")), None)
-        approved_guide = next((i for i in results["items"] if i["format"] == "guide" and i.get("approved")), None)
+        approved_guide = next((i for i in results["items"] if i["format"] == "guide" and i.get("approved") and i.get("public_url")), None)
         if approved_reel and approved_guide:
             guide_path = Path(approved_guide["media_paths"][0])
             pdf_filename = guide_path.name
-            base_url = (
-                self.config.settings.get("lead_magnet", {})
-                .get("github_pages_guides_base_url", "https://dataaimentor.github.io/guides")
-                .rstrip("/")
-            )
-            direct_url = f"{base_url}/{pdf_filename}"
+            direct_url = approved_guide["public_url"]
             self.registry.associate_pdf(
                 reel_content_id=approved_reel["content_id"],
                 guide_id=approved_guide["content_id"],
