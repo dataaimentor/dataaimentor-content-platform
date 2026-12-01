@@ -43,6 +43,7 @@ jobs:
       - name: Run pipeline (preview only, AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AUTO_PUBLISH: "false"
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
