@@ -1,9 +1,9 @@
-name: Daily Deep Explainer Reels >30s & 20-Page PDF (19:00 IST)
+name: Daily Deep Explainer Reels >30s & 20-Page PDF (17:00 IST)
 
 on:
   schedule:
-    # 13:30 UTC = 19:00 IST daily
-    - cron: "30 13 * * *"
+    # 11:30 UTC = 17:00 IST daily (generate ahead of 19:00 publish slot)
+    - cron: "30 11 * * *"
   workflow_dispatch:
     inputs:
       topic:
