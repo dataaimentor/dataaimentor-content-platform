@@ -41,6 +41,16 @@ class ModelRouter:
             raise KeyError(f"Unknown model key or alias: {alias_or_key}")
 
         cfg = self.models[model_key]
+        if self.cost_control.get("require_open_source_license", False):
+            allowed_licenses = set(self.cost_control.get("allowed_license_names", ["Apache-2.0", "MIT"]))
+            license_category = cfg.get("license_category", "unknown")
+            license_name = cfg.get("license_name", "unknown")
+            if license_category != "osi_approved" or license_name not in allowed_licenses:
+                raise ModelPolicyError(
+                    f"Model '{model_key}' violates the open-source license policy "
+                    f"(category={license_category}, license={license_name})"
+                )
+
         provider_name = cfg["provider"]
         provider_cfg = self.providers.get(provider_name, {})
         if not provider_cfg.get("enabled", False):
