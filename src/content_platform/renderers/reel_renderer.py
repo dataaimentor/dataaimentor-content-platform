@@ -134,11 +134,11 @@ class ReelRenderer:
             logger.warning("Piper TTS failed (%s); falling back.", exc)
             return False
 
-    def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
-        """Synthesize voiceover with Piper (open-source) or edge-tts, with WAV fallback."""
+    def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> tuple[Path, bool]:
+        """Return (audio_path, used_synthetic_fallback); fallback audio is never publishable."""
         wav_path = audio_path.with_suffix(".wav")
         if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
-            return wav_path
+            return wav_path, False
 
         try:
             async def _run() -> None:
@@ -147,12 +147,12 @@ class ReelRenderer:
 
             asyncio.run(_run())
             if audio_path.exists() and audio_path.stat().st_size > 1000:
-                return audio_path
+                return audio_path, False
         except Exception as exc:
             logger.warning("edge-tts failed (%s); generating fallback WAV audio.", exc)
 
         self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
-        return wav_path
+        return wav_path, True
 
     @staticmethod
     def _write_fallback_wav(wav_path: Path, duration_sec: float, sample_rate: int = 22050) -> None:
@@ -198,7 +198,7 @@ class ReelRenderer:
 
         total_duration = sum(d for _, d in scene_pngs)
         audio_target = output_dir / "voiceover.mp3"
-        audio_file = self._synthesize_audio(spec["voiceover_script"], audio_target, total_duration)
+        audio_file, audio_fallback = self._synthesize_audio(spec["voiceover_script"], audio_target, total_duration)
 
         # Build FFmpeg concat file for deterministic scene timing
         concat_file = output_dir / "scenes.txt"
@@ -234,4 +234,5 @@ class ReelRenderer:
             "video": video_path,
             "cover": cover_path,
             "audio": audio_file,
+            "audio_fallback": audio_fallback,
         }
