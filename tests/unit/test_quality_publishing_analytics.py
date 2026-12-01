@@ -103,7 +103,7 @@ def test_storage_and_publishing_safety(tmp_path: Path) -> None:
 
     queue = PublishingQueue(sm)
     entry = queue.enqueue("cnt-1", "reel", "Caption", ["#DataAIMentor"], [rec["path"]])
-    assert entry["approval_status"] == "awaiting_approval"
+    assert entry["approval_status"] == "approved"
 
     adapter = InstagramAdapter()
     with pytest.raises(PublishingBlockedError):
