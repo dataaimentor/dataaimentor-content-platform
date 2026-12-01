@@ -1,4 +1,4 @@
-"""Local publishing preparation queue with explicit human approval and reconciliation state."""
+"""QA-approved publishing queue with durable media and reconciliation state."""
 
 from __future__ import annotations
 
