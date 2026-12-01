@@ -45,6 +45,8 @@ class QualityGate:
         blockers.extend(run_factual_checks(spec, self.rules))
 
         if media_assets:
+            if content_format == "reel" and media_assets.get("audio_fallback"):
+                blockers.append("Voiceover synthesis fell back to synthetic tone; human-sounding narration is required.")
             if content_format == "reel" and "video" in media_assets:
                 blockers.extend(check_reel_media(Path(media_assets["video"]), self.rules))
             elif content_format == "carousel" and "slides" in media_assets:
