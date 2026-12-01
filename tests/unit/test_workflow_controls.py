@@ -80,23 +80,25 @@ def test_each_agent_has_an_independent_open_source_model() -> None:
     assert len(set(primary_models)) == 4
     for model_key in primary_models:
         model = registry["models"][model_key]
-        assert model["provider"] == "openrouter"
+        assert model["provider"] == "ollama"
         assert model["is_paid"] is False
         assert model["license_category"] == "osi_approved"
         assert model["license_name"] in ("Apache-2.0", "MIT")
         assert model["fallback"] in registry["models"]
         fallback = registry["models"][model["fallback"]]
-        assert fallback["provider"] == "openrouter"
+        assert fallback["provider"] == "ollama"
         assert fallback["is_paid"] is False
         assert fallback["license_name"] in ("Apache-2.0", "MIT")
 
 
-def test_generation_workflows_receive_openrouter_secret() -> None:
+def test_daily_generation_workflows_bootstrap_local_ollama_without_hosted_api_keys() -> None:
     for relative in (
         ".github/workflows/daily_reels.yml",
         ".github/workflows/daily_carousels.yml",
         ".github/workflows/daily_deep_reels.yml",
-        ".github/workflows/content_generation.yml",
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
-        assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" in source
+        assert "scripts/setup_ollama_github_runner.sh" in source
+        assert "OPENROUTER_API_KEY" not in source
+        assert "GROQ_API_KEY" not in source
+        assert "GITHUB_TOKEN" not in source
