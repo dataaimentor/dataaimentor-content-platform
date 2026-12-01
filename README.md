@@ -4,7 +4,7 @@ Centralized, modular, AI-powered content production platform for **Data AI Mento
 
 ## Overview
 
-This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and prepare publication packages awaiting explicit human approval (`AUTO_PUBLISH=false`).
+This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and automatically approve only content that passes deterministic, factual, media, and AI QA gates. Publishable media is uploaded to Cloudflare R2. `AUTO_PUBLISH=false` disables all application automation workflows.
 
 ## Quick Start
 
