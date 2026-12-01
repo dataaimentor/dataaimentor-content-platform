@@ -20,6 +20,13 @@ def test_generation_workflows_do_not_depend_on_auto_publish() -> None:
         assert "if: vars.AUTO_PUBLISH == 'true'" not in source
 
 
+def test_manual_generation_commits_the_archive() -> None:
+    source = (ROOT / ".github/workflows/content_generation.yml").read_text(encoding="utf-8")
+    assert "permissions:\\n  contents: write" in source
+    assert "git add -A data/registry/ archive/" in source
+    assert "git add -f archive/reels/*/video.mp4" in source
+
+
 def test_only_publishing_workflow_is_gated_by_auto_publish() -> None:
     source = (ROOT / ".github/workflows/scheduled_publish.yml").read_text(encoding="utf-8")
     assert "vars.AUTO_PUBLISH == 'true'" in source
