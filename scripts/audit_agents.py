@@ -108,7 +108,7 @@ def main() -> None:
                     ("technical_qa_agent", "technical_qa_agent_model"),
                     ("reliability_agent", "reliability_agent_model"),
                 )
-            },,
+            },
         }
 
     # Save audit report to real repo archive/reports/agent_health/
