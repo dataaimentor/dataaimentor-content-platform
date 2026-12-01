@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image
 
+from content_platform.agents.base_agent import AgentResult
 from content_platform.agents.technical_qa_agent import TechnicalQAAgent
 from content_platform.core.state_manager import StateManager
 from content_platform.intelligence.analytics_analyzer import AnalyticsAnalyzer
@@ -90,6 +92,54 @@ def test_quality_gate_blocks_bad_content(tmp_path: Path) -> None:
     assert res.approved is False
     assert len(res.blockers) > 0
     assert any("Technical QA did not complete an independent model review" in blocker for blocker in res.blockers)
+
+
+
+def test_quality_gate_requires_overall_score_strictly_above_75_percent() -> None:
+    cfg = load_platform_config()
+    scores = {
+        "overall_score": 7.5,
+        "technical_correctness_score": 8.5,
+        "educational_clarity_score": 8.0,
+        "evidence_quality_score": 8.0,
+        "critical_blockers": [],
+        "suggested_corrections": [],
+        "approval_recommendation": "approve",
+    }
+
+    class FakeQAAgent:
+        model_alias = "qa"
+        gateway = SimpleNamespace(
+            router=SimpleNamespace(resolve=lambda _alias: SimpleNamespace(provider="ollama"))
+        )
+
+        def run(self, _payload):
+            return AgentResult(
+                agent_name="technical_qa_agent",
+                success=True,
+                status="COMPLETED",
+                data=dict(scores),
+                used_fallback=False,
+            )
+
+    spec = {
+        "learning_objective": "Explain a valid data engineering concept.",
+        "references": ["https://docs.python.org/3/"],
+        "scenes": [
+            {"narration": "Hook"},
+            {"narration": "Explanation"},
+            {"narration": "Takeaway"},
+        ],
+    }
+    gate = QualityGate(FakeQAAgent(), cfg.quality_rules)
+
+    exactly_75 = gate.evaluate("reel", spec)
+    assert exactly_75.approved is False
+    assert any("strictly greater than 7.5" in item for item in exactly_75.blockers)
+
+    scores["overall_score"] = 7.6
+    above_75 = gate.evaluate("reel", spec)
+    assert above_75.approved is True
 
 
 def test_storage_and_publishing_safety(tmp_path: Path) -> None:
