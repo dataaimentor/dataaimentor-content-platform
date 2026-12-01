@@ -7,8 +7,8 @@
   "created_at": "2026-12-01T10:06:13.937842+00:00",
   "updated_at": "2026-12-01T10:06:13.937842+00:00",
   "generation_status": "generated",
-  "approval_status": "awaiting_approval",
-  "quality_score": 8.8,
+  "approval_status": "qa_blocked",
+  "quality_score": null,
   "associated_guide_id": null,
   "associated_reel_id": null,
   "file_manifest": [
@@ -66,5 +66,6 @@
   "agent_execution_ids": [
     "task-dc74c649d551",
     "task-0f9cc408ee20"
-  ]
+  ],
+  "qa_note": "Quarantined: historical QA used a mock provider and is not an independent content review."
 }
