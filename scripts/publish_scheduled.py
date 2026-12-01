@@ -84,7 +84,7 @@ def main() -> None:
             lock_manager=locks,
             meta_adapter=meta_adapter,
             zapier_adapter=zapier_adapter,
-            default_provider=pub_cfg.get("default_provider", "meta"),
+            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
             auto_publish=True,
             registry=ContentRegistry(sm),
         )
@@ -98,7 +98,7 @@ def main() -> None:
         lock_manager=locks,
         meta_adapter=meta_adapter,
         zapier_adapter=zapier_adapter,
-        default_provider=pub_cfg.get("default_provider", "meta"),
+        default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
     )
 
     if args.publish_now or args.publish_early or args.duplicate_publish_now:
@@ -120,7 +120,7 @@ def main() -> None:
             events=events,
             meta_adapter=meta_adapter,
             zapier_adapter=zapier_adapter,
-            default_provider=pub_cfg.get("default_provider", "meta"),
+            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
             slots_ist=tuple(sched_cfg.get("slots_ist", ["08:00", "19:00"])),
             history=history,
             lock_manager=locks,
@@ -131,7 +131,7 @@ def main() -> None:
     if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
         report = build_publication_report(
             queue=queue,
-            default_provider=pub_cfg.get("default_provider", "meta"),
+            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
             daily_posts_target=int(sched_cfg.get("daily_posts_target", 2)),
             target_buffer_days=int(sched_cfg.get("approved_buffer_days", 7)),
         )
