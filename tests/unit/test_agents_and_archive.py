@@ -90,8 +90,11 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     reel_entry = idx["reels"][0]
     guide_entry = idx["guides"][0]
     car_entry = idx["carousels"][0]
+    assert reel_entry["quality_status"] == "blocked"
+    assert car_entry["quality_status"] == "blocked"
+    assert guide_entry["quality_status"] == "blocked"
 
-    # Verify Reel archive files + metadata.json + Reel-to-PDF association
+    # Verify Reel archive files + metadata.json. Mock QA must not create a lead-magnet link.
     reel_dir = Path(reel_entry["archive_dir"])
     assert (reel_dir / "script.md").exists()
     assert (reel_dir / "caption.md").exists()
@@ -99,8 +102,9 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     assert (reel_dir / "cover.jpg").exists()
     assert (reel_dir / "metadata.json").exists()
     reel_meta = json.loads((reel_dir / "metadata.json").read_text(encoding="utf-8"))
-    assert reel_meta["associated_guide_id"] == guide_entry["content_id"]
-    assert reel_meta["associated_pdf_url"].endswith(".pdf")
+    assert reel_meta["approval_status"] == "qa_blocked"
+    assert reel_meta["associated_guide_id"] is None
+    assert reel_meta["associated_pdf_url"] is None
     assert len(reel_meta["agent_execution_ids"]) == 2
 
     # Verify Carousel archive files
@@ -109,12 +113,13 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
     assert (car_dir / "slide_01.png").exists()
     assert (car_dir / "metadata.json").exists()
 
-    # Verify Guide archive files + bidirectional link
+    # Verify Guide archive files remain available as an unapproved draft.
     guide_dir = Path(guide_entry["archive_dir"])
     assert (guide_dir / "guide.md").exists()
     assert (guide_dir / "guide.pdf").exists()
     guide_meta = json.loads((guide_dir / "metadata.json").read_text(encoding="utf-8"))
-    assert guide_meta["associated_reel_id"] == reel_entry["content_id"]
+    assert guide_meta["approval_status"] == "qa_blocked"
+    assert guide_meta["associated_reel_id"] is None
 
 
 def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Path) -> None:
@@ -195,6 +200,44 @@ def test_5_and_6_model_failures_and_mock_vs_real_distinction(tmp_path: Path) -> 
     to_gw = InferenceGateway(router, adapters={"mock": MockProviderAdapter(custom_handler=timeout_handler)})
     with pytest.raises(InferenceError):
         to_gw.generate_json("default_reasoning", "sys", "usr", max_retries=1)
+
+
+
+def test_model_router_fallback_cannot_be_marked_as_primary_success(tmp_path: Path) -> None:
+    cfg = load_platform_config()
+    registry = {
+        **cfg.models,
+        "aliases": {**cfg.models.get("aliases", {}), "default_reasoning": "test-primary"},
+        "providers": {
+            **cfg.models.get("providers", {}),
+            "test-primary": {"enabled": True},
+        },
+        "models": {
+            **cfg.models.get("models", {}),
+            "test-primary": {
+                "provider": "test-primary",
+                "model_id": "primary-model",
+                "fallback": "mock-reasoning",
+            },
+        },
+    }
+    router = ModelRouter(registry)
+
+    class FailingPrimary:
+        def generate(self, *args, **kwargs):
+            raise ProviderError("primary provider unavailable")
+
+    gateway = InferenceGateway(
+        router,
+        adapters={"test-primary": FailingPrimary(), "mock": MockProviderAdapter()},
+    )
+    sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
+    result = ResearchAgent(gateway, sm, cfg.agents).run(
+        {"topic": "Fallback Review Test", "category": "Python"}
+    )
+    assert result.success is True
+    assert result.used_fallback is True
+    assert result.status == "NEEDS_REVIEW"
 
 
 def test_13_14_15_duplicate_archive_id_and_existing_content_and_publishing_unaffected(tmp_path: Path) -> None:

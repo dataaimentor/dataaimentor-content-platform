@@ -1,16 +1,19 @@
 {
   "content_id": "cnt-fea02894cb",
   "format": "guide",
-  "approved": true,
-  "score": 8.8,
+  "approved": false,
+  "score": null,
   "report": {
     "overall_score": 8.8,
-    "technical_correctness_score": 9.0,
+    "technical_correctness_score": 9,
     "educational_clarity_score": 8.7,
     "evidence_quality_score": 8.6,
     "critical_blockers": [],
     "suggested_corrections": [],
-    "approval_recommendation": "approve",
-    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
-  }
+    "approval_recommendation": "needs_review",
+    "notes": "Historical mock output quarantined; scores are not valid QA evidence."
+  },
+  "blockers": [
+    "Legacy report used mock QA; no independent review was performed."
+  ]
 }

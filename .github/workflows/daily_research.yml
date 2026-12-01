@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   research:
-    if: vars.AUTO_PUBLISH == 'true'
+    if: vars.AUTO_GENERATE != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

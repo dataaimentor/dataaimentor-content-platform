@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from content_platform.agents.base_agent import BaseAgent
@@ -41,10 +42,12 @@ class TechnicalQAAgent(BaseAgent):
         )
         user_prompt = (
             f"Format: {content_format}\n"
-            f"Topic: {content_spec.get('topic') or content_spec.get('title', '')}\n"
-            f"Learning Objective: {content_spec.get('learning_objective', '')}\n"
-            f"References: {content_spec.get('references', [])}\n"
-            "Critically review this content."
+            "Review the complete generated artifact below, not just its topic. "
+            "Inspect every scene/slide/section, all code, numerical claims, narration, "
+            "references, and consistency with the learning objective.\n"
+            f"COMPLETE CONTENT SPEC JSON:\n{json.dumps(content_spec, ensure_ascii=False, indent=2)}\n"
+            "Score every dimension from 0 to 10. List concrete blockers with the exact "
+            "claim or section. Recommend approve only when every material claim is supported."
         )
         return system_prompt, user_prompt
 

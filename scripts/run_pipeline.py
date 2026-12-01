@@ -33,10 +33,26 @@ def main() -> None:
     category = args.category
     pillar = args.pillar
 
-    if args.auto_topic or not topic:
+    if not topic:
         sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
         reg = ContentRegistry(sm)
-        picked = TopicDiscovery().discover_topics(reg.list_items(), limit=1)
+        existing_items = reg.list_items()
+
+        # Registry state can be empty after a clean checkout while the Git archive
+        # already contains prior publications. Include archived titles in dedupe.
+        archive_index = cfg.root_dir / "archive" / "archive_index.json"
+        if archive_index.exists():
+            try:
+                archived = json.loads(archive_index.read_text(encoding="utf-8"))
+                for section in ("reels", "carousels", "guides", "research"):
+                    for record in archived.get(section, []):
+                        title = record.get("title") or record.get("topic")
+                        if title:
+                            existing_items.append({"topic": title, "learning_objective": ""})
+            except (OSError, json.JSONDecodeError) as exc:
+                raise RuntimeError(f"Cannot safely read archive topic history: {exc}") from exc
+
+        picked = TopicDiscovery().discover_topics(existing_items, limit=1)
         if not picked:
             raise RuntimeError("No fresh non-duplicate topics available in TopicDiscovery.")
         topic = picked[0]["topic"]

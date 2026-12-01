@@ -53,3 +53,15 @@ python scripts/system_health.py
 - [OPERATIONS.md](OPERATIONS.md) — Running, monitoring, and troubleshooting
 - [ROADMAP.md](ROADMAP.md) — Future enhancements
 - [EXISTING_SYSTEMS.md](EXISTING_SYSTEMS.md) — Read-only inventory of existing Data AI Mentor repositories
+
+## Automation controls
+
+The publishing switch is deliberately separate from content production:
+
+- `AUTO_PUBLISH=false` (default): scheduled generation, rendering, local storage, and archive commits continue. No Instagram or Zapier publication is allowed.
+- `AUTO_PUBLISH=true`: publication workflows may publish only content that passed the independent QA gate and has verified public media URLs. Manual live publishing additionally requires `--confirm-live` (and the manual workflow's explicit live confirmation).
+- `AUTO_GENERATE=false`: optional emergency pause for scheduled generation workflows. If this repository variable is unset or set to `true`, generation remains enabled.
+
+Daily generated media is force-added to the Git archive despite the local binary-file ignore rules. If R2 is unavailable, generated files remain archived locally, but social content is not inserted into the publishable queue and guide PDFs are not advertised as downloadable lead magnets.
+
+Mock QA results are not publish authorization. Drafts can still be generated and archived with `qa_blocked` metadata; only independently reviewed, QA-approved items may enter the publishing queue.
