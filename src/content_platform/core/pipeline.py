@@ -265,6 +265,7 @@ class ContentPipeline:
                     cover_path=rendered["cover"],
                     audio_path=rendered["audio"],
                     category=category,
+                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
@@ -275,6 +276,7 @@ class ContentPipeline:
                     caption_text=caption_info["caption"],
                     slide_paths=slide_paths,
                     category=category,
+                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
@@ -284,6 +286,7 @@ class ContentPipeline:
                     spec=spec,
                     pdf_path=pdf_path,
                     category=category,
+                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
