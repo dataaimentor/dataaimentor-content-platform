@@ -1,4 +1,4 @@
-"""Regression tests for independent content generation and publishing controls."""
+"""Regression tests for independent generation and per-workflow publishing controls."""
 
 from pathlib import Path
 
@@ -22,20 +22,35 @@ def test_generation_workflows_do_not_depend_on_auto_publish() -> None:
 
 def test_manual_generation_commits_the_archive() -> None:
     source = (ROOT / ".github/workflows/content_generation.yml").read_text(encoding="utf-8")
-    assert "permissions:\n  contents: write" in source
+    assert "permissions:\\n  contents: write" in source
     assert "git add -A data/registry/ archive/" in source
     assert "git add -f archive/reels/*/video.mp4" in source
 
 
-def test_only_publishing_workflow_is_gated_by_auto_publish() -> None:
-    source = (ROOT / ".github/workflows/scheduled_publish.yml").read_text(encoding="utf-8")
-    assert "vars.AUTO_PUBLISH == 'true'" in source
+def test_daily_workflows_publish_their_own_generated_content() -> None:
+    workflows = {
+        ".github/workflows/daily_reels.yml": ("--formats reel", "--publish-now", "video.mp4"),
+        ".github/workflows/daily_carousels.yml": ("--formats carousel", "--publish-now", "slide_*.png"),
+        ".github/workflows/daily_deep_reels.yml": ("--formats reel guide", "--publish-now", "guide.pdf"),
+    }
+    for relative, required in workflows.items():
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "vars.AUTO_PUBLISH == 'true'" in source
+        assert "inputs.live_publish" in source
+        assert "scripts/publish_scheduled.py" in source
+        for token in required:
+            assert token in source
 
 
-def test_daily_media_archives_force_add_gitignored_binaries() -> None:
+def test_standalone_scheduled_publishing_workflow_is_removed() -> None:
+    assert not (ROOT / ".github/workflows/scheduled_publish.yml").exists()
+
+
+def test_archive_cleanup_keeps_only_final_deliverables() -> None:
     reels = (ROOT / ".github/workflows/daily_reels.yml").read_text(encoding="utf-8")
     carousels = (ROOT / ".github/workflows/daily_carousels.yml").read_text(encoding="utf-8")
     deep = (ROOT / ".github/workflows/daily_deep_reels.yml").read_text(encoding="utf-8")
-    assert "git add -f archive/reels/*/video.mp4" in reels
-    assert "git add -f archive/carousels/*/slide_*.png" in carousels
-    assert "archive/guides/*/guide.pdf" in deep
+    assert 'path.name != "video.mp4"' in reels
+    assert 'path.name.startswith("slide_")' in carousels
+    assert 'path.name != keep_name' in deep
+    assert "git add -f" in reels and "git add -f" in carousels and "git add -f" in deep
