@@ -217,6 +217,8 @@ class ContentPipeline:
                     media_urls=media_urls,
                     storage_status="uploaded" if media_urls else "blocked",
                     publishing_status="pending" if media_urls else "blocked_storage",
+                    qa_status="passed",
+                    qa_score=gate.overall_score,
                 )
             else:
                 caption_info = self.caption_gen.generate(spec, category=category)
