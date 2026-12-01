@@ -34,19 +34,15 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
 
     assert len(result["items"]) == 3
     for item in result["items"]:
-        assert item["approved"] is True
-        if item["format"] == "guide":
-            assert item["queue_status"] == "not_applicable"
-        else:
-            assert item["queue_status"] == "approved"
+        # The configured QA model is mock-only: generation and archiving proceed,
+        # but mock scores are never accepted as publication authorization.
+        assert item["approved"] is False
+        assert item["qa_blockers"]
+        assert Path(item["archive_dir"]).exists()
         assert len(item["media_paths"]) >= 1
         for mpath in item["media_paths"]:
             assert Path(mpath).exists()
 
-    # QA-approved items are queued automatically, but local-only media is blocked
-    # from publishing until durable R2 hosting is configured.
     assert cfg.auto_publish is False
-    queued = pipeline.pub_queue.list_queue(approval_status="approved")
-    assert len(queued) == 2
-    assert all(item["publishing_status"] == "blocked_storage" for item in queued)
-    assert all(item["format"] in ("reel", "carousel") for item in queued)
+    # No mock-reviewed content is allowed into the publishing queue.
+    assert pipeline.pub_queue.list_queue() == []
