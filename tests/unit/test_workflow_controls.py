@@ -28,9 +28,9 @@ def test_manual_generation_commits_the_archive() -> None:
 
 def test_daily_workflows_publish_their_own_generated_content() -> None:
     workflows = {
-        ".github/workflows/daily_reels.yml": ("--formats reel", "--publish-now", "video.mp4"),
-        ".github/workflows/daily_carousels.yml": ("--formats carousel", "--publish-now", "slide_*.png"),
-        ".github/workflows/daily_deep_reels.yml": ("--formats reel guide", "--publish-now", "guide.pdf"),
+        ".github/workflows/daily_reels.yml": ("--formats reel", "--publish-now", "--topic-offset 0"),
+        ".github/workflows/daily_carousels.yml": ("--formats carousel", "--publish-now", "--topic-offset 1"),
+        ".github/workflows/daily_deep_reels.yml": ("--formats reel guide", "--publish-now", "--topic-offset 2"),
     }
     for relative, required in workflows.items():
         source = (ROOT / relative).read_text(encoding="utf-8")
@@ -45,14 +45,21 @@ def test_standalone_scheduled_publishing_workflow_is_removed() -> None:
     assert not (ROOT / ".github/workflows/scheduled_publish.yml").exists()
 
 
-def test_archive_cleanup_keeps_only_final_deliverables() -> None:
-    reels = (ROOT / ".github/workflows/daily_reels.yml").read_text(encoding="utf-8")
-    carousels = (ROOT / ".github/workflows/daily_carousels.yml").read_text(encoding="utf-8")
-    deep = (ROOT / ".github/workflows/daily_deep_reels.yml").read_text(encoding="utf-8")
-    assert 'path.name != "video.mp4"' in reels
-    assert 'path.name.startswith("slide_")' in carousels
-    assert 'path.name != keep_name' in deep
-    assert "git add -f" in reels and "git add -f" in carousels and "git add -f" in deep
+def test_archive_validation_never_deletes_historical_assets() -> None:
+    workflows = (
+        ".github/workflows/daily_reels.yml",
+        ".github/workflows/daily_carousels.yml",
+        ".github/workflows/daily_deep_reels.yml",
+    )
+    for relative in workflows:
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "scripts/validate_generated_archives.py pipeline_result.json" in source
+        assert "path.unlink()" not in source
+    validator = (ROOT / "scripts/validate_generated_archives.py").read_text(encoding="utf-8")
+    persistence = (ROOT / "scripts/persist_workflow_state.sh").read_text(encoding="utf-8")
+    assert "Historical archive folders were not modified." in validator
+    assert "git add -f" in persistence
+    assert "archive/" in persistence
 
 
 def test_pipeline_assigns_the_selected_provider_to_publish_queue_items() -> None:
