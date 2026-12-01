@@ -62,7 +62,7 @@ jobs:
         if: success()
         run: bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
       - name: Publish this Reel directly to Instagram
-        if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
+        if: vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live_publish))
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
