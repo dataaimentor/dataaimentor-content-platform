@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import os
 from pathlib import Path
 
@@ -116,18 +117,27 @@ def test_model_router_blocks_paid_by_default() -> None:
 
 def test_inference_gateway_mock_and_fallback() -> None:
     cfg = load_platform_config()
-    router = ModelRouter(cfg.models)
+    test_models = copy.deepcopy(cfg.models)
+    test_models["providers"]["mock"]["enabled"] = True
+    test_models["cost_control"]["require_open_source_license"] = False
+    test_models["models"]["test-mock"] = {
+        "provider": "mock", "model_id": "test-mock-v1",
+        "license_category": "test_fixture", "license_name": "test-only",
+        "is_paid": False, "supports_json": True, "fallback": None,
+    }
+    test_models["aliases"]["test_mock"] = "test-mock"
+    router = ModelRouter(test_models)
     health = ModelHealthTracker()
     gateway = InferenceGateway(router=router, health_tracker=health)
 
     parsed, resp = gateway.generate_json(
-        model_alias="default_reasoning",
+        model_alias="test_mock",
         system_prompt="You are research_agent.",
         user_prompt="Topic: PySpark Partitioning",
     )
     assert resp.provider == "mock"
     assert parsed["topic"] == "PySpark Partitioning"
-    assert health.get_summary()["mock-reasoning"]["successes"] == 1
+    assert health.get_summary()["test-mock"]["successes"] == 1
 
 
 def test_inference_gateway_failure_handling() -> None:
@@ -135,10 +145,46 @@ def test_inference_gateway_failure_handling() -> None:
         raise ProviderError("Simulated outage")
 
     cfg = load_platform_config()
-    router = ModelRouter(cfg.models)
+    test_models = copy.deepcopy(cfg.models)
+    test_models["providers"]["mock"]["enabled"] = True
+    test_models["cost_control"]["require_open_source_license"] = False
+    test_models["models"]["test-mock"] = {
+        "provider": "mock", "model_id": "test-mock-v1",
+        "license_category": "test_fixture", "license_name": "test-only",
+        "is_paid": False, "supports_json": True, "fallback": None,
+    }
+    router = ModelRouter(test_models)
     gateway = InferenceGateway(
         router=router,
         adapters={"mock": MockProviderAdapter(custom_handler=failing_handler)},
     )
     with pytest.raises(InferenceError):
-        gateway.generate_json("default_reasoning", "sys", "usr", max_retries=1)
+        gateway.generate_json("test-mock", "sys", "usr", max_retries=1)
+
+def test_model_router_enforces_open_source_license_policy() -> None:
+    registry = {
+        "cost_control": {
+            "allow_paid_fallback": False,
+            "require_open_source_license": True,
+            "allowed_license_names": ["Apache-2.0", "MIT"],
+        },
+        "aliases": {},
+        "providers": {"openrouter": {"enabled": True}},
+        "models": {
+            "apache-model": {
+                "provider": "openrouter", "model_id": "open-model",
+                "license_category": "osi_approved", "license_name": "Apache-2.0",
+                "is_paid": False, "fallback": None,
+            },
+            "proprietary-model": {
+                "provider": "openrouter", "model_id": "closed-model",
+                "license_category": "proprietary", "license_name": "Proprietary",
+                "is_paid": False, "fallback": None,
+            },
+        },
+    }
+    router = ModelRouter(registry)
+    assert router.resolve("apache-model").model_id == "open-model"
+    with pytest.raises(ModelPolicyError):
+        router.resolve("proprietary-model")
+

@@ -89,7 +89,7 @@ def test_quality_gate_blocks_bad_content(tmp_path: Path) -> None:
     )
     assert res.approved is False
     assert len(res.blockers) > 0
-    assert any("Mock QA provider" in blocker for blocker in res.blockers)
+    assert any("Technical QA did not complete an independent model review" in blocker for blocker in res.blockers)
 
 
 def test_storage_and_publishing_safety(tmp_path: Path) -> None:

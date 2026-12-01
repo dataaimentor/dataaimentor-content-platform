@@ -39,6 +39,7 @@ jobs:
       - name: Generate deep Reel and PDF
         env:
           PYTHONPATH: src
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AUTO_PUBLISH: "false"
           PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
           TOPIC: ${{ inputs.topic }}

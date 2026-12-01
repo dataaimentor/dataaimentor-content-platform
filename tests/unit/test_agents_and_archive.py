@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 from dataclasses import replace
 from pathlib import Path
 
@@ -21,8 +22,28 @@ from content_platform.storage.archive_manager import ArchiveManager, DuplicateAr
 from content_platform.utils.config_loader import load_platform_config
 
 
-def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
+
+def _test_config():
     base_cfg = load_platform_config()
+    models = copy.deepcopy(base_cfg.models)
+    models["providers"]["mock"]["enabled"] = True
+    models["cost_control"]["require_open_source_license"] = False
+    models["models"]["test-mock"] = {
+        "provider": "mock", "model_id": "test-mock-v1",
+        "license_category": "test_fixture", "license_name": "test-only",
+        "is_paid": False, "supports_json": True, "fallback": None,
+    }
+    models["aliases"] = {
+        "research_agent_model": "test-mock",
+        "content_strategy_agent_model": "test-mock",
+        "technical_qa_agent_model": "test-mock",
+        "reliability_agent_model": "test-mock",
+    }
+    return replace(base_cfg, models=models)
+
+
+def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
+    base_cfg = _test_config()
     settings = {
         **base_cfg.settings,
         "storage": {**base_cfg.settings.get("storage", {}), "r2_enabled": False},
@@ -38,7 +59,7 @@ def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
 
 
 def test_1_each_agent_executes_independently(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
     gw = InferenceGateway(ModelRouter(cfg.models))
 
@@ -123,7 +144,7 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
 
 
 def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
     gw = InferenceGateway(ModelRouter(cfg.models))
     qa = TechnicalQAAgent(gw, sm, cfg.agents)
@@ -181,9 +202,9 @@ def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Pat
 
 
 def test_5_and_6_model_failures_and_mock_vs_real_distinction(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     router = ModelRouter(cfg.models)
-    resolved = router.resolve("default_reasoning")
+    resolved = router.resolve("research_agent_model")
     assert resolved.provider == "mock"  # Clearly distinguished as mock
 
     # Malformed response triggers fallback in agent
@@ -199,15 +220,15 @@ def test_5_and_6_model_failures_and_mock_vs_real_distinction(tmp_path: Path) -> 
 
     to_gw = InferenceGateway(router, adapters={"mock": MockProviderAdapter(custom_handler=timeout_handler)})
     with pytest.raises(InferenceError):
-        to_gw.generate_json("default_reasoning", "sys", "usr", max_retries=1)
+        to_gw.generate_json("research_agent_model", "sys", "usr", max_retries=1)
 
 
 
 def test_model_router_fallback_cannot_be_marked_as_primary_success(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     registry = {
         **cfg.models,
-        "aliases": {**cfg.models.get("aliases", {}), "default_reasoning": "test-primary"},
+        "aliases": {**cfg.models.get("aliases", {}), "research_agent_model": "test-primary"},
         "providers": {
             **cfg.models.get("providers", {}),
             "test-primary": {"enabled": True},
@@ -217,7 +238,7 @@ def test_model_router_fallback_cannot_be_marked_as_primary_success(tmp_path: Pat
             "test-primary": {
                 "provider": "test-primary",
                 "model_id": "primary-model",
-                "fallback": "mock-reasoning",
+                "fallback": "test-mock",
             },
         },
     }
