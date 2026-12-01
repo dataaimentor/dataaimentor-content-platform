@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 from content_platform.core.pipeline import ContentPipeline
 from content_platform.core.state_manager import StateManager
