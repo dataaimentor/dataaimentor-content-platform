@@ -211,13 +211,7 @@ class ContentPipeline:
                     caption=caption_info["caption"],
                     hashtags=caption_info["hashtags"],
                     media_paths=[r["path"] for r in stored_records],
-                )
-                queue_entry = self.pub_queue.update_item(
-                    cid,
                     media_urls=media_urls,
-                    storage_status="uploaded" if media_urls else "blocked",
-                    publishing_status="pending" if media_urls else "blocked_storage",
-                    qa_status="passed",
                     qa_score=gate.overall_score,
                 )
             else:
