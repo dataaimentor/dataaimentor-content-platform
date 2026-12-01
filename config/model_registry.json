@@ -6,94 +6,93 @@
     "require_open_source_license": true
   },
   "aliases": {
-    "research_agent_model": "research-qwen3-235b",
-    "content_strategy_agent_model": "strategy-mistral-small-3.1",
-    "technical_qa_agent_model": "qa-gpt-oss-120b",
-    "reliability_agent_model": "reliability-gpt-oss-20b"
+    "research_agent_model": "research-qwen3-1.7b",
+    "content_strategy_agent_model": "strategy-qwen3-1.7b",
+    "technical_qa_agent_model": "qa-deepseek-r1-1.5b",
+    "reliability_agent_model": "reliability-qwen2.5-1.5b"
   },
   "providers": {
-    "openrouter": {
+    "ollama": {
       "enabled": true,
-      "requires_api_key": true,
-      "api_key_env": "OPENROUTER_API_KEY",
-      "is_free_tier": true,
-      "base_url": "https://openrouter.ai/api/v1"
+      "requires_api_key": false,
+      "base_url_env": "OLLAMA_BASE_URL",
+      "default_base_url": "http://127.0.0.1:11434",
+      "is_local": true
     },
     "mock": {
       "enabled": false,
       "requires_api_key": false,
-      "is_free_tier": true,
       "base_url": "local://mock",
       "purpose": "Tests only; never selected by production agent aliases."
     }
   },
   "models": {
-    "research-qwen3-235b": {
-      "provider": "openrouter",
-      "model_id": "qwen/qwen3-235b-a22b:free",
+    "research-qwen3-1.7b": {
+      "provider": "ollama",
+      "model_id": "qwen3:1.7b",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "research-deepseek-v3.1"
+      "fallback": "research-qwen2.5-1.5b"
     },
-    "research-deepseek-v3.1": {
-      "provider": "openrouter",
-      "model_id": "deepseek/deepseek-chat-v3.1:free",
+    "research-qwen2.5-1.5b": {
+      "provider": "ollama",
+      "model_id": "qwen2.5:1.5b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "strategy-qwen3-1.7b": {
+      "provider": "ollama",
+      "model_id": "qwen3:1.7b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "strategy-qwen2.5-1.5b"
+    },
+    "strategy-qwen2.5-1.5b": {
+      "provider": "ollama",
+      "model_id": "qwen2.5:1.5b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "qa-deepseek-r1-1.5b": {
+      "provider": "ollama",
+      "model_id": "deepseek-r1:1.5b",
       "license_category": "osi_approved",
       "license_name": "MIT",
       "is_paid": false,
       "supports_json": true,
-      "fallback": null
+      "fallback": "qa-qwen3-1.7b"
     },
-    "qa-gpt-oss-120b": {
-      "provider": "openrouter",
-      "model_id": "openai/gpt-oss-120b:free",
-      "license_category": "osi_approved",
-      "license_name": "Apache-2.0",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "qa-deepseek-r1"
-    },
-    "qa-deepseek-r1": {
-      "provider": "openrouter",
-      "model_id": "deepseek/deepseek-r1-0528:free",
-      "license_category": "osi_approved",
-      "license_name": "MIT",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": null
-    },
-    "reliability-gpt-oss-20b": {
-      "provider": "openrouter",
-      "model_id": "openai/gpt-oss-20b:free",
-      "license_category": "osi_approved",
-      "license_name": "Apache-2.0",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "reliability-qwen3-next-80b"
-    },
-    "strategy-mistral-small-3.1": {
-      "provider": "openrouter",
-      "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
-      "license_category": "osi_approved",
-      "license_name": "Apache-2.0",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "strategy-qwen3-4b"
-    },
-    "strategy-qwen3-4b": {
-      "provider": "openrouter",
-      "model_id": "qwen/qwen3-4b:free",
+    "qa-qwen3-1.7b": {
+      "provider": "ollama",
+      "model_id": "qwen3:1.7b",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
       "fallback": null
     },
-    "reliability-qwen3-next-80b": {
-      "provider": "openrouter",
-      "model_id": "qwen/qwen3-next-80b-a3b-instruct:free",
+    "reliability-qwen2.5-1.5b": {
+      "provider": "ollama",
+      "model_id": "qwen2.5:1.5b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "reliability-qwen3-1.7b"
+    },
+    "reliability-qwen3-1.7b": {
+      "provider": "ollama",
+      "model_id": "qwen3:1.7b",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
