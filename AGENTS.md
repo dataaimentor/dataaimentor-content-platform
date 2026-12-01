@@ -11,7 +11,7 @@ All agents communicate through structured task records (`schemas/agent_task.sche
 
 2. **`content_strategy_agent` (`ContentStrategyAgent`)**
    - **Purpose**: Selects format, archetype, hook, target audience, and companion formats from a research brief.
-   - **Model**: Devstral 2 2512 (Apache-2.0); dedicated fallback Mistral Small 3.1 24B (Apache-2.0).
+   - **Model**: Mistral Small 3.1 24B (Apache-2.0); dedicated fallback Qwen3 4B (Apache-2.0).
 
 3. **`technical_qa_agent` (`TechnicalQAAgent`)**
    - **Purpose**: Independently evaluates technical correctness, educational clarity, evidence quality, and critical blockers.
