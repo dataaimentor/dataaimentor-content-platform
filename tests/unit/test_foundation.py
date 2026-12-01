@@ -147,6 +147,7 @@ def test_inference_gateway_failure_handling() -> None:
     cfg = load_platform_config()
     test_models = copy.deepcopy(cfg.models)
     test_models["providers"]["mock"]["enabled"] = True
+    test_models["cost_control"]["require_open_source_license"] = False
     test_models["models"]["test-mock"] = {
         "provider": "mock", "model_id": "test-mock-v1",
         "license_category": "test_fixture", "license_name": "test-only",
