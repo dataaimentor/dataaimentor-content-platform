@@ -63,7 +63,12 @@ class PublishingScheduler:
                 hour, minute = (int(x) for x in hm.split(":"))
                 candidate = datetime(day.year, day.month, day.day, hour, minute, tzinfo=IST)
                 if candidate <= start_ist:
-                    continue
+                    # A scheduled Actions run can start a few minutes after its
+                    # cron boundary. Keep the current slot eligible for a short
+                    # grace period so a freshly generated item can still publish.
+                    lateness = (start_ist - candidate).total_seconds()
+                    if candidate.date() != start_ist.date() or lateness > 600:
+                        continue
                 iso = candidate.isoformat()
                 if iso not in taken_isos:
                     slots.append(iso)
