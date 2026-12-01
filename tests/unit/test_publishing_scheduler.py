@@ -207,11 +207,12 @@ def test_zapier_webhook_delivery_and_failures() -> None:
     assert z_exc.value.transient is True
 
 
-def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> None:
+def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _sm, events, queue = _setup_queue(tmp_path)
 
     # 1. Unapproved item must NEVER be published
     queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"])
+    queue.update_item("cnt-unapproved", approval_status="awaiting_approval")
 
     # 2. Approved item due at 08:00 IST
     e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [])
@@ -260,6 +261,7 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> N
     # Note: cnt-due was auto-assigned 19:00 IST because 08:00 was already past 08:05;
     # set cnt-due to 08:00 IST to test due execution, and run at 08:05 IST
     queue.update_item("cnt-due", scheduled_at="2026-11-30T08:00:00+05:30")
+    monkeypatch.setenv("AUTO_PUBLISH", "true")
     res = scheduler.run_once(now_ist=now_morning, auto_publish=True)
     assert res["executed"] is True
     assert res["due_count"] == 2
