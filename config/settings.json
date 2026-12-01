@@ -2,7 +2,7 @@
   "brand_name": "Data AI Mentor",
   "handle": "@dataaimentor",
   "auto_publish": false,
-  "require_human_approval": true,
+  "require_human_approval": false,
   "paths": {
     "data_dir": "data",
     "schemas_dir": "schemas",
@@ -46,8 +46,8 @@
     "meta": {
       "login_flow": "instagram_login",
       "api_version": "v21.0",
-      "poll_interval_seconds": 5,
-      "poll_timeout_seconds": 180,
+      "poll_interval_seconds": 60,
+      "poll_timeout_seconds": 300,
       "share_to_feed": true
     }
   },
