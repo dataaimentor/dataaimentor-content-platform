@@ -7,7 +7,7 @@
   },
   "aliases": {
     "research_agent_model": "research-qwen3-235b",
-    "content_strategy_agent_model": "strategy-devstral-2512",
+    "content_strategy_agent_model": "strategy-mistral-small-3.1",
     "technical_qa_agent_model": "qa-gpt-oss-120b",
     "reliability_agent_model": "reliability-gpt-oss-20b"
   },
@@ -46,24 +46,6 @@
       "supports_json": true,
       "fallback": null
     },
-    "strategy-devstral-2512": {
-      "provider": "openrouter",
-      "model_id": "mistralai/devstral-2512:free",
-      "license_category": "osi_approved",
-      "license_name": "Apache-2.0",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "strategy-mistral-small-3.1"
-    },
-    "strategy-mistral-small-3.1": {
-      "provider": "openrouter",
-      "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
-      "license_category": "osi_approved",
-      "license_name": "Apache-2.0",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": null
-    },
     "qa-gpt-oss-120b": {
       "provider": "openrouter",
       "model_id": "openai/gpt-oss-120b:free",
@@ -89,11 +71,29 @@
       "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "reliability-qwen3-4b"
+      "fallback": "reliability-qwen3-next-80b"
     },
-    "reliability-qwen3-4b": {
+    "strategy-mistral-small-3.1": {
+      "provider": "openrouter",
+      "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "strategy-qwen3-4b"
+    },
+    "strategy-qwen3-4b": {
       "provider": "openrouter",
       "model_id": "qwen/qwen3-4b:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "reliability-qwen3-next-80b": {
+      "provider": "openrouter",
+      "model_id": "qwen/qwen3-next-80b-a3b-instruct:free",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
