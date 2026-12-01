@@ -28,6 +28,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Cache local open-weight Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-models-linux-qwen3-1.7b-qwen2.5-1.5b-deepseek-r1-1.5b-v1
+      - name: Start Ollama and verify local models
+        run: bash scripts/setup_ollama_github_runner.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -38,7 +45,6 @@ jobs:
       - name: Generate and archive standard Reel
         env:
           PYTHONPATH: src
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AUTO_PUBLISH: "false"
           PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
           TOPIC: ${{ inputs.topic }}
