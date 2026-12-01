@@ -9,7 +9,9 @@ import sys
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
+from content_platform.publishing.executor import execute_single_publish
 from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.monitor import build_publication_report
@@ -71,11 +73,21 @@ def main() -> None:
         if not item:
             print(f"Queue item not found: {args.live_test}", file=sys.stderr)
             sys.exit(1)
-        provider = item.get("provider", pub_cfg.get("default_provider", "meta"))
-        if provider == "meta":
-            res = meta_adapter.publish(item, auto_publish=True)
-        else:
-            res = zapier_adapter.publish(item, auto_publish=True)
+        # Route live tests through the same locked, idempotent executor as scheduled
+        # and manual publishing; never call a provider adapter as a bypass.
+        res = execute_single_publish(
+            content_id=args.live_test,
+            publication_mode="manual",
+            queue=queue,
+            history=history,
+            events=events,
+            lock_manager=locks,
+            meta_adapter=meta_adapter,
+            zapier_adapter=zapier_adapter,
+            default_provider=pub_cfg.get("default_provider", "meta"),
+            auto_publish=True,
+            registry=ContentRegistry(sm),
+        )
         print(json.dumps(res, indent=2))
         return
 
