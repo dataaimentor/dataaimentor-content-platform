@@ -14,7 +14,7 @@ from content_platform.models.inference_gateway import InferenceGateway
 from content_platform.models.model_router import ModelRouter
 from content_platform.publishing.instagram_adapter import InstagramAdapter
 from content_platform.publishing.publishing_queue import PublishingQueue
-from content_platform.publishing.publishing_safety import PublishingBlockedError
+from content_platform.publishing.publishing_safety import PublishingBlockedError, assert_publishing_allowed
 from content_platform.quality.deterministic_checks import run_deterministic_checks
 from content_platform.quality.factual_checks import run_factual_checks
 from content_platform.quality.media_checks import check_carousel_media
@@ -138,3 +138,13 @@ def test_analytics_analyzer(tmp_path: Path) -> None:
     assert report["total_records"] == 1
     assert "reel" in report["format_summary"]
     assert any("SQL QUALIFY Clause" in r for r in report["recommendations"])
+
+
+def test_explicit_auto_publish_false_is_unconditional_kill_switch(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AUTO_PUBLISH", "false")
+    with pytest.raises(PublishingBlockedError, match="AUTO_PUBLISH=false"):
+        assert_publishing_allowed(
+            {"content_id": "cnt-kill-switch", "approval_status": "approved", "provider": "meta"},
+            auto_publish_setting=True,
+            expected_provider="meta",
+        )
