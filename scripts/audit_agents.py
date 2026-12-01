@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import urllib.error
+import urllib.request
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,12 +17,15 @@ from content_platform.utils.config_loader import load_platform_config
 
 def main() -> None:
     base_cfg = load_platform_config()
-    live_keys = {
-        "GITHUB_TOKEN": bool(os.environ.get("GITHUB_TOKEN")),
-        "GROQ_API_KEY": bool(os.environ.get("GROQ_API_KEY")),
-        "OPENROUTER_API_KEY": bool(os.environ.get("OPENROUTER_API_KEY")),
-    }
     aliases = base_cfg.models.get("aliases", {})
+    models = base_cfg.models.get("models", {})
+    providers = base_cfg.models.get("providers", {})
+    ollama_base = os.environ.get("OLLAMA_BASE_URL", providers.get("ollama", {}).get("default_base_url", "http://127.0.0.1:11434")).rstrip("/")
+    try:
+        with urllib.request.urlopen(f"{ollama_base}/api/tags", timeout=5) as response:
+            ollama_available = 200 <= response.status < 300
+    except (urllib.error.URLError, TimeoutError, OSError):
+        ollama_available = False
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
@@ -76,7 +81,7 @@ def main() -> None:
         idx = pipeline.archive.get_index()
         report = {
             "audited_at": datetime.now(timezone.utc).isoformat(),
-            "live_credentials_present": live_keys,
+            "runtime_provider_health": {"ollama_endpoint": ollama_base, "ollama_available": ollama_available},
             "configured_aliases": aliases,
             "e2e_topic": "Advanced PySpark Performance Optimization",
             "e2e_items_generated": len(e2e["items"]),
@@ -94,11 +99,16 @@ def main() -> None:
             "agents": {
                 name: {
                     "status": (
-                        "OPEN_SOURCE_MODEL_CONFIGURED_AND_CREDENTIAL_PRESENT"
-                        if live_keys["OPENROUTER_API_KEY"]
-                        else "OPEN_SOURCE_MODEL_CONFIGURED_BUT_CREDENTIAL_MISSING"
+                        "LOCAL_MODEL_CONFIGURED_AND_ENDPOINT_RESPONDING"
+                        if ollama_available and model_cfg.get("provider") == "ollama"
+                        else "LOCAL_MODEL_CONFIGURED_BUT_ENDPOINT_UNAVAILABLE"
+                        if model_cfg.get("provider") == "ollama"
+                        else "CONFIGURED_PROVIDER_NOT_VERIFIED"
                     ),
-                    "model_key": aliases.get(alias_name),
+                    "model_key": model_key,
+                    "provider": model_cfg.get("provider"),
+                    "model_id": model_cfg.get("model_id"),
+                    "license": model_cfg.get("license_name"),
                     "orchestrator_integration": "WORKING",
                     "output_consumed_downstream": True,
                 }
@@ -108,6 +118,8 @@ def main() -> None:
                     ("technical_qa_agent", "technical_qa_agent_model"),
                     ("reliability_agent", "reliability_agent_model"),
                 )
+                for model_key in [aliases.get(alias_name)]
+                for model_cfg in [models.get(model_key, {})]
             },
         }
 
