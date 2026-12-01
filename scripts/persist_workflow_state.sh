@@ -8,6 +8,9 @@ git config user.email "dataaimentor-bot@users.noreply.github.com"
 # Include the complete current-run registry and archive state. No cleanup or
 # deletion of historical assets is performed by this persistence operation.
 git add -A -- data/registry/ archive/
+# Generated media extensions are ignored by Git in some local configurations;
+# force-add only files inside the archive tree so they are versioned with metadata.
+find archive -type f \\( -name "*.mp4" -o -name "*.mov" -o -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.pdf" -o -name "*.mp3" -o -name "*.wav" \\) -print0 | xargs -0 -r git add -f --
 if git diff --cached --quiet; then
   echo "No registry/archive state changes to persist."
   exit 0
