@@ -26,7 +26,7 @@ except ZoneInfoNotFoundError:
 
 
 class PublishingScheduler:
-    """Schedules and executes approved posts at 08:00 and 19:00 IST independently per content_id."""
+    """Schedules and executes QA-approved posts at 08:00 and 19:00 IST independently per content_id."""
 
     def __init__(
         self,
@@ -136,8 +136,9 @@ class PublishingScheduler:
         assign_slots: bool = True,
     ) -> dict[str, Any]:
         """Execute one deterministic scheduling pass with per-content locking."""
-        env_auto = os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
-        effective_auto = auto_publish or env_auto
+        env_value = os.environ.get("AUTO_PUBLISH")
+        # Explicit false is a hard stop. Without the variable, the caller config applies.
+        effective_auto = auto_publish if env_value is None else env_value.strip().lower() == "true"
         ref = now_ist or self.now_ist()
         active_provider = resolve_active_provider(self.default_provider)
 
