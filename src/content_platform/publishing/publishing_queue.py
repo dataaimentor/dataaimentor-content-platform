@@ -22,18 +22,20 @@ class PublishingQueue:
 
     def _load(self) -> dict[str, Any]:
         data = self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
-        # Queue entries were created only after QualityGate approved the content.
-        # Migrate legacy human-review states automatically; legacy runner-local
-        # media without durable URLs is quarantined instead of being published.
+        # Legacy entries awaiting human review have no trustworthy record that
+        # the current mandatory QA gate passed. Never manufacture QA approval
+        # during migration: quarantine them and regenerate/re-QA them instead.
         changed = False
         for entry in data.get("queue", []):
             if entry.get("approval_status") == "awaiting_approval":
-                entry["approval_status"] = "approved"
-                entry["approval_mode"] = "automated_quality_gate_legacy_migration"
-                entry["qa_status"] = "passed"
-                entry["approved_by"] = "automated_quality_gate"
-                entry["approved_at"] = datetime.now(timezone.utc).isoformat()
-                if not entry.get("media_urls"):
+                entry["approval_status"] = "blocked_legacy_qa"
+                entry["approval_mode"] = "legacy_quarantined_requires_regeneration"
+                entry["qa_status"] = "not_revalidated"
+                entry.pop("approved_by", None)
+                entry.pop("approved_at", None)
+                if entry.get("media_urls"):
+                    entry["publishing_status"] = "blocked_legacy_qa"
+                else:
                     entry["storage_status"] = "blocked"
                     entry["publishing_status"] = "blocked_storage"
                 changed = True
