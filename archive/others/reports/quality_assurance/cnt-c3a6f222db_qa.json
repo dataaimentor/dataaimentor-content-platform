@@ -1,0 +1,19 @@
+{
+  "content_id": "cnt-c3a6f222db",
+  "format": "guide",
+  "approved": false,
+  "score": 8.8,
+  "blockers": [
+    "Mock QA provider cannot authorize content for publishing."
+  ],
+  "report": {
+    "overall_score": 8.8,
+    "technical_correctness_score": 9.0,
+    "educational_clarity_score": 8.7,
+    "evidence_quality_score": 8.6,
+    "critical_blockers": [],
+    "suggested_corrections": [],
+    "approval_recommendation": "approve",
+    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+  }
+}

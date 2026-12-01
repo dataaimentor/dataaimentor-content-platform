@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-c3a6f222db",
+  "title": "SQL QUALIFY Clause for Clean Window Filtering",
+  "content_format": "guide",
+  "topic": "SQL QUALIFY Clause for Clean Window Filtering",
+  "category": "SQL",
+  "created_at": "2026-12-01T19:42:12.100675+00:00",
+  "updated_at": "2026-12-01T19:42:12.100675+00:00",
+  "generation_status": "generated",
+  "approval_status": "qa_blocked",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db/guide.md",
+      "size_bytes": 5480,
+      "sha256": "3dde1091a4a1499ffc25353b4a7283b2750f284c67cbbb6567c6ae0c3a87a790"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db/guide.pdf",
+      "size_bytes": 104267,
+      "sha256": "547796901511e484be0da077ab5081489feffae58dc0a4da7b76dbef2931cb70"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-8d0481f40544",
+    "task-6631e41cd893"
+  ]
+}

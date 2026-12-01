@@ -1,4 +1,21 @@
 {
   "version": "1.0",
-  "topics": []
+  "topics": [
+    {
+      "content_id": "cnt-9b0e7c975c",
+      "topic": "SQL QUALIFY Clause for Clean Window Filtering",
+      "category": "SQL",
+      "learning_objective": "Understand how SQL QUALIFY Clause for Clean Window Filtering works in production pipelines and when to apply it.",
+      "concept_fingerprint": "798c367be6c316d4",
+      "recorded_at": "2026-12-01T19:41:56.006137+00:00"
+    },
+    {
+      "content_id": "cnt-c3a6f222db",
+      "topic": "SQL QUALIFY Clause for Clean Window Filtering",
+      "category": "SQL",
+      "learning_objective": "Understand how SQL QUALIFY Clause for Clean Window Filtering works in production pipelines and when to apply it.",
+      "concept_fingerprint": "798c367be6c316d4",
+      "recorded_at": "2026-12-01T19:42:11.649720+00:00"
+    }
+  ]
 }

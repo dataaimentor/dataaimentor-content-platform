@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-01T15:43:35.337693+00:00",
+  "updated_at": "2026-12-01T19:42:12.101617+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -73,6 +73,24 @@
         "cover.jpg",
         "audio.mp3"
       ]
+    },
+    {
+      "content_id": "cnt-9b0e7c975c",
+      "title": "SQL QUALIFY Clause for Clean Window Filtering",
+      "created_at": "2026-12-01T19:42:11.645199+00:00",
+      "approval_status": "qa_blocked",
+      "quality_status": "blocked",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-sql-qualify-clause-for-clean-window-filter-7c975c",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.wav"
+      ]
     }
   ],
   "carousels": [
@@ -138,6 +156,20 @@
         "guide.md",
         "guide.pdf"
       ]
+    },
+    {
+      "content_id": "cnt-c3a6f222db",
+      "title": "SQL QUALIFY Clause for Clean Window Filtering",
+      "created_at": "2026-12-01T19:42:12.100675+00:00",
+      "approval_status": "qa_blocked",
+      "quality_status": "blocked",
+      "quality_score": 8.8,
+      "associated_reel_id": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ]
     }
   ],
   "research": [
@@ -170,6 +202,12 @@
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T15:43:21.331063+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--79436"
+    },
+    {
+      "content_id": "brief-52613",
+      "title": "SQL QUALIFY Clause for Clean Window Filtering",
+      "created_at": "2026-12-01T19:41:55.995116+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-sql-qualify-clause-for-clean-window-filter--52613"
     }
   ],
   "content_plans": [
@@ -197,6 +235,11 @@
       "plan_id": "plan_brief-79436_d766d0",
       "created_at": "2026-12-01T15:43:21.333819+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79436_d766d0.json"
+    },
+    {
+      "plan_id": "plan_brief-52613_1cd893",
+      "created_at": "2026-12-01T19:41:56.005185+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52613_1cd893.json"
     }
   ]
 }
