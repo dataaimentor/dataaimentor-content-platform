@@ -88,8 +88,8 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         access_token: str | None = None,
         login_flow: str | None = None,
         api_version: str | None = None,
-        poll_interval_seconds: float = 5.0,
-        poll_timeout_seconds: float = 180.0,
+        poll_interval_seconds: float = 60.0,
+        poll_timeout_seconds: float = 300.0,
         share_to_feed: bool = True,
         media_url_resolver: MediaURLResolver | None = None,
         transport: HttpTransport | None = None,
@@ -100,7 +100,7 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "instagram_login")).strip().lower()
         if self.login_flow not in LOGIN_FLOW_HOSTS:
             raise ValueError(f"Unsupported META_LOGIN_FLOW '{self.login_flow}'. Must be one of {list(LOGIN_FLOW_HOSTS)}")
-        self.api_version = (api_version or os.environ.get("META_API_VERSION", "v21.0")).strip()
+        self.api_version = (api_version or os.environ.get("META_API_VERSION", "v27.0")).strip()
         self.base_url = f"{LOGIN_FLOW_HOSTS[self.login_flow]}/{self.api_version}"
         self.poll_interval = poll_interval_seconds
         self.poll_timeout = poll_timeout_seconds
@@ -322,9 +322,10 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         caption = queue_item.get("caption", "")
 
         # Validate local files exist if local paths are present
-        for p in queue_item.get("media_paths") or []:
-            if not p.startswith("https://") and not Path(p).exists():
-                raise FileNotFoundError(f"Media asset missing before publish: {p}")
+        if not queue_item.get("media_urls"):
+            for p in queue_item.get("media_paths") or []:
+                if not p.startswith("https://") and not Path(p).exists():
+                    raise FileNotFoundError(f"Media asset missing before publish: {p}")
 
         urls = self._resolve_urls(queue_item, fmt)
         if fmt == "reel":
