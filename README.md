@@ -10,9 +10,7 @@ Each daily production workflow owns its complete lifecycle: generate → QA → 
 
 ## Production model setup
 
-The four agents use separate Apache-2.0/MIT open-source models through OpenRouter's free routes. Before running a production workflow, add a GitHub Actions repository secret named `OPENROUTER_API_KEY`. Without this secret, the agents fall back to deterministic preview behavior and the QA gate blocks publishing. No paid model fallback is configured.
-
-See [MODEL_STRATEGY.md](MODEL_STRATEGY.md) for the per-agent model map and fallback policy.
+All four production agents run open-weight Qwen and DeepSeek models locally through Ollama inside each GitHub-hosted Actions runner. No hosted inference API or model API key is used. The workflows cache model weights when possible and verify the local Ollama service and model tags before starting generation. See [MODEL_STRATEGY.md](MODEL_STRATEGY.md) for model assignments, licenses, and runtime details.
 
 ## Quick Start
 
