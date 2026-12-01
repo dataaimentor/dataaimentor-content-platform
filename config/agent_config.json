@@ -3,30 +3,30 @@
     "research_agent": {
       "enabled": true,
       "model_alias": "research_agent_model",
-      "timeout_seconds": 90,
+      "timeout_seconds": 180,
       "max_retries": 1,
-      "description": "Independent research agent using Qwen3 235B; DeepSeek V3.1 is its dedicated open-source fallback."
+      "description": "Independent research agent using local Qwen3 1.7B; Qwen2.5 1.5B is its local open-weight fallback."
     },
     "content_strategy_agent": {
       "enabled": true,
       "model_alias": "content_strategy_agent_model",
-      "timeout_seconds": 75,
+      "timeout_seconds": 150,
       "max_retries": 1,
-      "description": "Independent content strategy agent using Mistral Small 3.1 24B; Qwen3 4B is its dedicated open-source fallback."
+      "description": "Independent content strategy agent using local Qwen3 1.7B; Qwen2.5 1.5B is its local open-weight fallback."
     },
     "technical_qa_agent": {
       "enabled": true,
       "model_alias": "technical_qa_agent_model",
-      "timeout_seconds": 90,
+      "timeout_seconds": 240,
       "max_retries": 1,
-      "description": "Independent technical QA agent using GPT-OSS 120B; DeepSeek R1 is its dedicated open-source fallback. Fallback QA cannot authorize publishing."
+      "description": "Independent technical QA agent using local DeepSeek-R1 Distill Qwen 1.5B; Qwen3 1.7B is its local open-weight fallback. Fallback QA cannot authorize publishing."
     },
     "reliability_agent": {
       "enabled": true,
       "model_alias": "reliability_agent_model",
-      "timeout_seconds": 60,
+      "timeout_seconds": 150,
       "max_retries": 1,
-      "description": "Independent reliability agent using GPT-OSS 20B; Qwen3 Next 80B is its dedicated open-source fallback."
+      "description": "Independent reliability agent using local Qwen2.5 1.5B; Qwen3 1.7B is its local open-weight fallback."
     }
   }
 }
