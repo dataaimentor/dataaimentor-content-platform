@@ -12,13 +12,7 @@
       "associated_guide_id": "cnt-9e6ad7bb31",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_fd0d392549.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-11-30-python-generators-vs-lists-for-streaming-e-b00a7d",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-44a58d4d09",
@@ -30,13 +24,7 @@
       "associated_guide_id": null,
       "associated_pdf_url": null,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-8d4d09",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-094c40214a",
@@ -48,13 +36,7 @@
       "associated_guide_id": "cnt-fea02894cb",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7a1f8b3450.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-40214a",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-24e0047269",
@@ -66,13 +48,7 @@
       "associated_guide_id": "cnt-81764ea4b2",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c4e1936cea.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-047269",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-9b0e7c975c",
@@ -84,13 +60,7 @@
       "associated_guide_id": null,
       "associated_pdf_url": null,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-sql-qualify-clause-for-clean-window-filter-7c975c",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.wav"
-      ]
+      "assets": []
     }
   ],
   "carousels": [
@@ -102,16 +72,7 @@
       "quality_status": "blocked",
       "quality_score": null,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-python-generators-vs-lists-for-streaming-e-3000db",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ]
+      "assets": []
     }
   ],
   "guides": [
@@ -124,10 +85,7 @@
       "quality_score": null,
       "associated_reel_id": "cnt-cd46b00a7d",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-fea02894cb",
@@ -138,10 +96,7 @@
       "quality_score": null,
       "associated_reel_id": "cnt-094c40214a",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-2894cb",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-81764ea4b2",
@@ -152,10 +107,7 @@
       "quality_score": null,
       "associated_reel_id": "cnt-24e0047269",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-4ea4b2",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ]
+      "assets": []
     },
     {
       "content_id": "cnt-c3a6f222db",
@@ -166,10 +118,7 @@
       "quality_score": 8.8,
       "associated_reel_id": null,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ]
+      "assets": []
     }
   ],
   "research": [
