@@ -46,7 +46,12 @@ class ManualPublisher:
 
     @staticmethod
     def _effective_auto(auto_publish: bool) -> bool:
-        return auto_publish or os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
+        # An explicit environment value is authoritative. In particular,
+        # AUTO_PUBLISH=false must override caller-supplied True at every entry point.
+        env_value = os.environ.get("AUTO_PUBLISH")
+        if env_value is not None:
+            return env_value.strip().lower() == "true"
+        return auto_publish
 
     def publish_now(
         self,
