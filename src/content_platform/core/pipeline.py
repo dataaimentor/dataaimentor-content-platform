@@ -194,10 +194,14 @@ class ContentPipeline:
             r2 = R2StorageAdapter(
                 enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
             )
-            media_urls = [
-                r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
-                for record in stored_records
-            ]
+            media_urls = (
+                [
+                    r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
+                    for record in stored_records
+                ]
+                if r2.enabled
+                else []
+            )
 
             caption_info = self.caption_gen.generate(spec, category=category)
             queue_entry = self.pub_queue.enqueue(
@@ -210,7 +214,8 @@ class ContentPipeline:
             queue_entry = self.pub_queue.update_item(
                 cid,
                 media_urls=media_urls,
-                storage_status="uploaded",
+                storage_status="uploaded" if media_urls else "blocked",
+                publishing_status="pending" if media_urls else "blocked_storage",
             )
             self.registry.update_item(
                 cid,
