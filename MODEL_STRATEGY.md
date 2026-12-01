@@ -1,35 +1,42 @@
 # Model & Provider Strategy
 
-## Production inference: open-source models only
+## Production inference: local open-weight models only
 
-Every production agent has its own model alias, primary model, dedicated fallback, timeout, and retry policy in `config/agent_config.json`. The four primary models are deliberately distinct; one agent never borrows another agent's alias.
+All four production agents run inference locally inside the GitHub-hosted Actions runner through Ollama. No hosted inference endpoint, API key, OpenRouter, GitHub Models, Groq, Gemini, or paid model fallback is used.
 
 | Agent | Primary model | License | Dedicated fallback |
 |---|---|---|---|
-| Research & Content Intelligence | Qwen3 235B A22B | Apache-2.0 | DeepSeek V3.1 (MIT) |
-| Content Strategy & Planning | Mistral Small 3.1 24B | Apache-2.0 | Qwen3 4B (Apache-2.0) |
-| Technical QA | GPT-OSS 120B | Apache-2.0 | DeepSeek R1 0528 (MIT) |
-| Model Reliability | GPT-OSS 20B | Apache-2.0 | Qwen3 Next 80B (Apache-2.0) |
+| Research & Content Intelligence | Qwen3 1.7B (Q4_K_M) | Apache-2.0 | Qwen2.5 1.5B (Apache-2.0) |
+| Content Strategy & Planning | Qwen3 1.7B (Q4_K_M) | Apache-2.0 | Qwen2.5 1.5B (Apache-2.0) |
+| Technical QA | DeepSeek-R1-Distill-Qwen 1.5B | MIT | Qwen3 1.7B (Apache-2.0) |
+| Model Reliability | Qwen2.5 1.5B (Q4_K_M) | Apache-2.0 | Qwen3 1.7B (Apache-2.0) |
 
-All configured production model IDs use OpenRouter's `:free` routes and open-source licenses (Apache-2.0 or MIT). No Gemini, GPT-4, Llama Community License, or proprietary hosted model is selected by production aliases. The mock adapter is disabled in production configuration and is enabled only inside isolated unit-test fixtures.
+The agents have independent prompts, responsibilities, aliases, timeouts, and fallback chains. Model weights are deliberately shared across roles to fit the disk, memory, and CPU budget of standard GitHub-hosted runners; they are not four separately hosted services.
 
-## Provider and credential
+Official model cards and license details:
+- [Qwen3 1.7B on Ollama](https://ollama.com/library/qwen3:1.7b) — Apache-2.0.
+- [Qwen2.5 1.5B on Ollama](https://ollama.com/library/qwen2.5:1.5b) — Apache-2.0.
+- [DeepSeek-R1 1.5B on Ollama](https://ollama.com/library/deepseek-r1:1.5b) — MIT.
 
-The production adapter is OpenAI-compatible OpenRouter:
-- Base URL: `https://openrouter.ai/api/v1`
-- Required GitHub Actions secret: `OPENROUTER_API_KEY`
-- The key is injected only into generation jobs; it is never stored in the repository.
+## GitHub Actions runtime
 
-The four agents use separate model IDs and separate model policies while sharing one provider credential. Free-route availability, rate limits, and model routing are controlled by OpenRouter and can change. The free pool has shared usage limits; if a model is unavailable, its own configured fallback is attempted.
+Each daily workflow:
+1. Restores the Ollama model cache when available.
+2. Installs the Ollama runtime on its ephemeral Ubuntu runner.
+3. Starts the local Ollama server on loopback only.
+4. Pulls and verifies the three pinned model tags.
+5. Runs the existing pipeline against `http://127.0.0.1:11434`.
+
+No Ollama service is exposed publicly. No API credential is required. The public-repository standard Ubuntu runner currently provides 4 CPUs and 16 GB RAM; CPU inference is therefore expected and generation can be slower than hosted GPU inference. The model cache is an optimization only: a cache miss downloads weights again.
 
 ## Safety and fallback policy
 
-- `allow_paid_fallback` is `false`; every configured model has `is_paid: false`.
-- Every production model is tagged `osi_approved` with an Apache-2.0 or MIT license.
-- Fallbacks are agent-specific. A fallback response is marked `NEEDS_REVIEW`; it cannot silently pass the independent QA gate or authorize publishing.
-- If inference is unavailable, deterministic fallbacks preserve preview artifacts where safe. Technical QA fallback cannot authorize publication.
-- The mock provider is disabled in production and exists only for isolated CI/unit tests.
+- `allow_paid_fallback` is `false`; every production model is local and marked `is_paid: false`.
+- Every configured model has an Apache-2.0 or MIT license.
+- Fallbacks are agent-specific. A fallback response remains marked `NEEDS_REVIEW`; it cannot silently pass the independent QA gate or authorize publishing.
+- If Ollama or a required model is unavailable, the setup step fails before content generation. There is no production mock or hosted-provider fallback.
+- The mock adapter remains disabled in production and exists only for isolated unit-test fixtures.
 
-## Local development
+## Scope
 
-The existing Ollama adapter remains available in code for local experimentation, but it is not a production default and no local endpoint is assumed on GitHub-hosted runners.
+The three existing daily workflows, their schedules, archive behavior, QA policy, publishing kill switch, and Meta publishing integration remain unchanged. This change replaces only model inference and its runtime bootstrap.
