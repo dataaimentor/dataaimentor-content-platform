@@ -39,6 +39,7 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
           TOPIC: ${{ inputs.topic }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
