@@ -38,6 +38,7 @@ jobs:
       - name: Generate and archive standard Reel
         env:
           PYTHONPATH: src
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AUTO_PUBLISH: "false"
           PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
           TOPIC: ${{ inputs.topic }}
