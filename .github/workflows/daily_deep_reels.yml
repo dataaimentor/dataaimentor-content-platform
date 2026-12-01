@@ -1,15 +1,18 @@
-name: Daily Deep Explainer Reels >30s & 20-Page PDF (17:00 IST)
+name: Daily Deep Explainer Reels & PDF — Generate and Publish (17:00 IST)
 
 on:
   schedule:
-    # 11:30 UTC = 17:00 IST daily (generate ahead of 19:00 publish slot)
-    - cron: "30 11 * * *"
+    - cron: "30 11 * * *" # 17:00 IST daily
   workflow_dispatch:
     inputs:
       topic:
         description: "Optional topic override (leave blank to auto-pick)"
         type: string
         default: ""
+      live_publish:
+        description: "Allow Instagram publishing for this manual run"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,16 +25,18 @@ jobs:
   deep-reel:
     if: vars.AUTO_GENERATE != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: |
+          cache: pip
+      - name: Install dependencies
+        run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
-      - name: Generate Deep >30s Explainer Reel + 20-Page PDF (AUTO_PUBLISH=false)
+      - name: Generate deep Reel and PDF
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
@@ -40,25 +45,82 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
-        run: >
-          python scripts/run_pipeline.py
-          --topic "${{ inputs.topic }}"
-          --auto-topic
-          --formats reel guide
-          --deep-reel
-          --target-pages 20
-      - name: Commit archive outputs
+        run: |
+          python scripts/run_pipeline.py --topic "${{ inputs.topic }}" --auto-topic --formats reel guide --deep-reel --target-pages 20 > pipeline_result.json
+      - name: Keep only final Reel and PDF in their archive folders
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("archive")
+          index_path = root / "archive_index.json"
+          index = json.loads(index_path.read_text()) if index_path.exists() else {}
+          for bucket, keep_name, key in (
+              ("reels", "video.mp4", "reels"),
+              ("guides", "guide.pdf", "guides"),
+          ):
+              for folder in (root / bucket).glob("*"):
+                  if not folder.is_dir():
+                      continue
+                  for path in folder.iterdir():
+                      if path.is_file() and path.name != keep_name:
+                          path.unlink()
+                  for record in index.get(key, []):
+                      if Path(record.get("archive_dir", "")).resolve() == folder.resolve():
+                          record["assets"] = [keep_name] if (folder / keep_name).exists() else []
+          if index_path.exists():
+              index_path.write_text(json.dumps(index, indent=2) + "\\n")
+          PY
+      - name: Publish deep explainer Reel directly to Instagram
+        if: vars.AUTO_PUBLISH == 'true' && (github.event_name != 'workflow_dispatch' || inputs.live_publish)
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
+          PUBLIC_MEDIA_BASE_URL: ${{ vars.PUBLIC_MEDIA_BASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: |
+          if [ "$PUBLISH_PROVIDER" = "meta" ]; then python scripts/publish_scheduled.py --validate-meta; fi
+          python - <<'PY'
+          import json, subprocess, sys
+          result = json.load(open("pipeline_result.json", encoding="utf-8"))
+          candidates = [x for x in result.get("items", []) if x.get("format") == "reel"]
+          published = 0
+          for item in candidates:
+              if not item.get("approved"):
+                  print(f"QA blocked; not publishing {item.get('content_id')}: {item.get('qa_blockers')}")
+                  continue
+              if item.get("queue_status") != "approved":
+                  raise SystemExit(f"QA passed but publishing package is not ready: {item.get('content_id')} ({item.get('queue_status')})")
+              subprocess.run([sys.executable, "scripts/publish_scheduled.py", "--publish-now", item["content_id"], "--confirm-live"], check=True)
+              published += 1
+          if not candidates:
+              raise SystemExit("Pipeline produced no deep Reel item; refusing a silent publish run.")
+          print(f"Direct publish attempts completed: {published}")
+          PY
+      - name: Persist registry, archive, and publication state
+        if: always()
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add -A data/registry/ archive/reels/ archive/guides/ archive/others/ archive/archive_index.json
-          # Force-add generated media/PDFs so the archive contains the actual deliverables.
-          git add -f archive/reels/*/video.mp4 archive/reels/*/cover.jpg archive/reels/*/audio.* archive/guides/*/guide.pdf
-          git diff --staged --quiet || git commit -m "chore: archive daily deep reel and 20-page PDF"
+          git add -A data/registry/ archive/reels/ archive/guides/ archive/archive_index.json
+          find archive/reels -type f -name 'video.mp4' -print0 | xargs -0 -r git add -f
+          find archive/guides -type f -name 'guide.pdf' -print0 | xargs -0 -r git add -f
+          git diff --staged --quiet || git commit -m "chore: archive and publish deep explainer reel and PDF"
           git push
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: daily-deep-reel-and-pdf-archive
+          name: daily-deep-reel-and-pdf-final-output
           path: |
             archive/reels/
             archive/guides/
