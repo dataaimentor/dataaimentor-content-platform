@@ -12,7 +12,7 @@
       "model_alias": "content_strategy_agent_model",
       "timeout_seconds": 75,
       "max_retries": 1,
-      "description": "Independent content strategy agent using Devstral 2; Mistral Small 3.1 is its dedicated open-source fallback."
+      "description": "Independent content strategy agent using Mistral Small 3.1 24B; Qwen3 4B is its dedicated open-source fallback."
     },
     "technical_qa_agent": {
       "enabled": true,
