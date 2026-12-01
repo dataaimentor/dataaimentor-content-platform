@@ -12,7 +12,7 @@ from content_platform.utils.hashing import hash_text
 
 
 class PublishingQueue:
-    """Manages publication-ready packages awaiting human approval and scheduling."""
+    """Manages QA-approved publication packages and scheduling state."""
 
     QUEUE_FILE = "registry/publishing_queue.json"
 
@@ -37,7 +37,7 @@ class PublishingQueue:
         provider: str = "meta",
         max_retries: int = 3,
     ) -> dict[str, Any]:
-        """Add a QA-approved content package to the local queue awaiting human approval."""
+        """Add a package that has already passed the pipeline mandatory QA gate."""
         with self._queue_lock:
             data = self._load()
             queue = data.setdefault("queue", [])
@@ -56,7 +56,10 @@ class PublishingQueue:
                 "media_urls": [],
                 "scheduled_date": scheduled_date,
                 "scheduled_at": scheduled_date,
-                "approval_status": "awaiting_approval",
+                "approval_status": "approved",
+                "approval_mode": "automated_quality_gate",
+                "approved_by": "automated_quality_gate",
+                "approved_at": datetime.now(timezone.utc).isoformat(),
                 "publishing_status": "pending",
                 "creation_id": None,
                 "instagram_media_id": None,
@@ -87,7 +90,7 @@ class PublishingQueue:
         reviewer: str = "human",
         provider: str | None = None,
     ) -> dict[str, Any]:
-        """Explicitly mark a queued item as approved by a human reviewer."""
+        """Retain a compatibility approval method for existing queued records."""
         with self._queue_lock:
             data = self._load()
             for entry in data.get("queue", []):
