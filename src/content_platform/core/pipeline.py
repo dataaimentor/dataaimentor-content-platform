@@ -189,34 +189,37 @@ class ContentPipeline:
             for idx, mpath in enumerate(media_paths):
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
-            # Only queue media after durable public hosting succeeds. Runner-local
-            # paths are not usable by a later GitHub Actions runner or Meta.
-            r2 = R2StorageAdapter(
-                enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
-            )
-            media_urls = (
-                [
-                    r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
-                    for record in stored_records
-                ]
-                if r2.enabled
-                else []
-            )
-
-            caption_info = self.caption_gen.generate(spec, category=category)
-            queue_entry = self.pub_queue.enqueue(
-                content_id=cid,
-                content_format=fmt,
-                caption=caption_info["caption"],
-                hashtags=caption_info["hashtags"],
-                media_paths=[r["path"] for r in stored_records],
-            )
-            queue_entry = self.pub_queue.update_item(
-                cid,
-                media_urls=media_urls,
-                storage_status="uploaded" if media_urls else "blocked",
-                publishing_status="pending" if media_urls else "blocked_storage",
-            )
+            queue_entry = {"approval_status": "not_applicable"}
+            if fmt in ("reel", "carousel"):
+                # Only social media is queued, and only after durable public hosting
+                # succeeds. Guide PDFs are lead magnets, not Instagram feed posts.
+                r2 = R2StorageAdapter(
+                    enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
+                )
+                media_urls = (
+                    [
+                        r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
+                        for record in stored_records
+                    ]
+                    if r2.enabled
+                    else []
+                )
+                caption_info = self.caption_gen.generate(spec, category=category)
+                queue_entry = self.pub_queue.enqueue(
+                    content_id=cid,
+                    content_format=fmt,
+                    caption=caption_info["caption"],
+                    hashtags=caption_info["hashtags"],
+                    media_paths=[r["path"] for r in stored_records],
+                )
+                queue_entry = self.pub_queue.update_item(
+                    cid,
+                    media_urls=media_urls,
+                    storage_status="uploaded" if media_urls else "blocked",
+                    publishing_status="pending" if media_urls else "blocked_storage",
+                )
+            else:
+                caption_info = self.caption_gen.generate(spec, category=category)
             self.registry.update_item(
                 cid,
                 status="approved",
