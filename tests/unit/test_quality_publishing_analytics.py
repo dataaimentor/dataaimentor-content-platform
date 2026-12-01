@@ -148,3 +148,31 @@ def test_explicit_auto_publish_false_is_unconditional_kill_switch(monkeypatch: p
             auto_publish_setting=True,
             expected_provider="meta",
         )
+
+
+def test_legacy_awaiting_approval_items_are_quarantined_not_auto_approved(tmp_path: Path) -> None:
+    cfg = load_platform_config()
+    sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
+    sm.write_json_atomic(
+        PublishingQueue.QUEUE_FILE,
+        {
+            "version": "1.0",
+            "queue": [
+                {
+                    "content_id": "cnt-legacy",
+                    "approval_status": "awaiting_approval",
+                    "publishing_status": "pending",
+                    "media_urls": ["https://cdn.example.com/legacy.mp4"],
+                    "approved_by": None,
+                }
+            ],
+        },
+    )
+
+    item = PublishingQueue(sm).get_item("cnt-legacy")
+    assert item is not None
+    assert item["approval_status"] == "blocked_legacy_qa"
+    assert item["qa_status"] == "not_revalidated"
+    assert item["publishing_status"] == "blocked_legacy_qa"
+    assert item["approval_mode"] == "legacy_quarantined_requires_regeneration"
+    assert "approved_by" not in item
