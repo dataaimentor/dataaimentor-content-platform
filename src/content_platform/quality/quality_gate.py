@@ -54,18 +54,44 @@ class QualityGate:
             elif content_format == "guide" and "pdf" in media_assets:
                 blockers.extend(check_pdf_media(Path(media_assets["pdf"]), self.rules))
 
-        qa_res = self.qa_agent.run({"format": content_format, "content_spec": spec})
+        qa_res = self.qa_agent.run({
+            "format": content_format,
+            "content_spec": spec,
+            "quality_rules": self.rules,
+        })
         qa_data = qa_res.data
         blockers.extend(qa_data.get("critical_blockers", []))
 
-        thresholds = self.rules.get("qa_thresholds", {})
-        overall = float(qa_data.get("overall_score", 0.0))
-        min_overall = float(thresholds.get("min_overall_score", 7.5))
-        if overall < min_overall:
-            blockers.append(f"Overall QA score {overall} below threshold {min_overall}.")
+        if not qa_res.success or qa_res.status != "COMPLETED" or qa_res.used_fallback:
+            blockers.append(
+                f"Technical QA did not complete an independent model review "
+                f"(status={qa_res.status}, fallback={qa_res.used_fallback})."
+            )
+        try:
+            qa_provider = self.qa_agent.gateway.router.resolve(self.qa_agent.model_alias).provider
+        except Exception:
+            qa_provider = "unavailable"
+        if qa_provider == "mock":
+            blockers.append("Mock QA provider cannot authorize content for publishing.")
 
-        if qa_data.get("approval_recommendation") == "reject":
-            blockers.append("Technical QA agent recommended rejection.")
+        thresholds = self.rules.get("qa_thresholds", {})
+        score_fields = {
+            "overall_score": ("min_overall_score", 7.5),
+            "technical_correctness_score": ("min_technical_score", 8.0),
+            "educational_clarity_score": ("min_clarity_score", 7.0),
+            "evidence_quality_score": ("min_evidence_score", 7.0),
+        }
+        overall = float(qa_data.get("overall_score", 0.0))
+        for field_name, (threshold_name, default_minimum) in score_fields.items():
+            score = float(qa_data.get(field_name, 0.0))
+            minimum = float(thresholds.get(threshold_name, default_minimum))
+            if not 0.0 <= score <= 10.0:
+                blockers.append(f"{field_name}={score} is outside the valid 0-10 range.")
+            elif score < minimum:
+                blockers.append(f"{field_name} {score} below threshold {minimum}.")
+
+        if qa_data.get("approval_recommendation") != "approve":
+            blockers.append("Technical QA agent did not explicitly recommend approval.")
 
         approved = len(blockers) == 0
         return QualityGateResult(
