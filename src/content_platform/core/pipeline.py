@@ -144,7 +144,11 @@ class ContentPipeline:
             if fmt == "reel":
                 spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
                 rendered = self.reel_renderer.render(spec, output_root / "reels" / cid)
-                media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
+                media_assets = {
+                    "video": str(rendered["video"]),
+                    "cover": str(rendered["cover"]),
+                    "audio_fallback": bool(rendered.get("audio_fallback", False)),
+                }
                 media_paths = [str(rendered["video"]), str(rendered["cover"])]
             elif fmt == "carousel":
                 spec = self.carousel_gen.generate(cid, brief)
