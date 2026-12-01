@@ -92,28 +92,23 @@ def main() -> None:
                 "unsupported_claim_rejected": qa_bad_claim.data["approval_recommendation"] == "reject",
             },
             "agents": {
-                "research_agent": {
-                    "status": "MOCK ONLY" if aliases.get("default_reasoning", "").startswith("mock") else "WORKING",
+                name: {
+                    "status": (
+                        "OPEN_SOURCE_MODEL_CONFIGURED_AND_CREDENTIAL_PRESENT"
+                        if live_keys["OPENROUTER_API_KEY"]
+                        else "OPEN_SOURCE_MODEL_CONFIGURED_BUT_CREDENTIAL_MISSING"
+                    ),
+                    "model_key": aliases.get(alias_name),
                     "orchestrator_integration": "WORKING",
                     "output_consumed_downstream": True,
-                },
-                "content_strategy_agent": {
-                    "status": "MOCK ONLY" if aliases.get("default_reasoning", "").startswith("mock") else "WORKING",
-                    "orchestrator_integration": "WORKING",
-                    "output_consumed_downstream": True,
-                },
-                "technical_qa_agent": {
-                    "status": "MOCK ONLY" if aliases.get("default_qa", "").startswith("mock") else "WORKING",
-                    "deterministic_checks": "WORKING",
-                    "orchestrator_integration": "WORKING",
-                    "output_consumed_downstream": True,
-                },
-                "reliability_agent": {
-                    "status": "MOCK ONLY" if aliases.get("default_fast", "").startswith("mock") else "WORKING",
-                    "orchestrator_integration": "WORKING",
-                    "output_consumed_downstream": True,
-                },
-            },
+                }
+                for name, alias_name in (
+                    ("research_agent", "research_agent_model"),
+                    ("content_strategy_agent", "content_strategy_agent_model"),
+                    ("technical_qa_agent", "technical_qa_agent_model"),
+                    ("reliability_agent", "reliability_agent_model"),
+                )
+            },,
         }
 
     # Save audit report to real repo archive/reports/agent_health/
