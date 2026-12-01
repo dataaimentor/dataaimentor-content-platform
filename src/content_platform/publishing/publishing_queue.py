@@ -54,6 +54,8 @@ class PublishingQueue:
         scheduled_date: str | None = None,
         provider: str = "meta",
         max_retries: int = 3,
+        media_urls: list[str] | None = None,
+        qa_score: float | None = None,
     ) -> dict[str, Any]:
         """Add a package that has already passed the pipeline mandatory QA gate."""
         with self._queue_lock:
@@ -71,7 +73,9 @@ class PublishingQueue:
                 "caption": caption,
                 "hashtags": hashtags,
                 "media_paths": media_paths,
-                "media_urls": [],
+                "media_urls": media_urls or [],
+                "storage_status": "uploaded" if media_urls else "blocked",
+                "qa_score": qa_score,
                 "scheduled_date": scheduled_date,
                 "scheduled_at": scheduled_date,
                 "approval_status": "approved",
@@ -79,7 +83,7 @@ class PublishingQueue:
                 "qa_status": "passed",
                 "approved_by": "automated_quality_gate",
                 "approved_at": datetime.now(timezone.utc).isoformat(),
-                "publishing_status": "pending",
+                "publishing_status": "pending" if media_urls else "blocked_storage",
                 "creation_id": None,
                 "instagram_media_id": None,
                 "permalink": None,
