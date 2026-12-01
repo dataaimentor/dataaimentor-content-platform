@@ -21,7 +21,24 @@ class PublishingQueue:
         self._queue_lock = threading.RLock()
 
     def _load(self) -> dict[str, Any]:
-        return self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
+        data = self.state.read_json(self.QUEUE_FILE, default={"version": "1.0", "queue": []})
+        # Queue entries were created only after QualityGate approved the content.
+        # Migrate legacy human-review states automatically; legacy runner-local
+        # media without durable URLs is quarantined instead of being published.
+        changed = False
+        for entry in data.get("queue", []):
+            if entry.get("approval_status") == "awaiting_approval":
+                entry["approval_status"] = "approved"
+                entry["approval_mode"] = "automated_quality_gate_legacy_migration"
+                entry["approved_by"] = "automated_quality_gate"
+                entry["approved_at"] = datetime.now(timezone.utc).isoformat()
+                if not entry.get("media_urls"):
+                    entry["storage_status"] = "blocked"
+                    entry["publishing_status"] = "blocked_storage"
+                changed = True
+        if changed:
+            self.state.write_json_atomic(self.QUEUE_FILE, data)
+        return data
 
     def _save(self, data: dict[str, Any]) -> None:
         self.state.write_json_atomic(self.QUEUE_FILE, data)
