@@ -35,7 +35,10 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     assert len(result["items"]) == 3
     for item in result["items"]:
         assert item["approved"] is True
-        assert item["queue_status"] == "approved"
+        if item["format"] == "guide":
+            assert item["queue_status"] == "not_applicable"
+        else:
+            assert item["queue_status"] == "approved"
         assert len(item["media_paths"]) >= 1
         for mpath in item["media_paths"]:
             assert Path(mpath).exists()
@@ -44,5 +47,6 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     # from publishing until durable R2 hosting is configured.
     assert cfg.auto_publish is False
     queued = pipeline.pub_queue.list_queue(approval_status="approved")
-    assert len(queued) == 3
+    assert len(queued) == 2
     assert all(item["publishing_status"] == "blocked_storage" for item in queued)
+    assert all(item["format"] in ("reel", "carousel") for item in queued)
