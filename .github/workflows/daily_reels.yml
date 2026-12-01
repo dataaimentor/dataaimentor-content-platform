@@ -15,11 +15,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-reels
+  group: platform-global-automation-state
   cancel-in-progress: false
 
 jobs:
   reel:
+    if: vars.AUTO_PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add archive/reels/ archive/others/ archive/archive_index.json
+          git add data/registry/publishing_queue.json data/registry/media_assets.json archive/reels/ archive/others/ archive/archive_index.json
           git diff --staged --quiet || git commit -m "chore: archive daily standard reel"
           git push
       - uses: actions/upload-artifact@v4
