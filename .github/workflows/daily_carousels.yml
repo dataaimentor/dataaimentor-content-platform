@@ -106,12 +106,31 @@ jobs:
       - name: Persist registry, archive, and publication state
         if: always()
         run: |
+          set -euo pipefail
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
           git add -A data/registry/ archive/carousels/ archive/archive_index.json
           find archive/carousels -type f -name 'slide_*.png' -print0 | xargs -0 -r git add -f
-          git diff --staged --quiet || git commit -m "chore: archive and publish daily carousel"
-          git push
+          if git diff --cached --quiet; then
+            echo "No registry or archive changes to persist."
+            exit 0
+          fi
+          git commit -m "chore: archive and publish daily carousel"
+          # Other scheduled workflows can advance main while this run renders.
+          # Rebase our archive commit before pushing instead of failing non-fast-forward.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main; then
+              git push origin HEAD:main
+              exit 0
+            fi
+            git rebase --abort || true
+            if [ "$attempt" -lt 3 ]; then
+              echo "Concurrent main update detected; retrying rebase ($attempt/3)."
+              git fetch origin main
+            fi
+          done
+          echo "::error::Could not persist archive after three rebase attempts."
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
