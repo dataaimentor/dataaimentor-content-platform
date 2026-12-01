@@ -51,7 +51,7 @@ jobs:
           git config user.email "dataaimentor-bot@users.noreply.github.com"
           git add -A data/registry/ archive/reels/ archive/others/ archive/archive_index.json
           # Media binaries are intentionally gitignored locally; force-add this archive's assets.
-          git add -f archive/reels/*/video.mp4 archive/reels/*/cover.jpg archive/reels/*/audio.mp3
+          git add -f archive/reels/*/video.mp4 archive/reels/*/cover.jpg archive/reels/*/audio.*
           git diff --staged --quiet || git commit -m "chore: archive daily standard reel"
           git push
       - uses: actions/upload-artifact@v4
