@@ -1,56 +1,70 @@
-# Instagram Publishing & Scheduling Guide
+# Instagram Publishing Guide
 
 ## 1. Provider Strategy
+
 - **Default provider**: `meta` (official Meta Instagram Content Publishing API)
 - **Optional alternative**: `zapier` (webhook delivery via `ZAPIER_PUBLISH_WEBHOOK_URL`)
-- **Single-provider rule**: Exactly one provider may publish a given content item (`assert_publishing_allowed`).
-- **Global kill switch**: `AUTO_PUBLISH=false` disables all application automation workflows and is an unconditional runtime publishing stop.
-- **Automated QA approval**: Human approval is removed. Items are approved only after deterministic, factual, media, and AI QA gates pass.
+- **Single-provider rule**: Exactly one provider may publish a given content item.
+- **Global kill switch**: `AUTO_PUBLISH=false` is an unconditional runtime publishing stop; generation and archiving continue.
+- **Automated QA approval**: Human approval is removed. Items are publishable only after deterministic, factual, media, and AI QA gates pass and public media URLs are verified.
 
-## 2. Meta API Authentication Flows
+## 2. Direct Daily Publishing Workflows
 
-### Option A: Instagram API with Instagram Login (`META_LOGIN_FLOW=instagram_login`, default)
-- **Host**: `https://graph.instagram.com/{META_API_VERSION}` (default `v27.0`)
-- **Account requirement**: Instagram Professional Account (Business or Creator). No Facebook Page required.
-- **Required permissions**:
-  - `instagram_business_basic`
-  - `instagram_business_content_publish`
+Each daily workflow generates its own content, then publishes that same content directly after the pipeline returns a QA-approved queue item:
 
-### Option B: Instagram Graph API with Facebook Login (`META_LOGIN_FLOW=facebook_login`)
-- **Host**: `https://graph.facebook.com/{META_API_VERSION}`
-- **Account requirement**: Instagram Business Account linked to a Facebook Page.
-- **Required permissions**:
-  - `instagram_basic`
-  - `instagram_content_publish`
-  - `pages_read_engagement`
+| Workflow | IST schedule | Published item |
+|---|---:|---|
+| `daily_reels.yml` | 06:00 | Standard Reel |
+| `daily_carousels.yml` | 13:00 | Carousel |
+| `daily_deep_reels.yml` | 17:00 | Deep explainer Reel; companion PDF is archived, not posted as an Instagram Reel |
 
-### Public HTTPS Media Requirement
-Meta's `/media` endpoint requires publicly accessible `https://` URLs (`video_url` / `image_url`). Configure `PUBLIC_MEDIA_BASE_URL` (or `R2_PUBLIC_BASE_URL`) pointing to your public HTTPS media bucket/CDN.
+There is no separate scheduled-publishing workflow or publishing time-slot queue. The existing locked, idempotent per-content executor and publication history are reused by each workflow.
 
-## 3. Durable Media & State
+Scheduled runs publish only when repository variable `AUTO_PUBLISH=true`. Manual workflow dispatch requires both `AUTO_PUBLISH=true` and the explicit `live_publish=true` input. The workflow's publish step is skipped otherwise; generation and archiving still run.
 
-- Configure Actions secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME`.
-- Configure repository variable `R2_PUBLIC_BASE_URL` as the public HTTPS bucket base URL and ensure anonymous read access is enabled for uploaded media (prefer a custom R2 domain).
-- Generation uploads publishable media to R2 and stores its HTTPS URLs in the queue. Queue, media registry, and publication history are committed so Actions runners share state.
-- Carousel slides are converted to RGB JPEG for Meta; original PNG archive images are retained.
-- Missing R2 configuration blocks publishing with `blocked_storage`; local runner paths are never assumed to be publicly reachable.
+## 3. Meta API Authentication
 
-## 4. Schedule (`Asia/Kolkata`)
-- **Slots**: `08:00` IST (Morning Reel) and `19:00` IST (Evening Reel), 2 Reels daily.
-- **Buffer**: 7-day approved-content buffer (`14` approved upcoming posts).
-- **Workflow**: `.github/workflows/scheduled_publish.yml` (concurrency-locked, gated by `vars.AUTO_PUBLISH == 'true'`).
+### Instagram Login (`META_LOGIN_FLOW=instagram_login`, default)
+- Host: `https://graph.instagram.com/{META_API_VERSION}`
+- Account: Instagram Professional Account (Business or Creator)
+- Permissions: `instagram_business_basic`, `instagram_business_content_publish`
 
-## 5. Manual Verification & Live Test Commands
+### Facebook Login (`META_LOGIN_FLOW=facebook_login`)
+- Host: `https://graph.facebook.com/{META_API_VERSION}`
+- Account: Instagram Business Account linked to a Facebook Page
+- Permissions: `instagram_basic`, `instagram_content_publish`, `pages_read_engagement`
+
+## 4. Public Media and R2
+
+Meta requires publicly accessible HTTPS media URLs.
+
+Configure Actions secrets:
+- `R2_ACCOUNT_ID`
+- `R2_ACCESS_KEY_ID`
+- `R2_SECRET_ACCESS_KEY`
+- `R2_BUCKET_NAME`
+- `META_IG_USER_ID`
+- `META_ACCESS_TOKEN`
+
+Configure repository variables:
+- `R2_PUBLIC_BASE_URL` — public HTTPS base URL for uploaded media
+- `PUBLISH_PROVIDER` — `meta` or `zapier` (defaults to `meta`)
+- `META_LOGIN_FLOW` — `instagram_login` or `facebook_login`
+- `META_API_VERSION` — defaults to `v27.0`
+
+Generation uploads Reel MP4s and Carousel JPEG publishing copies to R2. The Git archive retains only the final Reel MP4, Carousel PNG slides, and guide PDF. Carousel PNGs are converted to RGB JPEG for Meta publishing; the PNG archive remains unchanged.
+
+## 5. CLI Checks and Manual Live Tests
 
 ```bash
-# 1. Validate Meta credentials (read-only)
+# Validate Meta credentials (read-only)
 PYTHONPATH=src python scripts/publish_scheduled.py --validate-meta
 
-# 2. Check publication monitoring report & buffer
+# Print publication history/queue report
 PYTHONPATH=src python scripts/publish_scheduled.py --report
 
-# 3. Manual live-test of one item that passed automated QA (only after deliberately enabling the global switch)
-AUTO_PUBLISH=true PYTHONPATH=src python scripts/publish_scheduled.py --live-test <CONTENT_ID> --confirm-live
+# Publish one unscheduled, QA-approved queue item immediately
+AUTO_PUBLISH=true PYTHONPATH=src python scripts/publish_scheduled.py --publish-now <CONTENT_ID> --confirm-live
 ```
 
-> **Note**: Carousel and Reel publishing have been thoroughly verified against mocked Meta API responses; live API publication remains unexecuted until you provide live credentials and explicitly authorize a `--live-test` run. Keep `AUTO_PUBLISH=false` during development and CI validation.
+The daily workflows call the same `--publish-now` path for the content they just generated. This path enforces the global kill switch, QA status, public media URLs, per-content locking, and idempotency. Do not manually mark failed QA content as approved.
