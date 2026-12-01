@@ -30,7 +30,7 @@ Meta's `/media` endpoint requires publicly accessible `https://` URLs (`video_ur
 ## 3. Durable Media & State
 
 - Configure Actions secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME`.
-- Configure repository variable `R2_PUBLIC_BASE_URL` as the public HTTPS bucket base URL.
+- Configure repository variable `R2_PUBLIC_BASE_URL` as the public HTTPS bucket base URL and ensure anonymous read access is enabled for uploaded media (prefer a custom R2 domain).
 - Generation uploads publishable media to R2 and stores its HTTPS URLs in the queue. Queue, media registry, and publication history are committed so Actions runners share state.
 - Carousel slides are converted to RGB JPEG for Meta; original PNG archive images are retained.
 - Missing R2 configuration blocks publishing with `blocked_storage`; local runner paths are never assumed to be publicly reachable.
@@ -49,7 +49,7 @@ PYTHONPATH=src python scripts/publish_scheduled.py --validate-meta
 # 2. Check publication monitoring report & buffer
 PYTHONPATH=src python scripts/publish_scheduled.py --report
 
-# 3. Manual live-test of a single explicitly approved item (only after owner approval)
+# 3. Manual live-test of one item that passed automated QA (only after deliberately enabling the global switch)
 AUTO_PUBLISH=true PYTHONPATH=src python scripts/publish_scheduled.py --live-test <CONTENT_ID> --confirm-live
 ```
 
