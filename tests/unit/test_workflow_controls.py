@@ -53,3 +53,15 @@ def test_archive_cleanup_keeps_only_final_deliverables() -> None:
     assert 'path.name.startswith("slide_")' in carousels
     assert 'path.name != keep_name' in deep
     assert "git add -f" in reels and "git add -f" in carousels and "git add -f" in deep
+
+
+def test_pipeline_assigns_the_selected_provider_to_publish_queue_items() -> None:
+    pipeline = (ROOT / "src/content_platform/core/pipeline.py").read_text(encoding="utf-8")
+    assert 'provider=os.environ.get("PUBLISH_PROVIDER"' in pipeline
+    for relative in (
+        ".github/workflows/daily_reels.yml",
+        ".github/workflows/daily_carousels.yml",
+        ".github/workflows/daily_deep_reels.yml",
+    ):
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}" in source
