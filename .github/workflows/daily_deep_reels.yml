@@ -40,13 +40,14 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
+          TOPIC: ${{ inputs.topic }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
         run: |
-          python scripts/run_pipeline.py --topic "${{ inputs.topic }}" --auto-topic --formats reel guide --deep-reel --target-pages 20 > pipeline_result.json
+          python scripts/run_pipeline.py --topic "$TOPIC" --auto-topic --formats reel guide --deep-reel --target-pages 20 > pipeline_result.json
       - name: Keep only final Reel and PDF in their archive folders
         run: |
           python - <<'PY'
