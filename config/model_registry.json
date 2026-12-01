@@ -2,34 +2,16 @@
   "cost_control": {
     "allow_paid_fallback": false,
     "pause_nonurgent_on_quota_exhaustion": true,
-    "prefer_free_tier_and_open_source": true
+    "prefer_free_tier_and_open_source": true,
+    "require_open_source_license": true
   },
   "aliases": {
-    "default_reasoning": "mock-reasoning",
-    "default_qa": "mock-qa",
-    "default_fast": "mock-fast"
+    "research_agent_model": "research-qwen3-235b",
+    "content_strategy_agent_model": "strategy-devstral-2512",
+    "technical_qa_agent_model": "qa-gpt-oss-120b",
+    "reliability_agent_model": "reliability-gpt-oss-20b"
   },
   "providers": {
-    "mock": {
-      "enabled": true,
-      "requires_api_key": false,
-      "is_free_tier": true,
-      "base_url": "local://mock"
-    },
-    "github_models": {
-      "enabled": true,
-      "requires_api_key": true,
-      "api_key_env": "GITHUB_TOKEN",
-      "is_free_tier": true,
-      "base_url": "https://models.inference.ai.azure.com"
-    },
-    "groq": {
-      "enabled": true,
-      "requires_api_key": true,
-      "api_key_env": "GROQ_API_KEY",
-      "is_free_tier": true,
-      "base_url": "https://api.groq.com/openai/v1"
-    },
     "openrouter": {
       "enabled": true,
       "requires_api_key": true,
@@ -37,72 +19,81 @@
       "is_free_tier": true,
       "base_url": "https://openrouter.ai/api/v1"
     },
-    "ollama": {
-      "enabled": true,
+    "mock": {
+      "enabled": false,
       "requires_api_key": false,
-      "base_url_env": "OLLAMA_BASE_URL",
-      "default_base_url": "http://localhost:11434",
-      "is_free_tier": true
+      "is_free_tier": true,
+      "base_url": "local://mock",
+      "purpose": "Tests only; never selected by production agent aliases."
     }
   },
   "models": {
-    "mock-reasoning": {
-      "provider": "mock",
-      "model_id": "mock-reasoning-v1",
-      "license_category": "osi_approved",
-      "license_name": "MIT",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": null
-    },
-    "mock-qa": {
-      "provider": "mock",
-      "model_id": "mock-qa-v1",
-      "license_category": "osi_approved",
-      "license_name": "MIT",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": null
-    },
-    "mock-fast": {
-      "provider": "mock",
-      "model_id": "mock-fast-v1",
-      "license_category": "osi_approved",
-      "license_name": "MIT",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": null
-    },
-    "github-gpt-4o-mini": {
-      "provider": "github_models",
-      "model_id": "gpt-4o-mini",
-      "license_category": "proprietary",
-      "license_name": "Proprietary (GitHub Models Free Tier)",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "groq-llama-3.3-70b"
-    },
-    "groq-llama-3.3-70b": {
-      "provider": "groq",
-      "model_id": "llama-3.3-70b-versatile",
-      "license_category": "open_weight",
-      "license_name": "Llama 3.3 Community License",
-      "is_paid": false,
-      "supports_json": true,
-      "fallback": "ollama-qwen2.5-7b"
-    },
-    "openrouter-qwen-2.5-free": {
+    "research-qwen3-235b": {
       "provider": "openrouter",
-      "model_id": "qwen/qwen-2.5-72b-instruct:free",
+      "model_id": "qwen/qwen3-235b-a22b:free",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "ollama-qwen2.5-7b"
+      "fallback": "research-deepseek-v3.1"
     },
-    "ollama-qwen2.5-7b": {
-      "provider": "ollama",
-      "model_id": "qwen2.5:7b",
+    "research-deepseek-v3.1": {
+      "provider": "openrouter",
+      "model_id": "deepseek/deepseek-chat-v3.1:free",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "strategy-devstral-2512": {
+      "provider": "openrouter",
+      "model_id": "mistralai/devstral-2512:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "strategy-mistral-small-3.1"
+    },
+    "strategy-mistral-small-3.1": {
+      "provider": "openrouter",
+      "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "qa-gpt-oss-120b": {
+      "provider": "openrouter",
+      "model_id": "openai/gpt-oss-120b:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "qa-deepseek-r1"
+    },
+    "qa-deepseek-r1": {
+      "provider": "openrouter",
+      "model_id": "deepseek/deepseek-r1-0528:free",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": null
+    },
+    "reliability-gpt-oss-20b": {
+      "provider": "openrouter",
+      "model_id": "openai/gpt-oss-20b:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "fallback": "reliability-qwen3-4b"
+    },
+    "reliability-qwen3-4b": {
+      "provider": "openrouter",
+      "model_id": "qwen/qwen3-4b:free",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
