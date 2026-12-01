@@ -202,6 +202,44 @@ def test_5_and_6_model_failures_and_mock_vs_real_distinction(tmp_path: Path) -> 
         to_gw.generate_json("default_reasoning", "sys", "usr", max_retries=1)
 
 
+
+def test_model_router_fallback_cannot_be_marked_as_primary_success(tmp_path: Path) -> None:
+    cfg = load_platform_config()
+    registry = {
+        **cfg.models,
+        "aliases": {**cfg.models.get("aliases", {}), "default_reasoning": "test-primary"},
+        "providers": {
+            **cfg.models.get("providers", {}),
+            "test-primary": {"enabled": True},
+        },
+        "models": {
+            **cfg.models.get("models", {}),
+            "test-primary": {
+                "provider": "test-primary",
+                "model_id": "primary-model",
+                "fallback": "mock-reasoning",
+            },
+        },
+    }
+    router = ModelRouter(registry)
+
+    class FailingPrimary:
+        def generate(self, *args, **kwargs):
+            raise ProviderError("primary provider unavailable")
+
+    gateway = InferenceGateway(
+        router,
+        adapters={"test-primary": FailingPrimary(), "mock": MockProviderAdapter()},
+    )
+    sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
+    result = ResearchAgent(gateway, sm, cfg.agents).run(
+        {"topic": "Fallback Review Test", "category": "Python"}
+    )
+    assert result.success is True
+    assert result.used_fallback is True
+    assert result.status == "NEEDS_REVIEW"
+
+
 def test_13_14_15_duplicate_archive_id_and_existing_content_and_publishing_unaffected(tmp_path: Path) -> None:
     pipeline = _isolated_pipeline(tmp_path)
     brief = {"brief_id": "brief-dup-1", "topic": "Duplicate Guard", "category": "Python", "difficulty": "beginner", "learning_objective": "Guard"}
