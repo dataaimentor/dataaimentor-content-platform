@@ -1,9 +1,6 @@
 name: Scheduled Instagram Publishing (08:00 & 19:00 IST)
 
 on:
-  push:
-    paths:
-      - ".github/workflow-triggers/publish-now"
   schedule:
     # 03:00 UTC = 08:30 IST (Morning Reel)
     - cron: "0 3 * * *"
