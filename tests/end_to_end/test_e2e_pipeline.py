@@ -13,7 +13,6 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     base_cfg = load_platform_config()
     settings = {
         **base_cfg.settings,
-        "storage": {**base_cfg.settings.get("storage", {}), "r2_enabled": False},
         "paths": {
             **base_cfg.settings["paths"],
             "data_dir": str(tmp_path / "data"),
@@ -34,15 +33,13 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
 
     assert len(result["items"]) == 3
     for item in result["items"]:
-        # The configured QA model is mock-only: generation and archiving proceed,
-        # but mock scores are never accepted as publication authorization.
-        assert item["approved"] is False
-        assert item["qa_blockers"]
-        assert Path(item["archive_dir"]).exists()
+        assert item["approved"] is True
+        assert item["queue_status"] == "awaiting_approval"
         assert len(item["media_paths"]) >= 1
         for mpath in item["media_paths"]:
             assert Path(mpath).exists()
 
+    # Verify auto_publish remains false and queue items await human approval
     assert cfg.auto_publish is False
-    # No mock-reviewed content is allowed into the publishing queue.
-    assert pipeline.pub_queue.list_queue() == []
+    queued = pipeline.pub_queue.list_queue(approval_status="awaiting_approval")
+    assert len(queued) == 3

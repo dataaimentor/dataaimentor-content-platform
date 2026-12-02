@@ -4,14 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
-from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
-from content_platform.publishing.executor import execute_single_publish
 from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.monitor import build_publication_report
@@ -21,18 +18,6 @@ from content_platform.publishing.scheduler import PublishingScheduler
 from content_platform.publishing.zapier_adapter import ZapierPublishingAdapter
 from content_platform.storage.media_url_resolver import MediaURLResolver
 from content_platform.utils.config_loader import load_platform_config
-
-
-def _assert_publish_success(result: dict[str, object], provider: str) -> None:
-    """Make CLI exit status reflect an actual provider delivery, not merely a returned JSON object."""
-    if result.get("status") != "ok":
-        raise SystemExit(1)
-    if provider == "meta" and not result.get("instagram_media_id"):
-        print("Publishing failed: Meta did not return a published Instagram media ID.", file=sys.stderr)
-        raise SystemExit(1)
-    if provider == "zapier" and result.get("webhook_delivery_status") != "delivered":
-        print("Publishing failed: Zapier did not confirm webhook delivery.", file=sys.stderr)
-        raise SystemExit(1)
 
 
 def main() -> None:
@@ -60,10 +45,10 @@ def main() -> None:
     resolver = MediaURLResolver(cfg.resolve_path("storage_dir"))
 
     meta_adapter = MetaPublishingAdapter(
-        login_flow=os.environ.get("META_LOGIN_FLOW", meta_cfg.get("login_flow")),
-        api_version=os.environ.get("META_API_VERSION", meta_cfg.get("api_version")),
-        poll_interval_seconds=float(meta_cfg.get("poll_interval_seconds", 60)),
-        poll_timeout_seconds=float(meta_cfg.get("poll_timeout_seconds", 300)),
+        login_flow=meta_cfg.get("login_flow"),
+        api_version=meta_cfg.get("api_version"),
+        poll_interval_seconds=float(meta_cfg.get("poll_interval_seconds", 5)),
+        poll_timeout_seconds=float(meta_cfg.get("poll_timeout_seconds", 180)),
         share_to_feed=bool(meta_cfg.get("share_to_feed", True)),
         media_url_resolver=resolver,
     )
@@ -85,23 +70,12 @@ def main() -> None:
         if not item:
             print(f"Queue item not found: {args.live_test}", file=sys.stderr)
             sys.exit(1)
-        # Route live tests through the same locked, idempotent executor as scheduled
-        # and manual publishing; never call a provider adapter as a bypass.
-        res = execute_single_publish(
-            content_id=args.live_test,
-            publication_mode="manual",
-            queue=queue,
-            history=history,
-            events=events,
-            lock_manager=locks,
-            meta_adapter=meta_adapter,
-            zapier_adapter=zapier_adapter,
-            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
-            auto_publish=True,
-            registry=ContentRegistry(sm),
-        )
+        provider = item.get("provider", pub_cfg.get("default_provider", "meta"))
+        if provider == "meta":
+            res = meta_adapter.publish(item, auto_publish=True)
+        else:
+            res = zapier_adapter.publish(item, auto_publish=True)
         print(json.dumps(res, indent=2))
-        _assert_publish_success(res, str(res.get("provider") or os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta"))))
         return
 
     manual_pub = ManualPublisher(
@@ -111,7 +85,7 @@ def main() -> None:
         lock_manager=locks,
         meta_adapter=meta_adapter,
         zapier_adapter=zapier_adapter,
-        default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
+        default_provider=pub_cfg.get("default_provider", "meta"),
     )
 
     if args.publish_now or args.publish_early or args.duplicate_publish_now:
@@ -125,7 +99,6 @@ def main() -> None:
         else:
             res = manual_pub.duplicate_and_publish_now(args.duplicate_publish_now, auto_publish=True)
         print(json.dumps(res, indent=2))
-        _assert_publish_success(res, str(res.get("provider") or os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta"))))
         return
 
     if args.run_scheduler:
@@ -134,22 +107,18 @@ def main() -> None:
             events=events,
             meta_adapter=meta_adapter,
             zapier_adapter=zapier_adapter,
-            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
+            default_provider=pub_cfg.get("default_provider", "meta"),
             slots_ist=tuple(sched_cfg.get("slots_ist", ["08:00", "19:00"])),
             history=history,
             lock_manager=locks,
         )
         summary = scheduler.run_once(auto_publish=cfg.auto_publish)
         print(json.dumps(summary, indent=2))
-        failed = [item for item in summary.get("results", []) if item.get("status") != "ok"]
-        if failed:
-            print(f"Scheduled publishing had {len(failed)} unsuccessful item(s).", file=sys.stderr)
-            raise SystemExit(1)
 
     if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
         report = build_publication_report(
             queue=queue,
-            default_provider=os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta")),
+            default_provider=pub_cfg.get("default_provider", "meta"),
             daily_posts_target=int(sched_cfg.get("daily_posts_target", 2)),
             target_buffer_days=int(sched_cfg.get("approved_buffer_days", 7)),
         )

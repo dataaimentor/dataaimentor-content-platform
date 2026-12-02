@@ -1,151 +1,53 @@
-name: Daily Carousels — Generate & Publish (13:00 IST)
+name: Daily Carousels (13:00 IST)
 
 on:
   schedule:
-    - cron: "30 7 * * *" # 13:00 IST daily
+    # 07:30 UTC = 13:00 IST daily
+    - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       topic:
         description: "Optional topic override (leave blank to auto-pick)"
         type: string
         default: ""
-      live_publish:
-        description: "Allow Instagram publishing for this manual run"
-        type: boolean
-        default: true
 
 permissions:
   contents: write
 
 concurrency:
-  # Isolate each format workflow so a Reel dispatch cannot cancel a Carousel or Deep Reel run.
-  group: ${{ github.workflow }}
+  group: daily-carousels
   cancel-in-progress: false
 
 jobs:
   carousel:
-    if: vars.AUTO_GENERATE != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Validate automatic publishing configuration
-        if: vars.AUTO_PUBLISH == 'true'
-        env:
-          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
-        run: |
-          python - <<'PY'
-          import os
-          from urllib.parse import urlparse
-
-          required = [
-              "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY",
-              "R2_BUCKET_NAME", "R2_PUBLIC_BASE_URL",
-          ]
-          if os.environ.get("PUBLISH_PROVIDER", "meta").lower() == "meta":
-              required += ["META_IG_USER_ID", "META_ACCESS_TOKEN"]
-          elif os.environ.get("PUBLISH_PROVIDER", "").lower() == "zapier":
-              required += ["ZAPIER_PUBLISH_WEBHOOK_URL"]
-          else:
-              raise SystemExit("PUBLISH_PROVIDER must be 'meta' or 'zapier'.")
-
-          missing = [key for key in required if not os.environ.get(key, "").strip()]
-          if missing:
-              raise SystemExit("Automatic publishing is enabled but required GitHub secrets/variables are missing: " + ", ".join(missing))
-          if urlparse(os.environ["R2_PUBLIC_BASE_URL"]).scheme != "https":
-              raise SystemExit("R2_PUBLIC_BASE_URL must be a public HTTPS URL.")
-          print("Automatic publishing configuration is present.")
-          PY
-      - name: Cache local open-weight Ollama models
-        uses: actions/cache@v4
-        with:
-          path: ~/.ollama/models
-          key: ollama-models-linux-qwen3-1.7b-qwen2.5-1.5b-deepseek-r1-1.5b-v1
-      - name: Start Ollama and verify local models
-        run: bash scripts/setup_ollama_github_runner.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Generate and archive Carousel
+      - run: |
+          pip install -r requirements.txt
+      - name: Generate Carousel (AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
-          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
-          TOPIC: ${{ inputs.topic }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: >
+          python scripts/run_pipeline.py
+          --topic "${{ inputs.topic }}"
+          --auto-topic
+          --formats carousel
+      - name: Commit archive outputs
         run: |
-          python scripts/run_pipeline.py --topic "$TOPIC" --auto-topic --topic-offset 1 --formats carousel > pipeline_result.json
-      - name: Validate current run archive without deleting history
-        run: python scripts/validate_generated_archives.py pipeline_result.json
-      - name: Persist generated content and publication intent
-        if: success()
-        run: |
-          bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
-      - name: Fail clearly when manual publishing is requested but the master switch is off
-        if: github.event_name == 'workflow_dispatch' && inputs.live_publish && vars.AUTO_PUBLISH != 'true'
-        run: |
-          echo "::error::Manual publishing was requested, but repository variable AUTO_PUBLISH is not set to true."
-          exit 1
-      - name: Publish this Carousel directly to Instagram
-        if: vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live_publish))
-        env:
-          PYTHONPATH: src
-          AUTO_PUBLISH: "true"
-          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
-          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
-          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
-          PUBLIC_MEDIA_BASE_URL: ${{ vars.PUBLIC_MEDIA_BASE_URL }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
-        run: |
-          if [ "$PUBLISH_PROVIDER" = "meta" ]; then python scripts/publish_scheduled.py --validate-meta; fi
-          python - <<'PY'
-          import json, subprocess, sys
-          result = json.load(open("pipeline_result.json", encoding="utf-8"))
-          candidates = [x for x in result.get("items", []) if x.get("format") == "carousel"]
-          published = 0
-          for item in candidates:
-              if not item.get("approved"):
-                  print(f"QA blocked; not publishing {item.get('content_id')}: {item.get('qa_blockers')}")
-                  continue
-              if item.get("queue_status") != "approved":
-                  raise SystemExit(f"QA passed but publishing package is not ready: {item.get('content_id')} ({item.get('queue_status')})")
-              subprocess.run([sys.executable, "scripts/publish_scheduled.py", "--publish-now", item["content_id"], "--confirm-live"], check=True)
-              published += 1
-          if not candidates:
-              raise SystemExit("Pipeline produced no Carousel item; refusing a silent publish run.")
-          if published == 0:
-              raise SystemExit("No content was published: every candidate was blocked or skipped. Check QA blockers; this is not a successful publish.")
-          print(f"Instagram publish commands completed: {published}")
-          PY
-      - name: Persist final registry, archive, and publication state
-        if: always()
-        run: |
-          bash scripts/persist_workflow_state.sh "chore: persist daily carousel publication state"
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add archive/carousels/ archive/others/ archive/archive_index.json
+          git diff --staged --quiet || git commit -m "chore: archive daily carousel"
+          git push
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: daily-carousel-final-output
+          name: daily-carousel-archive
           path: |
             archive/carousels/
             archive/archive_index.json

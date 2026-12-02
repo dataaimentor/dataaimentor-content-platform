@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-import copy
 
 from content_platform.agents.content_strategy_agent import ContentStrategyAgent
 from content_platform.agents.reliability_agent import ReliabilityAgent
@@ -33,21 +32,7 @@ def _build_orchestrator(tmp_path: Path, disable_research: bool = False, custom_m
     sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
     tm = TaskManager(sm)
     em = EventManager(sm)
-    test_models = copy.deepcopy(cfg.models)
-    test_models["providers"]["mock"]["enabled"] = True
-    test_models["cost_control"]["require_open_source_license"] = False
-    test_models["models"]["test-mock"] = {
-        "provider": "mock", "model_id": "test-mock-v1",
-        "license_category": "test_fixture", "license_name": "test-only",
-        "is_paid": False, "supports_json": True, "fallback": None,
-    }
-    test_models["aliases"] = {
-        "research_agent_model": "test-mock",
-        "content_strategy_agent_model": "test-mock",
-        "technical_qa_agent_model": "test-mock",
-        "reliability_agent_model": "test-mock",
-    }
-    router = ModelRouter(test_models)
+    router = ModelRouter(cfg.models)
     adapters = {"mock": MockProviderAdapter(custom_handler=custom_mock)} if custom_mock else None
     gateway = InferenceGateway(router=router, adapters=adapters)
 

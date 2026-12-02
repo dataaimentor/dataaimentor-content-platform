@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from content_platform.core.state_manager import StateManager
@@ -41,7 +41,6 @@ def build_handler_from_config() -> tuple[CommentToDMHandler, ContentRegistry, Le
         template_renderer=renderer,
         comment_automation_enabled=bool(lm_cfg.get("comment_automation_enabled", False)),
         lead_magnet_enabled=bool(lm_cfg.get("lead_magnet_enabled", False)),
-        master_automation_enabled=cfg.auto_publish,
     )
     return handler, registry, history
 
@@ -66,12 +65,7 @@ def main() -> None:
         return
 
     class _WebhookHTTPHandler(BaseHTTPRequestHandler):
-        MAX_BODY_BYTES = 1_048_576
-
         def do_GET(self) -> None:
-            if urlparse(self.path).path != "/webhook":
-                self.send_error(404)
-                return
             qs = parse_qs(urlparse(self.path).query)
             ok, body = verify_webhook_challenge(
                 qs.get("hub.mode", [None])[0],
@@ -83,39 +77,22 @@ def main() -> None:
             self.wfile.write(body.encode("utf-8"))
 
         def do_POST(self) -> None:
-            if urlparse(self.path).path != "/webhook":
-                self.send_error(404)
-                return
-            try:
-                length = int(self.headers.get("Content-Length", "0"))
-            except ValueError:
-                self.send_error(400, "Invalid Content-Length")
-                return
-            if length <= 0 or length > self.MAX_BODY_BYTES:
-                self.send_error(413 if length > self.MAX_BODY_BYTES else 400, "Invalid webhook body size")
-                return
+            length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length)
-            if len(raw) != length:
-                self.send_error(400, "Incomplete webhook body")
-                return
             sig = self.headers.get("X-Hub-Signature-256")
             if not verify_webhook_signature(raw, sig):
                 self.send_response(403)
                 self.end_headers()
                 self.wfile.write(b"Invalid signature")
                 return
-            try:
-                payload = json.loads(raw.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                self.send_error(400, "Invalid JSON payload")
-                return
+            payload = json.loads(raw.decode("utf-8"))
             results = handler.process_webhook(payload)
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(json.dumps({"results": results}).encode("utf-8"))
 
-    server = ThreadingHTTPServer((args.host, args.port), _WebhookHTTPHandler)
+    server = HTTPServer((args.host, args.port), _WebhookHTTPHandler)
     print(f"Listening for Meta webhooks on http://{args.host}:{args.port}/webhook")
     server.serve_forever()
 

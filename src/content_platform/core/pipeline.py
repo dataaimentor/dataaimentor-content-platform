@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +28,6 @@ from content_platform.renderers.pdf_renderer import PDFRenderer
 from content_platform.renderers.reel_renderer import ReelRenderer
 from content_platform.storage.archive_manager import ArchiveManager
 from content_platform.storage.local_storage import LocalStorage
-from content_platform.storage.r2_storage import R2StorageAdapter
 from content_platform.utils.config_loader import PlatformConfig
 
 
@@ -98,7 +96,7 @@ class ContentPipeline:
         guide_target_pages: int = 3,
         deep_reel: bool = False,
     ) -> dict[str, Any]:
-        """Run research -> strategy -> generate -> render -> QA -> store -> auto-approve only QA-passing publish packages."""
+        """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         formats = formats or ["reel"]
         t_res, research_res = self.orchestrator.execute_task(
             "research_agent",
@@ -145,11 +143,7 @@ class ContentPipeline:
             if fmt == "reel":
                 spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
                 rendered = self.reel_renderer.render(spec, output_root / "reels" / cid)
-                media_assets = {
-                    "video": str(rendered["video"]),
-                    "cover": str(rendered["cover"]),
-                    "audio_fallback": bool(rendered.get("audio_fallback", False)),
-                }
+                media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                 media_paths = [str(rendered["video"]), str(rendered["cover"])]
             elif fmt == "carousel":
                 spec = self.carousel_gen.generate(cid, brief)
@@ -167,99 +161,39 @@ class ContentPipeline:
                 raise ValueError(f"Unsupported format: {fmt}")
 
             gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
-            qa_approved = gate.approved
-            # A failed or unavailable QA review must not erase generated work.
-            # Keep the artifact in the archive as qa_blocked, but never enqueue it.
-            if not qa_approved:
+            if not gate.approved:
                 self.registry.update_item(
                     cid,
                     status="qa_blocked",
                     qa_score=gate.overall_score,
                     qa_history=[{"approved": False, "blockers": gate.blockers}],
                 )
-
-            # Meta carousel child containers require JPEG images. Keep PNG archives,
-            # but create RGB JPEG copies for the publishing package.
-            if fmt == "carousel":
-                from PIL import Image
-
-                jpeg_paths: list[str] = []
-                for idx, slide_path in enumerate(media_paths):
-                    jpeg_path = Path(slide_path).with_name(f"slide-{idx + 1:02d}.jpg")
-                    with Image.open(slide_path) as image:
-                        image.convert("RGB").save(jpeg_path, format="JPEG", quality=92, optimize=True)
-                    jpeg_paths.append(str(jpeg_path))
-                media_paths = jpeg_paths
+                results["items"].append({"content_id": cid, "format": fmt, "approved": False, "blockers": gate.blockers})
+                continue
 
             stored_records = []
             for idx, mpath in enumerate(media_paths):
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
-            queue_entry = {"approval_status": "not_applicable"}
-            public_media_urls: list[str] = []
-            storage_error: str | None = None
-            r2 = R2StorageAdapter(
-                enabled=bool(self.config.settings.get("storage", {}).get("r2_enabled", False))
-            )
-
-            # Archive generation is independent of publishing. Upload failures must
-            # never discard the locally generated artifact or prevent its archive.
-            if r2.enabled:
-                try:
-                    public_media_urls = [
-                        r2.upload(Path(record["path"]), f"{cid}/{Path(record['path']).name}")
-                        for record in stored_records
-                    ]
-                except Exception as exc:
-                    storage_error = str(exc)
-                    public_media_urls = []
-
             caption_info = self.caption_gen.generate(spec, category=category)
-            if fmt in ("reel", "carousel"):
-                # Only QA-approved content with verified public URLs may enter the
-                # publishing queue. Drafts remain archived when QA or storage blocks.
-                if not qa_approved:
-                    queue_entry = {"approval_status": "blocked_qa", "blockers": gate.blockers}
-                elif r2.enabled and len(public_media_urls) == len(stored_records):
-                    queue_entry = self.pub_queue.enqueue(
-                        content_id=cid,
-                        content_format=fmt,
-                        caption=caption_info["caption"],
-                        hashtags=caption_info["hashtags"],
-                        media_paths=[r["path"] for r in stored_records],
-                        media_urls=public_media_urls,
-                        qa_score=gate.overall_score,
-                        provider=os.environ.get("PUBLISH_PROVIDER", self.config.settings.get("publishing", {}).get("default_provider", "meta")),
-                    )
-                else:
-                    queue_entry = {
-                        "approval_status": "blocked_storage",
-                        "storage_error": storage_error or "R2 public media hosting is not configured.",
-                    }
-            elif fmt == "guide" and public_media_urls:
-                # The guide's direct URL is captured and associated only after the
-                # upload has passed the public HEAD reachability check.
-                guide_public_url = public_media_urls[0]
-            else:
-                guide_public_url = None
+            queue_entry = self.pub_queue.enqueue(
+                content_id=cid,
+                content_format=fmt,
+                caption=caption_info["caption"],
+                hashtags=caption_info["hashtags"],
+                media_paths=[r["path"] for r in stored_records],
+            )
             self.registry.update_item(
                 cid,
-                status="approved" if qa_approved else "qa_blocked",
+                status="awaiting_approval",
                 qa_score=gate.overall_score,
-                qa_history=[{
-                    "approved": qa_approved,
-                    "score": gate.overall_score,
-                    "blockers": gate.blockers,
-                }],
-                assets={
-                    "stored": [r["path"] for r in stored_records],
-                    "public_urls": public_media_urls,
-                },
+                qa_history=[{"approved": True, "score": gate.overall_score}],
+                assets={"stored": [r["path"] for r in stored_records]},
             )
             self.archive.archive_report(
                 "quality_assurance",
                 f"{cid}_qa.json",
-                {"content_id": cid, "format": fmt, "approved": qa_approved, "score": gate.overall_score, "blockers": gate.blockers, "report": gate.qa_report},
+                {"content_id": cid, "format": fmt, "approved": gate.approved, "score": gate.overall_score, "report": gate.qa_report},
             )
 
             if fmt == "reel":
@@ -271,7 +205,6 @@ class ContentPipeline:
                     cover_path=rendered["cover"],
                     audio_path=rendered["audio"],
                     category=category,
-                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
@@ -282,7 +215,6 @@ class ContentPipeline:
                     caption_text=caption_info["caption"],
                     slide_paths=slide_paths,
                     category=category,
-                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
@@ -292,7 +224,6 @@ class ContentPipeline:
                     spec=spec,
                     pdf_path=pdf_path,
                     category=category,
-                    approval_status="approved" if qa_approved else "qa_blocked",
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
                 )
@@ -301,23 +232,26 @@ class ContentPipeline:
                 {
                     "content_id": cid,
                     "format": fmt,
-                    "approved": qa_approved,
-                    "qa_blockers": gate.blockers,
+                    "approved": True,
                     "qa_score": gate.overall_score,
                     "queue_status": queue_entry["approval_status"],
                     "media_paths": [r["path"] for r in stored_records],
                     "archive_dir": str(archive_dir),
-                    "public_url": public_media_urls[0] if fmt == "guide" and public_media_urls else None,
                 }
             )
 
-        # Associate a lead magnet only when its PDF has a verified public URL.
+        # Explicitly associate generated Guide PDF with generated Reel (if both succeeded)
         approved_reel = next((i for i in results["items"] if i["format"] == "reel" and i.get("approved")), None)
-        approved_guide = next((i for i in results["items"] if i["format"] == "guide" and i.get("approved") and i.get("public_url")), None)
+        approved_guide = next((i for i in results["items"] if i["format"] == "guide" and i.get("approved")), None)
         if approved_reel and approved_guide:
             guide_path = Path(approved_guide["media_paths"][0])
             pdf_filename = guide_path.name
-            direct_url = approved_guide["public_url"]
+            base_url = (
+                self.config.settings.get("lead_magnet", {})
+                .get("github_pages_guides_base_url", "https://dataaimentor.github.io/guides")
+                .rstrip("/")
+            )
+            direct_url = f"{base_url}/{pdf_filename}"
             self.registry.associate_pdf(
                 reel_content_id=approved_reel["content_id"],
                 guide_id=approved_guide["content_id"],
