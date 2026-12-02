@@ -13,7 +13,6 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     base_cfg = load_platform_config()
     settings = {
         **base_cfg.settings,
-        "storage": {**base_cfg.settings.get("storage", {}), "r2_enabled": False},
         "paths": {
             **base_cfg.settings["paths"],
             "data_dir": str(tmp_path / "data"),

@@ -46,7 +46,6 @@ def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
     base_cfg = _test_config()
     settings = {
         **base_cfg.settings,
-        "storage": {**base_cfg.settings.get("storage", {}), "r2_enabled": False},
         "paths": {
             **base_cfg.settings["paths"],
             "data_dir": str(tmp_path / "data"),
