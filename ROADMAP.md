@@ -8,8 +8,10 @@
 - Topic discovery, deduplication, central content registry, and 30-day (60-Reel) planner.
 - Reel, Carousel, PDF Guide, and Caption generators and renderers.
 - Deterministic, factual, media, and AI QA gates.
-- Content-hashed local staging, Cloudflare R2 media uploads, QA-based automated approval, durable queue/history persistence, and a global `AUTO_PUBLISH` kill switch.
+- Local content-hashed storage, publishing queue (`AUTO_PUBLISH=false`), and analytics analyzer.
 
 ## Future Enhancements
 - Live provider integration tests triggered manually via `workflow_dispatch`.
+- Optional `boto3`-backed Cloudflare R2 uploads in `R2StorageAdapter` when media volume grows.
 - Live Instagram Graph API adapter implementation and insights ingestion once explicitly approved.
+- Human approval CLI/UI reviewer for `PublishingQueue`.

@@ -75,7 +75,7 @@ def _add_item(
     scheduled_at: str | None = None,
     urls: list[str] | None = None,
 ) -> dict[str, Any]:
-    queue.enqueue(cid, fmt, f"Caption {cid}", ["#DataAIMentor"], [], scheduled_date=scheduled_at)
+    queue.enqueue(cid, fmt, f"Caption {cid}", ["#DataAIMentor"], [], scheduled_date=scheduled_at, qa_score=8.0)
     default_urls = (
         [f"https://cdn.example.com/{cid}_1.png", f"https://cdn.example.com/{cid}_2.png"]
         if fmt == "carousel"

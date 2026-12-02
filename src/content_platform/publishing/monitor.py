@@ -18,7 +18,6 @@ def build_publication_report(
     items = queue.list_queue()
     active_provider = resolve_active_provider(default_provider)
 
-    # Legacy metric retained for dashboards; new items are approved automatically after QA.
     pending_approvals = [i for i in items if i.get("approval_status") == "awaiting_approval"]
     published_posts = [i for i in items if i.get("publishing_status") in ("published", "webhook_delivered")]
     failed_posts = [i for i in items if i.get("publishing_status") in ("failed", "uncertain")]

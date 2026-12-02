@@ -2,31 +2,31 @@
   "agents": {
     "research_agent": {
       "enabled": true,
-      "model_alias": "research_agent_model",
-      "timeout_seconds": 180,
-      "max_retries": 1,
-      "description": "Independent research agent using local Qwen3 1.7B; Qwen2.5 1.5B is its local open-weight fallback."
+      "model_alias": "default_reasoning",
+      "timeout_seconds": 60,
+      "max_retries": 2,
+      "description": "Discovers technical topics and produces evidence-backed research briefs."
     },
     "content_strategy_agent": {
       "enabled": true,
-      "model_alias": "content_strategy_agent_model",
-      "timeout_seconds": 150,
-      "max_retries": 1,
-      "description": "Independent content strategy agent using local Qwen3 1.7B; Qwen2.5 1.5B is its local open-weight fallback."
+      "model_alias": "default_reasoning",
+      "timeout_seconds": 45,
+      "max_retries": 2,
+      "description": "Converts research briefs into structured content plans and hooks."
     },
     "technical_qa_agent": {
       "enabled": true,
-      "model_alias": "technical_qa_agent_model",
-      "timeout_seconds": 240,
-      "max_retries": 1,
-      "description": "Independent technical QA agent using local DeepSeek-R1 Distill Qwen 1.5B; Qwen3 1.7B is its local open-weight fallback. Fallback QA cannot authorize publishing."
+      "model_alias": "default_qa",
+      "timeout_seconds": 45,
+      "max_retries": 2,
+      "description": "Independently evaluates technical accuracy, factual integrity, and educational clarity."
     },
     "reliability_agent": {
       "enabled": true,
-      "model_alias": "reliability_agent_model",
-      "timeout_seconds": 150,
+      "model_alias": "default_fast",
+      "timeout_seconds": 30,
       "max_retries": 1,
-      "description": "Independent reliability agent using local Qwen2.5 1.5B; Qwen3 1.7B is its local open-weight fallback."
+      "description": "Monitors model providers, evaluates health, and recommends safe fallbacks."
     }
   }
 }

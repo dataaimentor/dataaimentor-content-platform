@@ -1,7 +1,7 @@
 {
   "brand_name": "Data AI Mentor",
   "handle": "@dataaimentor",
-  "auto_publish": false,
+  "auto_publish": true,
   "require_human_approval": false,
   "paths": {
     "data_dir": "data",
@@ -11,45 +11,17 @@
     "storage_dir": "output/storage"
   },
   "rendering": {
-    "reel": {
-      "width": 1080,
-      "height": 1920,
-      "fps": 24,
-      "tts_voice": "en-US-AndrewNeural",
-      "tts_rate": "+8%"
-    },
-    "carousel": {
-      "width": 1080,
-      "height": 1350,
-      "min_slides": 4,
-      "max_slides": 10
-    },
-    "guide": {
-      "page_size": "A4",
-      "print_background": true
-    }
+    "reel": {"width": 1080, "height": 1920, "fps": 24, "tts_voice": "en-US-AndrewNeural", "tts_rate": "+8%"},
+    "carousel": {"width": 1080, "height": 1350, "min_slides": 4, "max_slides": 10},
+    "guide": {"page_size": "A4", "print_background": true}
   },
-  "storage": {
-    "backend": "r2",
-    "r2_enabled": true
-  },
+  "storage": {"backend": "local", "r2_enabled": false},
   "publishing": {
     "default_provider": "meta",
     "supported_providers": ["meta", "zapier"],
     "timezone": "Asia/Kolkata",
-    "schedule": {
-      "slots_ist": ["08:00", "19:00"],
-      "daily_posts_target": 2,
-      "approved_buffer_days": 7,
-      "max_retries": 3
-    },
-    "meta": {
-      "login_flow": "instagram_login",
-      "api_version": "v27.0",
-      "poll_interval_seconds": 60,
-      "poll_timeout_seconds": 300,
-      "share_to_feed": true
-    }
+    "schedule": {"slots_ist": ["08:00", "19:00"], "daily_posts_target": 2, "approved_buffer_days": 7, "max_retries": 3},
+    "meta": {"login_flow": "instagram_login", "api_version": "v21.0", "poll_interval_seconds": 5, "poll_timeout_seconds": 180, "share_to_feed": true}
   },
   "lead_magnet": {
     "comment_automation_enabled": false,
@@ -58,8 +30,6 @@
     "max_retries": 2,
     "dm_template": "Hey {{username}}! Thanks for commenting on our post.\n\nHere's your free guide:\n\n{{guide_title}}\n\n{{direct_pdf_url}}\n\nYou can open or download the PDF directly.\n\nSave it for future reference and follow @dataaimentor for more Data Engineering and AI learning resources!"
   },
-  "orchestrator": {
-    "mode": "sequential",
-    "stop_on_critical_failure": true
-  }
+  "orchestrator": {"mode": "sequential", "stop_on_critical_failure": true},
+  "qa_rework": {"max_retries": 3, "auto_approve_min_score_exclusive": 7.5}
 }

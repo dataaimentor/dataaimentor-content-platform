@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from content_platform.agents.base_agent import BaseAgent
@@ -37,23 +36,15 @@ class TechnicalQAAgent(BaseAgent):
         system_prompt = (
             "You are technical_qa_agent for Data AI Mentor. Critically evaluate technical accuracy, "
             "code validity, unsupported numerical claims, and educational clarity. "
-            "Return exactly one JSON object with overall_score, technical_correctness_score, "
-            "educational_clarity_score, evidence_quality_score (numeric 0-10), critical_blockers "
-            "(list), suggested_corrections (list), and approval_recommendation (approve or reject). "
-            "Do not omit any required field. Do not return markdown, commentary, or a separate "
-            "reasoning block. The overall_score approval threshold is STRICTLY GREATER THAN 7.5/10 "
-            "(equivalent to strictly greater than 75/100); 7.5 or lower must be reject."
+            "Return JSON with overall_score, technical_correctness_score, educational_clarity_score, "
+            "evidence_quality_score, critical_blockers (list), suggested_corrections (list), approval_recommendation."
         )
         user_prompt = (
             f"Format: {content_format}\n"
-            "Review the complete generated artifact below, not just its topic. "
-            "Inspect every scene/slide/section, all code, numerical claims, narration, "
-            "references, and consistency with the learning objective.\n"
-            f"COMPLETE CONTENT SPEC JSON:\n{json.dumps(content_spec, ensure_ascii=False, indent=2)}\n"
-            "Score every dimension from 0 to 10. List concrete blockers with the exact "
-            "claim or section. Recommend approve only when every material claim is supported, "
-            "all critical blockers are empty, and overall_score is strictly greater than 7.5. "
-            "Return all required keys even when rejecting; use numeric scores, not strings."
+            f"Topic: {content_spec.get('topic') or content_spec.get('title', '')}\n"
+            f"Learning Objective: {content_spec.get('learning_objective', '')}\n"
+            f"References: {content_spec.get('references', [])}\n"
+            "Critically review this content."
         )
         return system_prompt, user_prompt
 

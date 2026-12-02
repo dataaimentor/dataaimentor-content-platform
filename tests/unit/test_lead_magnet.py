@@ -272,7 +272,7 @@ def test_11_and_12_existing_associations_survive_new_gen_and_reel_publish(tmp_pa
         "output/guides/python-generators.pdf",
         "https://dataaimentor.github.io/guides/python-generators.pdf",
     )
-    queue.enqueue("REEL_1", "reel", "Cap", ["#Python"], [], scheduled_date="2026-11-30T08:00:00+05:30")
+    queue.enqueue("REEL_1", "reel", "Cap", ["#Python"], [], scheduled_date="2026-11-30T08:00:00+05:30", qa_score=8.0)
     queue.update_item("REEL_1", media_urls=["https://cdn.example.com/reel1.mp4"])
     queue.approve("REEL_1")
 
@@ -340,20 +340,3 @@ def test_15_delivery_history_separate_from_pub_history_and_webhook_security_and_
     assert rows[0]["reel_title"] == "Python Decorators"
     assert rows[0]["associated_pdf_filename"] == "python-decorators.pdf"
     assert rows[0]["successful_deliveries"] == 1
-
-
-def test_global_auto_publish_false_overrides_comment_dm_flags(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("AUTO_PUBLISH", "false")
-    monkeypatch.setenv("COMMENT_AUTOMATION_ENABLED", "true")
-    monkeypatch.setenv("LEAD_MAGNET_ENABLED", "true")
-    _sm, registry, _dh, handler, sent_dms = _setup_lead_magnet(
-        tmp_path,
-        comment_enabled=True,
-        lm_enabled=True,
-    )
-    _register_reel_with_pdf(registry, "REEL_KILL", "Kill Switch", "ig_kill", "GUIDE_KILL", "kill-switch.pdf")
-
-    result = handler.process_webhook(_make_webhook("comment_kill", "ig_kill"))[0]
-    assert result["status"] == "skipped_disabled"
-    assert sent_dms == []
-

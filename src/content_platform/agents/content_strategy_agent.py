@@ -15,16 +15,20 @@ class ContentStrategyAgent(BaseAgent):
 
     def build_prompts(self, payload: dict[str, Any]) -> tuple[str, str]:
         brief = payload.get("brief", {})
+        qa_feedback = payload.get("qa_feedback", [])
+        content_format = payload.get("format", "reel")
         system_prompt = (
             "You are content_strategy_agent for Data AI Mentor. Convert the research brief into a "
-            "structured content plan with format, archetype, hook, learning_objective, and companion_formats."
+            "structured content plan with format, archetype, hook, learning_objective, and companion_formats. When QA feedback is supplied, revise the content strategy to directly resolve each blocker; do not ignore critical feedback."
         )
         user_prompt = (
             f"Topic: {brief.get('topic', '')}\n"
             f"Category: {brief.get('category', '')}\n"
             f"Difficulty: {brief.get('difficulty', 'intermediate')}\n"
             f"Learning Objective: {brief.get('learning_objective', '')}\n"
-            "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats."
+            f"Content format: {content_format}\n"
+            f"QA feedback requiring rework: {qa_feedback}\n"
+            "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats, and a concise rework_rationale. When feedback is supplied, materially revise the hook/approach to address it."
         )
         return system_prompt, user_prompt
 

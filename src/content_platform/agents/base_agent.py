@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-import json
 from typing import Any
 
 import jsonschema
@@ -63,58 +62,20 @@ class BaseAgent(ABC):
 
         try:
             system_prompt, user_prompt = self.build_prompts(payload)
-            raw_output, response = self.gateway.generate_json(
+            raw_output, _resp = self.gateway.generate_json(
                 model_alias=self.model_alias,
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 timeout_seconds=self.timeout_seconds,
                 max_retries=self.max_retries,
             )
-            try:
-                processed = self.postprocess(raw_output, payload)
-                self._validate_output(processed)
-            except (jsonschema.ValidationError, ValueError) as validation_exc:
-                # Small local models can return valid JSON while omitting required
-                # fields. Give the same model route one explicit schema-repair attempt
-                # before falling back to deterministic checks.
-                self.logger.warning(
-                    "Agent %s returned schema-invalid output (%s); retrying once with a repair prompt.",
-                    self.name,
-                    validation_exc,
-                )
-                schema_text = (
-                    json.dumps(self.state.load_schema(self.output_schema), ensure_ascii=False, indent=2)
-                    if self.output_schema else "No named JSON Schema is configured; preserve all required agent fields."
-                )
-                repair_prompt = (
-                    f"{user_prompt}\n\n"
-                    "SCHEMA REPAIR REQUIRED: Your previous response was valid JSON but "
-                    "failed validation. Return a corrected JSON object containing every "
-                    "required field, with correct types and no markdown or commentary. "
-                    f"Required JSON schema: {schema_text}. "
-                    f"Validation error: {validation_exc}. "
-                    f"Previous JSON response: {json.dumps(raw_output, ensure_ascii=False)}"
-                )
-                raw_output, response = self.gateway.generate_json(
-                    model_alias=self.model_alias,
-                    system_prompt=system_prompt,
-                    user_prompt=repair_prompt,
-                    timeout_seconds=self.timeout_seconds,
-                    max_retries=self.max_retries,
-                )
-                processed = self.postprocess(raw_output, payload)
-                self._validate_output(processed)
-            primary = self.gateway.router.resolve(self.model_alias)
-            used_fallback = (
-                response.provider != primary.provider or response.model_id != primary.model_id
-            )
-            status = "NEEDS_REVIEW" if used_fallback else self.determine_status(processed)
+            processed = self.postprocess(raw_output, payload)
+            self._validate_output(processed)
             return AgentResult(
                 agent_name=self.name,
                 success=True,
-                status=status,
+                status=self.determine_status(processed),
                 data=processed,
-                used_fallback=used_fallback,
             )
         except (InferenceError, jsonschema.ValidationError, ValueError) as exc:
             self.logger.warning("Agent %s failed (%s); attempting deterministic fallback.", self.name, exc)

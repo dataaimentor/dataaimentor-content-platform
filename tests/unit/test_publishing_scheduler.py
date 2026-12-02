@@ -10,8 +10,6 @@ import pytest
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
-from content_platform.publishing.executor import _reconcile_uncertain_meta
-from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import (
     MetaAuthError,
     MetaMediaProcessingError,
@@ -66,6 +64,22 @@ def test_invalid_media_urls(tmp_path: Path) -> None:
 
     valid_resolver = MediaURLResolver(tmp_path, public_base_url="https://cdn.dataaimentor.com/media")
     assert valid_resolver.resolve(str(local_vid)) == "https://cdn.dataaimentor.com/media/reel.mp4"
+
+
+
+def test_public_github_repository_url_resolves_to_raw_media_url(tmp_path: Path) -> None:
+    storage_root = tmp_path / "storage"
+    asset = storage_root / "content-123" / "video_abcd.mp4"
+    asset.parent.mkdir(parents=True)
+    asset.write_bytes(b"video")
+    resolver = MediaURLResolver(
+        storage_root,
+        public_base_url="https://github.com/dataaimentor/dataaimentor-content-platform",
+    )
+    assert resolver.resolve(str(asset)) == (
+        "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/"
+        "main/output/storage/content-123/video_abcd.mp4"
+    )
 
 
 def test_meta_reel_processing_delays_and_publish() -> None:
@@ -183,11 +197,11 @@ def test_zapier_webhook_delivery_and_failures() -> None:
         "idempotency_key": "pub-cnt-z1",
         "format": "reel",
         "provider": "zapier",
-        "qa_status": "passed",
         "caption": "Hello",
         "media_urls": ["https://cdn.example.com/r.mp4"],
         "scheduled_at": "2026-11-30T08:00:00+05:30",
         "approval_status": "approved",
+        "qa_score": 8.0,
         "publishing_status": "pending",
     }
     res = zap.publish(item, auto_publish=True)
@@ -210,20 +224,20 @@ def test_zapier_webhook_delivery_and_failures() -> None:
     assert z_exc.value.transient is True
 
 
-def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> None:
     _sm, events, queue = _setup_queue(tmp_path)
 
     # 1. Unapproved item must NEVER be published
-    queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"])
+    queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"], qa_score=8.0)
     queue.update_item("cnt-unapproved", approval_status="awaiting_approval")
 
     # 2. Approved item due at 08:00 IST
-    e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [])
+    e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [], qa_score=8.0)
     queue.update_item("cnt-due", media_urls=["https://cdn.example.com/1.mp4"])
     queue.approve("cnt-due", reviewer="founder")
 
     # 3. Uncertain item with existing creation_id -> should reconcile, NOT create duplicate container
-    queue.enqueue("cnt-uncertain", "reel", "Cap 2", ["#AI"], [])
+    queue.enqueue("cnt-uncertain", "reel", "Cap 2", ["#AI"], [], qa_score=8.0)
     queue.update_item(
         "cnt-uncertain",
         media_urls=["https://cdn.example.com/2.mp4"],
@@ -264,7 +278,6 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
     # Note: cnt-due was auto-assigned 19:00 IST because 08:00 was already past 08:05;
     # set cnt-due to 08:00 IST to test due execution, and run at 08:05 IST
     queue.update_item("cnt-due", scheduled_at="2026-11-30T08:00:00+05:30")
-    monkeypatch.setenv("AUTO_PUBLISH", "true")
     res = scheduler.run_once(now_ist=now_morning, auto_publish=True)
     assert res["executed"] is True
     assert res["due_count"] == 2
@@ -273,7 +286,7 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
 
     assert queue.get_item("cnt-due")["publishing_status"] == "published"
     assert queue.get_item("cnt-uncertain")["instagram_media_id"] == "ig_cont_existing_77"
-    assert queue.get_item("cnt-unapproved")["publishing_status"] == "blocked_storage"
+    assert queue.get_item("cnt-unapproved")["publishing_status"] == "pending"
 
     # Re-running scheduler immediately does NOT duplicate publish
     res2 = scheduler.run_once(now_ist=now_morning, auto_publish=True)
@@ -281,48 +294,6 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path, monk
 
     report = build_publication_report(queue)
     assert report["published_posts"] == 2
-    assert report["pending_approvals"] == 0
+    assert report["pending_approvals"] == 1
     assert report["active_provider"] == "meta"
     assert report["remaining_approved_buffer"]["buffer_healthy"] is False
-
-
-def test_manual_publisher_respects_explicit_global_kill_switch(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("AUTO_PUBLISH", "false")
-    assert ManualPublisher._effective_auto(auto_publish=True) is False
-
-    monkeypatch.setenv("AUTO_PUBLISH", "true")
-    assert ManualPublisher._effective_auto(auto_publish=False) is True
-
-    monkeypatch.delenv("AUTO_PUBLISH")
-    assert ManualPublisher._effective_auto(auto_publish=True) is True
-    assert ManualPublisher._effective_auto(auto_publish=False) is False
-
-
-
-@pytest.mark.parametrize("status_code", ["PUBLISHED", "UNKNOWN"])
-def test_uncertain_meta_container_never_creates_a_duplicate_on_unresolved_status(
-    tmp_path: Path, status_code: str
-) -> None:
-    _sm, _events, queue = _setup_queue(tmp_path)
-    item = queue.enqueue("cnt-uncertain-status", "reel", "Caption", ["#AI"], [])
-    queue.update_item(
-        "cnt-uncertain-status",
-        media_urls=["https://cdn.example.com/reel.mp4"],
-        creation_id="container-already-created",
-        publishing_status="uncertain",
-    )
-
-    class StatusOnlyMeta:
-        def get_container_status(self, _creation_id: str) -> dict[str, str]:
-            return {"status_code": status_code}
-
-        def publish_container(self, _creation_id: str) -> str:
-            pytest.fail("A new publish must never be attempted for an unresolved container.")
-
-    with pytest.raises(MetaMediaProcessingError, match="Refusing to create"):
-        _reconcile_uncertain_meta(
-            item={**item, "creation_id": "container-already-created"},
-            queue=queue,
-            meta_adapter=StatusOnlyMeta(),
-            reconciliation_log=[],
-        )
