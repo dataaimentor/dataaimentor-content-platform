@@ -56,6 +56,14 @@
       "learning_objective": "Understand the core mechanics and practical trade-offs of Databricks Delta Lake Liquid Clustering.",
       "concept_fingerprint": "2cddb48264753e4f",
       "recorded_at": "2026-12-01T20:48:57.669408+00:00"
+    },
+    {
+      "content_id": "cnt-7fa769454b",
+      "topic": "Python Generators vs Lists for Streaming ETL",
+      "category": "Python",
+      "learning_objective": "Understand how Python Generators vs Lists for Streaming ETL works in production pipelines and when to apply it.",
+      "concept_fingerprint": "e478dc5a662cce08",
+      "recorded_at": "2026-12-02T07:01:50.400241+00:00"
     }
   ]
 }

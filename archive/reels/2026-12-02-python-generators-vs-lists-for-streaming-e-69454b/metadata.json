@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-7fa769454b",
+  "title": "Python Generators vs Lists for Streaming ETL",
+  "content_format": "reel",
+  "topic": "Python Generators vs Lists for Streaming ETL",
+  "category": "Python",
+  "created_at": "2026-12-02T07:01:54.612708+00:00",
+  "updated_at": "2026-12-02T07:01:54.612708+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b/script.md",
+      "size_bytes": 1753,
+      "sha256": "f0b59ef3100e0688dd1014f866b37d0d34c7a3bf73b373b60f3b19f54c6179fb"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b/caption.md",
+      "size_bytes": 374,
+      "sha256": "658063b8d6e610730b2996837d3f7b2eaa360cd9aad089bc9525e15b98d779e1"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b/video.mp4",
+      "size_bytes": 652704,
+      "sha256": "30e4e49b5c9cb8a511110de1135a5bd9f9a346e1c59a4520799d8532e60bdc35"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b/cover.jpg",
+      "size_bytes": 201236,
+      "sha256": "f67ed8e76f7f3de6c147bcdb03394da1403cd5b966ee4ca0f1179a9da1b2e15e"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b/audio.mp3",
+      "size_bytes": 213984,
+      "sha256": "06f9f8e83351ffa177517fc1654f7f2475e1b6967c70539ff4278ea74f037e35"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-0506f8f7de17",
+    "task-62083652f7b0"
+  ]
+}
