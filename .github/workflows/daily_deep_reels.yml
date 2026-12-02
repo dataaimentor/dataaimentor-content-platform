@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add archive/reels/ archive/guides/ archive/others/ archive/archive_index.json data/registry/ output/storage/
+          git add archive/reels/ archive/guides/ archive/others/ archive/archive_index.json
           git add -f data/registry/ output/storage/
           git diff --staged --quiet || git commit -m "chore: archive daily deep reel and 20-page PDF"
           git push
