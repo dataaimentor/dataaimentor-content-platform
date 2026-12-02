@@ -142,7 +142,8 @@ jobs:
           PY
       - name: Persist final registry, archive, and publication state
         if: always()
-        run: bash scripts/persist_workflow_state.sh "chore: persist daily standard reel publication state"
+        run: |
+          bash scripts/persist_workflow_state.sh "chore: persist daily standard reel publication state"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
