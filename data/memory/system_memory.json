@@ -100,6 +100,46 @@
       "error_type": null,
       "prompt_tokens": 111,
       "completion_tokens": 35
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.562725+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.08,
+      "error_type": null,
+      "prompt_tokens": 83,
+      "completion_tokens": 421
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.587109+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.03,
+      "error_type": null,
+      "prompt_tokens": 127,
+      "completion_tokens": 102
+    },
+    {
+      "timestamp": "2026-12-02T10:52:41.334965+00:00",
+      "model_key": "mock-qa",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.05,
+      "error_type": null,
+      "prompt_tokens": 77,
+      "completion_tokens": 78
+    },
+    {
+      "timestamp": "2026-12-02T10:52:41.369596+00:00",
+      "model_key": "mock-fast",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.02,
+      "error_type": null,
+      "prompt_tokens": 111,
+      "completion_tokens": 35
     }
   ],
   "events": [
@@ -218,6 +258,66 @@
       "source": "orchestrator",
       "details": {
         "task_id": "task-c4f17aff5ae8",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.557166+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-89c41373bdc1",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.575832+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-89c41373bdc1",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.581389+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-c14128a27418",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:19.592597+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-c14128a27418",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:41.363854+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-d4bc60661a37",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T10:52:41.375240+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-d4bc60661a37",
         "agent": "reliability_agent",
         "status": "COMPLETED",
         "used_fallback": false

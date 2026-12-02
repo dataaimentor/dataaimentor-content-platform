@@ -120,6 +120,14 @@
       "learning_objective": "Understand how RAG evaluation metrics for production systems works in production pipelines and when to apply it.",
       "concept_fingerprint": "5c787704fcfeaa27",
       "recorded_at": "2026-12-02T10:44:28.271887+00:00"
+    },
+    {
+      "content_id": "cnt-c561f17c10",
+      "topic": "Delta Lake liquid clustering for data engineering",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Delta Lake liquid clustering for data engineering works in production pipelines and when to apply it.",
+      "concept_fingerprint": "68d5d5414d598fbe",
+      "recorded_at": "2026-12-02T10:52:19.597149+00:00"
     }
   ]
 }
