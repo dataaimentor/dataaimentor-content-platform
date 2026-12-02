@@ -25,7 +25,7 @@ permissions:
 
 concurrency:
   group: platform-global-automation-state
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   generate:
