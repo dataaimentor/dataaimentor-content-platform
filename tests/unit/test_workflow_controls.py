@@ -112,14 +112,49 @@ def test_daily_generation_workflows_bootstrap_local_ollama_without_hosted_api_ke
         assert "GROQ_API_KEY" not in source
         assert "GITHUB_TOKEN" not in source
 
-def test_daily_workflows_have_independent_concurrency_groups() -> None:
+def test_daily_workflows_share_a_non_cancelling_state_queue() -> None:
     for relative in (
         ".github/workflows/daily_reels.yml",
         ".github/workflows/daily_carousels.yml",
         ".github/workflows/daily_deep_reels.yml",
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
-        assert "group: ${{ github.workflow }}" in source
-        assert "cancel-in-progress: false" in source
-        assert "platform-global-automation-state" not in source
+        assert "group: platform-global-automation-state" in source
+        assert "queue: max" in source
+        assert "cancel-in-progress: true" not in source
 
+
+
+
+def test_manual_daily_runs_default_to_publishing_when_master_switch_is_enabled() -> None:
+    workflows = (
+        ".github/workflows/daily_reels.yml",
+        ".github/workflows/daily_carousels.yml",
+        ".github/workflows/daily_deep_reels.yml",
+    )
+    for relative in workflows:
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert 'live_publish:\n        description: "Allow Instagram publishing for this manual run"\n        type: boolean\n        default: true' in source
+        assert "Manual publishing was requested, but repository variable AUTO_PUBLISH is not set to true." in source
+
+
+def test_publish_cli_returns_failure_when_provider_did_not_publish() -> None:
+    import pytest
+    from scripts.publish_scheduled import _assert_publish_success
+
+    with pytest.raises(SystemExit) as failed:
+        _assert_publish_success({"status": "failed", "error": "Meta rejected media"}, "meta")
+    assert failed.value.code == 1
+
+    with pytest.raises(SystemExit) as missing_id:
+        _assert_publish_success({"status": "ok"}, "meta")
+    assert missing_id.value.code == 1
+
+    _assert_publish_success(
+        {"status": "ok", "provider": "meta", "instagram_media_id": "ig-media-123"},
+        "meta",
+    )
+    _assert_publish_success(
+        {"status": "ok", "provider": "zapier", "webhook_delivery_status": "delivered"},
+        "zapier",
+    )
