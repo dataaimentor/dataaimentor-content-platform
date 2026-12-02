@@ -12,15 +12,15 @@ on:
       live_publish:
         description: "Allow Instagram publishing for this manual run"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
 
 concurrency:
-  # Keep each content workflow independent; GitHub otherwise replaces an older pending run.
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
+  # Serialize all workflows that mutate shared registry/archive state without canceling queued runs.
+  group: platform-global-automation-state
+  queue: max
 
 jobs:
   reel:
@@ -61,6 +61,11 @@ jobs:
       - name: Persist generated content and publication intent
         if: success()
         run: bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
+      - name: Fail clearly when manual publishing is requested but the master switch is off
+        if: github.event_name == 'workflow_dispatch' && inputs.live_publish && vars.AUTO_PUBLISH != 'true'
+        run: |
+          echo "::error::Manual publishing was requested, but repository variable AUTO_PUBLISH is not set to true."
+          exit 1
       - name: Publish this Reel directly to Instagram
         if: vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live_publish))
         env:
