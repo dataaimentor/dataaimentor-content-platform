@@ -104,6 +104,22 @@
       "learning_objective": "Understand how Airflow dynamic task mapping for fan-out pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "51d0a0378abca8c5",
       "recorded_at": "2026-12-02T10:43:18.922779+00:00"
+    },
+    {
+      "content_id": "cnt-dd6b9a6fbe",
+      "topic": "RAG evaluation metrics for production systems",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how RAG evaluation metrics for production systems works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5c787704fcfeaa27",
+      "recorded_at": "2026-12-02T10:43:58.578190+00:00"
+    },
+    {
+      "content_id": "cnt-4b11073851",
+      "topic": "RAG evaluation metrics for production systems",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how RAG evaluation metrics for production systems works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5c787704fcfeaa27",
+      "recorded_at": "2026-12-02T10:44:28.271887+00:00"
     }
   ]
 }

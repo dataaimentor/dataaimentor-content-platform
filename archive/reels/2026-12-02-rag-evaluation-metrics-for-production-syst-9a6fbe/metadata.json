@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-dd6b9a6fbe",
+  "title": "RAG evaluation metrics for production systems",
+  "content_format": "reel",
+  "topic": "RAG evaluation metrics for production systems",
+  "category": "Data Engineering",
+  "created_at": "2026-12-02T10:44:28.268251+00:00",
+  "updated_at": "2026-12-02T10:44:28.723324+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-4b11073851",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c020a4c331.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe/script.md",
+      "size_bytes": 2441,
+      "sha256": "9fcfd567a28335e49d64a761772400cc7934e4457835c167699b836dcdb9206a"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe/caption.md",
+      "size_bytes": 356,
+      "sha256": "b0bd66f3d3154eacc457a2266051fbee5b964e63023ea6bbb0dc2d131caefcf4"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe/video.mp4",
+      "size_bytes": 1054665,
+      "sha256": "ab4546276d56df00e97070591911e053b1869215a7091eb76b702cb8dab8ae68"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe/cover.jpg",
+      "size_bytes": 208436,
+      "sha256": "ac4e3bd08b48a2265ae9bc8d5aa4f1d25fc8731d17ea95d8cac1a646f5e991fc"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe/audio.mp3",
+      "size_bytes": 342720,
+      "sha256": "22ba7601ca9ed4378fcac9b3551da74c1b0f828db46c15af05a20f45d75c3ded"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-b7ec551ced3e",
+    "task-d900691820fd"
+  ]
+}
