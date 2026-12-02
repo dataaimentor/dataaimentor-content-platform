@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.6;
+    font-size: 11pt;
+    margin: 0;
+  }
+  .header {
+    border-bottom: 3px solid #0284c7;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .brand {
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0284c7;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 22pt;
+    margin: 6px 0 4px 0;
+    color: #0f172a;
+  }
+  .subtitle {
+    font-size: 11pt;
+    color: #475569;
+  }
+  .objective-box {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 12px 16px;
+    margin: 16px 0 22px 0;
+    border-radius: 6px;
+  }
+  section {
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+    page-break-before: always;
+  }
+  .toc {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #0c4a6e;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9.5pt;
+    padding: 12px 14px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .callout {
+    background: #fefce8;
+    border-left: 4px solid #ca8a04;
+    padding: 10px 14px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  .expected-output {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9pt;
+    margin-top: 8px;
+  }
+  .footer {
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 9pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">Data AI Mentor • Technical Field Guide</div>
+    <h1>Idempotent Pipeline Design with MERGE Upserts</h1>
+    <div class="subtitle">Data AI Mentor Field Guide • Python • Difficulty: Intermediate</div>
+  </div>
+
+  <div class="objective-box">
+    <strong>Learning Objective:</strong> Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.
+  </div>
+
+  <div class="toc">
+    <h3>Contents</h3>
+    <ul><li>1. Core Architecture &amp; Concepts</li><li>2. Practical Implementation</li><li>3. Common Mistakes &amp; Version Caveats</li><li>4. Execution Model &amp; Data Flow</li><li>5. Memory &amp; Resource Footprint</li><li>6. Schema &amp; Input Validation</li><li>7. Edge-Case &amp; Empty-Input Handling</li><li>8. Error Handling &amp; Retry Boundaries</li><li>9. Idempotency &amp; State Safety</li><li>10. Unit Testing Strategy</li><li>11. Integration &amp; Contract Testing</li><li>12. Observability &amp; Structured Logging</li><li>13. Performance &amp; Bottleneck Diagnosis</li><li>14. Security &amp; Least-Privilege Access</li><li>15. Configuration &amp; Environment Parity</li><li>16. Migration &amp; Backfill Patterns</li><li>17. Architecture Trade-Off Matrix</li><li>18. Production Readiness Checklist</li></ul>
+  </div>
+
+  <section><h2>1. Core Architecture &amp; Concepts</h2><p>Python generators produce items lazily one at a time using the yield keyword, avoiding full materialization in memory. Unlike lists, a generator cannot be indexed or iterated twice without recreating it. Key concepts covered in this guide include: Lazy evaluation with yield, Constant memory footprint per item, Single-pass iterator exhaustion.</p><div class='callout'>Target Audience: Junior to intermediate Data and AI Engineers</div></section>
+<section><h2>2. Practical Implementation</h2><p>Filters active records lazily and only materializes matching IDs at the sink. Review the code carefully and verify edge cases before deploying to production.</p><pre><code>def stream_rows(rows):
+    for row in rows:
+        if row.get(&#x27;active&#x27;):
+            yield row[&#x27;id&#x27;]
+
+ids = list(stream_rows([{&#x27;id&#x27;: 1, &#x27;active&#x27;: True}, {&#x27;id&#x27;: 2, &#x27;active&#x27;: False}]))
+print(ids)</code></pre><div class='expected-output'><strong>Expected Output:</strong> [1]</div></section>
+<section><h2>3. Common Mistakes &amp; Version Caveats</h2><p>Production failures often stem from subtle misunderstandings: Trying to iterate over the same generator object twice. Calling len() directly on a generator instead of a sized collection. Applies to Python 3.8+.</p><div class='callout'>Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.</div></section>
+<section><h2>4. Execution Model &amp; Data Flow</h2><p>Trace how Idempotent Pipeline Design with MERGE Upserts processes records step by step across stages without silent state corruption. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>5. Memory &amp; Resource Footprint</h2><p>Analyze memory allocation, streaming vs batching trade-offs, and resource bounds for Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>6. Schema &amp; Input Validation</h2><p>Enforce explicit schema contracts at ingestion boundaries before applying Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>7. Edge-Case &amp; Empty-Input Handling</h2><p>Design deterministic guards for null values, empty collections, and malformed payloads in Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>8. Error Handling &amp; Retry Boundaries</h2><p>Separate transient failures from permanent validation errors when running Idempotent Pipeline Design with MERGE Upserts in production. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>9. Idempotency &amp; State Safety</h2><p>Ensure re-running Idempotent Pipeline Design with MERGE Upserts pipelines produces consistent results without duplicate side effects. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>10. Unit Testing Strategy</h2><p>Write fast, isolated unit tests covering happy paths, boundary conditions, and failure modes for Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>11. Integration &amp; Contract Testing</h2><p>Verify end-to-end data contracts and downstream consumers for Idempotent Pipeline Design with MERGE Upserts without relying on fragile mocks. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>12. Observability &amp; Structured Logging</h2><p>Emit structured logs, latency metrics, and correlation IDs for Idempotent Pipeline Design with MERGE Upserts without exposing secrets. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>13. Performance &amp; Bottleneck Diagnosis</h2><p>Profile I/O, serialization, and compute stages in Idempotent Pipeline Design with MERGE Upserts using reproducible measurements rather than guesswork. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>14. Security &amp; Least-Privilege Access</h2><p>Apply least-privilege credentials, input sanitization, and safe path handling around Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>15. Configuration &amp; Environment Parity</h2><p>Keep environment-specific settings externalized and validated across local, CI, and production runs for Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>16. Migration &amp; Backfill Patterns</h2><p>Plan safe incremental rollouts and historical backfills when introducing Idempotent Pipeline Design with MERGE Upserts into existing Python systems. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>17. Architecture Trade-Off Matrix</h2><p>Compare Idempotent Pipeline Design with MERGE Upserts against simpler alternatives based on operational complexity, team skills, and SLA needs. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>18. Production Readiness Checklist</h2><p>Confirm schema validation, deterministic tests, rollback paths, and monitoring alerts before shipping Idempotent Pipeline Design with MERGE Upserts. Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</p><div class='callout'>Engineering Checkpoint (Python): Verify behavior against official documentation before deployment.</div></section>
+<section><h2>Practical Exercises</h2><ul><li><strong>Adapt the Idempotent Pipeline Design with MERGE Upserts example to handle malformed or empty input records gracefully.</strong><br/><em>Hint: Add explicit boundary checks and unit tests for empty inputs.</em></li></ul><h2>Revision Summary</h2><ul><li>Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.</li><li>Remember: Lazy evaluation with yield</li><li>Remember: Constant memory footprint per item</li><li>Remember: Single-pass iterator exhaustion</li></ul><h2>Official References</h2><ul><li>Python Glossary - Generator: <a href='https://docs.python.org/3/glossary.html#term-generator'>https://docs.python.org/3/glossary.html#term-generator</a></li></ul></section>
+
+  <div class="footer">
+    © 2026 Data AI Mentor (@dataaimentor) • Educational Reference
+  </div>
+</body>
+</html>

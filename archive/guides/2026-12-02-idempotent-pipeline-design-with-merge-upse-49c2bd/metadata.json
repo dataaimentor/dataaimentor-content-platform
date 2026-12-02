@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-da6149c2bd",
+  "title": "Idempotent Pipeline Design with MERGE Upserts",
+  "content_format": "guide",
+  "topic": "Idempotent Pipeline Design with MERGE Upserts",
+  "category": "ETL and ELT",
+  "created_at": "2026-12-02T15:41:25.764117+00:00",
+  "updated_at": "2026-12-02T15:41:25.772468+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-8504978435",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-idempotent-pipeline-design-with-merge-upse-49c2bd/guide.md",
+      "size_bytes": 5480,
+      "sha256": "baa8c9f6d16bdcb26831b69d0df04f7a5f5bdb3c3ca8a1b4aaf3dff3ad904cda"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-idempotent-pipeline-design-with-merge-upse-49c2bd/guide.pdf",
+      "size_bytes": 102667,
+      "sha256": "25f6792579d76fb3ae3cff9e7144763a557c31128ed2a760c2281f095fd4d388"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-dade6be27447",
+    "task-453cb71a8fc5"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-8504978435",
+  "title": "Idempotent Pipeline Design with MERGE Upserts",
+  "content_format": "reel",
+  "topic": "Idempotent Pipeline Design with MERGE Upserts",
+  "category": "ETL and ELT",
+  "created_at": "2026-12-02T15:41:23.253827+00:00",
+  "updated_at": "2026-12-02T15:41:25.771847+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-da6149c2bd",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_25f6792579.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435/script.md",
+      "size_bytes": 2441,
+      "sha256": "3b41d2cb4dfe1e1805de25a4e2b74c931470c71ad7a9f6315bbd84695707124e"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435/caption.md",
+      "size_bytes": 356,
+      "sha256": "b555bc54ffd57e69a19c0207429fcb313ea032713ae05e22a5a7a26f76f533f5"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435/video.mp4",
+      "size_bytes": 1052439,
+      "sha256": "d7c3303a4c8aa650e9f64377045ab6d60ccd6ae98a7e0be94619e1a9b9693ee3"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435/cover.jpg",
+      "size_bytes": 211431,
+      "sha256": "6542883384e30bbf2fdcd3b40a6e395f942d493982335051628d52cced3f6911"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435/audio.mp3",
+      "size_bytes": 345168,
+      "sha256": "a9c050424d717d9217f453bc2657c65d4f3eae8535ae80be61a486607b151a08"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-dade6be27447",
+    "task-453cb71a8fc5"
+  ]
+}

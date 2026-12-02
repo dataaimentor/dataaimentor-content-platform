@@ -128,6 +128,22 @@
       "learning_objective": "Understand how Delta Lake liquid clustering for data engineering works in production pipelines and when to apply it.",
       "concept_fingerprint": "68d5d5414d598fbe",
       "recorded_at": "2026-12-02T10:52:19.597149+00:00"
+    },
+    {
+      "content_id": "cnt-8504978435",
+      "topic": "Idempotent Pipeline Design with MERGE Upserts",
+      "category": "ETL and ELT",
+      "learning_objective": "Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.",
+      "concept_fingerprint": "27390c02d88df6c0",
+      "recorded_at": "2026-12-02T15:40:41.060589+00:00"
+    },
+    {
+      "content_id": "cnt-da6149c2bd",
+      "topic": "Idempotent Pipeline Design with MERGE Upserts",
+      "category": "ETL and ELT",
+      "learning_objective": "Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.",
+      "concept_fingerprint": "27390c02d88df6c0",
+      "recorded_at": "2026-12-02T15:41:23.554893+00:00"
     }
   ]
 }
