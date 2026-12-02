@@ -132,6 +132,54 @@ class PublishingScheduler:
                 due.append(item)
         return sorted(due, key=lambda x: x.get("scheduled_at") or "")
 
+    def drain_queue(self, auto_publish: bool = False) -> dict[str, Any]:
+        """Publish every eligible queued item in priority order; never discard pending work."""
+        env_auto = os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
+        if not (auto_publish or env_auto):
+            return {"executed": False, "reason": "AUTO_PUBLISH is false", "results": []}
+
+        candidates = []
+        for item in self.queue.list_queue(approval_status="approved"):
+            if float(item.get("qa_score", 0)) <= 7.5:
+                continue
+            status = item.get("publishing_status", "pending")
+            if status not in ("pending", "failed", "uncertain", "container_created"):
+                continue
+            if int(item.get("retry_count", 0)) >= int(item.get("max_retries", 3)):
+                continue
+            candidates.append(item)
+
+        candidates.sort(key=lambda item: (
+            -int(item.get("priority", 50)),
+            item.get("created_at", ""),
+            item.get("content_id", ""),
+        ))
+        results: list[dict[str, Any]] = []
+        for item in candidates:
+            try:
+                result = execute_single_publish(
+                    content_id=item["content_id"],
+                    publication_mode="queued",
+                    queue=self.queue,
+                    history=self.history,
+                    events=self.events,
+                    lock_manager=self.lock_manager,
+                    meta_adapter=self.meta_adapter,
+                    zapier_adapter=self.zapier_adapter,
+                    default_provider=self.default_provider,
+                    auto_publish=True,
+                    exec_time=self.now_ist(),
+                    registry=self.registry,
+                )
+                results.append(result)
+            except ContentLockError as exc:
+                results.append({"content_id": item["content_id"], "status": "skipped_locked", "reason": str(exc)})
+        return {
+            "executed": True,
+            "queued_count": len(candidates),
+            "results": results,
+        }
+
     def run_once(
         self,
         now_ist: datetime | None = None,
