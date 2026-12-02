@@ -1,0 +1,27 @@
+name: One-time dispatch of all daily content workflows
+
+on:
+  push:
+    branches:
+      - ops/trigger-all-daily-workflows-20261202
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the three production workflows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh workflow run daily_reels.yml --ref main
+          sleep 20
+          gh workflow run daily_carousels.yml --ref main
+          sleep 20
+          gh workflow run daily_deep_reels.yml --ref main
+          echo "Dispatched standard reels, carousels, and deep reels."
