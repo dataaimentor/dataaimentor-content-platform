@@ -90,7 +90,7 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
-          META_LOGIN_FLOW: ${{ steps.meta_validation.outputs.login_flow }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -117,7 +117,7 @@ jobs:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
           PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
-          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_LOGIN_FLOW: ${{ steps.meta_validation.outputs.login_flow }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
