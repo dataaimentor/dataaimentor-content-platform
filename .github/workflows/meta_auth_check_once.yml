@@ -28,25 +28,11 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
-          check_flow() {
-            local flow="$1"
-            META_LOGIN_FLOW="$flow" python - <<'PY'
-from content_platform.publishing.meta_adapter import MetaPublishingAdapter
-import os
-flow = os.environ["META_LOGIN_FLOW"]
-try:
-    account = MetaPublishingAdapter(login_flow=flow).validate_credentials()
-    print(f"META_AUTH_OK: {flow}; account_id={account.get('id')}")
-except Exception as exc:
-    print(f"META_AUTH_FAIL: {flow}; {type(exc).__name__}: {exc}")
-    raise SystemExit(1)
-PY
-          }
-          if check_flow facebook_login; then
-            echo "A compatible Meta token is available."
-          elif check_flow instagram_login; then
-            echo "A compatible Meta token is available."
+          if META_LOGIN_FLOW=facebook_login python scripts/publish_scheduled.py --validate-meta; then
+            echo "META_AUTH_OK: facebook_login"
+          elif META_LOGIN_FLOW=instagram_login python scripts/publish_scheduled.py --validate-meta; then
+            echo "META_AUTH_OK: instagram_login"
           else
-            echo "The configured Meta token is invalid for both supported login flows." >&2
+            echo "META_AUTH_FAIL: token rejected by both supported login flows." >&2
             exit 1
           fi
