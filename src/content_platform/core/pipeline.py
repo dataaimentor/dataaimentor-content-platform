@@ -247,6 +247,7 @@ class ContentPipeline:
                     media_paths=[r["path"] for r in stored_records],
                     qa_score=gate.overall_score,
                     max_retries=3,
+                    priority=80 if deep_reel else (60 if fmt == "carousel" else 50),
                 )
             self.registry.update_item(
                 cid,
