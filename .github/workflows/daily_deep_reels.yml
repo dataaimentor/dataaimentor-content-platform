@@ -33,7 +33,7 @@ jobs:
       - name: Generate Deep >30s Explainer Reel + 20-Page PDF (AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
-          AUTO_PUBLISH: "true"
+          AUTO_PUBLISH: "false"
         run: >
           python scripts/run_pipeline.py
           --topic "${{ inputs.topic }}"
