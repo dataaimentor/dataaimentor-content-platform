@@ -61,8 +61,8 @@ class QualityGate:
         thresholds = self.rules.get("qa_thresholds", {})
         overall = float(qa_data.get("overall_score", 0.0))
         min_overall = float(thresholds.get("min_overall_score", 7.5))
-        if overall < min_overall:
-            blockers.append(f"Overall QA score {overall} below threshold {min_overall}.")
+        if overall <= min_overall:
+            blockers.append(f"Overall QA score {overall} must be strictly greater than {min_overall}.")
 
         if qa_data.get("approval_recommendation") == "reject":
             blockers.append("Technical QA agent recommended rejection.")
