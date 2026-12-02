@@ -1,0 +1,59 @@
+name: Instagram Priority Queue Worker
+
+on:
+  schedule:
+    # Durable fallback poll; workflow_dispatch wakes it immediately after content generation.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One publisher at a time. A pending worker may be coalesced by GitHub, but
+# queue entries are committed durably and every worker drains the entire queue.
+concurrency:
+  group: instagram-priority-publishing-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate Meta credentials
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python scripts/publish_scheduled.py --validate-meta
+      - name: Drain approved queue by priority
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/output/storage
+        run: python scripts/publish_scheduled.py --drain-queue --report
+      - name: Persist publishing outcomes
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add -f data/registry/ archive/others/reports/
+          git diff --staged --quiet || git commit -m "chore: persist priority queue publishing outcomes"
+          git pull --rebase origin main
+          git push
