@@ -13,9 +13,10 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: daily-carousels
+  group: ${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
   cancel-in-progress: false
 
 jobs:
@@ -45,7 +46,12 @@ jobs:
           git add archive/carousels/ archive/others/ archive/archive_index.json
           git add -f data/registry/ output/storage/
           git diff --staged --quiet || git commit -m "chore: archive daily carousel"
+          git pull --rebase origin main
           git push
+      - name: Wake priority publishing queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram_queue_worker.yml --ref main
       - uses: actions/upload-artifact@v4
         with:
           name: daily-carousel-archive
