@@ -140,35 +140,96 @@ class ContentPipeline:
             )
             cid = reg_item["content_id"]
 
-            if fmt == "reel":
-                spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
-                rendered = self.reel_renderer.render(spec, output_root / "reels" / cid)
-                media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
-                media_paths = [str(rendered["video"]), str(rendered["cover"])]
-            elif fmt == "carousel":
-                spec = self.carousel_gen.generate(cid, brief)
-                slide_paths = self.carousel_renderer.render(spec, output_root / "carousels" / cid)
-                media_assets = {"slides": [str(p) for p in slide_paths]}
-                media_paths = [str(p) for p in slide_paths]
-            elif fmt == "guide":
-                spec = self.guide_gen.generate(cid, brief, target_pages=guide_target_pages)
-                slug = "".join(c if c.isalnum() else "-" for c in topic.lower()).strip("-")[:48]
-                pdf_filename = f"{slug}-{cid}.pdf"
-                pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / pdf_filename)
-                media_assets = {"pdf": str(pdf_path)}
-                media_paths = [str(pdf_path)]
-            else:
-                raise ValueError(f"Unsupported format: {fmt}")
+            qa_history: list[dict[str, Any]] = []
+            max_qa_attempts = int(self.config.settings.get("qa_rework", {}).get("max_attempts", 3))
+            gate = None
+            spec: dict[str, Any] = {}
+            media_paths: list[str] = []
+            media_assets: dict[str, Any] = {}
+            for qa_attempt in range(1, max_qa_attempts + 1):
+                attempt_dir = output_root / fmt / cid / f"attempt_{qa_attempt}"
+                if fmt == "reel":
+                    spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
+                    rendered = self.reel_renderer.render(spec, attempt_dir)
+                    media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
+                    media_paths = [str(rendered["video"]), str(rendered["cover"])]
+                elif fmt == "carousel":
+                    slide_paths = self.carousel_renderer.render(spec := self.carousel_gen.generate(cid, brief), attempt_dir)
+                    media_assets = {"slides": [str(p) for p in slide_paths]}
+                    media_paths = [str(p) for p in slide_paths]
+                elif fmt == "guide":
+                    spec = self.guide_gen.generate(cid, brief, target_pages=guide_target_pages)
+                    slug = "".join(c if c.isalnum() else "-" for c in topic.lower()).strip("-")[:48]
+                    pdf_filename = f"{slug}-{cid}-attempt-{qa_attempt}.pdf"
+                    pdf_path = self.pdf_renderer.render(spec, output_root / "guides" / pdf_filename)
+                    media_assets = {"pdf": str(pdf_path)}
+                    media_paths = [str(pdf_path)]
+                else:
+                    raise ValueError(f"Unsupported format: {fmt}")
 
-            gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
-            if not gate.approved:
+                gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
+                qa_history.append({
+                    "attempt": qa_attempt,
+                    "approved": gate.approved,
+                    "overall_score": gate.overall_score,
+                    "blockers": gate.blockers,
+                    "qa_report": gate.qa_report,
+                })
+                if gate.approved:
+                    break
+                if qa_attempt < max_qa_attempts:
+                    feedback = {
+                        "format": fmt,
+                        "attempt": qa_attempt,
+                        "overall_score": gate.overall_score,
+                        "required_minimum_exclusive": 7.5,
+                        "blockers": gate.blockers,
+                        "technical_qa_report": gate.qa_report,
+                    }
+                    t_research, revised_research = self.orchestrator.execute_task(
+                        "research_agent",
+                        "rework_research_after_qa",
+                        {
+                            "topic": brief.get("topic", topic),
+                            "category": category,
+                            "current_brief": brief,
+                            "revision_feedback": feedback,
+                        },
+                    )
+                    if revised_research.success and revised_research.data:
+                        brief = {**brief, **revised_research.data}
+                        agent_exec_ids.append(t_research["task_id"])
+                    t_rework, revised_strategy = self.orchestrator.execute_task(
+                        "content_strategy_agent",
+                        "rework_content_after_qa",
+                        {"brief": brief, "format": fmt, "qa_feedback": feedback},
+                    )
+                    if revised_strategy.success and revised_strategy.data:
+                        strategy = {**strategy, **revised_strategy.data}
+                        agent_exec_ids.append(t_rework["task_id"])
+
+            if gate is None or not gate.approved:
+                final_score = gate.overall_score if gate else 0.0
+                final_blockers = gate.blockers if gate else ["QA did not return a result."]
                 self.registry.update_item(
                     cid,
                     status="qa_blocked",
-                    qa_score=gate.overall_score,
-                    qa_history=[{"approved": False, "blockers": gate.blockers}],
+                    qa_score=final_score,
+                    qa_history=qa_history,
                 )
-                results["items"].append({"content_id": cid, "format": fmt, "approved": False, "blockers": gate.blockers})
+                self.archive.archive_report(
+                    "quality_assurance",
+                    f"{cid}_qa.json",
+                    {"content_id": cid, "format": fmt, "approved": False, "attempts": qa_history},
+                )
+                results["items"].append({
+                    "content_id": cid,
+                    "format": fmt,
+                    "approved": False,
+                    "qa_score": final_score,
+                    "qa_attempts": len(qa_history),
+                    "blockers": final_blockers,
+                })
                 continue
 
             stored_records = []
@@ -182,12 +243,14 @@ class ContentPipeline:
                 caption=caption_info["caption"],
                 hashtags=caption_info["hashtags"],
                 media_paths=[r["path"] for r in stored_records],
+                qa_score=gate.overall_score,
+                max_retries=3,
             )
             self.registry.update_item(
                 cid,
-                status="awaiting_approval",
+                status="approved_for_scheduling",
                 qa_score=gate.overall_score,
-                qa_history=[{"approved": True, "score": gate.overall_score}],
+                qa_history=qa_history,
                 assets={"stored": [r["path"] for r in stored_records]},
             )
             self.archive.archive_report(
@@ -234,6 +297,7 @@ class ContentPipeline:
                     "format": fmt,
                     "approved": True,
                     "qa_score": gate.overall_score,
+                    "qa_attempts": len(qa_history),
                     "queue_status": queue_entry["approval_status"],
                     "media_paths": [r["path"] for r in stored_records],
                     "archive_dir": str(archive_dir),
