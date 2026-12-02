@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-reels
+  group: ${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
   cancel-in-progress: false
 
 jobs:
@@ -46,6 +46,7 @@ jobs:
           git add archive/reels/ archive/others/ archive/archive_index.json
           git add -f data/registry/ output/storage/
           git diff --staged --quiet || git commit -m "chore: archive daily standard reel"
+          git pull --rebase origin main
           git push
       - uses: actions/upload-artifact@v4
         with:
@@ -53,3 +54,50 @@ jobs:
           path: |
             archive/reels/
             archive/archive_index.json
+
+  publish:
+    needs: reel
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Generation continues independently; this serializes only Instagram publishing.
+    concurrency:
+      group: instagram-publish-queue
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate Meta credentials
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python scripts/publish_scheduled.py --validate-meta
+      - name: Drain shared queue by priority
+        env:
+          PYTHONPATH: src
+          AUTO_PUBLISH: "true"
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/output/storage
+        run: python scripts/publish_scheduled.py --drain-queue --report
+      - name: Persist publishing outcomes
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add -f data/registry/ archive/others/reports/
+          git diff --staged --quiet || git commit -m "chore: persist priority queue publishing outcomes"
+          git pull --rebase origin main
+          git push
