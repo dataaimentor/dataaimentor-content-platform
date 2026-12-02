@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "events": [
+    {
+      "publication_event_id": "pub-ev-a43287f05981",
+      "content_id": "cnt-7fa769454b",
+      "source_content_id": null,
+      "format": "reel",
+      "publication_mode": "scheduled",
+      "scheduled_timestamp": "2026-12-02T12:00:00+05:30",
+      "actual_execution_timestamp": "2026-12-02T12:42:41.257101+05:30",
+      "provider": "meta",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "final_status": "failed",
+      "error_details": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+      "retry_reconciliation_history": [
+        {
+          "action": "attempt_failed",
+          "attempt": 1,
+          "transient": false,
+          "error": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+          "at": "2026-12-02T12:42:41.257101+05:30"
+        }
+      ]
+    },
+    {
+      "publication_event_id": "pub-ev-7af7e7958a31",
+      "content_id": "cnt-b748214b45",
+      "source_content_id": null,
+      "format": "carousel",
+      "publication_mode": "scheduled",
+      "scheduled_timestamp": "2026-12-02T12:00:00+05:30",
+      "actual_execution_timestamp": "2026-12-02T12:42:41.257101+05:30",
+      "provider": "meta",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "final_status": "failed",
+      "error_details": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+      "retry_reconciliation_history": [
+        {
+          "action": "attempt_failed",
+          "attempt": 1,
+          "transient": false,
+          "error": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+          "at": "2026-12-02T12:42:41.257101+05:30"
+        }
+      ]
+    },
+    {
+      "publication_event_id": "pub-ev-6215ea7c5608",
+      "content_id": "cnt-a98272907b",
+      "source_content_id": null,
+      "format": "reel",
+      "publication_mode": "scheduled",
+      "scheduled_timestamp": "2026-12-02T12:00:00+05:30",
+      "actual_execution_timestamp": "2026-12-02T12:42:41.257101+05:30",
+      "provider": "meta",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "final_status": "failed",
+      "error_details": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+      "retry_reconciliation_history": [
+        {
+          "action": "attempt_failed",
+          "attempt": 1,
+          "transient": false,
+          "error": "Meta authentication/token error (code=190, subcode=None): Invalid OAuth access token - Cannot parse access token",
+          "at": "2026-12-02T12:42:41.257101+05:30"
+        }
+      ]
+    }
+  ]
+}
