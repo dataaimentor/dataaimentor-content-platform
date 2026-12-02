@@ -117,6 +117,8 @@ def test_daily_workflows_share_a_non_cancelling_state_queue() -> None:
         ".github/workflows/daily_reels.yml",
         ".github/workflows/daily_carousels.yml",
         ".github/workflows/daily_deep_reels.yml",
+        ".github/workflows/content_generation.yml",
+        ".github/workflows/daily_research.yml",
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
         assert "group: platform-global-automation-state" in source
