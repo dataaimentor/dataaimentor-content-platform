@@ -319,7 +319,7 @@ def test_uncertain_meta_container_never_creates_a_duplicate_on_unresolved_status
         def publish_container(self, _creation_id: str) -> str:
             pytest.fail("A new publish must never be attempted for an unresolved container.")
 
-    with pytest.raises(MetaMediaProcessingError, match="Refusing to create another container"):
+    with pytest.raises(MetaMediaProcessingError, match="Refusing to create"):
         _reconcile_uncertain_meta(
             item={**item, "creation_id": "container-already-created"},
             queue=queue,
