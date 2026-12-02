@@ -1,6 +1,9 @@
 name: Daily Standard Reels (08:00 IST)
 
 on:
+  push:
+    paths:
+      - ".github/workflow-triggers/standard-reel"
   schedule:
     # 02:30 UTC = 08:00 IST daily
     - cron: "30 2 * * *"
