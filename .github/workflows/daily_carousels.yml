@@ -12,13 +12,13 @@ on:
       live_publish:
         description: "Allow Instagram publishing for this manual run"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
 
 concurrency:
-  # Keep each content workflow independent; GitHub otherwise replaces an older pending run.
+  # Isolate each format workflow so a Reel dispatch cannot cancel a Carousel or Deep Reel run.
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
@@ -29,6 +29,41 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate automatic publishing configuration
+        if: vars.AUTO_PUBLISH == 'true'
+        env:
+          PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ZAPIER_PUBLISH_WEBHOOK_URL: ${{ secrets.ZAPIER_PUBLISH_WEBHOOK_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: |
+          python - <<'PY'
+          import os
+          from urllib.parse import urlparse
+
+          required = [
+              "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY",
+              "R2_BUCKET_NAME", "R2_PUBLIC_BASE_URL",
+          ]
+          if os.environ.get("PUBLISH_PROVIDER", "meta").lower() == "meta":
+              required += ["META_IG_USER_ID", "META_ACCESS_TOKEN"]
+          elif os.environ.get("PUBLISH_PROVIDER", "").lower() == "zapier":
+              required += ["ZAPIER_PUBLISH_WEBHOOK_URL"]
+          else:
+              raise SystemExit("PUBLISH_PROVIDER must be 'meta' or 'zapier'.")
+
+          missing = [key for key in required if not os.environ.get(key, "").strip()]
+          if missing:
+              raise SystemExit("Automatic publishing is enabled but required GitHub secrets/variables are missing: " + ", ".join(missing))
+          if urlparse(os.environ["R2_PUBLIC_BASE_URL"]).scheme != "https":
+              raise SystemExit("R2_PUBLIC_BASE_URL must be a public HTTPS URL.")
+          print("Automatic publishing configuration is present.")
+          PY
       - name: Cache local open-weight Ollama models
         uses: actions/cache@v4
         with:
@@ -59,6 +94,11 @@ jobs:
       - name: Persist generated content and publication intent
         if: success()
         run: bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
+      - name: Fail clearly when manual publishing is requested but the master switch is off
+        if: github.event_name == 'workflow_dispatch' && inputs.live_publish && vars.AUTO_PUBLISH != 'true'
+        run: |
+          echo "::error::Manual publishing was requested, but repository variable AUTO_PUBLISH is not set to true."
+          exit 1
       - name: Publish this Carousel directly to Instagram
         if: vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live_publish))
         env:
