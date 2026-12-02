@@ -3,42 +3,18 @@
     "min_overall_score": 7.5,
     "min_technical_score": 8.0,
     "min_clarity_score": 7.0,
-    "min_evidence_score": 7.0
+    "min_evidence_score": 7.0,
+    "overall_score_exclusive": true
   },
   "factual_integrity": {
     "require_sources": true,
     "block_unsupported_percentages": true,
     "block_fabricated_benchmarks": true,
-    "forbidden_unverified_phrases": [
-      "10x faster",
-      "100x faster",
-      "99.9% accurate",
-      "guaranteed to",
-      "always faster than",
-      "never fails"
-    ]
+    "forbidden_unverified_phrases": ["10x faster", "100x faster", "99.9% accurate", "guaranteed to", "always faster than", "never fails"]
   },
   "media_checks": {
-    "reel": {
-      "required_width": 1080,
-      "required_height": 1920,
-      "allowed_fps": [24, 30],
-      "min_duration_seconds": 12.0,
-      "max_duration_seconds": 90.0,
-      "require_audio_stream": true,
-      "min_mean_volume_db": -45.0,
-      "max_empty_frame_ratio": 0.85
-    },
-    "carousel": {
-      "required_width": 1080,
-      "required_height": 1350,
-      "min_slides": 4,
-      "max_slides": 10,
-      "max_uniform_pixel_ratio": 0.88
-    },
-    "guide": {
-      "min_pages": 2,
-      "min_bytes": 5000
-    }
+    "reel": {"required_width": 1080, "required_height": 1920, "allowed_fps": [24, 30], "min_duration_seconds": 12.0, "max_duration_seconds": 90.0, "require_audio_stream": true, "min_mean_volume_db": -45.0, "max_empty_frame_ratio": 0.85},
+    "carousel": {"required_width": 1080, "required_height": 1350, "min_slides": 4, "max_slides": 10, "max_uniform_pixel_ratio": 0.88},
+    "guide": {"min_pages": 2, "min_bytes": 5000}
   }
 }
