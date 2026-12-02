@@ -64,6 +64,14 @@
       "learning_objective": "Understand how Python Generators vs Lists for Streaming ETL works in production pipelines and when to apply it.",
       "concept_fingerprint": "e478dc5a662cce08",
       "recorded_at": "2026-12-02T07:01:50.400241+00:00"
+    },
+    {
+      "content_id": "cnt-b748214b45",
+      "topic": "Snowflake Dynamic Tables vs Streams and Tasks",
+      "category": "Snowflake",
+      "learning_objective": "Understand how Snowflake Dynamic Tables vs Streams and Tasks works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5946c04e853d76b5",
+      "recorded_at": "2026-12-02T07:02:49.208974+00:00"
     }
   ]
 }
