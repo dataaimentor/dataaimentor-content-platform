@@ -185,6 +185,7 @@ def test_zapier_webhook_delivery_and_failures() -> None:
         "media_urls": ["https://cdn.example.com/r.mp4"],
         "scheduled_at": "2026-11-30T08:00:00+05:30",
         "approval_status": "approved",
+        "qa_score": 8.0,
         "publishing_status": "pending",
     }
     res = zap.publish(item, auto_publish=True)
@@ -211,15 +212,16 @@ def test_scheduler_due_posts_dedup_retry_and_reconciliation(tmp_path: Path) -> N
     _sm, events, queue = _setup_queue(tmp_path)
 
     # 1. Unapproved item must NEVER be published
-    queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"])
+    queue.enqueue("cnt-unapproved", "reel", "Cap", ["#AI"], ["https://cdn.example.com/u.mp4"], qa_score=8.0)
+    queue.update_item("cnt-unapproved", approval_status="awaiting_approval")
 
     # 2. Approved item due at 08:00 IST
-    e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [])
+    e1 = queue.enqueue("cnt-due", "reel", "Cap 1", ["#AI"], [], qa_score=8.0)
     queue.update_item("cnt-due", media_urls=["https://cdn.example.com/1.mp4"])
     queue.approve("cnt-due", reviewer="founder")
 
     # 3. Uncertain item with existing creation_id -> should reconcile, NOT create duplicate container
-    queue.enqueue("cnt-uncertain", "reel", "Cap 2", ["#AI"], [])
+    queue.enqueue("cnt-uncertain", "reel", "Cap 2", ["#AI"], [], qa_score=8.0)
     queue.update_item(
         "cnt-uncertain",
         media_urls=["https://cdn.example.com/2.mp4"],
