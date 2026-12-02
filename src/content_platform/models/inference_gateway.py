@@ -12,6 +12,7 @@ from content_platform.models.provider_adapters import (
     BaseProviderAdapter,
     MockProviderAdapter,
     OllamaAdapter,
+    OpenAICompatibleAdapter,
     ProviderError,
     ProviderResponse,
 )
@@ -35,17 +36,26 @@ class InferenceGateway:
     ) -> None:
         self.router = router
         self.health = health_tracker or ModelHealthTracker()
-        self.adapters = adapters if adapters is not None else self._build_default_adapters()
+        self.adapters = adapters or self._build_default_adapters()
 
     def _build_default_adapters(self) -> dict[str, BaseProviderAdapter]:
         providers = self.router.providers
         result: dict[str, BaseProviderAdapter] = {"mock": MockProviderAdapter()}
 
+        for name in ("github_models", "groq", "openrouter"):
+            cfg = providers.get(name, {})
+            if cfg.get("enabled"):
+                result[name] = OpenAICompatibleAdapter(
+                    provider_name=name,
+                    base_url=cfg["base_url"],
+                    api_key_env=cfg["api_key_env"],
+                )
+
         ollama_cfg = providers.get("ollama", {})
         if ollama_cfg.get("enabled"):
             env_name = ollama_cfg.get("base_url_env", "OLLAMA_BASE_URL")
             base_url = os.environ.get(env_name) or ollama_cfg.get(
-                "default_base_url", "http://127.0.0.1:11434"
+                "default_base_url", "http://localhost:11434"
             )
             result["ollama"] = OllamaAdapter(base_url=base_url)
 
@@ -70,9 +80,6 @@ class InferenceGateway:
         for candidate in candidates:
             adapter = self.adapters.get(candidate.provider)
             if adapter is None:
-                last_exc = InferenceError(
-                    f"No adapter configured for production provider '{candidate.provider}'"
-                )
                 continue
 
             for attempt in range(max_retries + 1):

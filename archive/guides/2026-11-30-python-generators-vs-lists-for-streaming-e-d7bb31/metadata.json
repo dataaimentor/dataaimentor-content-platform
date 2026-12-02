@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-9e6ad7bb31",
+  "title": "Python Generators vs Lists for Streaming ETL",
+  "content_format": "guide",
+  "topic": "Python Generators vs Lists for Streaming ETL",
+  "category": "Python",
+  "created_at": "2026-11-30T20:45:39.880127+00:00",
+  "updated_at": "2026-11-30T20:45:39.949369+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-cd46b00a7d",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31/guide.md",
+      "size_bytes": 5449,
+      "sha256": "4eac416d934914cadeb81abce65d31cf9ad187ab6e404558eb4005a2912ea4ad"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31/guide.pdf",
+      "size_bytes": 102634,
+      "sha256": "fd0d392549469206590657149229cedf7356e2c985a7674b49a4dc6949771a15"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-703d862fdc9f",
+    "task-61444a7bb579"
+  ]
+}
