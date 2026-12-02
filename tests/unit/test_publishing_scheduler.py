@@ -66,6 +66,22 @@ def test_invalid_media_urls(tmp_path: Path) -> None:
     assert valid_resolver.resolve(str(local_vid)) == "https://cdn.dataaimentor.com/media/reel.mp4"
 
 
+
+def test_public_github_repository_url_resolves_to_raw_media_url(tmp_path: Path) -> None:
+    storage_root = tmp_path / "storage"
+    asset = storage_root / "content-123" / "video_abcd.mp4"
+    asset.parent.mkdir(parents=True)
+    asset.write_bytes(b"video")
+    resolver = MediaURLResolver(
+        storage_root,
+        public_base_url="https://github.com/dataaimentor/dataaimentor-content-platform",
+    )
+    assert resolver.resolve(str(asset)) == (
+        "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/"
+        "main/output/storage/content-123/video_abcd.mp4"
+    )
+
+
 def test_meta_reel_processing_delays_and_publish() -> None:
     calls: list[tuple[str, str]] = []
     poll_count = {"n": 0}
