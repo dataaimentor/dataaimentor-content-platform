@@ -72,6 +72,22 @@
       "learning_objective": "Understand how Snowflake Dynamic Tables vs Streams and Tasks works in production pipelines and when to apply it.",
       "concept_fingerprint": "5946c04e853d76b5",
       "recorded_at": "2026-12-02T07:02:49.208974+00:00"
+    },
+    {
+      "content_id": "cnt-a98272907b",
+      "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
+      "category": "Microsoft Fabric",
+      "learning_objective": "Understand how Microsoft Fabric OneLake Shortcuts Architecture works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1a9c8b72d26b68d3",
+      "recorded_at": "2026-12-02T07:07:36.565885+00:00"
+    },
+    {
+      "content_id": "cnt-a0cfce36fa",
+      "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
+      "category": "Microsoft Fabric",
+      "learning_objective": "Understand how Microsoft Fabric OneLake Shortcuts Architecture works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1a9c8b72d26b68d3",
+      "recorded_at": "2026-12-02T07:08:01.779860+00:00"
     }
   ]
 }

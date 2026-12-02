@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-a98272907b",
+  "title": "Microsoft Fabric OneLake Shortcuts Architecture",
+  "content_format": "reel",
+  "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
+  "category": "Microsoft Fabric",
+  "created_at": "2026-12-02T07:08:01.776790+00:00",
+  "updated_at": "2026-12-02T07:08:02.184298+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-a0cfce36fa",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_76459cee6e.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b/script.md",
+      "size_bytes": 2451,
+      "sha256": "ae20fb5f4c5f5e72647f08269d9677e01396d976878f46cd070f475011d96bb1"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b/caption.md",
+      "size_bytes": 360,
+      "sha256": "d00e87f57c64f177c17307db7ccb1e2ffdebd163ba08a47aab90a93a7a640ffd"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b/video.mp4",
+      "size_bytes": 1058058,
+      "sha256": "922e32f3c1ee6023a9ca9d32faaac1861008ceff4255c92168b519ea785bf7a0"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b/cover.jpg",
+      "size_bytes": 209861,
+      "sha256": "3b9ab34cd43355c808b876dc193d294ccf4d3f7969c79dcd165a9bc3c92eec55"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b/audio.mp3",
+      "size_bytes": 345600,
+      "sha256": "ac4c864489b61caafc045940cfde098590ba84ee5e4bc32679813ace2545416e"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-d90110068e9a",
+    "task-157d992447f5"
+  ]
+}
