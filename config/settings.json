@@ -29,16 +29,18 @@
       "print_background": true
     }
   },
-  "storage": {
-    "backend": "r2",
-    "r2_enabled": true
-  },
   "publishing": {
     "default_provider": "meta",
-    "supported_providers": ["meta", "zapier"],
+    "supported_providers": [
+      "meta",
+      "zapier"
+    ],
     "timezone": "Asia/Kolkata",
     "schedule": {
-      "slots_ist": ["08:00", "19:00"],
+      "slots_ist": [
+        "08:00",
+        "19:00"
+      ],
       "daily_posts_target": 2,
       "approved_buffer_days": 7,
       "max_retries": 3

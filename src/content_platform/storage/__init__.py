@@ -1,1 +1,1 @@
-"""Local and optional Cloudflare R2 media storage adapters."""
+"""Local media storage and vendor-neutral public URL resolution."""
