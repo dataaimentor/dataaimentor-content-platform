@@ -36,6 +36,7 @@ class PublishingQueue:
         provider: str = "meta",
         max_retries: int = 3,
         qa_score: float | None = None,
+        priority: int = 50,
     ) -> dict[str, Any]:
         """Enqueue content only after the pipeline has passed the strict QA threshold."""
         if qa_score is None or float(qa_score) <= 7.5:
@@ -63,6 +64,7 @@ class PublishingQueue:
                 "approved_by": "technical_qa_agent",
                 "approved_at": now,
                 "qa_score": float(qa_score),
+                "priority": int(priority),
                 "publishing_status": "pending",
                 "creation_id": None,
                 "instagram_media_id": None,
@@ -143,5 +145,5 @@ class PublishingQueue:
     def list_queue(self, approval_status: str | None = None) -> list[dict[str, Any]]:
         items = self._load().get("queue", [])
         if approval_status:
-            return [i for i in items if i.get("approval_status") == approval_status]
-        return items
+            items = [i for i in items if i.get("approval_status") == approval_status]
+        return sorted(items, key=lambda i: (-int(i.get("priority", 50)), i.get("created_at", "")))
