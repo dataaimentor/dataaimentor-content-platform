@@ -34,11 +34,13 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
-        run: >
-          python scripts/run_pipeline.py
-          --topic "${{ inputs.topic }}"
-          --auto-topic
-          --formats reel
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          if [ -n "$TOPIC" ]; then
+            python scripts/run_pipeline.py --topic "$TOPIC" --formats reel
+          else
+            python scripts/run_pipeline.py --auto-topic --formats reel
+          fi
       - name: Commit archive outputs
         run: |
           git config user.name "dataaimentor-bot"
