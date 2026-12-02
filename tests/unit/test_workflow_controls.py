@@ -112,7 +112,7 @@ def test_daily_generation_workflows_bootstrap_local_ollama_without_hosted_api_ke
         assert "GROQ_API_KEY" not in source
         assert "GITHUB_TOKEN" not in source
 
-def test_daily_workflows_share_a_non_cancelling_state_queue() -> None:
+def test_daily_workflows_have_independent_non_cancelling_groups() -> None:
     for relative in (
         ".github/workflows/daily_reels.yml",
         ".github/workflows/daily_carousels.yml",
@@ -121,9 +121,9 @@ def test_daily_workflows_share_a_non_cancelling_state_queue() -> None:
         ".github/workflows/daily_research.yml",
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
-        assert "group: platform-global-automation-state" in source
-        assert "queue: max" in source
-        assert "cancel-in-progress: true" not in source
+        assert "group: ${{ github.workflow }}" in source
+        assert "cancel-in-progress: false" in source
+        assert "platform-global-automation-state" not in source
 
 
 
