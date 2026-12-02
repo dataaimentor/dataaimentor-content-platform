@@ -237,18 +237,20 @@ class ContentPipeline:
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
             caption_info = self.caption_gen.generate(spec, category=category)
-            queue_entry = self.pub_queue.enqueue(
-                content_id=cid,
-                content_format=fmt,
-                caption=caption_info["caption"],
-                hashtags=caption_info["hashtags"],
-                media_paths=[r["path"] for r in stored_records],
-                qa_score=gate.overall_score,
-                max_retries=3,
-            )
+            queue_entry = None
+            if fmt in ("reel", "carousel"):
+                queue_entry = self.pub_queue.enqueue(
+                    content_id=cid,
+                    content_format=fmt,
+                    caption=caption_info["caption"],
+                    hashtags=caption_info["hashtags"],
+                    media_paths=[r["path"] for r in stored_records],
+                    qa_score=gate.overall_score,
+                    max_retries=3,
+                )
             self.registry.update_item(
                 cid,
-                status="approved",
+                status="approved" if queue_entry else "qa_passed",
                 qa_score=gate.overall_score,
                 qa_history=qa_history,
                 assets={"stored": [r["path"] for r in stored_records]},
@@ -298,7 +300,7 @@ class ContentPipeline:
                     "approved": True,
                     "qa_score": gate.overall_score,
                     "qa_attempts": len(qa_history),
-                    "queue_status": queue_entry["approval_status"],
+                    "queue_status": queue_entry["approval_status"] if queue_entry else "not_applicable",
                     "media_paths": [r["path"] for r in stored_records],
                     "archive_dir": str(archive_dir),
                 }
