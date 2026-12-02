@@ -101,6 +101,7 @@ def main() -> None:
         print(json.dumps(res, indent=2))
         return
 
+    scheduler_failed = False
     if args.run_scheduler:
         scheduler = PublishingScheduler(
             queue=queue,
@@ -114,6 +115,7 @@ def main() -> None:
         )
         summary = scheduler.run_once(auto_publish=cfg.auto_publish)
         print(json.dumps(summary, indent=2))
+        scheduler_failed = any(item.get("status") != "ok" for item in summary.get("results", []))
 
     if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
         report = build_publication_report(
@@ -123,6 +125,9 @@ def main() -> None:
             target_buffer_days=int(sched_cfg.get("approved_buffer_days", 7)),
         )
         print(json.dumps(report, indent=2))
+
+    if scheduler_failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
