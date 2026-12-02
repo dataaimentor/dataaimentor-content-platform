@@ -1,35 +1,19 @@
 # Deployment
 
 ## Local Development
-
 1. Python 3.11+ required.
-2. Install [Ollama](https://ollama.com/download) and start its local service.
-3. Pull the production open-weight models: `ollama pull qwen3:1.7b`, `ollama pull qwen2.5:1.5b`, and `ollama pull deepseek-r1:1.5b`.
+2. Install Ollama and start its local service.
+3. Pull `qwen3:1.7b`, `qwen2.5:1.5b`, and `deepseek-r1:1.5b`.
 4. Install dependencies: `pip install -r requirements.txt && pip install -e .`.
-5. Install Playwright Chromium: `python -m playwright install chromium`.
-6. Set `OLLAMA_BASE_URL=http://127.0.0.1:11434` if using a non-default local endpoint.
+5. Install Chromium: `python -m playwright install chromium`.
+6. Set `OLLAMA_BASE_URL` if using a non-default endpoint.
 
-Production inference uses Ollama only. No OpenRouter, GitHub Models, Groq, Gemini, or other hosted model API credentials are required.
+Production inference uses local Ollama; no hosted model API key is required.
 
-## GitHub Actions Workflows
-
-- `.github/workflows/ci.yml`: Runs `pytest` on pushes and pull requests.
-- `.github/workflows/daily_reels.yml`: Daily 06:00 IST generation, QA, archive, and direct Reel publishing.
-- `.github/workflows/daily_carousels.yml`: Daily 13:00 IST generation, QA, archive, and direct Carousel publishing.
-- `.github/workflows/daily_deep_reels.yml`: Daily 17:00 IST generation, QA, archive, and direct Reel publishing with a companion PDF archive.
-- `.github/workflows/daily_research.yml`: Manual topic research and planning.
-- `.github/workflows/content_generation.yml`: Manual preview-only generation.
-
-Each daily workflow restores the Ollama model cache, installs the Ollama runtime on its ephemeral GitHub-hosted Ubuntu runner, starts a loopback-only local service, downloads/verifies the required model weights, and then starts generation. This uses CPU inference on standard hosted runners; first runs or cache misses take longer while weights download. The model cache is an optimization and is not required for correctness.
-
-There is no standalone scheduled-publishing workflow. Each daily production workflow publishes its own approved output immediately after generation.
+## GitHub Actions
+Daily workflows generate, QA, archive, and publish only when the safety gates permit. GitHub-hosted runners use CPU inference and cache model weights where possible.
 
 ## Automation Switches
+Set `AUTO_GENERATE=false` to pause generation. Set `AUTO_PUBLISH=false` to keep generating and archiving while blocking Instagram/Zapier publishing. Set it to `true` only after configuring provider credentials and, for direct Meta publishing, `PUBLIC_MEDIA_BASE_URL` to a public HTTPS origin that serves the generated media paths. Manual runs also require `live_publish=true`.
 
-Set repository Actions variable `AUTO_GENERATE=false` to pause the three daily generation workflows. If unset or set to `true`, generation remains enabled.
-
-Set repository Actions variable `AUTO_PUBLISH=false` to keep generating and archiving while blocking all Instagram/Zapier publishing. Set it to `true` only after configuring public media hosting and provider credentials. Manual workflow dispatch also requires the explicit `live_publish=true` input.
-
-Required R2 Actions secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`. Required repository variable: `R2_PUBLIC_BASE_URL` (public HTTPS base URL). For Meta, configure secrets `META_IG_USER_ID`, `META_ACCESS_TOKEN`; `META_LOGIN_FLOW` must match the token type. For Zapier, configure `ZAPIER_PUBLISH_WEBHOOK_URL`.
-
-No model-provider API key is needed or read by the production workflows.
+No R2 or object-storage credentials are required. Configure `META_IG_USER_ID` and `META_ACCESS_TOKEN` for Meta, or `ZAPIER_PUBLISH_WEBHOOK_URL` for Zapier.
