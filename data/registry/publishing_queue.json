@@ -153,6 +153,47 @@
       "error_details": null,
       "created_at": "2026-12-02T07:08:02.167044+00:00",
       "updated_at": "2026-12-02T07:08:02.167044+00:00"
+    },
+    {
+      "content_id": "cnt-8671024f13",
+      "idempotency_key": "pub-cnt-8671024f13-91498353",
+      "format": "carousel",
+      "provider": "meta",
+      "caption": "BigQuery Partitioning vs Clustering Cost Control\n\nLearning objective: Understand how BigQuery Partitioning vs Clustering Cost Control works in production pipelines and when to apply it.\n\nSave this carousel and follow @dataaimentor for daily Data & AI guides.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_0_0225066f46.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_1_046bd1c4d1.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_2_6bd412b466.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_3_3d050d5e9c.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_4_115b677c08.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_5_ee037dc50e.png"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-02T10:00:19.226797+00:00",
+      "qa_score": 8.8,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-02T10:00:19.226797+00:00",
+      "updated_at": "2026-12-02T10:00:19.226797+00:00"
     }
   ]
 }
