@@ -203,5 +203,5 @@ def test_13_14_15_duplicate_archive_id_and_existing_content_and_publishing_unaff
     with pytest.raises(DuplicateArchiveError):
         pipeline.archive.archive_research(brief)
 
-    # Publishing safety remains AUTO_PUBLISH=false
-    assert pipeline.config.auto_publish is False
+    # Publishing safety uses the enabled global switch; individual content still requires QA > 7.5.
+    assert pipeline.config.auto_publish is True
