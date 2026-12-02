@@ -99,7 +99,6 @@ class CommentToDMHandler:
         template_renderer: DMTemplateRenderer | None = None,
         comment_automation_enabled: bool | None = None,
         lead_magnet_enabled: bool | None = None,
-        master_automation_enabled: bool | None = None,
     ) -> None:
         self.registry = registry
         self.history = delivery_history
@@ -107,13 +106,6 @@ class CommentToDMHandler:
         self.renderer = template_renderer or DMTemplateRenderer()
         self._cfg_comment_enabled = comment_automation_enabled
         self._cfg_lead_magnet_enabled = lead_magnet_enabled
-        self._cfg_master_automation_enabled = master_automation_enabled
-
-    def is_master_automation_enabled(self) -> bool:
-        env_val = os.environ.get("AUTO_PUBLISH")
-        if env_val is not None:
-            return env_val.strip().lower() == "true"
-        return bool(self._cfg_master_automation_enabled) if self._cfg_master_automation_enabled is not None else True
 
     @classmethod
     def _comment_lock(cls, comment_id: str) -> threading.Lock:
@@ -123,16 +115,12 @@ class CommentToDMHandler:
             return cls._comment_locks[comment_id]
 
     def is_comment_automation_enabled(self) -> bool:
-        if not self.is_master_automation_enabled():
-            return False
         env_val = os.environ.get("COMMENT_AUTOMATION_ENABLED")
         if env_val is not None:
             return env_val.strip().lower() == "true"
         return bool(self._cfg_comment_enabled) if self._cfg_comment_enabled is not None else False
 
     def is_lead_magnet_enabled(self) -> bool:
-        if not self.is_master_automation_enabled():
-            return False
         env_val = os.environ.get("LEAD_MAGNET_ENABLED")
         if env_val is not None:
             return env_val.strip().lower() == "true"

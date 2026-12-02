@@ -16,7 +16,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Data AI Mentor content pipeline")
     parser.add_argument("--topic", default="", help="Technical topic to produce")
     parser.add_argument("--auto-topic", action="store_true", help="Pick next non-duplicate topic automatically")
-    parser.add_argument("--topic-offset", type=int, default=0, help="Select a distinct deterministic candidate for concurrent workflows (0-based)")
     parser.add_argument("--category", default="Data Engineering", help="Topic category")
     parser.add_argument("--pillar", default="Data Engineering", choices=["Data Engineering", "AI Engineering"])
     parser.add_argument(
@@ -34,34 +33,15 @@ def main() -> None:
     category = args.category
     pillar = args.pillar
 
-    if not topic:
+    if args.auto_topic or not topic:
         sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
         reg = ContentRegistry(sm)
-        existing_items = reg.list_items()
-
-        # Registry state can be empty after a clean checkout while the Git archive
-        # already contains prior publications. Include archived titles in dedupe.
-        archive_index = cfg.root_dir / "archive" / "archive_index.json"
-        if archive_index.exists():
-            try:
-                archived = json.loads(archive_index.read_text(encoding="utf-8"))
-                for section in ("reels", "carousels", "guides", "research"):
-                    for record in archived.get(section, []):
-                        title = record.get("title") or record.get("topic")
-                        if title:
-                            existing_items.append({"topic": title, "learning_objective": ""})
-            except (OSError, json.JSONDecodeError) as exc:
-                raise RuntimeError(f"Cannot safely read archive topic history: {exc}") from exc
-
-        if args.topic_offset < 0:
-            raise ValueError("--topic-offset must be zero or greater.")
-        picked = TopicDiscovery().discover_topics(existing_items, limit=args.topic_offset + 1)
-        if len(picked) <= args.topic_offset:
-            raise RuntimeError(f"Not enough fresh topics for offset {args.topic_offset}; found {len(picked)}.")
-        selected = picked[args.topic_offset]
-        topic = selected["topic"]
-        category = selected["category"]
-        pillar = selected["pillar"]
+        picked = TopicDiscovery().discover_topics(reg.list_items(), limit=1)
+        if not picked:
+            raise RuntimeError("No fresh non-duplicate topics available in TopicDiscovery.")
+        topic = picked[0]["topic"]
+        category = picked[0]["category"]
+        pillar = picked[0]["pillar"]
 
     pipeline = ContentPipeline(cfg)
     result = pipeline.run_for_topic(

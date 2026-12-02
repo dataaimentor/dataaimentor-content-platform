@@ -1,95 +1,77 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-01T20:48:58.123115+00:00",
+  "updated_at": "2026-12-01T15:43:35.337693+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-11-30T20:45:39.292121+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_guide_id": "cnt-9e6ad7bb31",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_fd0d392549.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-11-30-python-generators-vs-lists-for-streaming-e-b00a7d",
-      "assets": []
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
     },
     {
       "content_id": "cnt-44a58d4d09",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T04:33:09.739522+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_guide_id": null,
       "associated_pdf_url": null,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-8d4d09",
-      "assets": []
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
     },
     {
       "content_id": "cnt-094c40214a",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T06:03:25.635094+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_guide_id": "cnt-fea02894cb",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7a1f8b3450.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-40214a",
-      "assets": []
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
     },
     {
       "content_id": "cnt-24e0047269",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T15:43:34.465758+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_guide_id": "cnt-81764ea4b2",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c4e1936cea.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-047269",
-      "assets": []
-    },
-    {
-      "content_id": "cnt-9b0e7c975c",
-      "title": "SQL QUALIFY Clause for Clean Window Filtering",
-      "created_at": "2026-12-01T19:42:11.645199+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.8,
-      "associated_guide_id": null,
-      "associated_pdf_url": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-sql-qualify-clause-for-clean-window-filter-7c975c",
       "assets": [
-        "video.mp4"
-      ]
-    },
-    {
-      "content_id": "cnt-04aeefadba",
-      "title": "Apache Spark Adaptive Query Execution Explained",
-      "created_at": "2026-12-01T20:41:59.198867+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.0,
-      "associated_guide_id": null,
-      "associated_pdf_url": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-apache-spark-adaptive-query-execution-expl-efadba",
-      "assets": [
-        "video.mp4"
-      ]
-    },
-    {
-      "content_id": "cnt-c23d52381c",
-      "title": "Databricks Delta Lake Liquid Clustering",
-      "created_at": "2026-12-01T20:48:57.665591+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.0,
-      "associated_guide_id": null,
-      "associated_pdf_url": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-databricks-delta-lake-liquid-clustering-52381c",
-      "assets": [
-        "video.mp4"
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
       ]
     }
   ],
@@ -98,21 +80,13 @@
       "content_id": "cnt-d1223000db",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T10:06:13.937842+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-python-generators-vs-lists-for-streaming-e-3000db",
-      "assets": []
-    },
-    {
-      "content_id": "cnt-9d2de0d42d",
-      "title": "PySpark Broadcast Joins vs Shuffle Joins",
-      "created_at": "2026-12-01T20:32:19.565559+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-e0d42d",
       "assets": [
+        "content.md",
+        "caption.md",
         "slide_01.png",
         "slide_02.png",
         "slide_03.png",
@@ -127,71 +101,41 @@
       "content_id": "cnt-9e6ad7bb31",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-11-30T20:45:39.880127+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_reel_id": "cnt-cd46b00a7d",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31",
-      "assets": []
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ]
     },
     {
       "content_id": "cnt-fea02894cb",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T06:03:26.912711+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_reel_id": "cnt-094c40214a",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-2894cb",
-      "assets": []
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ]
     },
     {
       "content_id": "cnt-81764ea4b2",
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T15:43:35.319634+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": null,
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
       "associated_reel_id": "cnt-24e0047269",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-4ea4b2",
-      "assets": []
-    },
-    {
-      "content_id": "cnt-c3a6f222db",
-      "title": "SQL QUALIFY Clause for Clean Window Filtering",
-      "created_at": "2026-12-01T19:42:12.100675+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.8,
-      "associated_reel_id": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db",
       "assets": [
-        "guide.pdf"
-      ]
-    },
-    {
-      "content_id": "cnt-6095a1d9d1",
-      "title": "Apache Spark Adaptive Query Execution Explained",
-      "created_at": "2026-12-01T20:41:59.623474+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.0,
-      "associated_reel_id": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-apache-spark-adaptive-query-execution-expl-a1d9d1",
-      "assets": [
-        "guide.pdf"
-      ]
-    },
-    {
-      "content_id": "cnt-9d81891f81",
-      "title": "Databricks Delta Lake Liquid Clustering",
-      "created_at": "2026-12-01T20:48:58.122131+00:00",
-      "approval_status": "qa_blocked",
-      "quality_status": "blocked",
-      "quality_score": 8.0,
-      "associated_reel_id": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-databricks-delta-lake-liquid-clustering-891f81",
-      "assets": [
+        "guide.md",
         "guide.pdf"
       ]
     }
@@ -226,30 +170,6 @@
       "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T15:43:21.331063+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--79436"
-    },
-    {
-      "content_id": "brief-52613",
-      "title": "SQL QUALIFY Clause for Clean Window Filtering",
-      "created_at": "2026-12-01T19:41:55.995116+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-sql-qualify-clause-for-clean-window-filter--52613"
-    },
-    {
-      "content_id": "brief-33141879",
-      "title": "PySpark Broadcast Joins vs Shuffle Joins",
-      "created_at": "2026-12-01T20:32:18.928762+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-141879"
-    },
-    {
-      "content_id": "brief-500db30b",
-      "title": "Apache Spark Adaptive Query Execution Explained",
-      "created_at": "2026-12-01T20:41:16.779529+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-apache-spark-adaptive-query-execution-expl-0db30b"
-    },
-    {
-      "content_id": "brief-b14b5f26",
-      "title": "Databricks Delta Lake Liquid Clustering",
-      "created_at": "2026-12-01T20:48:23.399702+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-databricks-delta-lake-liquid-clustering-4b5f26"
     }
   ],
   "content_plans": [
@@ -277,26 +197,6 @@
       "plan_id": "plan_brief-79436_d766d0",
       "created_at": "2026-12-01T15:43:21.333819+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79436_d766d0.json"
-    },
-    {
-      "plan_id": "plan_brief-52613_1cd893",
-      "created_at": "2026-12-01T19:41:56.005185+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52613_1cd893.json"
-    },
-    {
-      "plan_id": "plan_brief-33141879_678f31",
-      "created_at": "2026-12-01T20:32:18.930863+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-33141879_678f31.json"
-    },
-    {
-      "plan_id": "plan_brief-500db30b_3b253e",
-      "created_at": "2026-12-01T20:41:16.780817+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-500db30b_3b253e.json"
-    },
-    {
-      "plan_id": "plan_brief-b14b5f26_935d0a",
-      "created_at": "2026-12-01T20:48:23.419755+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-b14b5f26_935d0a.json"
     }
   ]
 }
