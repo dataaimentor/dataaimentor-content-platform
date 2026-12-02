@@ -117,14 +117,19 @@ def test_daily_workflows_have_independent_non_cancelling_groups() -> None:
         ".github/workflows/daily_reels.yml",
         ".github/workflows/daily_carousels.yml",
         ".github/workflows/daily_deep_reels.yml",
-        ".github/workflows/content_generation.yml",
-        ".github/workflows/daily_research.yml",
     ):
         source = (ROOT / relative).read_text(encoding="utf-8")
         assert "group: ${{ github.workflow }}" in source
         assert "cancel-in-progress: false" in source
         assert "platform-global-automation-state" not in source
 
+    for relative in (
+        ".github/workflows/content_generation.yml",
+        ".github/workflows/daily_research.yml",
+    ):
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "group: platform-global-automation-state" in source
+        assert "cancel-in-progress: false" in source
 
 
 
