@@ -1,0 +1,22 @@
+name: One-time final standard Reel verification
+
+on:
+  push:
+    branches:
+      - ops/final-standard-reel-check-20261202
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch final standard Reel workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh workflow run daily_reels.yml --ref main -f topic="Delta Lake liquid clustering for data engineering"
