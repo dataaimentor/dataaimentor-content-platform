@@ -57,7 +57,7 @@ jobs:
               echo "Rebase failed without resolvable JSON conflicts."
               exit 1
             fi
-            python scripts/merge_concurrent_json.py "${conflicts[@]}"
+            PYTHONPATH=src python scripts/merge_concurrent_json.py "${conflicts[@]}"
             git add -- "${conflicts[@]}"
             GIT_EDITOR=true git rebase --continue
           fi
