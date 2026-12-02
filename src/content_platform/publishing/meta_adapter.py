@@ -96,7 +96,12 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         sleep_fn: Callable[[float], None] | None = None,
     ) -> None:
         self.ig_user_id = (ig_user_id if ig_user_id is not None else os.environ.get("META_IG_USER_ID", "")).strip()
-        self._access_token = (access_token if access_token is not None else os.environ.get("META_ACCESS_TOKEN", "")).strip()
+        raw_access_token = (access_token if access_token is not None else os.environ.get("META_ACCESS_TOKEN", "")).strip()
+        # GitHub secrets are sometimes pasted with an HTTP auth scheme prefix.
+        # Meta expects the raw token value, not the literal "Bearer " prefix.
+        if raw_access_token.lower().startswith("bearer "):
+            raw_access_token = raw_access_token[7:].strip()
+        self._access_token = raw_access_token
         self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "instagram_login")).strip().lower()
         if self.login_flow not in LOGIN_FLOW_HOSTS:
             raise ValueError(f"Unsupported META_LOGIN_FLOW '{self.login_flow}'. Must be one of {list(LOGIN_FLOW_HOSTS)}")
