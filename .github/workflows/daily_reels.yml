@@ -30,10 +30,10 @@ jobs:
       - run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
-      - name: Generate standard Reel (AUTO_PUBLISH=false)
+      - name: Generate standard Reel (AUTO_PUBLISH=true)
         env:
           PYTHONPATH: src
-          AUTO_PUBLISH: "false"
+          AUTO_PUBLISH: "true"
         run: >
           python scripts/run_pipeline.py
           --topic "${{ inputs.topic }}"
@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add archive/reels/ archive/others/ archive/archive_index.json
+          git add archive/reels/ archive/others/ archive/archive_index.json data/registry/ output/storage/
           git diff --staged --quiet || git commit -m "chore: archive daily standard reel"
           git push
       - uses: actions/upload-artifact@v4
