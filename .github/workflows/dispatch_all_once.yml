@@ -1,0 +1,27 @@
+name: One-time retry dispatch of all daily content workflows
+
+on:
+  push:
+    branches:
+      - ops/trigger-all-daily-workflows-retry-20261202
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch three workflows with distinct topics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh workflow run daily_reels.yml --ref main -f topic="Python generators for memory-efficient ETL"
+          sleep 20
+          gh workflow run daily_carousels.yml --ref main -f topic="Airflow dynamic task mapping for fan-out pipelines"
+          sleep 20
+          gh workflow run daily_deep_reels.yml --ref main -f topic="RAG evaluation metrics for production systems"
+          echo "Dispatched all three workflows with distinct topics."
