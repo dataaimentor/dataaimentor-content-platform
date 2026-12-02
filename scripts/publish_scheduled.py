@@ -25,6 +25,7 @@ def main() -> None:
     parser.add_argument("--report", action="store_true", help="Print publication monitoring report")
     parser.add_argument("--validate-meta", action="store_true", help="Validate Meta credentials against Graph API")
     parser.add_argument("--run-scheduler", action="store_true", help="Run one deterministic scheduler pass")
+    parser.add_argument("--drain-queue", action="store_true", help="Publish all eligible queued items by priority")
     parser.add_argument("--publish-now", metavar="CONTENT_ID", help="Additive manual publish for an unscheduled item")
     parser.add_argument("--publish-early", metavar="CONTENT_ID", help="Option A: publish a scheduled item early")
     parser.add_argument("--duplicate-publish-now", metavar="CONTENT_ID", help="Option B: duplicate scheduled item and publish copy now")
@@ -102,6 +103,20 @@ def main() -> None:
         return
 
     scheduler_failed = False
+    if args.drain_queue:
+        scheduler = PublishingScheduler(
+            queue=queue,
+            events=events,
+            meta_adapter=meta_adapter,
+            zapier_adapter=zapier_adapter,
+            default_provider=pub_cfg.get("default_provider", "meta"),
+            history=history,
+            lock_manager=locks,
+        )
+        summary = scheduler.drain_queue(auto_publish=cfg.auto_publish)
+        print(json.dumps(summary, indent=2))
+        scheduler_failed = any(item.get("status") not in ("ok", "skipped_locked") for item in summary.get("results", []))
+
     if args.run_scheduler:
         scheduler = PublishingScheduler(
             queue=queue,
@@ -117,7 +132,7 @@ def main() -> None:
         print(json.dumps(summary, indent=2))
         scheduler_failed = any(item.get("status") != "ok" for item in summary.get("results", []))
 
-    if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
+    if args.report or not (args.validate_meta or args.run_scheduler or args.drain_queue or args.live_test):
         report = build_publication_report(
             queue=queue,
             default_provider=pub_cfg.get("default_provider", "meta"),
