@@ -10,6 +10,7 @@ import pytest
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.publishing.executor import _reconcile_uncertain_meta
 from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import (
     MetaAuthError,
@@ -295,3 +296,33 @@ def test_manual_publisher_respects_explicit_global_kill_switch(monkeypatch: pyte
     monkeypatch.delenv("AUTO_PUBLISH")
     assert ManualPublisher._effective_auto(auto_publish=True) is True
     assert ManualPublisher._effective_auto(auto_publish=False) is False
+
+
+
+@pytest.mark.parametrize("status_code", ["PUBLISHED", "UNKNOWN"])
+def test_uncertain_meta_container_never_creates_a_duplicate_on_unresolved_status(
+    tmp_path: Path, status_code: str
+) -> None:
+    _sm, _events, queue = _setup_queue(tmp_path)
+    item = queue.enqueue("cnt-uncertain-status", "reel", "Caption", ["#AI"], [])
+    queue.update_item(
+        "cnt-uncertain-status",
+        media_urls=["https://cdn.example.com/reel.mp4"],
+        creation_id="container-already-created",
+        publishing_status="uncertain",
+    )
+
+    class StatusOnlyMeta:
+        def get_container_status(self, _creation_id: str) -> dict[str, str]:
+            return {"status_code": status_code}
+
+        def publish_container(self, _creation_id: str) -> str:
+            pytest.fail("A new publish must never be attempted for an unresolved container.")
+
+    with pytest.raises(MetaMediaProcessingError, match="Refusing to create another container"):
+        _reconcile_uncertain_meta(
+            item={**item, "creation_id": "container-already-created"},
+            queue=queue,
+            meta_adapter=StatusOnlyMeta(),
+            reconciliation_log=[],
+        )
