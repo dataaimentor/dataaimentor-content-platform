@@ -272,7 +272,7 @@ def test_11_and_12_existing_associations_survive_new_gen_and_reel_publish(tmp_pa
         "output/guides/python-generators.pdf",
         "https://dataaimentor.github.io/guides/python-generators.pdf",
     )
-    queue.enqueue("REEL_1", "reel", "Cap", ["#Python"], [], scheduled_date="2026-11-30T08:00:00+05:30")
+    queue.enqueue("REEL_1", "reel", "Cap", ["#Python"], [], scheduled_date="2026-11-30T08:00:00+05:30", qa_score=8.0)
     queue.update_item("REEL_1", media_urls=["https://cdn.example.com/reel1.mp4"])
     queue.approve("REEL_1")
 
