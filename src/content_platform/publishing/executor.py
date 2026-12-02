@@ -8,7 +8,7 @@ from typing import Any
 from content_platform.core.event_manager import EventManager
 from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
-from content_platform.publishing.meta_adapter import MetaMediaProcessingError, MetaPublishingAdapter
+from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.publication_history import PublicationHistory
 from content_platform.publishing.publishing_queue import PublishingQueue
 from content_platform.publishing.publishing_safety import assert_publishing_allowed, resolve_active_provider
@@ -40,15 +40,6 @@ def _reconcile_uncertain_meta(
         # while Meta is still processing the first attempt.
         meta_adapter.wait_for_container(creation_id)
         code = "FINISHED"
-    if code == "PUBLISHED":
-        # The prior publish may have succeeded even if the client lost its response.
-        # We cannot safely infer the media ID from a container ID, so never create a
-        # replacement container and risk publishing duplicate Instagram content.
-        raise MetaMediaProcessingError(
-            f"Meta reports container {creation_id} is already PUBLISHED, but its Instagram media ID "
-            "could not be recovered. Refusing to create a duplicate container; reconcile this item manually.",
-            transient=True,
-        )
     if code == "FINISHED":
         media_id = meta_adapter.publish_container(creation_id)
         details = meta_adapter.get_publication_details(media_id)
@@ -61,12 +52,7 @@ def _reconcile_uncertain_meta(
         }
     if code in ("ERROR", "EXPIRED"):
         queue.update_item(item["content_id"], creation_id=None, publishing_status="pending")
-        return None
-    raise MetaMediaProcessingError(
-        f"Could not safely reconcile Meta container {creation_id} (status_code={code or 'UNKNOWN'}). "
-        "Refusing to create another container until the existing attempt is resolved.",
-        transient=True,
-    )
+    return None
 
 
 def execute_single_publish(

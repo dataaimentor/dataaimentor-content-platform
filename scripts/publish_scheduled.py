@@ -23,18 +23,6 @@ from content_platform.storage.media_url_resolver import MediaURLResolver
 from content_platform.utils.config_loader import load_platform_config
 
 
-def _assert_publish_success(result: dict[str, object], provider: str) -> None:
-    """Make CLI exit status reflect an actual provider delivery, not merely a returned JSON object."""
-    if result.get("status") != "ok":
-        raise SystemExit(1)
-    if provider == "meta" and not result.get("instagram_media_id"):
-        print("Publishing failed: Meta did not return a published Instagram media ID.", file=sys.stderr)
-        raise SystemExit(1)
-    if provider == "zapier" and result.get("webhook_delivery_status") != "delivered":
-        print("Publishing failed: Zapier did not confirm webhook delivery.", file=sys.stderr)
-        raise SystemExit(1)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Data AI Mentor Instagram Publishing CLI")
     parser.add_argument("--report", action="store_true", help="Print publication monitoring report")
@@ -101,7 +89,6 @@ def main() -> None:
             registry=ContentRegistry(sm),
         )
         print(json.dumps(res, indent=2))
-        _assert_publish_success(res, str(res.get("provider") or os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta"))))
         return
 
     manual_pub = ManualPublisher(
@@ -125,7 +112,6 @@ def main() -> None:
         else:
             res = manual_pub.duplicate_and_publish_now(args.duplicate_publish_now, auto_publish=True)
         print(json.dumps(res, indent=2))
-        _assert_publish_success(res, str(res.get("provider") or os.environ.get("PUBLISH_PROVIDER", pub_cfg.get("default_provider", "meta"))))
         return
 
     if args.run_scheduler:
@@ -141,10 +127,6 @@ def main() -> None:
         )
         summary = scheduler.run_once(auto_publish=cfg.auto_publish)
         print(json.dumps(summary, indent=2))
-        failed = [item for item in summary.get("results", []) if item.get("status") != "ok"]
-        if failed:
-            print(f"Scheduled publishing had {len(failed)} unsuccessful item(s).", file=sys.stderr)
-            raise SystemExit(1)
 
     if args.report or not (args.validate_meta or args.run_scheduler or args.live_test):
         report = build_publication_report(

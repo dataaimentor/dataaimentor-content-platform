@@ -98,7 +98,7 @@ class ContentPipeline:
         guide_target_pages: int = 3,
         deep_reel: bool = False,
     ) -> dict[str, Any]:
-        """Run research -> strategy -> generate -> render -> QA -> store -> auto-approve only QA-passing publish packages."""
+        """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         formats = formats or ["reel"]
         t_res, research_res = self.orchestrator.execute_task(
             "research_agent",
