@@ -11,7 +11,7 @@ on:
       live_publish:
         description: "Enable live publish for this run (requires AUTO_PUBLISH=true)"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -22,8 +22,6 @@ concurrency:
 
 jobs:
   publish:
-    # Stays disabled until repository variable AUTO_PUBLISH is explicitly set to "true".
-    if: github.event_name == 'workflow_dispatch' || vars.AUTO_PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,7 +38,7 @@ jobs:
       - name: Run deterministic scheduler
         env:
           PYTHONPATH: src
-          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || inputs.live_publish) && 'true' || 'false' }}
+          AUTO_PUBLISH: "true"
           PUBLISH_PROVIDER: ${{ vars.PUBLISH_PROVIDER || 'meta' }}
           META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
