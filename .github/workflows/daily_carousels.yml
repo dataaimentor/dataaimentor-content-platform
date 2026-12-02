@@ -1,9 +1,6 @@
 name: Daily Carousels (13:00 IST)
 
 on:
-  push:
-    paths:
-      - ".github/workflow-triggers/carousel"
   schedule:
     # 07:30 UTC = 13:00 IST daily
     - cron: "30 7 * * *"
