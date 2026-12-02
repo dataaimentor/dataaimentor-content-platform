@@ -96,7 +96,8 @@ jobs:
         run: python scripts/validate_generated_archives.py pipeline_result.json
       - name: Persist generated content and publication intent
         if: success()
-        run: bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
+        run: |
+          bash scripts/persist_workflow_state.sh "chore: persist generated content and publication intent"
       - name: Fail clearly when manual publishing is requested but the master switch is off
         if: github.event_name == 'workflow_dispatch' && inputs.live_publish && vars.AUTO_PUBLISH != 'true'
         run: |
@@ -142,7 +143,8 @@ jobs:
           PY
       - name: Persist final registry, archive, and publication state
         if: always()
-        run: bash scripts/persist_workflow_state.sh "chore: persist daily deep reel publication state"
+        run: |
+          bash scripts/persist_workflow_state.sh "chore: persist daily deep reel publication state"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
