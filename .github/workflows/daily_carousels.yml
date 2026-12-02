@@ -50,7 +50,16 @@ jobs:
           # Catch late-written pipeline state and preserve any local modifications during rebase.
           git add -A
           git diff --cached --quiet || git commit -m "chore: include remaining generated state"
-          git pull --rebase --autostash origin main
+          if ! git pull --rebase origin main; then
+            mapfile -t conflicts < <(git diff --name-only --diff-filter=U)
+            if [ ${#conflicts[@]} -eq 0 ]; then
+              echo "Rebase failed without resolvable JSON conflicts."
+              exit 1
+            fi
+            python scripts/merge_concurrent_json.py "${conflicts[@]}"
+            git add -- "${conflicts[@]}"
+            GIT_EDITOR=true git rebase --continue
+          fi
           git push
       - uses: actions/upload-artifact@v4
         with:
