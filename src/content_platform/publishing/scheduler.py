@@ -147,6 +147,15 @@ class PublishingScheduler:
                 continue
             if int(item.get("retry_count", 0)) >= int(item.get("max_retries", 3)):
                 continue
+            # Immediate workflow-generated items have no scheduled_at. Preserve
+            # future-dated legacy queue entries until their scheduled time.
+            scheduled_raw = item.get("scheduled_at") or item.get("scheduled_date")
+            if scheduled_raw:
+                scheduled_dt = datetime.fromisoformat(scheduled_raw)
+                if scheduled_dt.tzinfo is None:
+                    scheduled_dt = scheduled_dt.replace(tzinfo=IST)
+                if scheduled_dt > self.now_ist():
+                    continue
             candidates.append(item)
 
         candidates.sort(key=lambda item: (
