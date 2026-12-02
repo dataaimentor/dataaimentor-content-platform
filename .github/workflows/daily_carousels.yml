@@ -18,9 +18,9 @@ permissions:
   contents: write
 
 concurrency:
-  # Serialize all workflows that mutate shared registry/archive state without canceling queued runs.
-  group: platform-global-automation-state
-  queue: max
+  # Isolate each format workflow so a Reel dispatch cannot cancel a Carousel or Deep Reel run.
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   carousel:
