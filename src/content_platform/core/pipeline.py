@@ -141,7 +141,7 @@ class ContentPipeline:
             cid = reg_item["content_id"]
 
             qa_history: list[dict[str, Any]] = []
-            max_qa_attempts = int(self.config.settings.get("qa_rework", {}).get("max_attempts", 3))
+            max_qa_attempts = 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3))
             gate = None
             spec: dict[str, Any] = {}
             media_paths: list[str] = []
