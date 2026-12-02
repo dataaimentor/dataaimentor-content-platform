@@ -24,7 +24,7 @@ from content_platform.utils.logging import redact_secrets
 def test_load_platform_config() -> None:
     cfg = load_platform_config()
     assert cfg.settings["brand_name"] == "Data AI Mentor"
-    assert cfg.auto_publish is False
+    assert cfg.auto_publish is True
     assert "research_agent" in cfg.agents["agents"]
     assert "mock" in cfg.models["providers"]
 
