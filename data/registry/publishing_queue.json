@@ -194,6 +194,48 @@
       "error_details": null,
       "created_at": "2026-12-02T10:00:19.226797+00:00",
       "updated_at": "2026-12-02T10:00:19.226797+00:00"
+    },
+    {
+      "content_id": "cnt-7cf5c47740",
+      "idempotency_key": "pub-cnt-7cf5c47740-14b6c739",
+      "format": "carousel",
+      "provider": "meta",
+      "caption": "Airflow dynamic task mapping for fan-out pipelines\n\nLearning objective: Understand how Airflow dynamic task mapping for fan-out pipelines works in production pipelines and when to apply it.\n\nSave this carousel and follow @dataaimentor for daily Data & AI guides.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_0_2aa4b591c3.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_1_046bd1c4d1.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_2_6bd412b466.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_3_3d050d5e9c.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_4_cc5aa9773e.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_5_ee037dc50e.png"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-02T10:43:19.400954+00:00",
+      "qa_score": 8.8,
+      "priority": 60,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-02T10:43:19.400954+00:00",
+      "updated_at": "2026-12-02T10:43:19.400954+00:00"
     }
   ]
 }
