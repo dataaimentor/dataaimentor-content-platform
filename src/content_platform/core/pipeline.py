@@ -248,7 +248,7 @@ class ContentPipeline:
             )
             self.registry.update_item(
                 cid,
-                status="approved_for_scheduling",
+                status="approved",
                 qa_score=gate.overall_score,
                 qa_history=qa_history,
                 assets={"stored": [r["path"] for r in stored_records]},
