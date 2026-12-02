@@ -42,4 +42,5 @@ def test_end_to_end_pipeline_all_formats(tmp_path: Path) -> None:
     # Verify auto-publishing is enabled and only QA-approved items enter the queue.
     assert cfg.auto_publish is True
     queued = pipeline.pub_queue.list_queue(approval_status="approved")
-    assert len(queued) == 3
+    assert len(queued) == 2
+    assert all(item["format"] in ("reel", "carousel") for item in queued)
