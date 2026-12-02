@@ -1,0 +1,38 @@
+name: One-time Meta credential compatibility check
+
+on:
+  push:
+    branches:
+      - ops/meta-auth-check-retry-20261202
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Test both supported Meta login flows without publishing
+        env:
+          PYTHONPATH: src
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if META_LOGIN_FLOW=facebook_login python scripts/publish_scheduled.py --validate-meta; then
+            echo "META_AUTH_OK: facebook_login"
+          elif META_LOGIN_FLOW=instagram_login python scripts/publish_scheduled.py --validate-meta; then
+            echo "META_AUTH_OK: instagram_login"
+          else
+            echo "META_AUTH_FAIL: token rejected by both supported login flows." >&2
+            exit 1
+          fi
