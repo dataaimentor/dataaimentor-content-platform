@@ -30,7 +30,9 @@ class ResearchAgent(BaseAgent):
             f"Topic: {topic}\n"
             f"Category: {category}\n"
             f"Previously covered topics: {existing_topics[:10]}\n"
-            "Return a JSON object matching the research_brief schema."
+            f"Current brief to revise: {current_brief}\n"
+            f"QA feedback and blockers to resolve: {revision_feedback}\n"
+            "Return a complete corrected JSON object matching the research_brief schema. Preserve valid facts and citations; correct unsupported or unclear claims."
         )
         return system_prompt, user_prompt
 
