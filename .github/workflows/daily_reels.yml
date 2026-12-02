@@ -46,7 +46,10 @@ jobs:
           # Capture every pipeline-generated state/archive change before rebasing.
           git add -A
           git diff --cached --quiet || git commit -m "chore: archive daily standard reel"
-          git pull --rebase origin main
+          # Catch late-written pipeline state and preserve any local modifications during rebase.
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: include remaining generated state"
+          git pull --rebase --autostash origin main
           git push
       - uses: actions/upload-artifact@v4
         with:
