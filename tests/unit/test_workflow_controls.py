@@ -160,3 +160,17 @@ def test_publish_cli_returns_failure_when_provider_did_not_publish() -> None:
         {"status": "ok", "provider": "zapier", "webhook_delivery_status": "delivered"},
         "zapier",
     )
+
+
+def test_auto_publish_workflows_fail_fast_on_missing_provider_or_r2_configuration() -> None:
+    for relative in (
+        ".github/workflows/daily_reels.yml",
+        ".github/workflows/daily_carousels.yml",
+        ".github/workflows/daily_deep_reels.yml",
+    ):
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        assert "Validate automatic publishing configuration" in source
+        assert "vars.AUTO_PUBLISH == 'true'" in source
+        assert "R2_PUBLIC_BASE_URL must be a public HTTPS URL." in source
+        assert "META_IG_USER_ID" in source
+        assert "META_ACCESS_TOKEN" in source
