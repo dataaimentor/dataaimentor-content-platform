@@ -28,13 +28,14 @@ def merge_json_values(left: Any, right: Any, prefer: str = "right") -> Any:
     if isinstance(left, dict) and isinstance(right, dict):
         left_ts, right_ts = _timestamp(left), _timestamp(right)
         preferred = "left" if left_ts and right_ts and left_ts > right_ts else prefer
-        first, second = (left, right) if preferred == "left" else (right, left)
-        result = dict(first)
-        for key, value in second.items():
-            if key in result:
-                result[key] = merge_json_values(result[key], value, preferred)
+        result: dict[str, Any] = {}
+        for key in left.keys() | right.keys():
+            if key in left and key in right:
+                result[key] = merge_json_values(left[key], right[key], preferred)
+            elif key in left:
+                result[key] = left[key]
             else:
-                result[key] = value
+                result[key] = right[key]
         return result
 
     if isinstance(left, list) and isinstance(right, list):
