@@ -24,7 +24,7 @@ The dashboard provides:
 - Live overview refreshed from the backend every 15 seconds.
 - API endpoints under `/api/health`, `/api/overview`, `/api/agents`, `/api/tasks`, `/api/events` and `POST /api/agents/{agent_name}/run`.
 
-Specialist agents use the shared provider-independent inference gateway and deterministic fallback behavior. The active model provider is controlled by `config/model_registry.json`; the dashboard does not pretend that a mock provider is a live external LLM. Existing publishing safety checks remain authoritative and agent execution does not bypass them.
+Specialist agents use the shared provider-independent inference gateway and deterministic fallback behavior. The active model provider is controlled by `config/model_registry.json`; the dashboard does not pretend that a mock provider is a live external LLM. Specialist workers can be switched to a local Ollama model without changing the existing core pipeline aliases by setting `AGENT_COMMAND_CENTER_MODEL_ALIAS=ollama-qwen2.5-7b` before starting the server. Ollama must be installed, the `qwen2.5:7b` model pulled, and the local service running. Without that override, the repository's current `default_reasoning` alias remains in effect. Existing publishing safety checks remain authoritative and agent execution does not bypass them.
 
 ## Existing Content Platform
 
