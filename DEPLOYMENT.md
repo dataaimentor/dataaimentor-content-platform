@@ -17,7 +17,7 @@ uvicorn content_platform.dashboard.app:app --host 127.0.0.1 --port 8000 --reload
 
 Open `http://127.0.0.1:8000`. The dashboard API is served by the same process. Agent runs create persistent task and event records. The configured provider is visible in each agent's card; mock inference and deterministic fallback are explicitly surfaced by the execution result.
 
-The dashboard binds to localhost by default. Do not expose it publicly without adding authentication, TLS, rate limits and an explicit deployment/security review. It does not provide a route to enable publishing or bypass the existing publishing safety checks.
+The dashboard binds to localhost by default. Do not expose it publicly without adding authentication, TLS, rate limits and an explicit deployment/security review. It does not provide a route to enable publishing or bypass the existing publishing safety checks. Specialist workers use the configured `default_reasoning` alias unless `AGENT_COMMAND_CENTER_MODEL_ALIAS` is set; for local Qwen inference, set it to `ollama-qwen2.5-7b` after pulling `qwen2.5:7b` and starting Ollama. The dashboard exposes the resolved provider/model so mock mode is distinguishable from live Ollama inference.
 
 ## GitHub Actions Workflows
 
