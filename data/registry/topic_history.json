@@ -144,6 +144,14 @@
       "learning_objective": "Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.",
       "concept_fingerprint": "27390c02d88df6c0",
       "recorded_at": "2026-12-02T15:41:23.554893+00:00"
+    },
+    {
+      "content_id": "cnt-8a18d15292",
+      "topic": "SCD Type 2 Implementation Patterns in SQL",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand how SCD Type 2 Implementation Patterns in SQL works in production pipelines and when to apply it.",
+      "concept_fingerprint": "4f9db1371e46e093",
+      "recorded_at": "2026-12-03T04:42:31.793992+00:00"
     }
   ]
 }

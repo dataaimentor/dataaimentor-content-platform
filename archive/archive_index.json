@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-02T15:41:25.773069+00:00",
+  "updated_at": "2026-12-03T04:42:42.018020+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -174,6 +174,24 @@
       "associated_guide_id": "cnt-da6149c2bd",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_25f6792579.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
+    },
+    {
+      "content_id": "cnt-8a18d15292",
+      "title": "SCD Type 2 Implementation Patterns in SQL",
+      "created_at": "2026-12-03T04:42:42.014944+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-scd-type-2-implementation-patterns-in-sql-d15292",
       "assets": [
         "script.md",
         "caption.md",
@@ -487,6 +505,12 @@
       "title": "Idempotent Pipeline Design with MERGE Upserts",
       "created_at": "2026-12-02T15:40:41.057433+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-idempotent-pipeline-design-with-merge-upse--16102"
+    },
+    {
+      "content_id": "brief-90975",
+      "title": "SCD Type 2 Implementation Patterns in SQL",
+      "created_at": "2026-12-03T04:42:31.790708+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-scd-type-2-implementation-patterns-in-sql--90975"
     }
   ],
   "content_plans": [
@@ -574,6 +598,11 @@
       "plan_id": "plan_brief-16102_1a8fc5",
       "created_at": "2026-12-02T15:40:41.059575+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-16102_1a8fc5.json"
+    },
+    {
+      "plan_id": "plan_brief-90975_70fde5",
+      "created_at": "2026-12-03T04:42:31.792886+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-90975_70fde5.json"
     }
   ]
 }

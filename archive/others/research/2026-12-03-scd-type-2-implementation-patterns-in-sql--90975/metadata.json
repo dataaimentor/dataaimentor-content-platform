@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-90975",
+  "title": "SCD Type 2 Implementation Patterns in SQL",
+  "content_format": "research",
+  "topic": "SCD Type 2 Implementation Patterns in SQL",
+  "category": "Python",
+  "created_at": "2026-12-03T04:42:31.790708+00:00",
+  "updated_at": "2026-12-03T04:42:31.790708+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-ecad4f1cc520"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-scd-type-2-implementation-patterns-in-sql--90975/research.md",
+      "size_bytes": 693,
+      "sha256": "451456e5c1a9d8f67052cfb6fa86d98e2e010b6cd32a2a3853c65dd3ea4a1264"
+    }
+  ]
+}
