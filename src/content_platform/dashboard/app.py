@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -51,7 +52,7 @@ def create_app(root_dir: str | Path | None = None) -> FastAPI:
             gateway=pipeline.gateway,
             state_manager=pipeline.state,
             agent_config=config.agents,
-            model_alias=str(item.get("model_alias", "default_reasoning")),
+            model_alias=os.environ.get("AGENT_COMMAND_CENTER_MODEL_ALIAS", str(item.get("model_alias", "default_reasoning"))),
         )
 
     app = FastAPI(
