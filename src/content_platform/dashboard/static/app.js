@@ -21,7 +21,7 @@ function renderTeams(){
   const groups=[...new Set(agents.map(a=>a.group))];
   $("team-grid").innerHTML=groups.map(group=>{const rows=agents.filter(a=>a.group===group);return '<article class="team-card"><div class="team-head"><span class="team-icon">'+groupIcon(group)+'</span><span class="status COMPLETED">CONNECTED</span></div><h3>'+esc(group)+' team</h3><p>'+esc(rows[0]?.description||"Specialist agent group")+'</p><div class="team-foot"><span>'+rows.length+' agents</span><b>'+rows.filter(a=>a.enabled).length+' READY</b></div></article>';}).join("");
 }
-function agentCard(a){return '<article class="agent-card" data-agent="'+esc(a.name)+'"><div class="agent-card-top"><span class="agent-icon '+groupColor(a.group)+'">'+groupIcon(a.group)+'</span><span class="ready">● '+(a.enabled?"READY":"DISABLED")+'</span></div><h3>'+esc(titleCase(a.name))+'</h3><p>'+esc(a.description)+'</p><div class="agent-meta"><span class="kind">'+esc(a.group)+'</span><span>'+esc(a.model_alias)+'</span></div></article>';}
+function agentCard(a){return '<article class="agent-card" data-agent="'+esc(a.name)+'"><div class="agent-card-top"><span class="agent-icon '+groupColor(a.group)+'">'+groupIcon(a.group)+'</span><span class="ready">● '+(a.enabled?"READY":"DISABLED")+'</span></div><h3>'+esc(titleCase(a.name))+'</h3><p>'+esc(a.description)+'</p><div class="agent-meta"><span class="kind">'+esc(a.group)+'</span><span>'+esc(a.provider+' · '+a.model_id)+'</span></div></article>';}
 function renderDirectory(){
   const query=($("agent-search").value||"").toLowerCase(),groups=["All",...new Set(agents.map(a=>a.group))];
   $("agent-filters").innerHTML=groups.map(g=>'<button class="filter '+(g===activeAgentFilter?"active":"")+'" data-filter="'+esc(g)+'">'+esc(g==="All"?"All agents":g)+'</button>').join("");
@@ -45,7 +45,7 @@ function renderRecentEvents(){$("recent-events").innerHTML=eventList(events.slic
 function renderAllEvents(){$("all-events").innerHTML=eventList(events);}
 function renderWorkflow(){
   const groups=["Research","Strategy","Creation","Distribution","Community","Analytics","Quality","Operations"].filter(g=>agents.some(a=>a.group===g));
-  $("workflow-board").innerHTML='<div class="workflow-columns">'+groups.map(group=>'<div class="workflow-group"><div class="group-title">'+groupIcon(group)+' &nbsp; '+esc(group.toUpperCase())+'</div>'+agents.filter(a=>a.group===group).map(a=>'<button class="workflow-node" data-agent="'+esc(a.name)+'"><span class="node-icon">'+groupIcon(group)+'</span><span><b>'+esc(titleCase(a.name))+'</b><small>'+esc(a.model_alias)+'</small></span><i class="node-dot"></i></button>').join("")+'</div>').join("")+'</div>';
+  $("workflow-board").innerHTML='<div class="workflow-columns">'+groups.map(group=>'<div class="workflow-group"><div class="group-title">'+groupIcon(group)+' &nbsp; '+esc(group.toUpperCase())+'</div>'+agents.filter(a=>a.group===group).map(a=>'<button class="workflow-node" data-agent="'+esc(a.name)+'"><span class="node-icon">'+groupIcon(group)+'</span><span><b>'+esc(titleCase(a.name))+'</b><small>'+esc(a.provider+' · '+a.model_id)+'</small></span><i class="node-dot"></i></button>').join("")+'</div>').join("")+'</div>';
   document.querySelectorAll(".workflow-node").forEach(node=>node.addEventListener("click",()=>openAgent(agents.find(a=>a.name===node.dataset.agent))));
 }
 function openAgent(agent){
