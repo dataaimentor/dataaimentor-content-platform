@@ -39,8 +39,8 @@ def create_app(root_dir: str | Path | None = None) -> FastAPI:
     """Create an application instance; dependency construction is explicit for tests."""
     config: PlatformConfig = load_platform_config(root_dir)
     pipeline = ContentPipeline(config)
-
     catalog = _read_catalog(config.root_dir)
+
     for item in catalog:
         name = str(item.get("name", "")).strip()
         if not name or name in pipeline.orchestrator.agents or not item.get("enabled", True):
@@ -108,12 +108,22 @@ def create_app(root_dir: str | Path | None = None) -> FastAPI:
         rows = []
         for name, agent in pipeline.orchestrator.agents.items():
             item = next((entry for entry in catalog if entry.get("name") == name), {})
+            try:
+                resolved = pipeline.gateway.router.resolve(agent.model_alias)
+                provider = resolved.provider
+                model_id = resolved.model_id
+                license_name = resolved.license_name
+            except (KeyError, ValueError):
+                provider, model_id, license_name = "unresolved", "unresolved", "unknown"
             rows.append({
                 "name": name,
                 "group": item.get("group", "Core"),
                 "description": item.get("description", getattr(agent, "description", name)),
                 "enabled": bool(agent.enabled),
                 "model_alias": agent.model_alias,
+                "provider": provider,
+                "model_id": model_id,
+                "license": license_name,
                 "kind": item.get("kind", "core"),
                 "runtime": "connected",
             })
