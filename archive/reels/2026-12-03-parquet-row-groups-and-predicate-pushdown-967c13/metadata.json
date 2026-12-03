@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-a9e3967c13",
+  "title": "Parquet Row Groups and Predicate Pushdown",
+  "content_format": "reel",
+  "topic": "Parquet Row Groups and Predicate Pushdown",
+  "category": "Data Engineering",
+  "created_at": "2026-12-03T16:00:04.895347+00:00",
+  "updated_at": "2026-12-03T16:00:05.309401+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-8285d7be76",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_423dde044f.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13/script.md",
+      "size_bytes": 2421,
+      "sha256": "21ce5e351821bba70b6602f89c29ba8cd2ea84b20b935d755686ffb7abbf0b04"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13/caption.md",
+      "size_bytes": 348,
+      "sha256": "3528036ef05ed3f938d547b3943c9d4b9db489b1d4923df7492f7bfe7b468774"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13/video.mp4",
+      "size_bytes": 1058573,
+      "sha256": "a38d0f2faed2f8cc9e15dd967a9623a86b1e4044c8cec9813d4f685ce076e015"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13/cover.jpg",
+      "size_bytes": 207862,
+      "sha256": "e409fef0e57f6f0815d21cfd687e2dfeef8ea4df50b66a33eb071b5c5a64a7b9"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13/audio.mp3",
+      "size_bytes": 338688,
+      "sha256": "82fbc3b357cb15cc523ab249328b5e134feeca18b6e1be97856307beadcfecb2"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-d2e00b0cf571",
+    "task-29e98d6741b5"
+  ]
+}

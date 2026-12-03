@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-83702",
+  "title": "Parquet Row Groups and Predicate Pushdown",
+  "content_format": "research",
+  "topic": "Parquet Row Groups and Predicate Pushdown",
+  "category": "Python",
+  "created_at": "2026-12-03T15:59:40.963644+00:00",
+  "updated_at": "2026-12-03T15:59:40.963644+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-d2e00b0cf571"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-parquet-row-groups-and-predicate-pushdown--83702/research.md",
+      "size_bytes": 693,
+      "sha256": "3cf3635d641478063b7c3ed80b1a60ec2cc0045f0650d0d0ecab1ad99c58ded1"
+    }
+  ]
+}

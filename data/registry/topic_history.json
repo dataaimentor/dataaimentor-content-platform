@@ -160,6 +160,22 @@
       "learning_objective": "Understand how Handling Late-Arriving Data in Event Pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "3c518d46a7cf3004",
       "recorded_at": "2026-12-03T10:10:54.340187+00:00"
+    },
+    {
+      "content_id": "cnt-a9e3967c13",
+      "topic": "Parquet Row Groups and Predicate Pushdown",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Parquet Row Groups and Predicate Pushdown works in production pipelines and when to apply it.",
+      "concept_fingerprint": "334e0ec83daef54f",
+      "recorded_at": "2026-12-03T15:59:40.966071+00:00"
+    },
+    {
+      "content_id": "cnt-8285d7be76",
+      "topic": "Parquet Row Groups and Predicate Pushdown",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Parquet Row Groups and Predicate Pushdown works in production pipelines and when to apply it.",
+      "concept_fingerprint": "334e0ec83daef54f",
+      "recorded_at": "2026-12-03T16:00:04.898535+00:00"
     }
   ]
 }
