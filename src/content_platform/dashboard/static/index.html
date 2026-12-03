@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <title>Agent Command Center · Data AI Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">D<span>AI</span></span>
+        <span class="brand-copy"><b>DATA AI MENTOR</b><small>AGENT COMMAND CENTER</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="agents"><span>✳</span> Agent directory <i id="nav-agent-count">30</i></button>
+        <button class="nav-item" data-view="workflow"><span>⌘</span> Workflow canvas</button>
+        <button class="nav-item" data-view="tasks"><span>☷</span> Task executions</button>
+        <button class="nav-item" data-view="events"><span>◷</span> Event stream</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <span class="live-dot"></span>
+          <div><b>Backend connected</b><small id="system-status">Checking runtime…</small></div>
+        </div>
+        <div class="user-row"><div class="avatar">DA</div><div><b>Data AI Mentor</b><small>@dataaimentor</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> <b id="crumb-current">Overview</b></div>
+        <div class="top-actions"><span class="environment"><i></i> LOCAL RUNTIME</span><button class="icon-btn" id="refresh-btn" title="Refresh data">↻</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">THURSDAY · AGENT OPERATIONS</div><h1>Good to see you, <em>Mentor.</em></h1><p>Your agent workforce is ready. Monitor, orchestrate and execute from one place.</p></div>
+          <button class="primary-btn" data-goto="workflow">＋ Open workflow canvas</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total agents</span><span class="stat-icon purple">✳</span></div><strong id="stat-agents">—</strong><small><i class="green-text">●</i> Registered in runtime</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div><strong id="stat-completed">—</strong><small>Across all agent runs</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active tasks</span><span class="stat-icon blue">◷</span></div><strong id="stat-active">—</strong><small>Created · queued · running</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon orange">!</span></div><strong id="stat-attention">—</strong><small>Failed · blocked · review</small></article>
+        </div>
+        <div class="section-row"><div><div class="eyebrow">YOUR WORKFORCE</div><h2>Agent teams</h2></div><button class="text-btn" data-goto="agents">View all agents <span>→</span></button></div>
+        <div class="team-grid" id="team-grid"><div class="loading">Connecting to agent runtime…</div></div>
+        <div class="lower-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Recent executions</h3><p>Latest work performed by your agents</p></div><button class="text-btn" data-goto="tasks">All tasks →</button></div><div id="recent-tasks" class="table-wrap"><div class="loading">Loading tasks…</div></div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h3>System activity</h3><p>Live events from the backend</p></div><span class="live-pill"><i></i> LIVE</span></div><div id="recent-events" class="event-list"><div class="loading">Loading events…</div></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="view-agents">
+        <div class="page-heading"><div><div class="eyebrow">AGENT DIRECTORY</div><h1>Meet your <em>workforce.</em></h1><p>30 specialist agents connected to the shared execution runtime.</p></div><div class="search-wrap"><span>⌕</span><input id="agent-search" placeholder="Search agents…"></div></div>
+        <div class="filter-row"><div id="agent-filters" class="filters"><button class="filter active" data-filter="All">All agents</button></div><span id="agent-result-count" class="muted">— agents</span></div>
+        <div id="agent-directory" class="agent-directory"></div>
+      </section>
+
+      <section class="view" id="view-workflow">
+        <div class="page-heading"><div><div class="eyebrow">VISUAL ORCHESTRATION</div><h1>Workflow <em>canvas.</em></h1><p>Explore the specialist teams and how work moves through your content operation.</p></div><span class="canvas-status"><i></i> Runtime connected</span></div>
+        <div class="canvas-legend"><span><i class="legend-dot purple-dot"></i> Research</span><span><i class="legend-dot blue-dot"></i> Strategy</span><span><i class="legend-dot pink-dot"></i> Creation</span><span><i class="legend-dot orange-dot"></i> Distribution</span><span><i class="legend-dot green-dot"></i> Community & analytics</span></div>
+        <div class="workflow-board" id="workflow-board"><div class="loading">Building workflow…</div></div>
+        <div class="workflow-note"><span>ⓘ</span><div><b>Execution safety</b><p>Agents create task records and outputs through the backend. Publishing remains controlled by the existing publishing safety layer; this dashboard does not bypass it.</p></div></div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><div class="eyebrow">EXECUTION HISTORY</div><h1>Task <em>executions.</em></h1><p>Inspect agent runs, results, retries and failures.</p></div><button class="secondary-btn" id="tasks-refresh">↻ Refresh tasks</button></div>
+        <div class="filter-row"><div id="task-filters" class="filters"><button class="filter active" data-task-filter="All">All</button><button class="filter" data-task-filter="COMPLETED">Completed</button><button class="filter" data-task-filter="RUNNING">Running</button><button class="filter" data-task-filter="NEEDS_REVIEW">Needs review</button><button class="filter" data-task-filter="FAILED">Failed</button></div></div>
+        <section class="panel"><div id="all-tasks" class="table-wrap"><div class="loading">Loading tasks…</div></div></section>
+      </section>
+
+      <section class="view" id="view-events">
+        <div class="page-heading"><div><div class="eyebrow">OBSERVABILITY</div><h1>Event <em>stream.</em></h1><p>A traceable timeline of orchestration and agent activity.</p></div><button class="secondary-btn" id="events-refresh">↻ Refresh events</button></div>
+        <section class="panel"><div id="all-events" class="event-list full-events"><div class="loading">Loading events…</div></div></section>
+      </section>
+      <footer class="footer">DATA AI MENTOR <span>·</span> AGENT COMMAND CENTER <span class="footer-right">Built for observable, guarded automation</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="agent-modal" aria-hidden="true">
+    <section class="agent-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow">AGENT EXECUTION</div><div class="modal-agent-icon" id="modal-icon">✳</div>
+      <h2 id="modal-title">Run agent</h2><p id="modal-description" class="modal-description"></p>
+      <label for="agent-payload">Task input <span>JSON</span></label>
+      <textarea id="agent-payload" spellcheck="false" rows="9">{ "task": "Review this week's Data AI content plan" }</textarea>
+      <div class="modal-hint">The run is recorded by the backend task manager. No social post is published by this action.</div>
+      <div class="modal-actions"><button class="secondary-btn" id="modal-cancel">Cancel</button><button class="primary-btn" id="run-agent-btn">▶ Run agent</button></div>
+      <pre id="run-result" class="run-result" hidden></pre>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
