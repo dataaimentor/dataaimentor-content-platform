@@ -152,6 +152,14 @@
       "learning_objective": "Understand how SCD Type 2 Implementation Patterns in SQL works in production pipelines and when to apply it.",
       "concept_fingerprint": "4f9db1371e46e093",
       "recorded_at": "2026-12-03T04:42:31.793992+00:00"
+    },
+    {
+      "content_id": "cnt-e9faedc27c",
+      "topic": "Handling Late-Arriving Data in Event Pipelines",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Handling Late-Arriving Data in Event Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "3c518d46a7cf3004",
+      "recorded_at": "2026-12-03T10:10:54.340187+00:00"
     }
   ]
 }
