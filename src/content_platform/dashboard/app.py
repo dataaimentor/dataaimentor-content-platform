@@ -16,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from content_platform.agents.specialist_agent import SpecialistAgent
 from content_platform.core.pipeline import ContentPipeline
 from content_platform.core.task_manager import DuplicateTaskError
+from content_platform.models.model_router import ModelPolicyError
 from content_platform.utils.config_loader import PlatformConfig, load_platform_config
 
 
@@ -114,7 +115,7 @@ def create_app(root_dir: str | Path | None = None) -> FastAPI:
                 provider = resolved.provider
                 model_id = resolved.model_id
                 license_name = resolved.license_name
-            except (KeyError, ValueError):
+            except (KeyError, ValueError, ModelPolicyError):
                 provider, model_id, license_name = "unresolved", "unresolved", "unknown"
             rows.append({
                 "name": name,
@@ -182,7 +183,7 @@ def create_app(root_dir: str | Path | None = None) -> FastAPI:
             )
         except DuplicateTaskError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-        except (ValueError, KeyError) as exc:
+        except (ValueError, KeyError, ModelPolicyError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         return {
