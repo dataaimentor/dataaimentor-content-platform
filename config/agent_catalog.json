@@ -1,0 +1,246 @@
+{
+  "version": "1.0",
+  "description": "Agent catalogue for the Data AI Mentor Agent Command Center. All entries execute through the shared task runtime; publishing actions remain behind existing publishing safety checks.",
+  "agents": [
+    {
+      "name": "research_agent",
+      "group": "Research",
+      "description": "Finds technical topics and evidence-backed source material.",
+      "kind": "core",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "content_strategy_agent",
+      "group": "Strategy",
+      "description": "Chooses audience, angle, format, hook and distribution strategy.",
+      "kind": "core",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "technical_qa_agent",
+      "group": "Quality",
+      "description": "Checks technical correctness, evidence, clarity and blockers.",
+      "kind": "core",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "reliability_agent",
+      "group": "Operations",
+      "description": "Monitors model health, retries and safe provider fallbacks.",
+      "kind": "core",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "trend_scout_agent",
+      "group": "Research",
+      "description": "Finds emerging topics across data, AI, cloud and developer tools.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "source_verification_agent",
+      "group": "Research",
+      "description": "Checks source quality, dates, primary references and claim traceability.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "competitor_intelligence_agent",
+      "group": "Research",
+      "description": "Tracks public content themes and identifies coverage gaps.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "audience_insights_agent",
+      "group": "Research",
+      "description": "Maps audience questions, skill levels and learning intent.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "keyword_research_agent",
+      "group": "Research",
+      "description": "Builds search and social keyword clusters for each topic.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "content_calendar_agent",
+      "group": "Strategy",
+      "description": "Plans a balanced publishing calendar and content mix.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "campaign_planner_agent",
+      "group": "Strategy",
+      "description": "Turns goals into measurable multi-post campaigns.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "platform_strategy_agent",
+      "group": "Strategy",
+      "description": "Adapts each idea to the audience and format of each platform.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "brand_voice_agent",
+      "group": "Strategy",
+      "description": "Enforces Data AI Mentor tone, terminology and positioning.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "script_writer_agent",
+      "group": "Creation",
+      "description": "Writes concise educational scripts with clear learning outcomes.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "hook_optimizer_agent",
+      "group": "Creation",
+      "description": "Creates and evaluates opening hooks and retention beats.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "reel_storyboard_agent",
+      "group": "Creation",
+      "description": "Converts scripts into timed visual scenes and shot directions.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "carousel_writer_agent",
+      "group": "Creation",
+      "description": "Creates structured multi-slide educational carousel copy.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "visual_design_agent",
+      "group": "Creation",
+      "description": "Produces design briefs, layouts and visual asset directions.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "voiceover_agent",
+      "group": "Creation",
+      "description": "Prepares narration text, pronunciation notes and pacing.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "caption_writer_agent",
+      "group": "Creation",
+      "description": "Writes platform-ready captions and calls to action.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "hashtag_agent",
+      "group": "Distribution",
+      "description": "Builds relevant, non-spammy hashtag sets.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "seo_metadata_agent",
+      "group": "Distribution",
+      "description": "Creates titles, descriptions, alt text and discoverability metadata.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "content_repurposing_agent",
+      "group": "Distribution",
+      "description": "Adapts one approved source into platform-specific formats.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "publishing_scheduler_agent",
+      "group": "Distribution",
+      "description": "Prepares a schedule proposal within configured publishing windows.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "instagram_distribution_agent",
+      "group": "Distribution",
+      "description": "Prepares Instagram publication packages for the guarded publisher.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "linkedin_distribution_agent",
+      "group": "Distribution",
+      "description": "Adapts approved content for professional LinkedIn audiences.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "youtube_distribution_agent",
+      "group": "Distribution",
+      "description": "Prepares Shorts titles, descriptions and publishing metadata.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "community_manager_agent",
+      "group": "Community",
+      "description": "Plans community prompts and response guidance.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "comment_intelligence_agent",
+      "group": "Community",
+      "description": "Classifies comments and drafts response suggestions.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    },
+    {
+      "name": "analytics_agent",
+      "group": "Analytics",
+      "description": "Summarizes content performance and identifies improvement signals.",
+      "kind": "specialist",
+      "model_alias": "default_reasoning",
+      "enabled": true
+    }
+  ]
+}
