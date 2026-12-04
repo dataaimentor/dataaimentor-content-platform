@@ -1,0 +1,43 @@
+{
+  "task_id": "task-d9580e942a6e",
+  "health_summary": {
+    "mock-reasoning": {
+      "provider": "mock",
+      "calls": 2,
+      "successes": 2,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 0.08,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.04
+    },
+    "mock-qa": {
+      "provider": "mock",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 0.06,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.06
+    },
+    "mock-fast": {
+      "provider": "mock",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 0.02,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.02
+    }
+  },
+  "evaluation": {
+    "status": "healthy",
+    "recommended_action": "none",
+    "notes": "All configured free-tier and mock providers are operating within thresholds."
+  }
+}
