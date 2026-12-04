@@ -176,6 +176,14 @@
       "learning_objective": "Understand how Parquet Row Groups and Predicate Pushdown works in production pipelines and when to apply it.",
       "concept_fingerprint": "334e0ec83daef54f",
       "recorded_at": "2026-12-03T16:00:04.898535+00:00"
+    },
+    {
+      "content_id": "cnt-484f8bccfa",
+      "topic": "Python Pydantic Validation at Ingestion Boundaries",
+      "category": "Python",
+      "learning_objective": "Understand how Python Pydantic Validation at Ingestion Boundaries works in production pipelines and when to apply it.",
+      "concept_fingerprint": "cbd7bc9d7ded6549",
+      "recorded_at": "2026-12-04T03:53:00.772437+00:00"
     }
   ]
 }

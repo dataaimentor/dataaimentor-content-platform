@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-484f8bccfa",
+  "title": "Python Pydantic Validation at Ingestion Boundaries",
+  "content_format": "reel",
+  "topic": "Python Pydantic Validation at Ingestion Boundaries",
+  "category": "Python",
+  "created_at": "2026-12-04T03:53:19.540233+00:00",
+  "updated_at": "2026-12-04T03:53:19.540233+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa/script.md",
+      "size_bytes": 1771,
+      "sha256": "7fe0d8473fc3aceca46e1eee78436b90b3e764426bb9cc9416117f5150a58d74"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa/caption.md",
+      "size_bytes": 386,
+      "sha256": "6475e2494e0b8644f259e2ee97fb399f119f01926ed0b6659a68f2054ab3f731"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa/video.mp4",
+      "size_bytes": 658107,
+      "sha256": "93e3a1dc632bffc276ba7a16539b2af74edfd8384f77f1166a56040f351375f9"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa/cover.jpg",
+      "size_bytes": 206899,
+      "sha256": "9915fd732511a9100dde497f5c705cc10fb8a31f47492da10d5900b909e77ea1"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa/audio.mp3",
+      "size_bytes": 214128,
+      "sha256": "0ba96e6542bbcb04070110c1642e7c46e311e280a5c229cf3ecb7830e127ac4d"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-5c0d3aeebef0",
+    "task-0cbeff1b0209"
+  ]
+}
