@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-98166b2aed",
+  "title": "Azure Data Factory vs Azure Databricks for ELT",
+  "content_format": "guide",
+  "topic": "Azure Data Factory vs Azure Databricks for ELT",
+  "category": "Azure",
+  "created_at": "2026-12-04T14:43:49.840503+00:00",
+  "updated_at": "2026-12-04T14:43:49.850159+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-4e4cfe4635",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-04-azure-data-factory-vs-azure-databricks-for-6b2aed/guide.md",
+      "size_bytes": 5511,
+      "sha256": "19b2a4d06cd16ef633dd37643529d5456a216f49014fce3b5cb19ac422d2a328"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-04-azure-data-factory-vs-azure-databricks-for-6b2aed/guide.pdf",
+      "size_bytes": 102884,
+      "sha256": "7feb4701e8fb1851ee7906b73370ea26a294858457b79a9fa11ba425d692e480"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-22712ea13031",
+    "task-e8571e165d56"
+  ]
+}
