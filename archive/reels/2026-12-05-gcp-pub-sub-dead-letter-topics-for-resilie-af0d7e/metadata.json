@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-5b58af0d7e",
+  "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
+  "content_format": "reel",
+  "topic": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
+  "category": "Google Cloud Platform",
+  "created_at": "2026-12-05T03:29:13.020267+00:00",
+  "updated_at": "2026-12-05T03:29:13.020267+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e/script.md",
+      "size_bytes": 1783,
+      "sha256": "13ed63740555bfff42e46d230b2216ba61e45f257964b5287609b9f6821dfb57"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e/caption.md",
+      "size_bytes": 374,
+      "sha256": "58b3f50ad77190a1489faab860eb37c3f63af3f74929cef0abc1b3224d26f9e5"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e/video.mp4",
+      "size_bytes": 657745,
+      "sha256": "1862e426ed02612c5a60689a7ab476918c761ec436836deb55e8d3ebeb5c35be"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e/cover.jpg",
+      "size_bytes": 209487,
+      "sha256": "90c925fbcdb68206043a65e8a72fcc7f875e159de08a2117fa3304ec6e1916e4"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e/audio.mp3",
+      "size_bytes": 218448,
+      "sha256": "7c4b32b8fa71f49bb5d92cb18f7b8a666ebbe3343c3e642bcc491362769d2ca0"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-df8046492aec",
+    "task-1b914a6e07ea"
+  ]
+}
