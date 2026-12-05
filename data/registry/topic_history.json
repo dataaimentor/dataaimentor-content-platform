@@ -224,6 +224,22 @@
       "learning_objective": "Understand how Delta Lake Time Travel and Vacuum Retention works in production pipelines and when to apply it.",
       "concept_fingerprint": "83bf30eced922f85",
       "recorded_at": "2026-12-05T08:30:15.621119+00:00"
+    },
+    {
+      "content_id": "cnt-1b3586643a",
+      "topic": "PySpark UDFs vs Native Spark SQL Functions",
+      "category": "PySpark",
+      "learning_objective": "Understand how PySpark UDFs vs Native Spark SQL Functions works in production pipelines and when to apply it.",
+      "concept_fingerprint": "2f0bc98ce07d0c3b",
+      "recorded_at": "2026-12-05T14:25:37.313518+00:00"
+    },
+    {
+      "content_id": "cnt-abe6884eb7",
+      "topic": "PySpark UDFs vs Native Spark SQL Functions",
+      "category": "PySpark",
+      "learning_objective": "Understand how PySpark UDFs vs Native Spark SQL Functions works in production pipelines and when to apply it.",
+      "concept_fingerprint": "2f0bc98ce07d0c3b",
+      "recorded_at": "2026-12-05T14:26:05.960377+00:00"
     }
   ]
 }

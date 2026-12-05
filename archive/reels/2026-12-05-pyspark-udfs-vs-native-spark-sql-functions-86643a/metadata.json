@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-1b3586643a",
+  "title": "PySpark UDFs vs Native Spark SQL Functions",
+  "content_format": "reel",
+  "topic": "PySpark UDFs vs Native Spark SQL Functions",
+  "category": "PySpark",
+  "created_at": "2026-12-05T14:26:05.956035+00:00",
+  "updated_at": "2026-12-05T14:26:06.460154+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-abe6884eb7",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_b50d1bbf4a.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a/script.md",
+      "size_bytes": 2426,
+      "sha256": "4d76104075486c5e6dcaf7370ac1a67f70ab17d02a264dba407a21593113102c"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a/caption.md",
+      "size_bytes": 381,
+      "sha256": "e9a45a764be56d0e2d55f3c6274511cc29b324d065028d67f361ab1051030bb2"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a/video.mp4",
+      "size_bytes": 1054878,
+      "sha256": "6313f4f5ed95dbe00966326507fe41e7474dbc89a582779d1aee9e8df6f3f428"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a/cover.jpg",
+      "size_bytes": 208662,
+      "sha256": "18ab0f4dadcd4c24a9113e1f0b3d074e4310247f509fda4d0c7e5c9263d4f937"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a/audio.mp3",
+      "size_bytes": 351072,
+      "sha256": "ef0ba41d0131298b2f704e2e465349da2b21fc4b49e9f929317973b757a8296a"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-a59e5aa477ad",
+    "task-cec4dd358523"
+  ]
+}
