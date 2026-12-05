@@ -216,6 +216,14 @@
       "learning_objective": "Understand how GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion works in production pipelines and when to apply it.",
       "concept_fingerprint": "07126c7b3b6dbdeb",
       "recorded_at": "2026-12-05T03:29:00.968637+00:00"
+    },
+    {
+      "content_id": "cnt-1c14768798",
+      "topic": "Delta Lake Time Travel and Vacuum Retention",
+      "category": "Databricks",
+      "learning_objective": "Understand how Delta Lake Time Travel and Vacuum Retention works in production pipelines and when to apply it.",
+      "concept_fingerprint": "83bf30eced922f85",
+      "recorded_at": "2026-12-05T08:30:15.621119+00:00"
     }
   ]
 }

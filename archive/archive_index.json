@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-05T03:29:13.022627+00:00",
+  "updated_at": "2026-12-05T08:30:16.105783+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -395,6 +395,25 @@
         "slide_05.png",
         "slide_06.png"
       ]
+    },
+    {
+      "content_id": "cnt-1c14768798",
+      "title": "Delta Lake Time Travel and Vacuum Retention",
+      "created_at": "2026-12-05T08:30:16.103008+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-05-delta-lake-time-travel-and-vacuum-retentio-768798",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ]
     }
   ],
   "guides": [
@@ -685,6 +704,12 @@
       "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
       "created_at": "2026-12-05T03:29:00.961980+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie--44844"
+    },
+    {
+      "content_id": "brief-57507",
+      "title": "Delta Lake Time Travel and Vacuum Retention",
+      "created_at": "2026-12-05T08:30:15.616747+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-delta-lake-time-travel-and-vacuum-retentio--57507"
     }
   ],
   "content_plans": [
@@ -807,6 +832,11 @@
       "plan_id": "plan_brief-44844_6e07ea",
       "created_at": "2026-12-05T03:29:00.967356+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-44844_6e07ea.json"
+    },
+    {
+      "plan_id": "plan_brief-57507_667a1d",
+      "created_at": "2026-12-05T08:30:15.619553+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-57507_667a1d.json"
     }
   ]
 }
