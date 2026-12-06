@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-06T03:18:12.223642+00:00",
+  "updated_at": "2026-12-06T08:27:03.622560+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -450,6 +450,25 @@
         "slide_05.png",
         "slide_06.png"
       ]
+    },
+    {
+      "content_id": "cnt-5e3ac0a8ff",
+      "title": "Data Contracts Between Producers and Consumers",
+      "created_at": "2026-12-06T08:27:03.619763+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-06-data-contracts-between-producers-and-consu-c0a8ff",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ]
     }
   ],
   "guides": [
@@ -772,6 +791,12 @@
       "title": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
       "created_at": "2026-12-06T03:18:01.759984+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-medallion-architecture-bronze-silver-gold--25880"
+    },
+    {
+      "content_id": "brief-78044",
+      "title": "Data Contracts Between Producers and Consumers",
+      "created_at": "2026-12-06T08:27:03.259491+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-data-contracts-between-producers-and-consu--78044"
     }
   ],
   "content_plans": [
@@ -909,6 +934,11 @@
       "plan_id": "plan_brief-25880_7c14f5",
       "created_at": "2026-12-06T03:18:01.762244+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-25880_7c14f5.json"
+    },
+    {
+      "plan_id": "plan_brief-78044_d6ec70",
+      "created_at": "2026-12-06T08:27:03.261943+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-78044_d6ec70.json"
     }
   ]
 }

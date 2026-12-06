@@ -248,6 +248,14 @@
       "learning_objective": "Understand how Medallion Architecture: Bronze, Silver, Gold Boundaries works in production pipelines and when to apply it.",
       "concept_fingerprint": "4666c4595a2e9834",
       "recorded_at": "2026-12-06T03:18:01.763676+00:00"
+    },
+    {
+      "content_id": "cnt-5e3ac0a8ff",
+      "topic": "Data Contracts Between Producers and Consumers",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Data Contracts Between Producers and Consumers works in production pipelines and when to apply it.",
+      "concept_fingerprint": "ea3582f1f841057d",
+      "recorded_at": "2026-12-06T08:27:03.263329+00:00"
     }
   ]
 }
