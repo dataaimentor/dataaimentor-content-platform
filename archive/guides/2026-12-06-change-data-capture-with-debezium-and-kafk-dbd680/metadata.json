@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-b6cedbd680",
+  "title": "Change Data Capture with Debezium and Kafka",
+  "content_format": "guide",
+  "topic": "Change Data Capture with Debezium and Kafka",
+  "category": "ETL and ELT",
+  "created_at": "2026-12-06T14:21:27.160592+00:00",
+  "updated_at": "2026-12-06T14:21:27.176706+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-621837c9fd",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-06-change-data-capture-with-debezium-and-kafk-dbd680/guide.md",
+      "size_bytes": 5418,
+      "sha256": "74fca62ad3b2e9a8bb1a2959b64dff626fec4f006f167b93d1b45051bd555e58"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-06-change-data-capture-with-debezium-and-kafk-dbd680/guide.pdf",
+      "size_bytes": 102554,
+      "sha256": "445056dbe2e8a3aa10b5f87373c71aeac8714ea27de51fd266816094e9112fc5"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-8fd0582a6a19",
+    "task-e3d08366e721"
+  ]
+}

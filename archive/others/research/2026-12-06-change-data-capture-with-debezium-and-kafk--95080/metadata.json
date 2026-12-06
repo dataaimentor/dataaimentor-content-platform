@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-95080",
+  "title": "Change Data Capture with Debezium and Kafka",
+  "content_format": "research",
+  "topic": "Change Data Capture with Debezium and Kafka",
+  "category": "Python",
+  "created_at": "2026-12-06T14:21:06.057225+00:00",
+  "updated_at": "2026-12-06T14:21:06.057225+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-8fd0582a6a19"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-change-data-capture-with-debezium-and-kafk--95080/research.md",
+      "size_bytes": 697,
+      "sha256": "f0f858444661f812547258ec65255b9cf885ce219c13316713b7b47dad672a7a"
+    }
+  ]
+}

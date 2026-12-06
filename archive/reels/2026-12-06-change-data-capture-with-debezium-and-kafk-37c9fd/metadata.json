@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-621837c9fd",
+  "title": "Change Data Capture with Debezium and Kafka",
+  "content_format": "reel",
+  "topic": "Change Data Capture with Debezium and Kafka",
+  "category": "ETL and ELT",
+  "created_at": "2026-12-06T14:21:26.575787+00:00",
+  "updated_at": "2026-12-06T14:21:27.175958+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-b6cedbd680",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_445056dbe2.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd/script.md",
+      "size_bytes": 2431,
+      "sha256": "b7cdbd7d9f8adc9b12c6b3ce48a627b24218c7ce2235c2fe63c4555b9d0ba5ac"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd/caption.md",
+      "size_bytes": 352,
+      "sha256": "2d8254c45adb9cdf746388ddd2ca92cdef151750a5022abe2d9e6352d18823b2"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd/video.mp4",
+      "size_bytes": 1057323,
+      "sha256": "49f25fcb10827d5d8aa9337193f472846ba36172b1aee89002bb4ec19e387139"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd/cover.jpg",
+      "size_bytes": 210357,
+      "sha256": "26e7d08273d03ae1e18728997c4f75632889216b11fbe32e16523dbba0a35936"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd/audio.mp3",
+      "size_bytes": 342864,
+      "sha256": "d48850c48066d668768d5fb83252b52856d72b24ccb06d1de0f8d3796d378d53"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-8fd0582a6a19",
+    "task-e3d08366e721"
+  ]
+}
