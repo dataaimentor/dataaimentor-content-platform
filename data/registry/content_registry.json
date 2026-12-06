@@ -1644,6 +1644,62 @@
       "created_at": "2026-12-05T14:26:05.960377+00:00",
       "updated_at": "2026-12-05T14:26:06.440547+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-2fbbfadf71",
+      "content_title": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
+      "topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Medallion Architecture: Bronze, Silver, Gold Boundaries works in production pipelines and when to apply it.",
+      "concept_fingerprint": "4666c4595a2e9834",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-06",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2fbbfadf71/reel_0_feb5abed58.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2fbbfadf71/reel_1_6514e817d0.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-06T03:18:01.763676+00:00",
+      "updated_at": "2026-12-06T03:18:12.214562+00:00",
+      "published_at": null
     }
   ]
 }

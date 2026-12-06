@@ -240,6 +240,14 @@
       "learning_objective": "Understand how PySpark UDFs vs Native Spark SQL Functions works in production pipelines and when to apply it.",
       "concept_fingerprint": "2f0bc98ce07d0c3b",
       "recorded_at": "2026-12-05T14:26:05.960377+00:00"
+    },
+    {
+      "content_id": "cnt-2fbbfadf71",
+      "topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand how Medallion Architecture: Bronze, Silver, Gold Boundaries works in production pipelines and when to apply it.",
+      "concept_fingerprint": "4666c4595a2e9834",
+      "recorded_at": "2026-12-06T03:18:01.763676+00:00"
     }
   ]
 }

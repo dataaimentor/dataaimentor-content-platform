@@ -711,6 +711,44 @@
       "error_details": null,
       "created_at": "2026-12-05T14:26:05.944844+00:00",
       "updated_at": "2026-12-05T14:26:05.944844+00:00"
+    },
+    {
+      "content_id": "cnt-2fbbfadf71",
+      "idempotency_key": "pub-cnt-2fbbfadf71-ff79f409",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Medallion Architecture: Bronze, Silver, Gold Boundaries\n\nLearning objective: Understand how Medallion Architecture: Bronze, Silver, Gold Boundaries works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2fbbfadf71/reel_0_feb5abed58.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2fbbfadf71/reel_1_6514e817d0.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-06T03:18:12.213202+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-06T03:18:12.213202+00:00",
+      "updated_at": "2026-12-06T03:18:12.213202+00:00"
     }
   ]
 }
