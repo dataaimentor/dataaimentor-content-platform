@@ -1927,6 +1927,66 @@
       "created_at": "2026-12-07T03:27:28.765407+00:00",
       "updated_at": "2026-12-07T03:27:49.645980+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-51efec956e",
+      "content_title": "Snowflake Micro-Partitions and Clustering Keys",
+      "topic": "Snowflake Micro-Partitions and Clustering Keys",
+      "category": "Snowflake",
+      "pillar": "Data Engineering",
+      "format": "carousel",
+      "content_format": "carousel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Snowflake Micro-Partitions and Clustering Keys works in production pipelines and when to apply it.",
+      "concept_fingerprint": "77c980212c97cf6a",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-07",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_0_a6f46c295f.png",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_1_046bd1c4d1.png",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_2_6bd412b466.png",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_3_3d050d5e9c.png",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_4_2a402cfff7.png",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_5_ee037dc50e.png"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-07T09:04:27.363088+00:00",
+      "updated_at": "2026-12-07T09:04:27.664413+00:00",
+      "published_at": null
     }
   ]
 }

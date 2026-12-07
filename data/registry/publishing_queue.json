@@ -869,6 +869,48 @@
       "error_details": null,
       "created_at": "2026-12-07T03:27:49.643701+00:00",
       "updated_at": "2026-12-07T03:27:49.643701+00:00"
+    },
+    {
+      "content_id": "cnt-51efec956e",
+      "idempotency_key": "pub-cnt-51efec956e-a8509420",
+      "format": "carousel",
+      "provider": "meta",
+      "caption": "Snowflake Micro-Partitions and Clustering Keys\n\nLearning objective: Understand how Snowflake Micro-Partitions and Clustering Keys works in production pipelines and when to apply it.\n\nSave this carousel and follow @dataaimentor for daily Data & AI guides.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_0_a6f46c295f.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_1_046bd1c4d1.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_2_6bd412b466.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_3_3d050d5e9c.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_4_2a402cfff7.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_5_ee037dc50e.png"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-07T09:04:27.663240+00:00",
+      "qa_score": 8.8,
+      "priority": 60,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-07T09:04:27.663240+00:00",
+      "updated_at": "2026-12-07T09:04:27.663240+00:00"
     }
   ]
 }

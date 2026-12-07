@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-07T03:27:49.661060+00:00",
+  "updated_at": "2026-12-07T09:04:27.674913+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -505,6 +505,25 @@
         "slide_05.png",
         "slide_06.png"
       ]
+    },
+    {
+      "content_id": "cnt-51efec956e",
+      "title": "Snowflake Micro-Partitions and Clustering Keys",
+      "created_at": "2026-12-07T09:04:27.673458+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-07-snowflake-micro-partitions-and-clustering-ec956e",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ]
     }
   ],
   "guides": [
@@ -859,6 +878,12 @@
       "title": "SQL CTEs vs Temporary Tables for Query Readability",
       "created_at": "2026-12-07T03:27:28.760395+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea--85231"
+    },
+    {
+      "content_id": "brief-50600",
+      "title": "Snowflake Micro-Partitions and Clustering Keys",
+      "created_at": "2026-12-07T09:04:27.360151+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-snowflake-micro-partitions-and-clustering--50600"
     }
   ],
   "content_plans": [
@@ -1011,6 +1036,11 @@
       "plan_id": "plan_brief-85231_f2564b",
       "created_at": "2026-12-07T03:27:28.763502+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-85231_f2564b.json"
+    },
+    {
+      "plan_id": "plan_brief-50600_7210eb",
+      "created_at": "2026-12-07T09:04:27.362046+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-50600_7210eb.json"
     }
   ]
 }
