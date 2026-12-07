@@ -272,6 +272,14 @@
       "learning_objective": "Understand how Change Data Capture with Debezium and Kafka works in production pipelines and when to apply it.",
       "concept_fingerprint": "eedd1594836748ce",
       "recorded_at": "2026-12-06T14:21:26.581014+00:00"
+    },
+    {
+      "content_id": "cnt-2b0c210fe3",
+      "topic": "SQL CTEs vs Temporary Tables for Query Readability",
+      "category": "SQL",
+      "learning_objective": "Understand how SQL CTEs vs Temporary Tables for Query Readability works in production pipelines and when to apply it.",
+      "concept_fingerprint": "bb926622db3dd341",
+      "recorded_at": "2026-12-07T03:27:28.765407+00:00"
     }
   ]
 }

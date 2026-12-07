@@ -829,6 +829,46 @@
       "error_details": null,
       "created_at": "2026-12-06T14:21:26.560520+00:00",
       "updated_at": "2026-12-06T14:21:26.560520+00:00"
+    },
+    {
+      "content_id": "cnt-2b0c210fe3",
+      "idempotency_key": "pub-cnt-2b0c210fe3-a19c3a45",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "SQL CTEs vs Temporary Tables for Query Readability\n\nLearning objective: Understand how SQL CTEs vs Temporary Tables for Query Readability works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#SQL #DataAnalytics #DataEngineering #DataAIMentor #AIEngineering #TechEducation",
+      "hashtags": [
+        "#SQL",
+        "#DataAnalytics",
+        "#DataEngineering",
+        "#DataAIMentor",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2b0c210fe3/reel_0_5b17f4a240.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2b0c210fe3/reel_1_8c72bad6de.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-07T03:27:49.643701+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-07T03:27:49.643701+00:00",
+      "updated_at": "2026-12-07T03:27:49.643701+00:00"
     }
   ]
 }

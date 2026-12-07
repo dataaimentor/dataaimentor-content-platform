@@ -720,6 +720,22 @@
       "size_bytes": 102554,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b6cedbd680/guide_0_445056dbe2.pdf",
       "stored_at": "2026-12-06T14:21:27.145284+00:00"
+    },
+    {
+      "content_id": "cnt-2b0c210fe3",
+      "role": "reel_0",
+      "sha256": "5b17f4a240e882b0c082d78ac0e40823062db96652430029450c7e37c98dc378",
+      "size_bytes": 656274,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2b0c210fe3/reel_0_5b17f4a240.mp4",
+      "stored_at": "2026-12-07T03:27:49.638299+00:00"
+    },
+    {
+      "content_id": "cnt-2b0c210fe3",
+      "role": "reel_1",
+      "sha256": "8c72bad6de52eb59c9bd59062d8dcbada514ad68b1d06cd515386c022af5fa8f",
+      "size_bytes": 208334,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2b0c210fe3/reel_1_8c72bad6de.jpg",
+      "stored_at": "2026-12-07T03:27:49.641530+00:00"
     }
   ]
 }

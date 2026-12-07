@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-06T14:21:27.177325+00:00",
+  "updated_at": "2026-12-07T03:27:49.661060+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -318,6 +318,24 @@
       "associated_guide_id": "cnt-b6cedbd680",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_445056dbe2.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
+    },
+    {
+      "content_id": "cnt-2b0c210fe3",
+      "title": "SQL CTEs vs Temporary Tables for Query Readability",
+      "created_at": "2026-12-07T03:27:49.658091+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea-210fe3",
       "assets": [
         "script.md",
         "caption.md",
@@ -835,6 +853,12 @@
       "title": "Change Data Capture with Debezium and Kafka",
       "created_at": "2026-12-06T14:21:06.057225+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-change-data-capture-with-debezium-and-kafk--95080"
+    },
+    {
+      "content_id": "brief-85231",
+      "title": "SQL CTEs vs Temporary Tables for Query Readability",
+      "created_at": "2026-12-07T03:27:28.760395+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea--85231"
     }
   ],
   "content_plans": [
@@ -982,6 +1006,11 @@
       "plan_id": "plan_brief-95080_66e721",
       "created_at": "2026-12-06T14:21:06.060464+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-95080_66e721.json"
+    },
+    {
+      "plan_id": "plan_brief-85231_f2564b",
+      "created_at": "2026-12-07T03:27:28.763502+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-85231_f2564b.json"
     }
   ]
 }
