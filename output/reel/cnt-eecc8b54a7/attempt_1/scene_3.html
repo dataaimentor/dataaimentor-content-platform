@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background-color: #F4F5FC;
+    background-image:
+      linear-gradient(to right, rgba(76, 29, 190, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(76, 29, 190, 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+    color: #0B1026;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 96px 64px 96px 64px;
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px solid #0B1026;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0B1026;
+  }
+  .brand-sub {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 16px;
+    color: #525A75;
+    letter-spacing: 0.06em;
+  }
+  .badge {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #FFEDD5;
+    border: 1.5px solid rgba(194, 65, 12, 0.35);
+    color: #C2410C;
+    text-transform: uppercase;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 2.5px solid #DCE0F2;
+    border-radius: 32px;
+    padding: 56px 50px;
+    box-shadow: 0 24px 60px rgba(11, 16, 38, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .headline {
+    font-size: 58px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #0B1026;
+  }
+  .accent-line {
+    width: 110px;
+    height: 8px;
+    border-radius: 999px;
+    background: #5B32D6;
+  }
+  .body-text {
+    font-size: 36px;
+    line-height: 1.48;
+    color: #334155;
+  }
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pillar-item {
+    background: #F8FAFC;
+    border: 1.5px solid #DCE0F2;
+    border-left: 8px solid #5B32D6;
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 30px;
+    font-weight: 500;
+    color: #0B1026;
+  }
+  pre.code-block {
+    background: #0B1026;
+    border: 2px solid #5B32D6;
+    border-radius: 20px;
+    padding: 32px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 26px;
+    line-height: 1.5;
+    color: #F8FAFC;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .cta-endcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: 20px 0;
+  }
+  .cta-endcard img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #5B32D6;
+  }
+  .follow-pill {
+    font-size: 32px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    background: #5B32D6;
+    color: #FFFFFF;
+  }
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .subtitle-box {
+    background: #0B1026;
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 20px 28px;
+    font-size: 28px;
+    line-height: 1.38;
+    font-weight: 500;
+    text-align: center;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #DCE0F2;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #5B32D6;
+    width: 42%;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 20px;
+    color: #525A75;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img src='file:///home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/assets/logo.png' alt='Data AI Mentor' />
+      <div class="brand-text">
+        <div class="brand-name">Data AI Mentor</div>
+        <div class="brand-sub">@dataaimentor</div>
+      </div>
+    </div>
+    <div class="badge">CONCEPT</div>
+  </div>
+  <div class="card">
+    <div class='headline'>3 Core Engineering Pillars</div><div class='body-text'>Master these fundamentals before deploying to production:</div><div class='pillar-list'><div class='pillar-item'>Lazy evaluation with yield</div><div class='pillar-item'>Constant memory footprint per item</div><div class='pillar-item'>Single-pass iterator exhaustion</div></div>
+  </div>
+  <div class="footer">
+    <div class="subtitle-box">There are three key concepts to internalize: Lazy evaluation with yield, Constant memory footprint per item, Single-pass iterator exhaustion</div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="meta">
+      <span>Airflow Deferrable Operators to Free</span>
+      <span>STEP 3/7</span>
+    </div>
+  </div>
+</body>
+</html>

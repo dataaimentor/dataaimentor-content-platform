@@ -288,6 +288,22 @@
       "learning_objective": "Understand how Snowflake Micro-Partitions and Clustering Keys works in production pipelines and when to apply it.",
       "concept_fingerprint": "77c980212c97cf6a",
       "recorded_at": "2026-12-07T09:04:27.363088+00:00"
+    },
+    {
+      "content_id": "cnt-eecc8b54a7",
+      "topic": "Airflow Deferrable Operators to Free Worker Slots",
+      "category": "Airflow",
+      "learning_objective": "Understand how Airflow Deferrable Operators to Free Worker Slots works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5d376fd59edf463f",
+      "recorded_at": "2026-12-07T14:41:53.725621+00:00"
+    },
+    {
+      "content_id": "cnt-a0772038e6",
+      "topic": "Airflow Deferrable Operators to Free Worker Slots",
+      "category": "Airflow",
+      "learning_objective": "Understand how Airflow Deferrable Operators to Free Worker Slots works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5d376fd59edf463f",
+      "recorded_at": "2026-12-07T14:42:19.990447+00:00"
     }
   ]
 }
