@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-9f3a2b2633",
+  "title": "Data Engineering Interview: Designing a Deduplication Job",
+  "content_format": "guide",
+  "topic": "Data Engineering Interview: Designing a Deduplication Job",
+  "category": "Data Engineering Interviews",
+  "created_at": "2026-12-08T14:43:59.678461+00:00",
+  "updated_at": "2026-12-08T14:43:59.695984+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-f56692258b",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-08-data-engineering-interview-designing-a-ded-2b2633/guide.md",
+      "size_bytes": 5852,
+      "sha256": "efabc076afa0bddd7c9cc2d08a012c85dbf5be6d8991876933988bab3c58ea8c"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-08-data-engineering-interview-designing-a-ded-2b2633/guide.pdf",
+      "size_bytes": 103241,
+      "sha256": "942cd73b7c22ca8c933aa357c1878599154e6baa91d5bf3f08103c9d770270f4"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-19231868574d",
+    "task-c98395990521"
+  ]
+}

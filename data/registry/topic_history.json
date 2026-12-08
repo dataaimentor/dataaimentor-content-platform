@@ -320,6 +320,22 @@
       "learning_objective": "Understand how Designing Partition Keys to Prevent Data Skew works in production pipelines and when to apply it.",
       "concept_fingerprint": "162606a8788eb42a",
       "recorded_at": "2026-12-08T08:44:20.273422+00:00"
+    },
+    {
+      "content_id": "cnt-f56692258b",
+      "topic": "Data Engineering Interview: Designing a Deduplication Job",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Understand how Data Engineering Interview: Designing a Deduplication Job works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1e4fb47121548519",
+      "recorded_at": "2026-12-08T14:43:12.324016+00:00"
+    },
+    {
+      "content_id": "cnt-9f3a2b2633",
+      "topic": "Data Engineering Interview: Designing a Deduplication Job",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Understand how Data Engineering Interview: Designing a Deduplication Job works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1e4fb47121548519",
+      "recorded_at": "2026-12-08T14:43:59.172830+00:00"
     }
   ]
 }
