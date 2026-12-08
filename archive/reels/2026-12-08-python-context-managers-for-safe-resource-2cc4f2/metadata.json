@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-e0e92cc4f2",
+  "title": "Python Context Managers for Safe Resource Cleanup",
+  "content_format": "reel",
+  "topic": "Python Context Managers for Safe Resource Cleanup",
+  "category": "Python",
+  "created_at": "2026-12-08T03:27:10.765895+00:00",
+  "updated_at": "2026-12-08T03:27:10.765895+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2/script.md",
+      "size_bytes": 1768,
+      "sha256": "c71238b1b0b39897200ec7e7d850edc43887bff1ba4435d0febad5da488f3da4"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2/caption.md",
+      "size_bytes": 384,
+      "sha256": "8881194fd31d481cc71cb9d95f2f6585c6e32d318cb4dfa9df112a826d8fd5d7"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2/video.mp4",
+      "size_bytes": 660725,
+      "sha256": "68619e842e7cf93b1ef92bba03f291c8dcbc66a513343e47de8366672c99c681"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2/cover.jpg",
+      "size_bytes": 212977,
+      "sha256": "0d85be2575e0b55346cd458d449db841317e1ae6d75f8c8c343fb35e40c71821"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2/audio.mp3",
+      "size_bytes": 215280,
+      "sha256": "4b9aa155a14c5eeaaf5446bb4ada0b3ef720cfedfd858c0bb0a0cf72556320b4"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-5a8440f91cb5",
+    "task-604e1fffbcbf"
+  ]
+}

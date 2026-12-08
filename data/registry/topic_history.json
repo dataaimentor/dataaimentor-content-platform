@@ -304,6 +304,14 @@
       "learning_objective": "Understand how Airflow Deferrable Operators to Free Worker Slots works in production pipelines and when to apply it.",
       "concept_fingerprint": "5d376fd59edf463f",
       "recorded_at": "2026-12-07T14:42:19.990447+00:00"
+    },
+    {
+      "content_id": "cnt-e0e92cc4f2",
+      "topic": "Python Context Managers for Safe Resource Cleanup",
+      "category": "Python",
+      "learning_objective": "Understand how Python Context Managers for Safe Resource Cleanup works in production pipelines and when to apply it.",
+      "concept_fingerprint": "5fc9adf57d950a28",
+      "recorded_at": "2026-12-08T03:26:54.767246+00:00"
     }
   ]
 }

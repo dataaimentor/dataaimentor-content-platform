@@ -949,6 +949,46 @@
       "error_details": null,
       "created_at": "2026-12-07T14:42:19.976058+00:00",
       "updated_at": "2026-12-07T14:42:19.976058+00:00"
+    },
+    {
+      "content_id": "cnt-e0e92cc4f2",
+      "idempotency_key": "pub-cnt-e0e92cc4f2-5b249581",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Python Context Managers for Safe Resource Cleanup\n\nLearning objective: Understand how Python Context Managers for Safe Resource Cleanup works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#Python #PythonTips #DataEngineering #DataAIMentor #AIEngineering #TechEducation",
+      "hashtags": [
+        "#Python",
+        "#PythonTips",
+        "#DataEngineering",
+        "#DataAIMentor",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-e0e92cc4f2/reel_0_68619e842e.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-e0e92cc4f2/reel_1_0d85be2575.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-08T03:27:10.755448+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-08T03:27:10.755448+00:00",
+      "updated_at": "2026-12-08T03:27:10.755448+00:00"
     }
   ]
 }
