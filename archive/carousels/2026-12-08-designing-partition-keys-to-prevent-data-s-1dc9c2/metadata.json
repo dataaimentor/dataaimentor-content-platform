@@ -1,0 +1,70 @@
+{
+  "content_id": "cnt-5a391dc9c2",
+  "title": "Designing Partition Keys to Prevent Data Skew",
+  "content_format": "carousel",
+  "topic": "Designing Partition Keys to Prevent Data Skew",
+  "category": "System Design",
+  "created_at": "2026-12-08T08:44:20.650173+00:00",
+  "updated_at": "2026-12-08T08:44:20.650173+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "file_manifest": [
+    {
+      "filename": "content.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/content.md",
+      "size_bytes": 1396,
+      "sha256": "534d10736ec9e554d2263ba1aa4b6095e45e34f820f0303b3f54987dfa8c6507"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/caption.md",
+      "size_bytes": 382,
+      "sha256": "92eb5a2bc07acf42c16cfd2c2287e5738b16bab089d91bd422241b86f0aa804e"
+    },
+    {
+      "filename": "slide_01.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_01.png",
+      "size_bytes": 64415,
+      "sha256": "d11a6b67c9106807d6f7778cf037897e41676e104f9a23e007e3374ba26b17d7"
+    },
+    {
+      "filename": "slide_02.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_02.png",
+      "size_bytes": 78322,
+      "sha256": "046bd1c4d17a11ad03b6713f79c8369c5653d961b7fbe0d9ae21d4ecba0ff430"
+    },
+    {
+      "filename": "slide_03.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_03.png",
+      "size_bytes": 59463,
+      "sha256": "6bd412b4664e87c224b2cc5904c174eaeaa9830676f8498043899a54c3061ad0"
+    },
+    {
+      "filename": "slide_04.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_04.png",
+      "size_bytes": 52129,
+      "sha256": "3d050d5e9cef8d37722f81791ffde5a1cdd73af0074a6c8da05714241226b2c0"
+    },
+    {
+      "filename": "slide_05.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_05.png",
+      "size_bytes": 62406,
+      "sha256": "513e647e285412a2a8ca5029f8a6efb534e84e16ece498b6d93bf740ce308edf"
+    },
+    {
+      "filename": "slide_06.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2/slide_06.png",
+      "size_bytes": 60355,
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-ec8b9eed5e76",
+    "task-397be06418f7"
+  ]
+}

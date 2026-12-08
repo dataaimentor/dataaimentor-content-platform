@@ -312,6 +312,14 @@
       "learning_objective": "Understand how Python Context Managers for Safe Resource Cleanup works in production pipelines and when to apply it.",
       "concept_fingerprint": "5fc9adf57d950a28",
       "recorded_at": "2026-12-08T03:26:54.767246+00:00"
+    },
+    {
+      "content_id": "cnt-5a391dc9c2",
+      "topic": "Designing Partition Keys to Prevent Data Skew",
+      "category": "System Design",
+      "learning_objective": "Understand how Designing Partition Keys to Prevent Data Skew works in production pipelines and when to apply it.",
+      "concept_fingerprint": "162606a8788eb42a",
+      "recorded_at": "2026-12-08T08:44:20.273422+00:00"
     }
   ]
 }
