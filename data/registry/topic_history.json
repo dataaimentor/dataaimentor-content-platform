@@ -344,6 +344,14 @@
       "learning_objective": "Understand how Apache Iceberg Hidden Partitioning Explained works in production pipelines and when to apply it.",
       "concept_fingerprint": "9ff8029ac8e9bf7c",
       "recorded_at": "2026-12-09T03:47:56.970430+00:00"
+    },
+    {
+      "content_id": "cnt-ad6d238b9d",
+      "topic": "Backfilling Partitioned Pipelines Safely",
+      "category": "ETL and ELT",
+      "learning_objective": "Understand how Backfilling Partitioned Pipelines Safely works in production pipelines and when to apply it.",
+      "concept_fingerprint": "c09c00077389f86e",
+      "recorded_at": "2026-12-09T09:34:21.127156+00:00"
     }
   ]
 }
