@@ -352,6 +352,22 @@
       "learning_objective": "Understand how Backfilling Partitioned Pipelines Safely works in production pipelines and when to apply it.",
       "concept_fingerprint": "c09c00077389f86e",
       "recorded_at": "2026-12-09T09:34:21.127156+00:00"
+    },
+    {
+      "content_id": "cnt-22a30220c1",
+      "topic": "Cloud Architecture: Object Storage vs Block Storage",
+      "category": "Cloud Architecture",
+      "learning_objective": "Understand how Cloud Architecture: Object Storage vs Block Storage works in production pipelines and when to apply it.",
+      "concept_fingerprint": "410ba6f083ecbcdf",
+      "recorded_at": "2026-12-09T15:15:19.730824+00:00"
+    },
+    {
+      "content_id": "cnt-7d8a5d1006",
+      "topic": "Cloud Architecture: Object Storage vs Block Storage",
+      "category": "Cloud Architecture",
+      "learning_objective": "Understand how Cloud Architecture: Object Storage vs Block Storage works in production pipelines and when to apply it.",
+      "concept_fingerprint": "410ba6f083ecbcdf",
+      "recorded_at": "2026-12-09T15:15:49.450914+00:00"
     }
   ]
 }

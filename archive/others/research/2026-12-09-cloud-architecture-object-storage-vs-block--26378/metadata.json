@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-26378",
+  "title": "Cloud Architecture: Object Storage vs Block Storage",
+  "content_format": "research",
+  "topic": "Cloud Architecture: Object Storage vs Block Storage",
+  "category": "Python",
+  "created_at": "2026-12-09T15:15:19.725785+00:00",
+  "updated_at": "2026-12-09T15:15:19.725785+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-7886d8c7fa91"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-cloud-architecture-object-storage-vs-block--26378/research.md",
+      "size_bytes": 713,
+      "sha256": "95925f980197c1cdca7cf35da793afd001e47a9df24c1d35be2fccf6c872e04a"
+    }
+  ]
+}

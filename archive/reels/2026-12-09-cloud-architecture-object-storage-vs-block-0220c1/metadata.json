@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-22a30220c1",
+  "title": "Cloud Architecture: Object Storage vs Block Storage",
+  "content_format": "reel",
+  "topic": "Cloud Architecture: Object Storage vs Block Storage",
+  "category": "Cloud Architecture",
+  "created_at": "2026-12-09T15:15:49.446094+00:00",
+  "updated_at": "2026-12-09T15:15:50.047178+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-7d8a5d1006",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7fbb0f8a7f.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1/script.md",
+      "size_bytes": 2471,
+      "sha256": "89a24345563cb1e44229a34ba0f1e7bdb8ffb08af86db1787496844dff2b8444"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1/caption.md",
+      "size_bytes": 368,
+      "sha256": "a110e7c6174ffd4b16587acd2f5fecb7dbbe239ba7e3942294b286e4212fe192"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1/video.mp4",
+      "size_bytes": 1056609,
+      "sha256": "4d7879af0cf1e494cee3e1c1bbe41438ff284cd43f4f5a436c72fc1023e0d377"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1/cover.jpg",
+      "size_bytes": 213965,
+      "sha256": "8bfa6cf0bbcd5a9e506ca88e4fc014b253c1f0dbee410ec37ab405dc419eac83"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1/audio.mp3",
+      "size_bytes": 352080,
+      "sha256": "78872f9babfa9eb87991d3da277c53f73decaff11374883e7b3456bdc8066f55"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-7886d8c7fa91",
+    "task-fb2435575149"
+  ]
+}
