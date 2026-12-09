@@ -336,6 +336,14 @@
       "learning_objective": "Understand how Data Engineering Interview: Designing a Deduplication Job works in production pipelines and when to apply it.",
       "concept_fingerprint": "1e4fb47121548519",
       "recorded_at": "2026-12-08T14:43:59.172830+00:00"
+    },
+    {
+      "content_id": "cnt-ed62346cfb",
+      "topic": "Apache Iceberg Hidden Partitioning Explained",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand how Apache Iceberg Hidden Partitioning Explained works in production pipelines and when to apply it.",
+      "concept_fingerprint": "9ff8029ac8e9bf7c",
+      "recorded_at": "2026-12-09T03:47:56.970430+00:00"
     }
   ]
 }
