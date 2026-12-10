@@ -21,7 +21,7 @@
     "supported_providers": ["meta", "zapier"],
     "timezone": "Asia/Kolkata",
     "schedule": {"slots_ist": ["08:00", "19:00"], "daily_posts_target": 2, "approved_buffer_days": 7, "max_retries": 3},
-    "meta": {"login_flow": "instagram_login", "api_version": "v21.0", "poll_interval_seconds": 5, "poll_timeout_seconds": 180, "share_to_feed": true}
+    "meta": {"login_flow": "unified_login", "api_version": "v27.0", "poll_interval_seconds": 5, "poll_timeout_seconds": 180, "share_to_feed": true}
   },
   "lead_magnet": {
     "comment_automation_enabled": false,
