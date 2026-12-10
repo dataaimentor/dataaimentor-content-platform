@@ -91,8 +91,8 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
-          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'unified_login' }}
-          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
+          META_LOGIN_FLOW: unified_login
+          META_API_VERSION: v27.0
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
         run: |
