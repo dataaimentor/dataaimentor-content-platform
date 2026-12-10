@@ -376,6 +376,14 @@
       "learning_objective": "Understand how Data Engineering Interview: Batch vs Micro-Batch vs Streaming works in production pipelines and when to apply it.",
       "concept_fingerprint": "f580c7abb85ac5dd",
       "recorded_at": "2026-12-10T04:04:42.127212+00:00"
+    },
+    {
+      "content_id": "cnt-0826290909",
+      "topic": "Model Context Protocol (MCP) Tools vs Resources",
+      "category": "MCP",
+      "learning_objective": "Understand how Model Context Protocol (MCP) Tools vs Resources works in production pipelines and when to apply it.",
+      "concept_fingerprint": "fa3f14cd937e35b0",
+      "recorded_at": "2026-12-10T09:38:38.460794+00:00"
     }
   ]
 }

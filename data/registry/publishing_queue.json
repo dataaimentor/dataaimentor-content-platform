@@ -1225,6 +1225,51 @@
       "error_details": null,
       "created_at": "2026-12-10T04:05:04.425178+00:00",
       "updated_at": "2026-12-10T04:05:04.425178+00:00"
+    },
+    {
+      "content_id": "cnt-0826290909",
+      "idempotency_key": "pub-cnt-0826290909-59880785",
+      "format": "carousel",
+      "provider": "meta",
+      "caption": "Model Context Protocol (MCP) Tools vs Resources\n\nLearning objective: Understand how Model Context Protocol (MCP) Tools vs Resources works in production pipelines and when to apply it.\n\nSave this carousel and follow @dataaimentor for daily Data & AI guides.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#MCP #ModelContextProtocol #AIAgents #DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#MCP",
+        "#ModelContextProtocol",
+        "#AIAgents",
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_0_b93fcba02e.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_1_046bd1c4d1.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_2_6bd412b466.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_3_3d050d5e9c.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_4_d79f0a3768.png",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_5_ee037dc50e.png"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-10T09:38:38.806904+00:00",
+      "qa_score": 8.8,
+      "priority": 60,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-10T09:38:38.806904+00:00",
+      "updated_at": "2026-12-10T09:38:38.806904+00:00"
     }
   ]
 }
