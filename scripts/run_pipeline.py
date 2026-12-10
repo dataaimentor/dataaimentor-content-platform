@@ -26,6 +26,7 @@ def main() -> None:
     )
     parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
     parser.add_argument("--deep-reel", action="store_true", help="Generate >30s deep explainer Reel")
+    parser.add_argument("--result-file", default="", help="Write the complete pipeline result JSON to this path")
     args = parser.parse_args()
 
     cfg = load_platform_config()
@@ -52,7 +53,11 @@ def main() -> None:
         guide_target_pages=args.target_pages,
         deep_reel=args.deep_reel,
     )
-    print(json.dumps(result, indent=2))
+    rendered_result = json.dumps(result, indent=2)
+    if args.result_file:
+        from pathlib import Path
+        Path(args.result_file).write_text(rendered_result + "\n", encoding="utf-8")
+    print(rendered_result)
 
 
 if __name__ == "__main__":
