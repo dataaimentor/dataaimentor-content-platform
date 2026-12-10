@@ -1,4 +1,4 @@
-"""Official Meta Instagram Content Publishing API adapter (Instagram Login & Facebook Login)."""
+"""Meta Instagram Content Publishing adapter (Instagram, Facebook, and Unified Login)."""
 
 from __future__ import annotations
 
@@ -24,6 +24,8 @@ HttpTransport = Callable[[str, str, dict[str, str], dict[str, Any] | None, int],
 LOGIN_FLOW_HOSTS = {
     "instagram_login": "https://graph.instagram.com",
     "facebook_login": "https://graph.facebook.com",
+    # Unified Login uses a Business Integration System User token on Facebook Graph.
+    "unified_login": "https://graph.facebook.com",
 }
 
 RATE_LIMIT_ERROR_CODES = {4, 17, 32, 613}
@@ -102,10 +104,10 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         if raw_access_token.lower().startswith("bearer "):
             raw_access_token = raw_access_token[7:].strip()
         self._access_token = raw_access_token
-        self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "instagram_login")).strip().lower()
+        self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "unified_login")).strip().lower()
         if self.login_flow not in LOGIN_FLOW_HOSTS:
             raise ValueError(f"Unsupported META_LOGIN_FLOW '{self.login_flow}'. Must be one of {list(LOGIN_FLOW_HOSTS)}")
-        self.api_version = (api_version or os.environ.get("META_API_VERSION", "v21.0")).strip()
+        self.api_version = (api_version or os.environ.get("META_API_VERSION", "v27.0")).strip()
         self.base_url = f"{LOGIN_FLOW_HOSTS[self.login_flow]}/{self.api_version}"
         self.poll_interval = poll_interval_seconds
         self.poll_timeout = poll_timeout_seconds
@@ -152,11 +154,31 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         return body
 
     def validate_credentials(self) -> dict[str, Any]:
-        """Validate token and IG Business/Professional account access."""
-        resp = self._request("GET", self.ig_user_id, params={"fields": "id,username"})
-        if not resp.get("id"):
-            raise MetaAuthError("Credential check did not return an Instagram account ID.")
-        return resp
+        """Validate the login and its access to the configured Instagram account."""
+        if self.login_flow != "unified_login":
+            resp = self._request("GET", self.ig_user_id, params={"fields": "id,username"})
+            if not resp.get("id"):
+                raise MetaAuthError("Credential check did not return an Instagram account ID.")
+            return resp
+
+        # Unified Login tokens represent a Business Integration System User, not an IG user.
+        system_user = self._request("GET", "me", params={"fields": "id"})
+        system_user_id = system_user.get("id")
+        if not system_user_id:
+            raise MetaAuthError("Unified Login token did not resolve to a Business Integration System User.")
+
+        assigned = self._request("GET", "me/assigned_instagram_accounts")
+        accounts = assigned.get("data") or []
+        target = next((account for account in accounts if str(account.get("id", "")) == self.ig_user_id), None)
+        if target is None:
+            available_ids = [str(account.get("id")) for account in accounts if account.get("id")]
+            raise MetaAuthError(
+                "Unified Login token is valid, but META_IG_USER_ID is not among the Instagram accounts assigned "
+                "to this integration. Assigned IDs: " + (", ".join(available_ids) if available_ids else "(none returned)") + ". "
+                "Check the Unified Login configuration assets and instagram_basic permission."
+            )
+        return {"id": str(target.get("id")), "username": target.get("username"),
+                "system_user_id": str(system_user_id), "login_flow": "unified_login"}
 
     def create_container(self, payload: dict[str, Any]) -> str:
         """Create a media container and return its creation_id."""
