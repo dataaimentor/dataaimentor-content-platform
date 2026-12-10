@@ -8,14 +8,22 @@
 
 ## 2. Meta API Authentication Flows
 
-### Option A: Instagram API with Instagram Login (`META_LOGIN_FLOW=instagram_login`, default)
-- **Host**: `https://graph.instagram.com/{META_API_VERSION}` (default `v21.0`)
+### Option A: Unified Login (recommended for new Meta apps; `META_LOGIN_FLOW=unified_login`, default)
+- **Host**: `https://graph.facebook.com/{META_API_VERSION}` (default `v27.0`)
+- **Token**: Use the Business Integration System User access token generated for the app Unified Login configuration. Store the raw token in `META_ACCESS_TOKEN`; do not include a `Bearer ` prefix.
+- **Account validation**: The adapter resolves `/me` as the integration system user, then calls `/me/assigned_instagram_accounts` and verifies that `META_IG_USER_ID` is among the assigned Instagram assets.
+- **Required permissions**: `instagram_basic` and `instagram_content_publish`.
+- **Asset requirement**: The Instagram professional account must be included in the Unified Login configuration and assigned to the integration. `META_IG_USER_ID` must be the numeric Instagram account ID, not the app ID, business ID, or username.
+- **Scope**: This implementation consumes an already-generated Unified Login system-user token; it does not run the interactive browser login or authorization-code exchange.
+
+### Option B: Instagram API with Instagram Login (`META_LOGIN_FLOW=instagram_login`)
+- **Host**: `https://graph.instagram.com/{META_API_VERSION}` (default `v27.0`)
 - **Account requirement**: Instagram Professional Account (Business or Creator). No Facebook Page required.
 - **Required permissions**:
   - `instagram_business_basic`
   - `instagram_business_content_publish`
 
-### Option B: Instagram Graph API with Facebook Login (`META_LOGIN_FLOW=facebook_login`)
+### Option C: Instagram Graph API with Facebook Login (`META_LOGIN_FLOW=facebook_login`)
 - **Host**: `https://graph.facebook.com/{META_API_VERSION}`
 - **Account requirement**: Instagram Business Account linked to a Facebook Page.
 - **Required permissions**:
@@ -44,4 +52,4 @@ PYTHONPATH=src python scripts/publish_scheduled.py --report
 AUTO_PUBLISH=true PYTHONPATH=src python scripts/publish_scheduled.py --live-test <CONTENT_ID> --confirm-live
 ```
 
-> **Note**: Carousel and Reel publishing have been thoroughly verified against mocked Meta API responses; live API publication remains unexecuted until you provide live credentials and explicitly authorize a `--live-test` run.
+> **Note**: Carousel and Reel publishing have been verified against mocked Meta API responses. Run `--validate-meta` to verify the live Unified Login token and assigned Instagram asset before any explicitly authorized live publish test.
