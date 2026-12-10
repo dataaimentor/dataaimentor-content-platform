@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-9d183f26de",
+  "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
+  "content_format": "reel",
+  "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
+  "category": "RAG",
+  "created_at": "2026-12-10T13:48:20.767404+00:00",
+  "updated_at": "2026-12-10T13:48:21.390841+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-be907e0f13",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7484468344.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de/script.md",
+      "size_bytes": 2461,
+      "sha256": "6e7d8957fa3e8431df720f6b591092677522679fc8471529361fde044c91cf65"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de/caption.md",
+      "size_bytes": 392,
+      "sha256": "0e1e21dd85633e2fe872b727e77743baaea55787b665f31984c8896f3973172f"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de/video.mp4",
+      "size_bytes": 1053676,
+      "sha256": "0b0ca0079ffddb01a582acac632e04593dd2db3435dc0d48f52ad1278c69eb78"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de/cover.jpg",
+      "size_bytes": 211448,
+      "sha256": "808aebda50611552517c323430bfc702664ee759730db236849348c6334526dc"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de/audio.mp3",
+      "size_bytes": 358272,
+      "sha256": "531b91b69a4adec13c170fb69b46e454402cf95a592674857c29eab81f923b41"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-d44feaad4889",
+    "task-f0e5597fb715"
+  ]
+}

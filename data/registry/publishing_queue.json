@@ -1270,6 +1270,47 @@
       "error_details": null,
       "created_at": "2026-12-10T09:38:38.806904+00:00",
       "updated_at": "2026-12-10T09:38:38.806904+00:00"
+    },
+    {
+      "content_id": "cnt-9d183f26de",
+      "idempotency_key": "pub-cnt-9d183f26de-88b83dad",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Hybrid Search in RAG: BM25 Plus Vector Similarity\n\nLearning objective: Understand how Hybrid Search in RAG: BM25 Plus Vector Similarity works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#RAG #GenAI #LLMEngineering #DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#RAG",
+        "#GenAI",
+        "#LLMEngineering",
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9d183f26de/reel_0_0b0ca0079f.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9d183f26de/reel_1_808aebda50.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-10T13:48:20.750849+00:00",
+      "qa_score": 8.8,
+      "priority": 80,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-10T13:48:20.750849+00:00",
+      "updated_at": "2026-12-10T13:48:20.750849+00:00"
     }
   ]
 }
