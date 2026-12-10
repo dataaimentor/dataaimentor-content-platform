@@ -1400,6 +1400,56 @@
       "error_type": null,
       "prompt_tokens": 111,
       "completion_tokens": 35
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.814656+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.06,
+      "error_type": null,
+      "prompt_tokens": 83,
+      "completion_tokens": 423
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.850394+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.03,
+      "error_type": null,
+      "prompt_tokens": 129,
+      "completion_tokens": 102
+    },
+    {
+      "timestamp": "2026-12-10T19:52:32.133172+00:00",
+      "model_key": "mock-qa",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.04,
+      "error_type": null,
+      "prompt_tokens": 79,
+      "completion_tokens": 78
+    },
+    {
+      "timestamp": "2026-12-10T19:52:32.561499+00:00",
+      "model_key": "mock-qa",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.03,
+      "error_type": null,
+      "prompt_tokens": 91,
+      "completion_tokens": 78
+    },
+    {
+      "timestamp": "2026-12-10T19:52:32.612089+00:00",
+      "model_key": "mock-fast",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.02,
+      "error_type": null,
+      "prompt_tokens": 111,
+      "completion_tokens": 35
     }
   ],
   "events": [
@@ -3331,6 +3381,66 @@
         "content_id": "cnt-c4787bab89",
         "provider": "meta",
         "event_id": "pub-ev-682427ce811f"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.802941+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-9f21a71f069a",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.830266+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-9f21a71f069a",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.840225+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-564a5abf15f0",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:14.860727+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-564a5abf15f0",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:32.600928+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-dfabfb9cae28",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T19:52:32.622969+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-dfabfb9cae28",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
       }
     }
   ]

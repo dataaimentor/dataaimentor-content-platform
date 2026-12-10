@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-33001",
+  "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
+  "content_format": "research",
+  "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+  "category": "Python",
+  "created_at": "2026-12-10T19:52:14.863349+00:00",
+  "updated_at": "2026-12-10T19:52:14.863349+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-9f21a71f069a"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-evaluating-rag-pipelines-with-faithfulness--33001/research.md",
+      "size_bytes": 717,
+      "sha256": "719f8adc3a37adce1cf7dbb77f2aff4de0ad33565d60ad72d2407210130b61cd"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-8c7f4acdcf",
+  "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
+  "content_format": "guide",
+  "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+  "category": "LLM Engineering",
+  "created_at": "2026-12-10T19:52:32.577113+00:00",
+  "updated_at": "2026-12-10T19:52:32.590176+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-6e1dcd1d64",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-evaluating-rag-pipelines-with-faithfulness-4acdcf/guide.md",
+      "size_bytes": 5728,
+      "sha256": "0bb0070630cb28a1547fd5e504b1596fa02b6fdb0018c95ce89297980ceb43fa"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-evaluating-rag-pipelines-with-faithfulness-4acdcf/guide.pdf",
+      "size_bytes": 102983,
+      "sha256": "9dbfe2c938a6284a077186e362a52d915ef1e3edc6fd2370059555f9ba800009"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-9f21a71f069a",
+    "task-564a5abf15f0"
+  ]
+}

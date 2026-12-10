@@ -5472,6 +5472,177 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-9f21a71f069a",
+      "idempotency_key": "research_agent:research_topic:d75cde0a",
+      "created_at": "2026-12-10T19:52:14.788518+00:00",
+      "updated_at": "2026-12-10T19:52:14.823111+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+        "category": "LLM Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-33001",
+        "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+        "category": "Python",
+        "target_audience": "Junior to intermediate Data and AI Engineers",
+        "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Lazy evaluation with yield",
+          "Constant memory footprint per item",
+          "Single-pass iterator exhaustion"
+        ],
+        "technical_explanation": "Python generators produce items lazily one at a time using the yield keyword, avoiding full materialization in memory. Unlike lists, a generator cannot be indexed or iterated twice without recreating it.",
+        "practical_example": {
+          "language": "python",
+          "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+          "explanation": "Filters active records lazily and only materializes matching IDs at the sink.",
+          "expected_output": "[1]"
+        },
+        "common_mistakes": [
+          "Trying to iterate over the same generator object twice.",
+          "Calling len() directly on a generator instead of a sized collection."
+        ],
+        "official_references": [
+          {
+            "title": "Python Glossary - Generator",
+            "url": "https://docs.python.org/3/glossary.html#term-generator",
+            "checked_at": "2026-12-10",
+            "version_note": "Python 3.11+"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Applies to Python 3.8+."
+        ],
+        "checked_at": "2026-12-10"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-564a5abf15f0",
+      "idempotency_key": "content_strategy_agent:plan_content:e6b5cd03",
+      "created_at": "2026-12-10T19:52:14.833170+00:00",
+      "updated_at": "2026-12-10T19:52:14.853367+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-33001",
+          "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+          "category": "Python",
+          "target_audience": "Junior to intermediate Data and AI Engineers",
+          "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Lazy evaluation with yield",
+            "Constant memory footprint per item",
+            "Single-pass iterator exhaustion"
+          ],
+          "technical_explanation": "Python generators produce items lazily one at a time using the yield keyword, avoiding full materialization in memory. Unlike lists, a generator cannot be indexed or iterated twice without recreating it.",
+          "practical_example": {
+            "language": "python",
+            "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+            "explanation": "Filters active records lazily and only materializes matching IDs at the sink.",
+            "expected_output": "[1]"
+          },
+          "common_mistakes": [
+            "Trying to iterate over the same generator object twice.",
+            "Calling len() directly on a generator instead of a sized collection."
+          ],
+          "official_references": [
+            {
+              "title": "Python Glossary - Generator",
+              "url": "https://docs.python.org/3/glossary.html#term-generator",
+              "checked_at": "2026-12-10",
+              "version_note": "Python 3.11+"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Applies to Python 3.8+."
+          ],
+          "checked_at": "2026-12-10"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-dfabfb9cae28",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:5bd173ca",
+      "created_at": "2026-12-10T19:52:32.593254+00:00",
+      "updated_at": "2026-12-10T19:52:32.615554+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 2,
+            "successes": 2,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.09,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.04
+          },
+          "mock-qa": {
+            "provider": "mock",
+            "calls": 2,
+            "successes": 2,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.07,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.04
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "All configured free-tier and mock providers are operating within thresholds."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

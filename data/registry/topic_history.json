@@ -440,6 +440,22 @@
       "learning_objective": "Understand how HNSW vs IVF Flat Indexing in Vector Databases works in production pipelines and when to apply it.",
       "concept_fingerprint": "777f68bafb8fc705",
       "recorded_at": "2026-12-10T19:49:19.444721+00:00"
+    },
+    {
+      "content_id": "cnt-6e1dcd1d64",
+      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+      "concept_fingerprint": "eb24807bc5ad1c4f",
+      "recorded_at": "2026-12-10T19:52:14.867854+00:00"
+    },
+    {
+      "content_id": "cnt-8c7f4acdcf",
+      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+      "concept_fingerprint": "eb24807bc5ad1c4f",
+      "recorded_at": "2026-12-10T19:52:32.166314+00:00"
     }
   ]
 }
