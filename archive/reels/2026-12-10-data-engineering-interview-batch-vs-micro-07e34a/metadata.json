@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-db2b07e34a",
+  "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+  "content_format": "reel",
+  "topic": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+  "category": "Data Engineering Interviews",
+  "created_at": "2026-12-10T04:05:04.435759+00:00",
+  "updated_at": "2026-12-10T04:05:04.435759+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a/script.md",
+      "size_bytes": 1804,
+      "sha256": "e4272688db4c3b751cfbe8f76de558665ea701e4f51066126af20b5def4cbf05"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a/caption.md",
+      "size_bytes": 388,
+      "sha256": "39b6a4268cbe480baef121df18f4b8768ad70829b6d59b27041a00626bcd0c7d"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a/video.mp4",
+      "size_bytes": 661308,
+      "sha256": "1b1bb919763663d48ed2689715d2b0b3084f5c90765715bece77be6f6e82059d"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a/cover.jpg",
+      "size_bytes": 211675,
+      "sha256": "5cdd03da9a7e06d01d87e93473a877ce6dfde297f5b18b9bd7f9f1dc8541414d"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a/audio.mp3",
+      "size_bytes": 219024,
+      "sha256": "d10763563c43e44e04a087bfbb890c2b8e3856fb06a705f3db286b0e1c1d3f98"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-16be3b115206",
+    "task-2dface405dda"
+  ]
+}

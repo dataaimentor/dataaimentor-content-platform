@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-09T15:15:50.048481+00:00",
+  "updated_at": "2026-12-10T04:05:04.438006+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -426,6 +426,24 @@
       "associated_guide_id": "cnt-7d8a5d1006",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7fbb0f8a7f.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
+    },
+    {
+      "content_id": "cnt-db2b07e34a",
+      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+      "created_at": "2026-12-10T04:05:04.435759+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a",
       "assets": [
         "script.md",
         "caption.md",
@@ -1096,6 +1114,12 @@
       "title": "Cloud Architecture: Object Storage vs Block Storage",
       "created_at": "2026-12-09T15:15:19.725785+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-cloud-architecture-object-storage-vs-block--26378"
+    },
+    {
+      "content_id": "brief-53162",
+      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+      "created_at": "2026-12-10T04:04:42.123039+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-data-engineering-interview-batch-vs-micro--53162"
     }
   ],
   "content_plans": [
@@ -1288,6 +1312,11 @@
       "plan_id": "plan_brief-26378_575149",
       "created_at": "2026-12-09T15:15:19.728886+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-26378_575149.json"
+    },
+    {
+      "plan_id": "plan_brief-53162_405dda",
+      "created_at": "2026-12-10T04:04:42.125629+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-53162_405dda.json"
     }
   ]
 }

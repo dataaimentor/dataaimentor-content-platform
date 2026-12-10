@@ -1,0 +1,11 @@
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_1.png'
+duration 4.0
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_2.png'
+duration 6.0
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_3.png'
+duration 6.0
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_4.png'
+duration 4.5
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_5.png'
+duration 3.5
+file '/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-db2b07e34a/attempt_1/scene_5.png'

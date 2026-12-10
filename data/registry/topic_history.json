@@ -368,6 +368,14 @@
       "learning_objective": "Understand how Cloud Architecture: Object Storage vs Block Storage works in production pipelines and when to apply it.",
       "concept_fingerprint": "410ba6f083ecbcdf",
       "recorded_at": "2026-12-09T15:15:49.450914+00:00"
+    },
+    {
+      "content_id": "cnt-db2b07e34a",
+      "topic": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Understand how Data Engineering Interview: Batch vs Micro-Batch vs Streaming works in production pipelines and when to apply it.",
+      "concept_fingerprint": "f580c7abb85ac5dd",
+      "recorded_at": "2026-12-10T04:04:42.127212+00:00"
     }
   ]
 }
