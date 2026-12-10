@@ -416,6 +416,14 @@
       "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
       "concept_fingerprint": "a29a674d14b074eb",
       "recorded_at": "2026-12-10T15:17:55.106902+00:00"
+    },
+    {
+      "content_id": "cnt-9b249bb3ac",
+      "topic": "ReAct Agent Loop: Thought, Action, Observation",
+      "category": "AI Agents",
+      "learning_objective": "Understand how ReAct Agent Loop: Thought, Action, Observation works in production pipelines and when to apply it.",
+      "concept_fingerprint": "f084db7e0c366a45",
+      "recorded_at": "2026-12-10T19:20:58.516533+00:00"
     }
   ]
 }

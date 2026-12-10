@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-9b249bb3ac",
+  "title": "ReAct Agent Loop: Thought, Action, Observation",
+  "content_format": "reel",
+  "topic": "ReAct Agent Loop: Thought, Action, Observation",
+  "category": "AI Agents",
+  "created_at": "2026-12-10T19:21:24.196427+00:00",
+  "updated_at": "2026-12-10T19:21:24.196427+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac/script.md",
+      "size_bytes": 1759,
+      "sha256": "8ef60adc2640ac3a3fd3e36fdad799001d67fff8ba76c04b5b715d6655c49b5d"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac/caption.md",
+      "size_bytes": 379,
+      "sha256": "db036999a984c9c47b53e031f0cd874a4310dc57aa24a134ea89a5d4966f7b33"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac/video.mp4",
+      "size_bytes": 653373,
+      "sha256": "e04a08cc9158ae9456f13e5745ea53f8e3dc273b4e0eb5557aa65a6cb14852e6"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac/cover.jpg",
+      "size_bytes": 204859,
+      "sha256": "51ab8747a95a96cf259c85ea0499a257992901f4310a3523aeeebb3915644eac"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac/audio.mp3",
+      "size_bytes": 216288,
+      "sha256": "6fe3ae199d124045bc3b69da6adcf4f010bc731a9c7456271b2c429e17f8591e"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-1186d399e21b",
+    "task-36fe274891f3"
+  ]
+}
