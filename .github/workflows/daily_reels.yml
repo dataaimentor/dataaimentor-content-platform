@@ -91,8 +91,8 @@ jobs:
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
-          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'instagram_login' }}
-          META_API_VERSION: ${{ vars.META_API_VERSION || 'v21.0' }}
+          META_LOGIN_FLOW: ${{ vars.META_LOGIN_FLOW || 'unified_login' }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
         run: |
@@ -101,16 +101,20 @@ jobs:
             echo "login_flow=$META_LOGIN_FLOW" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ "$META_LOGIN_FLOW" = "unified_login" ]; then
+            echo "Unified Login validation failed. Not retrying this system-user token against legacy login flows." >&2
+            exit 1
+          fi
           if [ "$META_LOGIN_FLOW" = "facebook_login" ]; then
             alternate="instagram_login"
           else
             alternate="facebook_login"
           fi
-          echo "Configured Meta login flow failed; testing the alternate supported flow ($alternate)."
+          echo "Configured legacy Meta login flow failed; testing the alternate supported legacy flow ($alternate)."
           if META_LOGIN_FLOW="$alternate" python scripts/publish_scheduled.py --validate-meta; then
             echo "login_flow=$alternate" >> "$GITHUB_OUTPUT"
           else
-            echo "Meta credentials were rejected by both supported login flows." >&2
+            echo "Meta credentials were rejected by both legacy login flows." >&2
             exit 1
           fi
       - name: Drain shared queue by priority
