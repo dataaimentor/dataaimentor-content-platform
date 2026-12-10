@@ -432,6 +432,14 @@
       "learning_objective": "Understand how Chunking Strategies for Technical Documentation RAG works in production pipelines and when to apply it.",
       "concept_fingerprint": "3906128b596cd67c",
       "recorded_at": "2026-12-10T19:31:53.176971+00:00"
+    },
+    {
+      "content_id": "cnt-c4787bab89",
+      "topic": "HNSW vs IVF Flat Indexing in Vector Databases",
+      "category": "Vector Databases",
+      "learning_objective": "Understand how HNSW vs IVF Flat Indexing in Vector Databases works in production pipelines and when to apply it.",
+      "concept_fingerprint": "777f68bafb8fc705",
+      "recorded_at": "2026-12-10T19:49:19.444721+00:00"
     }
   ]
 }

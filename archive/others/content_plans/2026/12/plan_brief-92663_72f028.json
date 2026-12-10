@@ -1,0 +1,20 @@
+{
+  "plan_id": "plan_brief-92663_72f028",
+  "topic": "HNSW vs IVF Flat Indexing in Vector Databases",
+  "brief_id": "brief-92663",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Stop loading million-row ETL files into Python lists.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability."
+  },
+  "formats": [
+    "reel"
+  ]
+}
