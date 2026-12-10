@@ -2946,6 +2946,62 @@
       "created_at": "2026-12-10T19:20:58.516533+00:00",
       "updated_at": "2026-12-10T19:21:24.184689+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-1f43d0c797",
+      "content_title": "Chunking Strategies for Technical Documentation RAG",
+      "topic": "Chunking Strategies for Technical Documentation RAG",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Chunking Strategies for Technical Documentation RAG works in production pipelines and when to apply it.",
+      "concept_fingerprint": "3906128b596cd67c",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-10",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1f43d0c797/reel_0_07b4a5d7c2.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1f43d0c797/reel_1_9b7c68f6e4.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-10T19:31:53.176971+00:00",
+      "updated_at": "2026-12-10T19:32:08.148461+00:00",
+      "published_at": null
     }
   ]
 }

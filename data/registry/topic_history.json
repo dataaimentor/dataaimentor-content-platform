@@ -424,6 +424,14 @@
       "learning_objective": "Understand how ReAct Agent Loop: Thought, Action, Observation works in production pipelines and when to apply it.",
       "concept_fingerprint": "f084db7e0c366a45",
       "recorded_at": "2026-12-10T19:20:58.516533+00:00"
+    },
+    {
+      "content_id": "cnt-1f43d0c797",
+      "topic": "Chunking Strategies for Technical Documentation RAG",
+      "category": "RAG",
+      "learning_objective": "Understand how Chunking Strategies for Technical Documentation RAG works in production pipelines and when to apply it.",
+      "concept_fingerprint": "3906128b596cd67c",
+      "recorded_at": "2026-12-10T19:31:53.176971+00:00"
     }
   ]
 }
