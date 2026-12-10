@@ -8,7 +8,9 @@ import sys
 
 from content_platform.core.event_manager import EventManager
 from content_platform.core.state_manager import StateManager
+from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.publishing.content_lock import ContentLockManager
+from content_platform.publishing.executor import execute_single_publish
 from content_platform.publishing.manual_publisher import ManualPublisher
 from content_platform.publishing.meta_adapter import MetaPublishingAdapter
 from content_platform.publishing.monitor import build_publication_report
@@ -26,6 +28,7 @@ def main() -> None:
     parser.add_argument("--validate-meta", action="store_true", help="Validate Meta credentials against Graph API")
     parser.add_argument("--run-scheduler", action="store_true", help="Run one deterministic scheduler pass")
     parser.add_argument("--drain-queue", action="store_true", help="Publish all eligible queued items by priority")
+    parser.add_argument("--publish-generated-from-result", metavar="JSON_PATH", help="Immediately publish only QA-approved Instagram items in a pipeline result JSON file")
     parser.add_argument("--publish-now", metavar="CONTENT_ID", help="Additive manual publish for an unscheduled item")
     parser.add_argument("--publish-early", metavar="CONTENT_ID", help="Option A: publish a scheduled item early")
     parser.add_argument("--duplicate-publish-now", metavar="CONTENT_ID", help="Option B: duplicate scheduled item and publish copy now")
@@ -58,6 +61,38 @@ def main() -> None:
     if args.validate_meta:
         info = meta_adapter.validate_credentials()
         print(json.dumps({"meta_credentials_valid": True, "account": info}, indent=2))
+        return
+
+    if args.publish_generated_from_result:
+        if not cfg.auto_publish:
+            print("Refusing immediate publish: AUTO_PUBLISH must be true.", file=sys.stderr)
+            sys.exit(2)
+        with open(args.publish_generated_from_result, encoding="utf-8") as result_file:
+            pipeline_result = json.load(result_file)
+        generated = [
+            item for item in pipeline_result.get("items", [])
+            if item.get("approved") and item.get("format") in ("reel", "carousel")
+        ]
+        results = []
+        registry = ContentRegistry(sm)
+        for item in generated:
+            results.append(execute_single_publish(
+                content_id=item["content_id"],
+                publication_mode="immediate",
+                queue=queue,
+                history=history,
+                events=events,
+                lock_manager=locks,
+                meta_adapter=meta_adapter,
+                zapier_adapter=zapier_adapter,
+                default_provider=pub_cfg.get("default_provider", "meta"),
+                auto_publish=True,
+                registry=registry,
+            ))
+        summary = {"mode": "immediate", "generated_count": len(generated), "results": results}
+        print(json.dumps(summary, indent=2))
+        if any(item.get("status") != "ok" for item in results):
+            sys.exit(1)
         return
 
     if args.live_test:
@@ -132,7 +167,7 @@ def main() -> None:
         print(json.dumps(summary, indent=2))
         scheduler_failed = any(item.get("status") != "ok" for item in summary.get("results", []))
 
-    if args.report or not (args.validate_meta or args.run_scheduler or args.drain_queue or args.live_test):
+    if args.report or not (args.validate_meta or args.run_scheduler or args.drain_queue or args.live_test or args.publish_generated_from_result):
         report = build_publication_report(
             queue=queue,
             default_provider=pub_cfg.get("default_provider", "meta"),

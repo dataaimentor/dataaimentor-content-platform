@@ -139,8 +139,9 @@ def execute_single_publish(
             else:
                 raise RuntimeError(f"Unsupported provider: {provider}")
 
-            event_rec = history.record_event(
-                content_id=content_id,
+            try:
+                event_rec = history.record_event(
+                    content_id=content_id,
                 content_format=item.get("format", "reel"),
                 publication_mode=publication_mode,
                 provider=provider,
@@ -151,8 +152,19 @@ def execute_single_publish(
                 instagram_media_id=pub_res.get("instagram_media_id"),
                 permalink=pub_res.get("permalink"),
                 retry_reconciliation_history=reconciliation_log,
-                source_content_id=source_content_id or item.get("source_content_id"),
-            )
+                    source_content_id=source_content_id or item.get("source_content_id"),
+                )
+            except Exception as history_exc:
+                # Meta has already confirmed publication and the queue is durably marked published.
+                # History persistence must never turn a successful post into a retryable failure.
+                return {
+                    "content_id": content_id,
+                    "status": "ok",
+                    "publication_mode": publication_mode,
+                    "provider": provider,
+                    "history_warning": redact_secrets(str(history_exc)),
+                    **pub_res,
+                }
             events.emit(
                 "publishing_succeeded",
                 publication_mode,
@@ -172,6 +184,18 @@ def execute_single_publish(
             new_retries = int(item.get("retry_count", 0)) + 1
             max_retries = int(item.get("max_retries", 3))
             latest = queue.get_item(content_id) or item
+            # A post may have reached Instagram before a later local persistence step failed.
+            # Never downgrade a confirmed published item or make it eligible for duplicate retry.
+            if latest.get("publishing_status") == "published" and latest.get("instagram_media_id"):
+                return {
+                    "content_id": content_id,
+                    "status": "ok",
+                    "publication_mode": publication_mode,
+                    "provider": provider,
+                    "instagram_media_id": latest.get("instagram_media_id"),
+                    "permalink": latest.get("permalink"),
+                    "history_warning": err_msg,
+                }
             has_container = bool(latest.get("creation_id"))
             next_status = "uncertain" if (transient and has_container) else "failed"
 
@@ -191,8 +215,9 @@ def execute_single_publish(
                     "at": exec_iso,
                 }
             )
-            history.record_event(
-                content_id=content_id,
+            try:
+                history.record_event(
+                    content_id=content_id,
                 content_format=item.get("format", "reel"),
                 publication_mode=publication_mode,
                 provider=provider,
@@ -202,8 +227,11 @@ def execute_single_publish(
                 creation_id=latest.get("creation_id"),
                 error_details=err_msg,
                 retry_reconciliation_history=reconciliation_log,
-                source_content_id=source_content_id or item.get("source_content_id"),
-            )
+                    source_content_id=source_content_id or item.get("source_content_id"),
+                )
+            except Exception:
+                # Preserve the original publication error; history is a secondary audit sink.
+                pass
             if not transient or new_retries >= max_retries:
                 events.emit(
                     "publishing_permanent_failure",

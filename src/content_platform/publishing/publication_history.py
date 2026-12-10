@@ -10,7 +10,7 @@ from content_platform.core.state_manager import StateManager
 
 
 class PublicationHistory:
-    """Stores independent manual and scheduled publication event records."""
+    """Stores independent immediate, queued, manual, and scheduled publication event records."""
 
     HISTORY_FILE = "registry/publication_history.json"
 
@@ -37,7 +37,7 @@ class PublicationHistory:
         source_content_id: str | None = None,
     ) -> dict[str, Any]:
         """Append an independent publication event record."""
-        if publication_mode not in ("manual", "scheduled"):
+        if publication_mode not in ("manual", "scheduled", "queued", "immediate"):
             raise ValueError(f"Invalid publication_mode: {publication_mode}")
 
         data = self._load()
