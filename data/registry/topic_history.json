@@ -400,6 +400,22 @@
       "learning_objective": "Understand how Hybrid Search in RAG: BM25 Plus Vector Similarity works in production pipelines and when to apply it.",
       "concept_fingerprint": "66d6e193b6c456e9",
       "recorded_at": "2026-12-10T13:48:20.772922+00:00"
+    },
+    {
+      "content_id": "cnt-5906bf68e4",
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a29a674d14b074eb",
+      "recorded_at": "2026-12-10T15:17:36.643078+00:00"
+    },
+    {
+      "content_id": "cnt-799ce33167",
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a29a674d14b074eb",
+      "recorded_at": "2026-12-10T15:17:55.106902+00:00"
     }
   ]
 }

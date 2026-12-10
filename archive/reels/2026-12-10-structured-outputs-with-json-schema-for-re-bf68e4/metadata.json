@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-5906bf68e4",
+  "title": "Structured Outputs with JSON Schema for Reliable Agents",
+  "content_format": "reel",
+  "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+  "category": "LLM Engineering",
+  "created_at": "2026-12-10T15:17:55.102087+00:00",
+  "updated_at": "2026-12-10T15:17:55.498264+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-799ce33167",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_92ff8da8b6.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4/script.md",
+      "size_bytes": 2491,
+      "sha256": "8ee038c6575d489b47780e7a637162e5d65ae45c8348068631853125ca7e4e30"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4/caption.md",
+      "size_bytes": 376,
+      "sha256": "49a031bbc0ce9929518355ecb4e252d55ce857726d528c3c1a880f996ab2c03a"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4/video.mp4",
+      "size_bytes": 873489,
+      "sha256": "20a1679ffce70d8e84b3a3fd527d63c31b8a634bd2564fa08bcba128b496c3cf"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4/cover.jpg",
+      "size_bytes": 217294,
+      "sha256": "813b1a0248c08f06961c4e17b9c43bfa527a02e36317c14fee9df6cf69043424"
+    },
+    {
+      "filename": "audio.wav",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4/audio.wav",
+      "size_bytes": 1786094,
+      "sha256": "da68a13277cf358ae6a9cd471c8c962a10f76a41a63ac4b5f4cf4aaece0990c3"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-57ae9db47221",
+    "task-88394e668875"
+  ]
+}

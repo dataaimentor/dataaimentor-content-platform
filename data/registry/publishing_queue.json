@@ -1311,6 +1311,44 @@
       "error_details": null,
       "created_at": "2026-12-10T13:48:20.750849+00:00",
       "updated_at": "2026-12-10T13:48:20.750849+00:00"
+    },
+    {
+      "content_id": "cnt-5906bf68e4",
+      "idempotency_key": "pub-cnt-5906bf68e4-a75efe1e",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Structured Outputs with JSON Schema for Reliable Agents\n\nLearning objective: Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5906bf68e4/reel_0_20a1679ffc.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5906bf68e4/reel_1_813b1a0248.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-10T15:17:55.091428+00:00",
+      "qa_score": 8.8,
+      "priority": 80,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-10T15:17:55.091428+00:00",
+      "updated_at": "2026-12-10T15:17:55.091428+00:00"
     }
   ]
 }

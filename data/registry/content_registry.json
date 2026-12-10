@@ -2779,6 +2779,117 @@
       "created_at": "2026-12-10T13:48:20.772922+00:00",
       "updated_at": "2026-12-10T13:48:21.358810+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-5906bf68e4",
+      "content_title": "Structured Outputs with JSON Schema for Reliable Agents",
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a29a674d14b074eb",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-10",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5906bf68e4/reel_0_20a1679ffc.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5906bf68e4/reel_1_813b1a0248.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": "cnt-799ce33167",
+      "associated_pdf_filename": "guide_0_92ff8da8b6.pdf",
+      "associated_pdf_path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-799ce33167/guide_0_92ff8da8b6.pdf",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_92ff8da8b6.pdf",
+      "lead_magnet_enabled": true,
+      "comment_trigger_enabled": true,
+      "created_at": "2026-12-10T15:17:36.643078+00:00",
+      "updated_at": "2026-12-10T15:17:55.489398+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-799ce33167",
+      "content_title": "Structured Outputs with JSON Schema for Reliable Agents",
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "format": "guide",
+      "content_format": "guide",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a29a674d14b074eb",
+      "status": "qa_passed",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-10",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-799ce33167/guide_0_92ff8da8b6.pdf"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-10T15:17:55.106902+00:00",
+      "updated_at": "2026-12-10T15:17:55.478114+00:00",
+      "published_at": null
     }
   ]
 }
