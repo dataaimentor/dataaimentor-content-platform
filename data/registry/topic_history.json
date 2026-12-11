@@ -472,6 +472,22 @@
       "learning_objective": "Understand how Preventing Prompt Injection in Tool-Calling Agents works in production pipelines and when to apply it.",
       "concept_fingerprint": "2f20a4cfea674087",
       "recorded_at": "2026-12-11T09:24:39.005029+00:00"
+    },
+    {
+      "content_id": "cnt-36f4895d1f",
+      "topic": "Semantic Caching to Cut LLM Latency and Token Spend",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Semantic Caching to Cut LLM Latency and Token Spend works in production pipelines and when to apply it.",
+      "concept_fingerprint": "0f4285a5098c6020",
+      "recorded_at": "2026-12-11T15:07:28.994968+00:00"
+    },
+    {
+      "content_id": "cnt-6ede630705",
+      "topic": "Semantic Caching to Cut LLM Latency and Token Spend",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Semantic Caching to Cut LLM Latency and Token Spend works in production pipelines and when to apply it.",
+      "concept_fingerprint": "0f4285a5098c6020",
+      "recorded_at": "2026-12-11T15:08:14.125481+00:00"
     }
   ]
 }
