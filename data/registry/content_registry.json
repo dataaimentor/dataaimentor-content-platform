@@ -3169,6 +3169,62 @@
       "created_at": "2026-12-10T19:52:32.166314+00:00",
       "updated_at": "2026-12-10T19:52:32.567549+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-02ff02c02e",
+      "content_title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "category": "Agentic Workflows",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Agentic Workflows: Deterministic Router vs Autonomous Planner works in production pipelines and when to apply it.",
+      "concept_fingerprint": "4a938ae4df9b9383",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-11",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-02ff02c02e/reel_0_9ea2474569.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-02ff02c02e/reel_1_ff32467c3b.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-11T04:00:23.549698+00:00",
+      "updated_at": "2026-12-11T04:00:34.005580+00:00",
+      "published_at": null
     }
   ]
 }

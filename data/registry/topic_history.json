@@ -456,6 +456,14 @@
       "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
       "concept_fingerprint": "eb24807bc5ad1c4f",
       "recorded_at": "2026-12-10T19:52:32.166314+00:00"
+    },
+    {
+      "content_id": "cnt-02ff02c02e",
+      "topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "category": "Agentic Workflows",
+      "learning_objective": "Understand how Agentic Workflows: Deterministic Router vs Autonomous Planner works in production pipelines and when to apply it.",
+      "concept_fingerprint": "4a938ae4df9b9383",
+      "recorded_at": "2026-12-11T04:00:23.549698+00:00"
     }
   ]
 }

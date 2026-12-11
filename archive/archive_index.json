@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-10T19:52:32.590944+00:00",
+  "updated_at": "2026-12-11T04:00:34.017502+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -552,6 +552,24 @@
       "associated_guide_id": "cnt-8c7f4acdcf",
       "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_9dbfe2c938.pdf",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-evaluating-rag-pipelines-with-faithfulness-cd1d64",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ]
+    },
+    {
+      "content_id": "cnt-02ff02c02e",
+      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "created_at": "2026-12-11T04:00:34.015203+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-11-agentic-workflows-deterministic-router-vs-02c02e",
       "assets": [
         "script.md",
         "caption.md",
@@ -1331,6 +1349,12 @@
       "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
       "created_at": "2026-12-10T19:52:14.863349+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-evaluating-rag-pipelines-with-faithfulness--33001"
+    },
+    {
+      "content_id": "brief-18652",
+      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "created_at": "2026-12-11T04:00:23.545433+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-agentic-workflows-deterministic-router-vs--18652"
     }
   ],
   "content_plans": [
@@ -1563,6 +1587,11 @@
       "plan_id": "plan_brief-33001_bf15f0",
       "created_at": "2026-12-10T19:52:14.866235+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-33001_bf15f0.json"
+    },
+    {
+      "plan_id": "plan_brief-18652_9efa80",
+      "created_at": "2026-12-11T04:00:23.548053+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-18652_9efa80.json"
     }
   ]
 }

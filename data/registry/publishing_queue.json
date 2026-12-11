@@ -1506,6 +1506,44 @@
       "error_details": null,
       "created_at": "2026-12-10T19:52:32.148079+00:00",
       "updated_at": "2026-12-10T19:53:17.811374+00:00"
+    },
+    {
+      "content_id": "cnt-02ff02c02e",
+      "idempotency_key": "pub-cnt-02ff02c02e-28b059a4",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Agentic Workflows: Deterministic Router vs Autonomous Planner\n\nLearning objective: Understand how Agentic Workflows: Deterministic Router vs Autonomous Planner works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-02ff02c02e/reel_0_9ea2474569.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-02ff02c02e/reel_1_ff32467c3b.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-11T04:00:34.003686+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-11T04:00:34.003686+00:00",
+      "updated_at": "2026-12-11T04:00:34.003686+00:00"
     }
   ]
 }
