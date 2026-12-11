@@ -464,6 +464,14 @@
       "learning_objective": "Understand how Agentic Workflows: Deterministic Router vs Autonomous Planner works in production pipelines and when to apply it.",
       "concept_fingerprint": "4a938ae4df9b9383",
       "recorded_at": "2026-12-11T04:00:23.549698+00:00"
+    },
+    {
+      "content_id": "cnt-c91f096aba",
+      "topic": "Preventing Prompt Injection in Tool-Calling Agents",
+      "category": "AI Agents",
+      "learning_objective": "Understand how Preventing Prompt Injection in Tool-Calling Agents works in production pipelines and when to apply it.",
+      "concept_fingerprint": "2f20a4cfea674087",
+      "recorded_at": "2026-12-11T09:24:39.005029+00:00"
     }
   ]
 }
