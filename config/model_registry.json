@@ -80,15 +80,26 @@
       "license_name": "Proprietary (GitHub Models Free Tier)",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "groq-llama-3.3-70b"
+      "fallback": "groq-gpt-oss-120b"
     },
-    "groq-llama-3.3-70b": {
+    "groq-gpt-oss-120b": {
       "provider": "groq",
-      "model_id": "llama-3.3-70b-versatile",
-      "license_category": "open_weight",
-      "license_name": "Llama 3.3 Community License",
+      "model_id": "openai/gpt-oss-120b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-20b"
+    },
+    "groq-gpt-oss-20b": {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
       "fallback": null
     },
     "openrouter-qwen-2.5-free": {

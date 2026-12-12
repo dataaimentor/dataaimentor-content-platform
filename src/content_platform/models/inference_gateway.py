@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Any
 
 from content_platform.models.model_health import ModelHealthTracker
@@ -15,6 +16,7 @@ from content_platform.models.provider_adapters import (
     OpenAICompatibleAdapter,
     ProviderError,
     ProviderResponse,
+    RateLimitError,
 )
 from content_platform.utils.logging import get_logger
 
@@ -27,6 +29,12 @@ class InferenceError(RuntimeError):
 
 class InferenceGateway:
     """Unified inference gateway decoupling agents from model providers."""
+
+    # A 429 waits instead of failing: up to 6 waits of at most 65 s each, per model.
+    max_rate_limit_waits = 6
+    max_rate_limit_wait_seconds = 65.0
+    rate_limit_backoff_seconds = 20.0
+    _sleep = staticmethod(time.sleep)
 
     def __init__(
         self,
@@ -82,7 +90,12 @@ class InferenceGateway:
             if adapter is None:
                 continue
 
-            for attempt in range(max_retries + 1):
+            extra: dict[str, Any] = {}
+            if candidate.max_tokens:
+                extra["max_tokens"] = candidate.max_tokens
+            attempt = 0
+            rate_limit_waits = 0
+            while attempt <= max_retries:
                 try:
                     resp = adapter.generate(
                         model_id=candidate.model_id,
@@ -92,6 +105,7 @@ class InferenceGateway:
                         # Free OpenRouter endpoints often reject response_format with a 404,
                         # so only request JSON mode where the registry says it is supported.
                         expect_json=candidate.supports_json,
+                        **extra,
                     )
                     parsed = self._parse_json_object(resp.content)
                     self.health.record(
@@ -103,6 +117,31 @@ class InferenceGateway:
                         completion_tokens=resp.completion_tokens,
                     )
                     return parsed, resp
+                except RateLimitError as exc:
+                    # Free tiers (Groq: 8K tokens a minute) answer 429 for a few seconds at a time.
+                    # Wait as the provider asks instead of spending a retry or failing the run.
+                    last_exc = exc
+                    self.health.record(
+                        model_key=candidate.model_key,
+                        provider=candidate.provider,
+                        success=False,
+                        error_type=type(exc).__name__,
+                    )
+                    if rate_limit_waits >= self.max_rate_limit_waits:
+                        logger.warning("Rate limit persisted for %s: %s", candidate.model_key, exc)
+                        break
+                    rate_limit_waits += 1
+                    delay = exc.retry_after if exc.retry_after is not None else self.rate_limit_backoff_seconds
+                    delay = min(max(delay, 1.0), self.max_rate_limit_wait_seconds)
+                    logger.info(
+                        "Rate limited by %s; waiting %.0f s (wait %d of %d)",
+                        candidate.provider,
+                        delay,
+                        rate_limit_waits,
+                        self.max_rate_limit_waits,
+                    )
+                    self._sleep(delay)
+                    continue
                 except (ProviderError, json.JSONDecodeError, ValueError) as exc:
                     last_exc = exc
                     self.health.record(
@@ -118,6 +157,7 @@ class InferenceGateway:
                         candidate.provider,
                         exc,
                     )
+                    attempt += 1
 
         raise InferenceError(f"All inference attempts failed for '{model_alias}': {last_exc}")
 

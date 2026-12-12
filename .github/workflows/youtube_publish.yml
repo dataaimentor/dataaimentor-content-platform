@@ -43,11 +43,11 @@ jobs:
   generate-and-upload:
     if: ${{ inputs.confirm_publish == true }}
     runs-on: ubuntu-latest
-    # Free OpenRouter models average about 90 s per call; a reel with QA revisions can take 30+ minutes.
+    # Free tiers rate-limit by the minute and the gateway waits them out, so allow time for QA revisions.
     timeout-minutes: 60
     env:
-      # Repository variable YOUTUBE_CONTENT_MODEL can override the model; Qwen on OpenRouter by default.
-      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'openrouter-qwen-2.5-free' }}
+      # Repository variable YOUTUBE_CONTENT_MODEL can override the model; GPT-OSS 120B on Groq's free tier by default.
+      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'groq-gpt-oss-120b' }}
       TOPIC: ${{ inputs.topic }}
       CATEGORY: ${{ inputs.category }}
       PILLAR: ${{ inputs.pillar }}
@@ -63,11 +63,14 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
       - name: Validate model API credential
-        if: ${{ startsWith(env.CONTENT_MODEL, 'openrouter') }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; }
+          case "$CONTENT_MODEL" in
+            groq-*) test -n "$GROQ_API_KEY" || { echo "Missing GROQ_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
+            openrouter-*) test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
+          esac
       - name: Configure and validate YouTube OAuth token
         env:
           YOUTUBE_OAUTH_TOKEN_JSON: ${{ secrets.YOUTUBE_OAUTH_TOKEN_JSON }}
@@ -82,6 +85,7 @@ jobs:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           python scripts/run_pipeline.py \
             --topic "$TOPIC" \

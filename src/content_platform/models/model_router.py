@@ -23,6 +23,8 @@ class ResolvedModel:
     is_paid: bool
     supports_json: bool
     fallback: str | None
+    # Caps the reply length. Groq counts the requested maximum against its tokens-per-minute limit.
+    max_tokens: int | None = None
 
 
 MODEL_OVERRIDE_ENV = "CONTENT_MODEL"
@@ -83,6 +85,7 @@ class ModelRouter:
             is_paid=is_paid,
             supports_json=bool(cfg.get("supports_json", True)),
             fallback=cfg.get("fallback"),
+            max_tokens=int(cfg["max_tokens"]) if cfg.get("max_tokens") else None,
         )
 
     def get_fallback(self, resolved: ResolvedModel) -> ResolvedModel | None:

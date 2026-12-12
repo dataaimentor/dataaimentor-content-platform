@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     env:
       # Same model as the YouTube workflow; override with the YOUTUBE_CONTENT_MODEL repository variable.
-      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'openrouter-qwen-2.5-free' }}
+      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'groq-gpt-oss-120b' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,16 +40,20 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
       - name: Validate model API credential
-        if: ${{ startsWith(env.CONTENT_MODEL, 'openrouter') }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; }
+          case "$CONTENT_MODEL" in
+            groq-*) test -n "$GROQ_API_KEY" || { echo "Missing GROQ_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
+            openrouter-*) test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
+          esac
       - name: Run pipeline (preview only, AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TOPIC: ${{ inputs.topic }}
           CATEGORY: ${{ inputs.category }}
           PILLAR: ${{ inputs.pillar }}

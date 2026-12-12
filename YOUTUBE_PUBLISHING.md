@@ -32,7 +32,8 @@ OAuth Playground may call the access token `access_token` and the scope `scope`;
 In **Settings → Secrets and variables → Actions**, create these repository secrets:
 
 - `YOUTUBE_OAUTH_TOKEN_JSON`: the complete authorized-user JSON shown above.
-- `OPENROUTER_API_KEY`: an API key for the configured Qwen 2.5 72B Instruct model. The model is listed as Apache-2.0 in `config/model_registry.json`.
+- `GROQ_API_KEY`: a free API key from console.groq.com (API Keys → Create API Key). The YouTube workflow uses OpenAI's open-weight GPT-OSS 120B (Apache-2.0) on Groq's free tier.
+- `OPENROUTER_API_KEY`: only needed if you set `YOUTUBE_CONTENT_MODEL` or `INSTAGRAM_CONTENT_MODEL` to `openrouter-qwen-2.5-free`.
 
 ## Which model each workflow uses
 
@@ -40,10 +41,12 @@ The registry's default aliases stay on the offline `mock` adapters, so CI and th
 
 | Workflow | Model | How to change it |
 |---|---|---|
-| Generate and Publish YouTube Reel, Manual Content Generation | `openrouter-qwen-2.5-free` | repository variable `YOUTUBE_CONTENT_MODEL` |
+| Generate and Publish YouTube Reel, Manual Content Generation | `groq-gpt-oss-120b` (falls back to `groq-gpt-oss-20b`) | repository variable `YOUTUBE_CONTENT_MODEL` |
 | Daily Carousels, Daily Standard Reels, Daily Deep Reels (Instagram) | registry default (`mock`) | repository variable `INSTAGRAM_CONTENT_MODEL`, for example `openrouter-qwen-2.5-free` |
 
 An unknown model key fails the run at start-up instead of silently falling back.
+
+On 12 Dec 2026 the YouTube workflows moved from OpenRouter's free router to Groq: the free router picked a different, often weak model on each call, runs took about 20 minutes, and the QA reviewer stopped the upload over factual errors. Groq's free tier allows GPT-OSS 120B about 8,000 tokens a minute and 200,000 a day. When Groq answers 429, the gateway waits for the time Groq asks (at most 65 s, up to 6 times per model) before retrying, then falls back to GPT-OSS 20B, which has its own quota. Groq retired `llama-3.3-70b-versatile` for free accounts on 16 Aug 2026, so it is no longer in the registry.
 
 The key `openrouter-qwen-2.5-free` keeps its old name so existing repository variables still work, but it now points at `openrouter/free`, OpenRouter's Free Models Router, which picks a currently free model for each request and never a paid one. On 12 Dec 2026 OpenRouter answered 404 "unavailable for free" for `qwen/qwen-2.5-72b-instruct:free`, `qwen/qwen3.8-27b:free` and `qwen/qwen3-30b-a3b:free`, so fixed `:free` ids are not reliable. If a run fails with an OpenRouter 404, the log shows OpenRouter's own message.
 
@@ -55,7 +58,7 @@ Open **Actions → Generate and Publish YouTube Reel → Run workflow**. Enter t
 
 The workflow:
 1. Validates the OAuth JSON and refreshes the access token before spending time on generation.
-2. Uses the configured Qwen model for research, strategy and QA.
+2. Uses the configured model (GPT-OSS 120B on Groq by default) for research, strategy and QA.
 3. Blocks generation if research is a deterministic fallback or does not match the requested topic/category.
 4. Generates one Reel with Instagram auto-publishing disabled.
 5. Uploads the QA-approved Reel from that run (read from the pipeline's result file) with the chosen visibility.
