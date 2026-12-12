@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from dataclasses import replace
 
 from content_platform.agents.content_strategy_agent import ContentStrategyAgent
 from content_platform.agents.reliability_agent import ReliabilityAgent
@@ -19,7 +20,9 @@ from content_platform.utils.config_loader import load_platform_config
 
 
 def _build_orchestrator(tmp_path: Path, disable_research: bool = False, custom_mock=None) -> Orchestrator:
-    cfg = load_platform_config()
+    base = load_platform_config()
+    aliases = {**base.models['aliases'], 'default_reasoning': 'mock-reasoning', 'default_qa': 'mock-qa', 'default_fast': 'mock-fast'}
+    cfg = replace(base, models={**base.models, 'aliases': aliases})
     agent_cfg = dict(cfg.agents)
     if disable_research:
         agent_cfg = {
