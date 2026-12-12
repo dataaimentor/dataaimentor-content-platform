@@ -3892,6 +3892,16 @@
         "status": "COMPLETED",
         "used_fallback": false
       }
+    },
+    {
+      "timestamp": "2026-12-12T03:54:32.784661+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-a98dad99e6",
+        "provider": "meta",
+        "event_id": "pub-ev-fb559caccb65"
+      }
     }
   ]
 }
