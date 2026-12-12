@@ -14,6 +14,7 @@ from content_platform.core.orchestrator import Orchestrator
 from content_platform.core.state_manager import StateManager
 from content_platform.core.task_manager import TaskManager
 from content_platform.generators.caption_generator import CaptionGenerator
+from content_platform.intelligence.growth_playbook import apply_curated_hook
 from content_platform.generators.carousel_generator import CarouselGenerator
 from content_platform.generators.guide_generator import GuideGenerator
 from content_platform.generators.reel_generator import ReelGenerator
@@ -121,7 +122,9 @@ class ContentPipeline:
             "plan_content",
             {"brief": brief},
         )
-        strategy = strategy_res.data
+        # Open the reel on the playbook's problem-first hook when the topic has one
+        # (growth_playbook.py explains the Instagram numbers behind this).
+        strategy = apply_curated_hook(topic, strategy_res.data)
         agent_exec_ids = [t_res["task_id"], t_strat["task_id"]]
 
         # Archive research brief and strategy plan
@@ -253,7 +256,7 @@ class ContentPipeline:
             for idx, mpath in enumerate(media_paths):
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
-            caption_info = self.caption_gen.generate(spec, category=category)
+            caption_info = self.caption_gen.generate(spec, category=category, pillar=pillar)
             queue_entry = None
             if fmt in ("reel", "carousel"):
                 queue_entry = self.pub_queue.enqueue(

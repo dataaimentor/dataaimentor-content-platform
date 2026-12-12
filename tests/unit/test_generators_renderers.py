@@ -64,8 +64,9 @@ def test_generators_and_renderers_produce_valid_media(tmp_path: Path) -> None:
 
     # 4. Caption
     cap = CaptionGenerator().generate(reel_spec, category="Python")
-    assert "#DataAIMentor" in cap["hashtags"]
-    assert "Learning objective:" in cap["caption"]
+    assert "#dataaimentor" in cap["hashtags"]
+    assert cap["caption"].splitlines()[0] == cap["hook"]
+    assert "Follow @dataaimentor" in cap["caption"]
 
 
 def test_deep_reel_exceeds_30s_and_20_page_guide_spec(tmp_path: Path) -> None:
