@@ -89,7 +89,9 @@ class InferenceGateway:
                         system_prompt=system_prompt,
                         user_prompt=user_prompt,
                         timeout_seconds=timeout_seconds,
-                        expect_json=True,
+                        # Free OpenRouter endpoints often reject response_format with a 404,
+                        # so only request JSON mode where the registry says it is supported.
+                        expect_json=candidate.supports_json,
                     )
                     parsed = self._parse_json_object(resp.content)
                     self.health.record(
@@ -122,6 +124,9 @@ class InferenceGateway:
     @staticmethod
     def _parse_json_object(raw: str) -> dict[str, Any]:
         text = raw.strip()
+        # Without JSON mode, open models may prepend a reasoning block or a sentence.
+        if "</think>" in text:
+            text = text.rsplit("</think>", 1)[1].strip()
         if text.startswith("```"):
             lines = text.splitlines()
             if lines and lines[0].startswith("```"):
@@ -129,7 +134,13 @@ class InferenceGateway:
             if lines and lines[-1].strip() == "```":
                 lines = lines[:-1]
             text = "\n".join(lines).strip()
-        data = json.loads(text)
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            start, end = text.find("{"), text.rfind("}")
+            if start == -1 or end <= start:
+                raise
+            data = json.loads(text[start : end + 1])
         if not isinstance(data, dict):
             raise ValueError(f"Expected JSON object, got {type(data).__name__}")
         return data

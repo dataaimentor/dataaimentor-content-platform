@@ -25,6 +25,23 @@ class AuthenticationError(ProviderError):
     """Raised when a provider API key is missing or rejected."""
 
 
+def _http_error_detail(exc: urllib.error.HTTPError) -> str:
+    """Return the provider's own error message (for example an unknown model id), if any."""
+    try:
+        raw = exc.read().decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001 - the detail is best effort only
+        return ""
+    message = raw
+    try:
+        data = json.loads(raw)
+        if isinstance(data, dict) and isinstance(data.get("error"), dict):
+            message = str(data["error"].get("message", raw))
+    except ValueError:
+        pass
+    message = " ".join(message.split())[:300]
+    return f": {message}" if message else ""
+
+
 @dataclass(frozen=True)
 class ProviderResponse:
     """Normalized response from any model provider."""
@@ -239,7 +256,9 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                 raise RateLimitError(f"{self.provider_name} rate limit exceeded (HTTP 429)") from exc
             if exc.code in (401, 403):
                 raise AuthenticationError(f"{self.provider_name} authentication failed (HTTP {exc.code})") from exc
-            raise ProviderError(f"{self.provider_name} HTTP error {exc.code}") from exc
+            raise ProviderError(
+                f"{self.provider_name} HTTP error {exc.code}{_http_error_detail(exc)}"
+            ) from exc
         except (urllib.error.URLError, TimeoutError) as exc:
             raise ProviderError(f"{self.provider_name} network/timeout error: {exc}") from exc
 

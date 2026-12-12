@@ -93,11 +93,20 @@
     },
     "openrouter-qwen-2.5-free": {
       "provider": "openrouter",
-      "model_id": "qwen/qwen-2.5-72b-instruct:free",
+      "model_id": "qwen/qwen3.8-27b:free",
       "license_category": "osi_approved",
       "license_name": "Apache-2.0",
       "is_paid": false,
-      "supports_json": true,
+      "supports_json": false,
+      "fallback": "openrouter-qwen3-30b-free"
+    },
+    "openrouter-qwen3-30b-free": {
+      "provider": "openrouter",
+      "model_id": "qwen/qwen3-30b-a3b:free",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": false,
+      "supports_json": false,
       "fallback": null
     },
     "ollama-qwen2.5-7b": {
