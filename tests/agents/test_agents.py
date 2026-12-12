@@ -188,3 +188,18 @@ def test_research_prompt_lists_required_fields_and_topic_words() -> None:
     assert "vector, database" in user
     for field in ("target_audience", "common_mistakes", "official_references", "confidence_level"):
         assert f'"{field}"' in user
+
+
+def test_qa_prompt_contains_the_content_itself() -> None:
+    agent = TechnicalQAAgent.__new__(TechnicalQAAgent)
+    spec = {
+        "content_id": "cnt-1",
+        "topic": "What Is a Vector Database?",
+        "learning_objective": "Understand vector search",
+        "hook": "AI turns words into coordinates.",
+        "voiceover_script": "A vector database stores embeddings and finds the nearest ones.",
+        "references": [{"title": "Docs", "url": "https://example.com"}],
+    }
+    _sys, user = agent.build_prompts({"format": "reel", "content_spec": spec})
+    assert "A vector database stores embeddings" in user
+    assert "AI turns words into coordinates." in user
