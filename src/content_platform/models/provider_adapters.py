@@ -263,10 +263,18 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
             raise ProviderError(f"{self.provider_name} network/timeout error: {exc}") from exc
 
         elapsed_ms = (time.perf_counter() - start) * 1000.0
-        choices = body.get("choices", [])
+        if isinstance(body.get("error"), dict):
+            # OpenRouter can report an upstream failure inside an HTTP 200 body.
+            raise ProviderError(
+                f"{self.provider_name} upstream error: {str(body['error'].get('message', ''))[:300]}"
+            )
+        choices = body.get("choices") or []
         if not choices:
             raise ProviderError(f"{self.provider_name} returned no choices")
-        content = choices[0].get("message", {}).get("content", "")
+        content = (choices[0].get("message") or {}).get("content")
+        if not isinstance(content, str) or not content.strip():
+            # Some free models return only reasoning, or null content; retry instead of crashing.
+            raise ProviderError(f"{self.provider_name} returned an empty message")
         usage = body.get("usage", {})
         return ProviderResponse(
             content=content,

@@ -76,3 +76,47 @@ def test_parser_accepts_reasoning_and_prose_around_json() -> None:
     assert parse('<think>plan</think>\n{"a": 1}') == {"a": 1}
     assert parse('Here is the brief:\n```json\n{"a": 2}\n```') == {"a": 2}
     assert parse('Sure. {"a": 3} Hope this helps.') == {"a": 3}
+
+
+def _fake_ok(body: dict):
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen(req, timeout=0):
+        return _Resp(json.dumps(body).encode())
+
+    return fake_urlopen
+
+
+def test_null_content_is_a_provider_error(monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setattr(
+        provider_adapters.urllib.request,
+        "urlopen",
+        _fake_ok({"choices": [{"message": {"content": None, "reasoning": "thinking"}}]}),
+    )
+    try:
+        _adapter().generate("m", "s", "u", expect_json=False)
+    except provider_adapters.ProviderError as exc:
+        assert "empty" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("expected ProviderError")
+
+
+def test_error_in_ok_body_is_a_provider_error(monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setattr(
+        provider_adapters.urllib.request,
+        "urlopen",
+        _fake_ok({"error": {"message": "Provider returned error", "code": 502}}),
+    )
+    try:
+        _adapter().generate("m", "s", "u", expect_json=False)
+    except provider_adapters.ProviderError as exc:
+        assert "upstream error" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("expected ProviderError")
