@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
+from content_platform.lead_magnet.catalog import LeadMagnetCatalog
 
 
 class ReelGenerator:
@@ -31,6 +32,8 @@ class ReelGenerator:
         mistakes = brief.get("common_mistakes", [])
         concepts = brief.get("key_concepts", [])
         refs = [r["url"] for r in brief.get("official_references", []) if r.get("url")]
+        guide = LeadMagnetCatalog.load().for_topic(topic, brief.get("category", ""))
+        kw = guide.keyword
 
         if deep_mode:
             scenes: list[dict[str, Any]] = [
@@ -96,9 +99,9 @@ class ReelGenerator:
                 },
                 {
                     "scene_type": "cta",
-                    "headline": "Comment GUIDE for Full PDF",
-                    "body": "Follow @dataaimentor and comment GUIDE to get the 20-page PDF breakdown.",
-                    "narration": "Save this deep dive, follow Data AI Mentor, and comment GUIDE to get the full 20-page PDF.",
+                    "headline": f"Comment {kw} for the PDF",
+                    "body": f"Comment {kw} and get the free 20-page {guide.title} PDF in your DMs.",
+                    "narration": f"Comment {kw} and I'll send you the free twenty-page {guide.title} guide. Follow Data AI Mentor for more.",
                     "duration_sec": 4.5,
                 },
             ]
@@ -137,9 +140,9 @@ class ReelGenerator:
                 },
                 {
                     "scene_type": "cta",
-                    "headline": "Save & Follow @dataaimentor",
-                    "body": "Save this for your next pipeline review. Follow Data AI Mentor for daily Data & AI lessons.",
-                    "narration": "Save this post for reference and follow Data AI Mentor for more practical engineering breakdowns.",
+                    "headline": f"Comment {kw} for the PDF",
+                    "body": f"Comment {kw} and get the free 20-page {guide.title} PDF in your DMs.",
+                    "narration": f"Comment {kw} and I'll send you the free twenty-page {guide.title} guide. Follow Data AI Mentor for more.",
                     "duration_sec": 3.5,
                 },
             ]

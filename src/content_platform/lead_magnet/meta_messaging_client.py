@@ -64,6 +64,7 @@ class MetaMessagingClient:
         login_flow: str | None = None,
         api_version: str | None = None,
         page_id: str | None = None,
+        ig_user_id: str | None = None,
         transport: MessagingTransport | None = None,
         max_retries: int = 2,
         sleep_fn: Callable[[float], None] | None = None,
@@ -74,11 +75,20 @@ class MetaMessagingClient:
         self.login_flow = (login_flow or os.environ.get("META_LOGIN_FLOW", "instagram_login")).strip().lower()
         self.api_version = (api_version or os.environ.get("META_API_VERSION", "v21.0")).strip()
         self.page_id = (page_id if page_id is not None else os.environ.get("META_PAGE_ID", "")).strip()
+        self.ig_user_id = (ig_user_id if ig_user_id is not None else os.environ.get("META_IG_USER_ID", "")).strip()
         self.transport = transport or default_messaging_transport
         self.max_retries = max_retries
         self.sleep_fn = sleep_fn or time.sleep
 
     def _endpoint_url(self) -> str:
+        if self.login_flow == "unified_login":
+            # Facebook Login for Business token: Page endpoint when a Page is configured,
+            # otherwise the Instagram professional account's own messages edge.
+            if self.page_id:
+                return f"https://graph.facebook.com/{self.api_version}/{self.page_id}/messages"
+            if not self.ig_user_id:
+                raise MetaMessagingError("META_IG_USER_ID or META_PAGE_ID is required when META_LOGIN_FLOW=unified_login.")
+            return f"https://graph.facebook.com/{self.api_version}/{self.ig_user_id}/messages"
         if self.login_flow == "facebook_login":
             if not self.page_id:
                 raise MetaMessagingError("META_PAGE_ID is required when META_LOGIN_FLOW=facebook_login.")

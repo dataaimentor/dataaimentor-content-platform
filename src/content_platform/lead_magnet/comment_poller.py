@@ -1,0 +1,231 @@
+"""Comment-keyword PDF delivery by polling, for accounts without a hosted webhook.
+
+Every run (GitHub Actions, every 15 minutes):
+1. list the account's recent posts and keep those whose caption says "Comment KEYWORD";
+2. read each post's comments and keep those that contain the keyword (or GUIDE / PDF);
+3. send each commenter one Instagram private reply with the post's 20-page PDF link.
+
+Instagram rules this follows: a private reply goes to the author of one comment, only once per
+comment, and only within 7 days of the comment. Comments by the account itself are skipped.
+The state file keeps comment ids and outcomes only, never usernames, because this repo is public.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from content_platform.lead_magnet.catalog import Guide, LeadMagnetCatalog
+from content_platform.lead_magnet.meta_messaging_client import AUTH_ERROR_CODES, MetaMessagingClient, MetaMessagingError
+from content_platform.utils.logging import redact_secrets
+
+REPLY_WINDOW = timedelta(days=7)
+MAX_ATTEMPTS = 3
+PERMISSION_CODES = AUTH_ERROR_CODES | {3, 230, 551, 10903}
+
+GetJson = Callable[[str], dict[str, Any]]
+UrlCheck = Callable[[str], bool]
+
+
+class GraphReadError(RuntimeError):
+    def __init__(self, message: str, code: int | None = None) -> None:
+        super().__init__(redact_secrets(message))
+        self.code = code
+
+
+def _parse_ts(value: str) -> datetime | None:
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S%z")
+    except (TypeError, ValueError):
+        try:
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+
+def default_get_json(token: str) -> GetJson:
+    def get(url: str) -> dict[str, Any]:
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode("utf-8", errors="replace")
+            try:
+                err = json.loads(raw).get("error", {})
+            except json.JSONDecodeError:
+                err = {"message": raw[:300]}
+            raise GraphReadError(f"Graph read failed (HTTP {exc.code}, code={err.get('code')}): {err.get('message')}", err.get("code")) from exc
+    return get
+
+
+def default_url_check(url: str) -> bool:
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "dataaimentor-lead-magnet"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return 200 <= resp.status < 400
+    except Exception:  # noqa: BLE001 - any failure means "use the fallback link"
+        return False
+
+
+@dataclass
+class PollResult:
+    posts_with_offer: int = 0
+    comments_seen: int = 0
+    matched: int = 0
+    sent: int = 0
+    would_send: int = 0
+    failed: int = 0
+    skipped_expired: int = 0
+    stopped_reason: str = ""
+
+    def as_dict(self) -> dict[str, Any]:
+        return dict(self.__dict__)
+
+
+class StateFile:
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self.data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": "1.0", "comments": {}}
+        self.changed = False
+
+    def get(self, comment_id: str) -> dict[str, Any]:
+        return self.data["comments"].get(comment_id, {})
+
+    def put(self, comment_id: str, **fields: Any) -> None:
+        rec = {**self.get(comment_id), **fields, "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        self.data["comments"][comment_id] = rec
+        self.changed = True
+
+    def save(self) -> None:
+        if self.changed:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+class CommentKeywordPoller:
+    def __init__(
+        self,
+        catalog: LeadMagnetCatalog,
+        state: StateFile,
+        ig_user_id: str,
+        get_json: GetJson,
+        sender: MetaMessagingClient | None,
+        graph_base: str = "https://graph.facebook.com/v27.0",
+        url_check: UrlCheck = default_url_check,
+        now: datetime | None = None,
+        max_sends: int = 25,
+        media_limit: int = 30,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        log: Callable[[str], None] = print,
+    ) -> None:
+        self.catalog, self.state, self.ig_user_id = catalog, state, ig_user_id
+        self.get_json, self.sender, self.graph_base = get_json, sender, graph_base.rstrip("/")
+        self.url_check, self.now = url_check, now or datetime.now(timezone.utc)
+        self.max_sends, self.media_limit, self.sleep_fn, self.log = max_sends, media_limit, sleep_fn, log
+        self._url_cache: dict[str, str] = {}
+
+    def _get(self, path: str, **params: Any) -> dict[str, Any]:
+        return self.get_json(f"{self.graph_base}/{path}?{urllib.parse.urlencode(params)}")
+
+    def pdf_url(self, guide: Guide) -> str:
+        if guide.id not in self._url_cache:
+            urls = self.catalog.pdf_urls(guide)
+            self._url_cache[guide.id] = next((u for u in urls if self.url_check(u)), urls[-1])
+        return self._url_cache[guide.id]
+
+    def recent_posts(self) -> list[dict[str, Any]]:
+        data = self._get(f"{self.ig_user_id}/media", fields="id,caption,timestamp,comments_count", limit=self.media_limit)
+        oldest = self.now - REPLY_WINDOW - timedelta(days=1)
+        return [m for m in data.get("data", []) if (_parse_ts(m.get("timestamp", "")) or self.now) >= oldest]
+
+    def comments(self, media_id: str) -> list[dict[str, Any]]:
+        out, url = [], None
+        data = self._get(f"{media_id}/comments", fields="id,text,timestamp,from", limit=50)
+        for _ in range(5):  # at most 250 comments per post per run
+            out.extend(data.get("data", []))
+            url = (data.get("paging") or {}).get("next")
+            if not url:
+                break
+            data = self.get_json(url)
+        return out
+
+    def run(self, send: bool) -> PollResult:
+        res = PollResult()
+        for post in self.recent_posts():
+            keyword, guide = self.catalog.for_caption(post.get("caption") or "")
+            if not keyword or not guide:
+                continue
+            res.posts_with_offer += 1
+            if not int(post.get("comments_count") or 0):
+                continue
+            words = self.catalog.keywords_for(keyword)
+            for c in self.comments(post["id"]):
+                res.comments_seen += 1
+                cid = str(c.get("id", ""))
+                if not cid or str((c.get("from") or {}).get("id", "")) == self.ig_user_id:
+                    continue
+                if not self.catalog.comment_asks(c.get("text", ""), words):
+                    continue
+                res.matched += 1
+                prev = self.state.get(cid)
+                if prev.get("status") in ("sent", "expired") or int(prev.get("attempts", 0)) >= MAX_ATTEMPTS:
+                    continue
+                ts = _parse_ts(c.get("timestamp", ""))
+                if ts and self.now - ts > REPLY_WINDOW:
+                    res.skipped_expired += 1
+                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="expired")
+                    continue
+                if not send or self.sender is None:
+                    res.would_send += 1
+                    self.log(f"[dry-run] would send '{guide.title}' for comment {cid} on media {post['id']}")
+                    continue
+                if res.sent >= self.max_sends:
+                    res.stopped_reason = f"reached {self.max_sends} replies this run; the rest go next run"
+                    return res
+                try:
+                    out = self.sender.send_private_reply(cid, self.catalog.dm_text(guide, self.pdf_url(guide)))
+                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="sent",
+                                   attempts=int(prev.get("attempts", 0)) + 1, message_id=out.get("message_id"))
+                    res.sent += 1
+                    self.sleep_fn(1.0)
+                except MetaMessagingError as exc:
+                    res.failed += 1
+                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="failed",
+                                   attempts=int(prev.get("attempts", 0)) + 1, error=str(exc)[:300])
+                    self.log(f"private reply failed for comment {cid}: {exc}")
+                    if exc.error_code in PERMISSION_CODES:
+                        # Missing permission or messaging switched off: stop instead of failing every comment.
+                        self.state.put(cid, attempts=int(prev.get("attempts", 0)))  # don't use up its tries
+                        res.stopped_reason = f"Instagram refused private replies (code {exc.error_code}); see run log"
+                        return res
+        return res
+
+
+def build_from_env(state_path: Path, send: bool) -> CommentKeywordPoller:
+    token = os.environ.get("META_ACCESS_TOKEN", "").strip()
+    ig_user_id = os.environ.get("META_IG_USER_ID", "").strip()
+    if not token or not ig_user_id:
+        raise SystemExit("META_ACCESS_TOKEN and META_IG_USER_ID must be set.")
+    flow = os.environ.get("META_LOGIN_FLOW", "unified_login").strip().lower()
+    version = os.environ.get("META_API_VERSION", "v27.0").strip()
+    host = "https://graph.instagram.com" if flow == "instagram_login" else "https://graph.facebook.com"
+    sender = MetaMessagingClient(access_token=token, login_flow=flow, api_version=version, ig_user_id=ig_user_id) if send else None
+    max_sends = int(os.environ.get("LEAD_MAGNET_MAX_SENDS", "25") or 25)
+    return CommentKeywordPoller(
+        catalog=LeadMagnetCatalog.load(),
+        state=StateFile(state_path),
+        ig_user_id=ig_user_id,
+        get_json=default_get_json(token),
+        sender=sender,
+        graph_base=f"{host}/{version}",
+        max_sends=max_sends,
+    )
