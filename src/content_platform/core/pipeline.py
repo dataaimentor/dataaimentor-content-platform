@@ -103,7 +103,18 @@ class ContentPipeline:
             "research_topic",
             {"topic": topic, "category": category},
         )
+        if not research_res.success:
+            raise RuntimeError(f"Research failed; refusing to generate publishable content: {research_res.error}")
+        if research_res.used_fallback:
+            raise RuntimeError(
+                "Research used a deterministic fallback. Refusing to generate or publish content "
+                "without a model-grounded research brief."
+            )
         brief = research_res.data
+        if str(brief.get("topic", "")).strip().casefold() != topic.strip().casefold():
+            raise RuntimeError("Research topic does not match the requested topic; publishing blocked.")
+        if str(brief.get("category", "")).strip().casefold() != category.strip().casefold():
+            raise RuntimeError("Research category does not match the requested category; publishing blocked.")
 
         t_strat, strategy_res = self.orchestrator.execute_task(
             "content_strategy_agent",
@@ -196,8 +207,14 @@ class ContentPipeline:
                             "revision_feedback": feedback,
                         },
                     )
+                    if revised_research.used_fallback:
+                        raise RuntimeError(
+                            "Research rework used a deterministic fallback; refusing to continue with unverified content."
+                        )
                     if revised_research.success and revised_research.data:
                         brief = {**brief, **revised_research.data}
+                        if str(brief.get("topic", "")).strip().casefold() != topic.strip().casefold():
+                            raise RuntimeError("Research rework changed the requested topic; publishing blocked.")
                         agent_exec_ids.append(t_research["task_id"])
                     t_rework, revised_strategy = self.orchestrator.execute_task(
                         "content_strategy_agent",
