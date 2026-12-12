@@ -4,13 +4,13 @@ Centralized, modular, AI-powered content production platform for **Data AI Mento
 
 ## Overview
 
-This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and prepare publication packages awaiting explicit human approval (`AUTO_PUBLISH=false`).
+This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and prepare publication packages awaiting explicit human approval (`AUTO_PUBLISH=false`). The generated Reel MP4 can also be uploaded to YouTube through a separate, manually approved GitHub Actions workflow.
 
 ## Quick Start
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # On Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 pip install -e .
 python -m playwright install chromium
@@ -47,6 +47,7 @@ python scripts/system_health.py
 - [MODEL_STRATEGY.md](MODEL_STRATEGY.md) — Provider-independent gateway, licensing, and cost control
 - [CONTENT_PIPELINE.md](CONTENT_PIPELINE.md) — End-to-end content lifecycle
 - [PUBLISHING.md](PUBLISHING.md) — Meta Graph API, Zapier fallback, and IST scheduling setup
+- [YOUTUBE_PUBLISHING.md](YOUTUBE_PUBLISHING.md) — YouTube OAuth setup and manual cross-publishing workflow
 - [QUALITY_STANDARDS.md](QUALITY_STANDARDS.md) — Deterministic, factual, media, and AI QA gates
 - [SECURITY.md](SECURITY.md) — Secrets handling, permissions, and publishing safety
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Local and GitHub Actions setup
