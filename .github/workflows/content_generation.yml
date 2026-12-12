@@ -16,9 +16,9 @@ on:
         type: string
         default: "Data Engineering"
       target_pages:
-        description: "Target PDF guide page count"
-        type: number
-        default: 20
+        description: "Target PDF guide page count (whole number)"
+        type: string
+        default: "20"
 
 concurrency:
   group: platform-content-generation
@@ -28,6 +28,9 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Same model as the YouTube workflow; override with the YOUTUBE_CONTENT_MODEL repository variable.
+      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'openrouter-qwen-2.5-free' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,23 +39,28 @@ jobs:
       - run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
-      - name: Validate open-source model API credential
+      - name: Validate model API credential
+        if: ${{ startsWith(env.CONTENT_MODEL, 'openrouter') }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for Qwen inference)"; exit 1; }
+          test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; }
       - name: Run pipeline (preview only, AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+          CATEGORY: ${{ inputs.category }}
+          PILLAR: ${{ inputs.pillar }}
+          TARGET_PAGES: ${{ inputs.target_pages }}
         run: >
           python scripts/run_pipeline.py
-          --topic "${{ inputs.topic }}"
-          --category "${{ inputs.category }}"
-          --pillar "${{ inputs.pillar }}"
+          --topic "$TOPIC"
+          --category "$CATEGORY"
+          --pillar "$PILLAR"
           --formats reel carousel guide
-          --target-pages "${{ inputs.target_pages }}"
+          --target-pages "${TARGET_PAGES%%.*}"
       - uses: actions/upload-artifact@v4
         with:
           name: generated-content-preview
