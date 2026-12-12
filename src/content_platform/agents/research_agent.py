@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import re
 from typing import Any
 
 from content_platform.agents.base_agent import BaseAgent
@@ -23,7 +24,8 @@ class ResearchAgent(BaseAgent):
         revision_feedback = payload.get("revision_feedback", [])
 
         system_prompt = (
-            "You are research_agent for Data AI Mentor. Produce an evidence-backed JSON research brief. "
+            "You are research_agent for Data AI Mentor. Produce an evidence-backed JSON research brief about the EXACT requested topic. "
+            "The topic and category fields must exactly match the requested Topic and Category. Every key concept, technical explanation, and practical example must be about that topic; never substitute a related or unrelated topic. "
             "Never invent benchmarks, statistics, or unsupported claims. Prefer official documentation. When revision_feedback is provided, re-research and correct the current_brief rather than merely restating it."
         )
         user_prompt = (
@@ -32,15 +34,50 @@ class ResearchAgent(BaseAgent):
             f"Previously covered topics: {existing_topics[:10]}\n"
             f"Current brief to revise: {current_brief}\n"
             f"QA feedback and blockers to resolve: {revision_feedback}\n"
-            "Return a complete corrected JSON object matching the research_brief schema. Preserve valid facts and citations; correct unsupported or unclear claims."
+            "Return a complete JSON object matching the research_brief schema. The topic/category values must match the requested values exactly. Before responding, verify that every key concept and the technical explanation directly discuss the requested topic. If you cannot research that exact topic, do not substitute another topic; return a concise topic-specific limitation."
         )
         return system_prompt, user_prompt
 
     def postprocess(self, output: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
         today = datetime.now(timezone.utc).date().isoformat()
+        expected_topic = str(payload.get("topic", "")).strip()
+        expected_category = str(payload.get("category", "")).strip()
+        actual_topic = str(output.get("topic", "")).strip()
+        actual_category = str(output.get("category", "")).strip()
+
+        if actual_topic.casefold() != expected_topic.casefold():
+            raise ValueError(
+                f"Research topic mismatch: expected {expected_topic!r}, got {actual_topic!r}"
+            )
+        if expected_category and actual_category.casefold() != expected_category.casefold():
+            raise ValueError(
+                f"Research category mismatch: expected {expected_category!r}, got {actual_category!r}"
+            )
+
+        stop_words = {"what", "is", "are", "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "vs"}
+        topic_terms = {
+            term for term in re.findall(r"[a-z0-9]+", expected_topic.casefold())
+            if term not in stop_words
+        }
+        example = output.get("practical_example", {})
+        evidence_text = " ".join([
+            " ".join(str(x) for x in output.get("key_concepts", [])),
+            str(output.get("technical_explanation", "")),
+            str(example.get("explanation", "")) if isinstance(example, dict) else "",
+            str(example.get("code", "")) if isinstance(example, dict) else "",
+        ]).casefold()
+        missing_terms = sorted(term for term in topic_terms if not re.search(rf"\\b{re.escape(term)}\\b", evidence_text))
+        if missing_terms:
+            raise ValueError(
+                "Research content is not grounded in the requested topic; missing topic terms: "
+                + ", ".join(missing_terms)
+            )
+
+        output["topic"] = expected_topic
+        output["category"] = expected_category or actual_category
         output.setdefault("checked_at", today)
         if not output.get("brief_id"):
-            output["brief_id"] = f"brief-{hash_text(output.get('topic', 'topic'))[:8]}"
+            output["brief_id"] = f"brief-{hash_text(expected_topic)[:8]}"
         return output
 
     def deterministic_fallback(self, payload: dict[str, Any]) -> dict[str, Any]:
