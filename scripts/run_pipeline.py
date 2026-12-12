@@ -37,12 +37,13 @@ def main() -> None:
     if args.auto_topic or not topic:
         sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
         reg = ContentRegistry(sm)
-        picked = TopicDiscovery().discover_topics(reg.list_items(), limit=1)
+        cooldown = int(cfg.strategy.get("deduplication", {}).get("cooldown_days", 30))
+        picked = TopicDiscovery().next_topic(reg.list_items(), cooldown_days=cooldown)
         if not picked:
-            raise RuntimeError("No fresh non-duplicate topics available in TopicDiscovery.")
-        topic = picked[0]["topic"]
-        category = picked[0]["category"]
-        pillar = picked[0]["pillar"]
+            raise RuntimeError("The topic bank is empty.")
+        topic = picked["topic"]
+        category = picked["category"]
+        pillar = picked["pillar"]
 
     pipeline = ContentPipeline(cfg)
     result = pipeline.run_for_topic(

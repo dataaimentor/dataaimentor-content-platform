@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from content_platform.intelligence.growth_playbook import GROWTH_TOPICS
 from content_platform.intelligence.topic_deduplication import TopicDeduplicator
 
 # 64 distinct, practical Data Engineering & AI Engineering topics
@@ -77,6 +79,15 @@ CURATED_TOPIC_BANK: list[dict[str, str]] = [
 ]
 
 
+_TOPIC_KEYS = ("topic", "category", "pillar", "difficulty", "learning_objective")
+
+# Growth topics come first so the next posts lead with the themes that reached the most
+# people on Instagram (see growth_playbook.py). The original bank follows.
+TOPIC_BANK: list[dict[str, str]] = [
+    {k: t[k] for k in _TOPIC_KEYS} for t in GROWTH_TOPICS
+] + CURATED_TOPIC_BANK
+
+
 class TopicDiscovery:
     """Selects fresh, non-duplicate topics balanced across Data & AI Engineering."""
 
@@ -93,7 +104,7 @@ class TopicDiscovery:
         results: list[dict[str, str]] = []
         seen = list(existing_items)
 
-        for candidate in CURATED_TOPIC_BANK:
+        for candidate in TOPIC_BANK:
             if pillar and candidate["pillar"] != pillar:
                 continue
             check = self.dedup.check(
@@ -107,3 +118,44 @@ class TopicDiscovery:
                 if len(results) >= limit:
                     break
         return results
+
+    def next_topic(
+        self,
+        existing_items: list[dict[str, Any]],
+        pillar: str | None = None,
+        cooldown_days: int = 30,
+    ) -> dict[str, str] | None:
+        """Return the next topic to post, so a daily run never stops for lack of topics.
+
+        A fresh, non-duplicate topic is preferred. When the bank is used up, the topic last
+        posted longest ago is reused, preferring one older than ``cooldown_days``.
+        """
+        fresh = self.discover_topics(existing_items, limit=1, pillar=pillar)
+        if fresh:
+            return fresh[0]
+
+        last_used: dict[str, datetime] = {}
+        for item in existing_items:
+            key = str(item.get("topic", "")).strip().casefold()
+            stamp = _parse_time(item.get("created_at"))
+            if key and stamp and (key not in last_used or stamp > last_used[key]):
+                last_used[key] = stamp
+
+        candidates = [t for t in TOPIC_BANK if not pillar or t["pillar"] == pillar]
+        if not candidates:
+            return None
+        oldest = datetime.min.replace(tzinfo=timezone.utc)
+        candidates.sort(key=lambda t: last_used.get(t["topic"].casefold(), oldest))
+        cutoff = datetime.now(timezone.utc) - timedelta(days=cooldown_days)
+        rested = [t for t in candidates if last_used.get(t["topic"].casefold(), oldest) <= cutoff]
+        return dict((rested or candidates)[0])
+
+
+def _parse_time(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)

@@ -1,4 +1,4 @@
-name: Daily Carousels (13:00 IST)
+name: Daily Midday Post (13:00 IST)
 
 on:
   schedule:
@@ -8,6 +8,10 @@ on:
     inputs:
       topic:
         description: "Optional topic override (leave blank to auto-pick)"
+        type: string
+        default: ""
+      format:
+        description: "reel or carousel (blank uses the MIDDAY_FORMAT variable, else reel)"
         type: string
         default: ""
 
@@ -29,21 +33,26 @@ jobs:
           python-version: "3.11"
       - run: |
           pip install -r requirements.txt
-      - name: Generate Carousel (AUTO_PUBLISH=true)
+          python -m playwright install chromium --with-deps
+      # Reels reached about 108 accounts each in Nov-Dec 2026; carousels reached about 4,
+      # so this slot posts a reel unless the MIDDAY_FORMAT variable says carousel.
+      - name: Generate midday post (AUTO_PUBLISH=true)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
           TOPIC: ${{ inputs.topic }}
+          MIDDAY_FORMAT: ${{ inputs.format || vars.MIDDAY_FORMAT || 'reel' }}
           # Empty by default, which keeps the registry's mock aliases (the setup that
           # posted every day until 12 Dec). Set the repository variable
           # INSTAGRAM_CONTENT_MODEL=openrouter-qwen-2.5-free to switch Instagram to Qwen.
           CONTENT_MODEL: ${{ vars.INSTAGRAM_CONTENT_MODEL }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
+          if [ "$MIDDAY_FORMAT" != "carousel" ]; then MIDDAY_FORMAT=reel; fi
           if [ -n "$TOPIC" ]; then
-            python scripts/run_pipeline.py --topic "$TOPIC" --formats carousel --result-file /tmp/pipeline-result.json
+            python scripts/run_pipeline.py --topic "$TOPIC" --formats "$MIDDAY_FORMAT" --result-file /tmp/pipeline-result.json
           else
-            python scripts/run_pipeline.py --auto-topic --formats carousel --result-file /tmp/pipeline-result.json
+            python scripts/run_pipeline.py --auto-topic --formats "$MIDDAY_FORMAT" --result-file /tmp/pipeline-result.json
           fi
       - name: Commit archive outputs
         run: |
@@ -51,7 +60,7 @@ jobs:
           git config user.email "dataaimentor-bot@users.noreply.github.com"
           # Capture every pipeline-generated state/archive change before rebasing.
           git add -A
-          git diff --cached --quiet || git commit -m "chore: archive daily carousel"
+          git diff --cached --quiet || git commit -m "chore: archive daily midday post"
           # Catch late-written pipeline state and preserve any local modifications during rebase.
           git add -A
           git diff --cached --quiet || git commit -m "chore: include remaining generated state"
@@ -68,8 +77,9 @@ jobs:
           git push
       - uses: actions/upload-artifact@v4
         with:
-          name: daily-carousel-archive
+          name: daily-midday-archive
           path: |
+            archive/reels/
             archive/carousels/
             archive/archive_index.json
 
