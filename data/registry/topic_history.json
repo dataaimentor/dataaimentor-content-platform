@@ -488,6 +488,14 @@
       "learning_objective": "Understand how Semantic Caching to Cut LLM Latency and Token Spend works in production pipelines and when to apply it.",
       "concept_fingerprint": "0f4285a5098c6020",
       "recorded_at": "2026-12-11T15:08:14.125481+00:00"
+    },
+    {
+      "content_id": "cnt-a98dad99e6",
+      "topic": "Reranking Retrieved Chunks with Cross-Encoders",
+      "category": "RAG",
+      "learning_objective": "Understand how Reranking Retrieved Chunks with Cross-Encoders works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1ba5d3c1df796c9f",
+      "recorded_at": "2026-12-12T03:53:36.680752+00:00"
     }
   ]
 }

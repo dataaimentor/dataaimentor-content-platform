@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-a98dad99e6",
+  "title": "Reranking Retrieved Chunks with Cross-Encoders",
+  "content_format": "reel",
+  "topic": "Reranking Retrieved Chunks with Cross-Encoders",
+  "category": "RAG",
+  "created_at": "2026-12-12T03:53:47.172906+00:00",
+  "updated_at": "2026-12-12T03:53:47.172906+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6/script.md",
+      "size_bytes": 1759,
+      "sha256": "49bb488c7b9d8ea5ce3183992e29f924d8d23fb8a1ff00f3a3d5728eaee125eb"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6/caption.md",
+      "size_bytes": 386,
+      "sha256": "ca8e59964cf841224beb3f9a2749d3d87d755763d606805f560d86d93bf3a631"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6/video.mp4",
+      "size_bytes": 655706,
+      "sha256": "4c3e02d7797ea3cdd3362e46b9413aa316d2d01b1090b7b84f20ccb8548dd5e2"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6/cover.jpg",
+      "size_bytes": 210919,
+      "sha256": "c7d9df9beb7e0d273dfc96753e31c2c06c04c52ee2805cbb4039948158229299"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6/audio.mp3",
+      "size_bytes": 212400,
+      "sha256": "8926784c5d7b316fe0895dacd1032f4a36dcc294b96f99d41a4d943cdebb276c"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-4bb84c39de14",
+    "task-871c18e7fa81"
+  ]
+}

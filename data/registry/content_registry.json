@@ -3396,6 +3396,62 @@
       "created_at": "2026-12-11T15:08:14.125481+00:00",
       "updated_at": "2026-12-11T15:08:14.757123+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-a98dad99e6",
+      "content_title": "Reranking Retrieved Chunks with Cross-Encoders",
+      "topic": "Reranking Retrieved Chunks with Cross-Encoders",
+      "category": "RAG",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Reranking Retrieved Chunks with Cross-Encoders works in production pipelines and when to apply it.",
+      "concept_fingerprint": "1ba5d3c1df796c9f",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-12",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a98dad99e6/reel_0_4c3e02d779.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a98dad99e6/reel_1_c7d9df9beb.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-12T03:53:36.680752+00:00",
+      "updated_at": "2026-12-12T03:53:47.156837+00:00",
+      "published_at": null
     }
   ]
 }
