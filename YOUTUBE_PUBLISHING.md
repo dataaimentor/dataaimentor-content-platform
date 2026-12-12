@@ -1,6 +1,6 @@
 # YouTube Publishing Setup
 
-The platform generates a vertical Reel MP4 and uploads it to YouTube as a **public** video after an explicit workflow confirmation. The same rendered video is uploaded; no second video-generation pass is performed. Carousel PNGs and PDF guides are not directly uploaded in this version.
+The platform generates a vertical Reel MP4 and uploads it to YouTube (public by default; unlisted or private for a test) after an explicit workflow confirmation. The same rendered video is uploaded; no second video-generation pass is performed. Carousel PNGs and PDF guides are not directly uploaded in this version.
 
 ## 1. Google Cloud and OAuth
 
@@ -32,22 +32,34 @@ OAuth Playground may call the access token `access_token` and the scope `scope`;
 In **Settings → Secrets and variables → Actions**, create these repository secrets:
 
 - `YOUTUBE_OAUTH_TOKEN_JSON`: the complete authorized-user JSON shown above.
-- `OPENROUTER_API_KEY`: an API key for the configured Qwen 2.5 72B Instruct model. The model is listed as Apache-2.0 in `config/model_registry.json`; mock inference is not used for the publishing agents.
+- `OPENROUTER_API_KEY`: an API key for the configured Qwen 2.5 72B Instruct model. The model is listed as Apache-2.0 in `config/model_registry.json`.
+
+## Which model each workflow uses
+
+The registry's default aliases stay on the offline `mock` adapters, so CI and the scheduled Instagram workflows behave exactly as they did before YouTube was added. A run picks another model with the `CONTENT_MODEL` environment variable, which routes every alias to one model key from `config/model_registry.json`:
+
+| Workflow | Model | How to change it |
+|---|---|---|
+| Generate and Publish YouTube Reel, Manual Content Generation | `openrouter-qwen-2.5-free` | repository variable `YOUTUBE_CONTENT_MODEL` |
+| Daily Carousels, Daily Standard Reels, Daily Deep Reels (Instagram) | registry default (`mock`) | repository variable `INSTAGRAM_CONTENT_MODEL`, for example `openrouter-qwen-2.5-free` |
+
+An unknown model key fails the run at start-up instead of silently falling back.
 
 The workflow validates that the OAuth JSON includes `refresh_token`, `client_id`, and `client_secret` before spending time generating a Reel. Credential values are never printed in the workflow log.
 
-## 3. Run public publishing
+## 3. Run publishing
 
-Open **Actions → Generate and Publish YouTube Reel → Run workflow**. Enter the topic, category and pillar, then enable the explicit public-publishing confirmation checkbox.
+Open **Actions → Generate and Publish YouTube Reel → Run workflow**. Enter the topic, category and pillar, pick the visibility (choose `unlisted` or `private` for a first test), then enable the confirmation checkbox.
 
 The workflow:
-1. Uses the configured Qwen model for research, strategy and QA.
-2. Blocks generation if research is a deterministic fallback or does not match the requested topic/category.
-3. Generates one Reel with Instagram auto-publishing disabled.
-4. Uploads that Reel to YouTube with `privacyStatus=public`.
-5. Preserves generated media as a run artifact for 14 days.
+1. Validates the OAuth JSON and refreshes the access token before spending time on generation.
+2. Uses the configured Qwen model for research, strategy and QA.
+3. Blocks generation if research is a deterministic fallback or does not match the requested topic/category.
+4. Generates one Reel with Instagram auto-publishing disabled.
+5. Uploads the QA-approved Reel from that run (read from the pipeline's result file) with the chosen visibility.
+6. Preserves generated media as a run artifact for 14 days.
 
-The uploader only supports public visibility. YouTube may still impose its own restrictions on API projects that have not passed the required compliance audit; complete Google's required audit if public uploads are rejected. Do not attempt to bypass platform restrictions.
+YouTube may still impose its own restrictions on API projects that have not passed the required compliance audit; complete Google's required audit if public uploads are rejected. Do not attempt to bypass platform restrictions.
 
 ## Important notes
 

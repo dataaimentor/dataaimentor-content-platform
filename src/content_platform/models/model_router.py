@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from typing import Any
 
@@ -24,15 +25,35 @@ class ResolvedModel:
     fallback: str | None
 
 
-class ModelRouter:
-    """Resolves model aliases and enforces explicit cost-control policies."""
+MODEL_OVERRIDE_ENV = "CONTENT_MODEL"
 
-    def __init__(self, model_registry: dict[str, Any]) -> None:
+
+class ModelRouter:
+    """Resolves model aliases and enforces explicit cost-control policies.
+
+    Set the ``CONTENT_MODEL`` environment variable to a model key from
+    ``config/model_registry.json`` (for example ``openrouter-qwen-2.5-free``)
+    to route every alias (``default_reasoning``, ``default_qa``,
+    ``default_fast``) to that model for one run. When it is unset or empty the
+    registry's own aliases apply, which keeps CI and the scheduled workflows on
+    their configured defaults.
+    """
+
+    def __init__(self, model_registry: dict[str, Any], model_override: str | None = None) -> None:
         self.registry = model_registry
         self.cost_control = model_registry.get("cost_control", {})
-        self.aliases = model_registry.get("aliases", {})
+        self.aliases = dict(model_registry.get("aliases", {}))
         self.providers = model_registry.get("providers", {})
         self.models = model_registry.get("models", {})
+        override = (model_override if model_override is not None else os.environ.get(MODEL_OVERRIDE_ENV, "")).strip()
+        if override:
+            if override not in self.models:
+                raise KeyError(
+                    f"{MODEL_OVERRIDE_ENV}={override!r} is not a model key in the model registry; "
+                    f"choose one of: {', '.join(sorted(self.models))}"
+                )
+            self.aliases = {alias: override for alias in self.aliases}
+        self.model_override = override or None
 
     def resolve(self, alias_or_key: str) -> ResolvedModel:
         """Resolve an alias or direct model key to a validated ResolvedModel."""

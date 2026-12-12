@@ -19,9 +19,28 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_credentials(token_path: Path) -> Credentials:
+    """Load the authorized-user JSON and always exchange the refresh token for a fresh access token.
+
+    The access token stored in the secret is short-lived (about an hour) and usually has no
+    expiry recorded, so google-auth cannot tell it is stale. Refreshing up front makes the
+    refresh token the only long-lived credential that matters.
+    """
     if not token_path.exists():
         raise FileNotFoundError(f"OAuth token file not found: {token_path}")
-    info = json.loads(token_path.read_text(encoding="utf-8"))
+    try:
+        info = json.loads(token_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"YOUTUBE_OAUTH_TOKEN_JSON is not valid JSON (line {exc.lineno}, column {exc.colno})."
+        ) from None
+    if not isinstance(info, dict):
+        raise ValueError("YOUTUBE_OAUTH_TOKEN_JSON must be a JSON object, not a list or string.")
+    # Accept a client-secrets style wrapper: {"installed": {...}} or {"web": {...}} merged with tokens.
+    for wrapper in ("installed", "web"):
+        if isinstance(info.get(wrapper), dict):
+            nested = info.pop(wrapper)
+            info.setdefault("client_id", nested.get("client_id"))
+            info.setdefault("client_secret", nested.get("client_secret"))
     # OAuth Playground names the short-lived access token "access_token";
     # google-auth's authorized-user format expects "token".
     if not info.get("token") and info.get("access_token"):
@@ -31,18 +50,36 @@ def load_credentials(token_path: Path) -> Credentials:
     info.setdefault("token_uri", "https://oauth2.googleapis.com/token")
     missing = [key for key in ("refresh_token", "client_id", "client_secret") if not info.get(key)]
     if missing:
+        present = sorted(k for k, v in info.items() if v)
         raise ValueError(
             "YOUTUBE_OAUTH_TOKEN_JSON is missing required OAuth fields: "
             + ", ".join(missing)
-            + ". Include the Web OAuth client ID and client secret."
+            + ". Fields present: "
+            + ", ".join(present)
+            + ". Add the OAuth client ID and client secret used to get the refresh token."
         )
     creds = Credentials.from_authorized_user_info(info, SCOPES)
-    if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
-        token_path.write_text(creds.to_json(), encoding="utf-8")
+    creds.refresh(Request())
+    token_path.write_text(creds.to_json(), encoding="utf-8")
     if not creds.valid:
         raise RuntimeError("YouTube OAuth token is invalid; re-authorize and update YOUTUBE_OAUTH_TOKEN_JSON.")
     return creds
+
+
+def video_from_result(result_file: Path) -> Path:
+    """Return the MP4 of the QA-approved reel recorded in run_pipeline's --result-file output."""
+    result = json.loads(result_file.read_text(encoding="utf-8"))
+    reels = [item for item in result.get("items", []) if item.get("format") == "reel"]
+    if not reels:
+        raise RuntimeError(f"No reel was produced in {result_file}")
+    approved = [item for item in reels if item.get("approved")]
+    if not approved:
+        statuses = ", ".join(str(item.get("queue_status")) for item in reels)
+        raise RuntimeError(f"The generated reel did not pass QA (status: {statuses}); nothing uploaded.")
+    for path in approved[0].get("media_paths", []):
+        if str(path).lower().endswith(".mp4") and Path(path).is_file():
+            return Path(path).resolve()
+    raise FileNotFoundError(f"The approved reel in {result_file} has no MP4 file on disk")
 
 
 def newest_video(search_root: Path) -> Path:
@@ -56,16 +93,30 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Publish a generated Reel to YouTube")
     parser.add_argument("--video", default="", help="Optional explicit MP4 path")
     parser.add_argument("--search-root", default="output/storage", help="Generated media directory")
-    parser.add_argument("--title", required=True)
+    parser.add_argument("--result-file", default="", help="run_pipeline.py --result-file output; uploads its approved reel")
+    parser.add_argument("--check-credentials-only", action="store_true", help="Validate and refresh the OAuth token, then exit")
+    parser.add_argument("--title", default="")
     parser.add_argument("--description", default="")
     parser.add_argument("--tags", default="Data AI,Data Engineering,AI Engineering,Technology")
-    parser.add_argument("--privacy", choices=["public"], default="public")
+    parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
     parser.add_argument("--category-id", default="28", help="YouTube category ID; 28 = Science & Technology")
     parser.add_argument("--made-for-kids", action="store_true")
     args = parser.parse_args()
 
     token_path = Path(os.environ.get("YOUTUBE_TOKEN_FILE", "secrets/youtube-token.json"))
-    video = Path(args.video).resolve() if args.video else newest_video((ROOT / args.search_root).resolve())
+    if args.check_credentials_only:
+        load_credentials(token_path)
+        print("YouTube OAuth credentials validated and refreshed; values were not displayed.")
+        return 0
+    if not args.title.strip():
+        parser.error("--title is required when uploading")
+
+    if args.video:
+        video = Path(args.video).resolve()
+    elif args.result_file:
+        video = video_from_result(Path(args.result_file))
+    else:
+        video = newest_video((ROOT / args.search_root).resolve())
     if not video.is_file() or video.suffix.lower() != ".mp4":
         raise FileNotFoundError(f"MP4 video does not exist: {video}")
 

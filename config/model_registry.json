@@ -5,9 +5,9 @@
     "prefer_free_tier_and_open_source": true
   },
   "aliases": {
-    "default_reasoning": "openrouter-qwen-2.5-free",
-    "default_qa": "openrouter-qwen-2.5-free",
-    "default_fast": "openrouter-qwen-2.5-free"
+    "default_reasoning": "mock-reasoning",
+    "default_qa": "mock-qa",
+    "default_fast": "mock-fast"
   },
   "providers": {
     "mock": {

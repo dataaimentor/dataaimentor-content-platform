@@ -35,6 +35,11 @@ jobs:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
           TOPIC: ${{ inputs.topic }}
+          # Empty by default, which keeps the registry's mock aliases (the setup that
+          # posted every day until 12 Dec). Set the repository variable
+          # INSTAGRAM_CONTENT_MODEL=openrouter-qwen-2.5-free to switch Instagram to Qwen.
+          CONTENT_MODEL: ${{ vars.INSTAGRAM_CONTENT_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           if [ -n "$TOPIC" ]; then
             python scripts/run_pipeline.py --topic "$TOPIC" --formats reel --result-file /tmp/pipeline-result.json
