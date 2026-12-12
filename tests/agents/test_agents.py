@@ -32,8 +32,15 @@ def _build_orchestrator(tmp_path: Path, disable_research: bool = False, custom_m
     sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
     tm = TaskManager(sm)
     em = EventManager(sm)
-    router = ModelRouter(cfg.models)
-    adapters = {"mock": MockProviderAdapter(custom_handler=custom_mock)} if custom_mock else None
+    models = dict(cfg.models)
+    models["aliases"] = {
+        **cfg.models.get("aliases", {}),
+        "default_reasoning": "mock-reasoning",
+        "default_qa": "mock-qa",
+        "default_fast": "mock-fast",
+    }
+    router = ModelRouter(models)
+    adapters = {"mock": MockProviderAdapter(custom_handler=custom_mock)}
     gateway = InferenceGateway(router=router, adapters=adapters)
 
     agents = {
