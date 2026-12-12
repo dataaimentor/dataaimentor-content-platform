@@ -10,5 +10,5 @@
 ## Troubleshooting
 
 - **Playwright executable missing**: Run `python -m playwright install chromium`.
-- **Offline TTS**: If `edge-tts` cannot reach Microsoft's TTS endpoint, `ReelRenderer` automatically falls back to a synthesized WAV track so video rendering and audio-stream checks still succeed.
+- **Offline TTS**: If `local Kokoro ONNX / Piper` cannot reach Microsoft's TTS endpoint, `ReelRenderer` automatically falls back to a synthesized WAV track so video rendering and audio-stream checks still succeed.
 - **Provider rate limit / failure**: `InferenceGateway` records the failure in `ModelHealthTracker` (`data/memory/system_memory.json`) and attempts the explicit non-paid fallback configured in `config/model_registry.json`.
