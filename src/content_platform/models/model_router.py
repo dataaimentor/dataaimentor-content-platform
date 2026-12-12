@@ -42,6 +42,10 @@ class ModelRouter:
 
         cfg = self.models[model_key]
         provider_name = cfg["provider"]
+        if provider_name not in {"mock", "ollama"}:
+            raise ModelPolicyError(
+                f"Provider '{provider_name}' is disabled: only local Ollama inference is permitted"
+            )
         provider_cfg = self.providers.get(provider_name, {})
         if not provider_cfg.get("enabled", False):
             raise ModelPolicyError(f"Provider '{provider_name}' is disabled")
