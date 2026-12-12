@@ -19,16 +19,8 @@ on:
           - Data Engineering
           - AI Engineering
         default: "AI Engineering"
-      privacy:
-        description: "YouTube visibility"
-        type: choice
-        options:
-          - private
-          - unlisted
-          - public
-        default: "unlisted"
       confirm_publish:
-        description: "I approve uploading this generated Reel to YouTube"
+        description: "I approve publishing this generated Reel publicly on YouTube"
         type: boolean
         default: false
 
@@ -59,10 +51,10 @@ jobs:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
         run: |
-          python scripts/run_pipeline.py \
-            --topic "${{ inputs.topic }}" \
-            --category "${{ inputs.category }}" \
-            --pillar "${{ inputs.pillar }}" \
+          python scripts/run_pipeline.py \\
+            --topic "${{ inputs.topic }}" \\
+            --category "${{ inputs.category }}" \\
+            --pillar "${{ inputs.pillar }}" \\
             --formats reel
       - name: Configure YouTube OAuth token
         env:
@@ -72,14 +64,14 @@ jobs:
           mkdir -p secrets
           printf '%s' "$YOUTUBE_OAUTH_TOKEN_JSON" > secrets/youtube-token.json
           chmod 600 secrets/youtube-token.json
-      - name: Upload generated Reel to YouTube
+      - name: Upload generated Reel publicly to YouTube
         env:
           YOUTUBE_TOKEN_FILE: secrets/youtube-token.json
         run: |
-          python scripts/upload_youtube.py \
-            --title "${{ inputs.topic }}" \
-            --description "Data AI Mentor | ${{ inputs.topic }}\n\nFollow for practical Data Engineering and AI Engineering insights." \
-            --privacy "${{ inputs.privacy }}"
+          python scripts/upload_youtube.py \\
+            --title "${{ inputs.topic }}" \\
+            --description "Data AI Mentor | ${{ inputs.topic }}\\n\\nFollow for practical Data Engineering and AI Engineering insights." \\
+            --privacy "public"
       - name: Preserve generated media as a run artifact
         if: always()
         uses: actions/upload-artifact@v4
