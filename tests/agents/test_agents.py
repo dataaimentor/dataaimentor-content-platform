@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from content_platform.agents.content_strategy_agent import ContentStrategyAgent
 from content_platform.agents.reliability_agent import ReliabilityAgent
 from content_platform.agents.research_agent import ResearchAgent
@@ -122,3 +124,24 @@ def test_invalid_model_output_triggers_fallback(tmp_path: Path) -> None:
     assert task["status"] == "NEEDS_REVIEW"
     assert res.success and res.used_fallback is True
     assert res.error is not None
+
+
+
+def test_research_rejects_unrelated_content_for_requested_topic() -> None:
+    agent = ResearchAgent.__new__(ResearchAgent)
+    brief = {
+        "brief_id": "brief-test",
+        "topic": "What Is a Vector Database?",
+        "category": "AI Engineering",
+        "key_concepts": ["Lazy evaluation with yield", "Single-pass iterator exhaustion"],
+        "technical_explanation": "Python generators yield items lazily to reduce memory usage.",
+        "practical_example": {
+            "explanation": "Streams rows from an ETL source.",
+            "code": "def rows(): yield 1",
+        },
+    }
+    with pytest.raises(ValueError, match="not grounded"):
+        agent.postprocess(
+            brief,
+            {"topic": "What Is a Vector Database?", "category": "AI Engineering"},
+        )
