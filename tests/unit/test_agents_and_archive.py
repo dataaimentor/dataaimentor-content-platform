@@ -123,7 +123,7 @@ def test_2_3_7_8_9_10_11_12_orchestrated_4_agent_workflow_and_archive(tmp_path: 
 
 
 def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
     gw = InferenceGateway(ModelRouter(cfg.models))
     qa = TechnicalQAAgent(gw, sm, cfg.agents)
@@ -181,7 +181,7 @@ def test_4_technical_qa_agent_rejects_broken_code_and_false_claims(tmp_path: Pat
 
 
 def test_5_and_6_model_failures_and_mock_vs_real_distinction(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     router = ModelRouter(cfg.models)
     resolved = router.resolve("default_reasoning")
     assert resolved.provider == "mock"  # Clearly distinguished as mock
