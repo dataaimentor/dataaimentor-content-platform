@@ -59,7 +59,7 @@ def main() -> int:
     parser.add_argument("--title", required=True)
     parser.add_argument("--description", default="")
     parser.add_argument("--tags", default="Data AI,Data Engineering,AI Engineering,Technology")
-    parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="unlisted")
+    parser.add_argument("--privacy", choices=["public"], default="public")
     parser.add_argument("--category-id", default="28", help="YouTube category ID; 28 = Science & Technology")
     parser.add_argument("--made-for-kids", action="store_true")
     args = parser.parse_args()
