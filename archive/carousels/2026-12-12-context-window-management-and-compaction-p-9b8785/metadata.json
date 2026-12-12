@@ -1,0 +1,70 @@
+{
+  "content_id": "cnt-e40c9b8785",
+  "title": "Context Window Management and Compaction Patterns",
+  "content_format": "carousel",
+  "topic": "Context Window Management and Compaction Patterns",
+  "category": "LLM Engineering",
+  "created_at": "2026-12-12T08:59:35.729359+00:00",
+  "updated_at": "2026-12-12T08:59:35.729359+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "file_manifest": [
+    {
+      "filename": "content.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/content.md",
+      "size_bytes": 1412,
+      "sha256": "a17489ca8925f0fe4da283e11a6d9c0d3af278b4e3893d42139b4196725f4ac3"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/caption.md",
+      "size_bytes": 390,
+      "sha256": "38e93db716271c21827f430bbabc02046bd2d46d4a7239b49b4a72f5fcda774c"
+    },
+    {
+      "filename": "slide_01.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_01.png",
+      "size_bytes": 67880,
+      "sha256": "4e5ae66e4272b019aa52783b5d5329c2376c888bd37113a86dea7c3aaadba549"
+    },
+    {
+      "filename": "slide_02.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_02.png",
+      "size_bytes": 78322,
+      "sha256": "046bd1c4d17a11ad03b6713f79c8369c5653d961b7fbe0d9ae21d4ecba0ff430"
+    },
+    {
+      "filename": "slide_03.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_03.png",
+      "size_bytes": 59463,
+      "sha256": "6bd412b4664e87c224b2cc5904c174eaeaa9830676f8498043899a54c3061ad0"
+    },
+    {
+      "filename": "slide_04.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_04.png",
+      "size_bytes": 52129,
+      "sha256": "3d050d5e9cef8d37722f81791ffde5a1cdd73af0074a6c8da05714241226b2c0"
+    },
+    {
+      "filename": "slide_05.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_05.png",
+      "size_bytes": 63216,
+      "sha256": "26fc85f6f87b39cf3aece1b71010293564e625e9be53a34058f4c25908d3eb0a"
+    },
+    {
+      "filename": "slide_06.png",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785/slide_06.png",
+      "size_bytes": 60355,
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-e71b6f1f7f9a",
+    "task-89dfc181a92a"
+  ]
+}

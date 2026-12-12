@@ -496,6 +496,14 @@
       "learning_objective": "Understand how Reranking Retrieved Chunks with Cross-Encoders works in production pipelines and when to apply it.",
       "concept_fingerprint": "1ba5d3c1df796c9f",
       "recorded_at": "2026-12-12T03:53:36.680752+00:00"
+    },
+    {
+      "content_id": "cnt-e40c9b8785",
+      "topic": "Context Window Management and Compaction Patterns",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Context Window Management and Compaction Patterns works in production pipelines and when to apply it.",
+      "concept_fingerprint": "197681bfd73c63fe",
+      "recorded_at": "2026-12-12T08:59:35.356151+00:00"
     }
   ]
 }
