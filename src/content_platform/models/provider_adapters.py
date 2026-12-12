@@ -127,28 +127,29 @@ class MockProviderAdapter(BaseProviderAdapter):
 
         if "research_agent" in sys_lower or "research brief" in prompt_lower:
             topic = "Python Generators vs Lists for Memory-Efficient ETL"
-            if "topic:" in prompt_lower:
-                for line in user_prompt.splitlines():
-                    if line.lower().startswith("topic:"):
-                        topic = line.split(":", 1)[1].strip() or topic
-                        break
+            category = "Data Engineering"
+            for line in user_prompt.splitlines():
+                if line.lower().startswith("topic:"):
+                    topic = line.split(":", 1)[1].strip() or topic
+                elif line.lower().startswith("category:"):
+                    category = line.split(":", 1)[1].strip() or category
             return json.dumps(
                 {
                     "brief_id": f"brief-{abs(hash(topic)) % 100000:05d}",
                     "topic": topic,
-                    "category": "Python",
+                    "category": category,
                     "target_audience": "Junior to intermediate Data and AI Engineers",
                     "learning_objective": f"Understand how {topic} works in production pipelines and when to apply it.",
                     "difficulty": "intermediate",
                     "key_concepts": [
-                        "Lazy evaluation with yield",
-                        "Constant memory footprint per item",
-                        "Single-pass iterator exhaustion",
+                        f"Core concepts and architecture of {topic}",
+                        f"How {topic} works in production systems",
+                        f"Operational trade-offs and common pitfalls of {topic}",
                     ],
                     "technical_explanation": (
-                        "Python generators produce items lazily one at a time using the yield keyword, "
-                        "avoiding full materialization in memory. Unlike lists, a generator cannot be indexed "
-                        "or iterated twice without recreating it."
+                        f"{topic} is the requested technical subject in {category}. "
+                        f"Its core architecture, operating model, and production trade-offs should be "
+                        f"understood from the official references for {topic}."
                     ),
                     "practical_example": {
                         "language": "python",
@@ -160,7 +161,7 @@ class MockProviderAdapter(BaseProviderAdapter):
                             "ids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\n"
                             "print(ids)"
                         ),
-                        "explanation": "Filters active records lazily and only materializes matching IDs at the sink.",
+                        "explanation": f"Illustrative example for {topic}; validate the implementation against its official documentation.",
                         "expected_output": "[1]",
                     },
                     "common_mistakes": [
