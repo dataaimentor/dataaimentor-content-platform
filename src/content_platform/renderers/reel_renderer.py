@@ -9,6 +9,7 @@ import os
 import shutil
 import struct
 import subprocess
+import time
 import wave
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,8 @@ class ReelRenderer:
         self.template_path = Path(template_path)
         self.fps = fps
         self.tts_voice = tts_voice
+        # Seconds to wait before each extra edge-tts attempt.
+        self.tts_retry_delays: tuple[float, ...] = (5.0, 15.0, 30.0)
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
         self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
@@ -140,16 +143,25 @@ class ReelRenderer:
         if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
             return wav_path
 
-        try:
-            async def _run() -> None:
-                comm = edge_tts.Communicate(script, voice=self.tts_voice, rate=self.tts_rate)
-                await comm.save(str(audio_path))
+        # The edge-tts service sometimes drops the connection (close code 1006) for a
+        # moment; on 12 Dec that alone left a reel without narration. Try a few times,
+        # waiting a little longer each time, before falling back to the silent tone.
+        delays = [0, *self.tts_retry_delays]
+        for attempt, delay in enumerate(delays, start=1):
+            if delay:
+                time.sleep(delay)
+            try:
+                async def _run() -> None:
+                    comm = edge_tts.Communicate(script, voice=self.tts_voice, rate=self.tts_rate)
+                    await comm.save(str(audio_path))
 
-            asyncio.run(_run())
-            if audio_path.exists() and audio_path.stat().st_size > 1000:
-                return audio_path
-        except Exception as exc:
-            logger.warning("edge-tts failed (%s); generating fallback WAV audio.", exc)
+                asyncio.run(_run())
+                if audio_path.exists() and audio_path.stat().st_size > 1000:
+                    return audio_path
+                logger.warning("edge-tts attempt %d produced no audio.", attempt)
+            except Exception as exc:
+                logger.warning("edge-tts attempt %d of %d failed (%s).", attempt, len(delays), exc)
+        logger.warning("edge-tts failed after %d attempts; generating fallback WAV audio.", len(delays))
 
         self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
         return wav_path
