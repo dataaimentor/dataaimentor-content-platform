@@ -116,7 +116,8 @@ def test_model_router_blocks_paid_by_default() -> None:
 
 def test_inference_gateway_mock_and_fallback() -> None:
     cfg = load_platform_config()
-    router = ModelRouter(cfg.models)
+    test_registry = {**cfg.models, "aliases": {**cfg.models["aliases"], "default_reasoning": "mock-reasoning"}}
+    router = ModelRouter(test_registry)
     health = ModelHealthTracker()
     gateway = InferenceGateway(router=router, health_tracker=health)
 
@@ -135,7 +136,8 @@ def test_inference_gateway_failure_handling() -> None:
         raise ProviderError("Simulated outage")
 
     cfg = load_platform_config()
-    router = ModelRouter(cfg.models)
+    test_registry = {**cfg.models, "aliases": {**cfg.models["aliases"], "default_reasoning": "mock-reasoning"}}
+    router = ModelRouter(test_registry)
     gateway = InferenceGateway(
         router=router,
         adapters={"mock": MockProviderAdapter(custom_handler=failing_handler)},
