@@ -10,6 +10,38 @@ from content_platform.agents.base_agent import BaseAgent
 from content_platform.utils.hashing import hash_text
 
 
+_STOP_WORDS = {"what", "is", "are", "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "vs"}
+
+# Field list for the model, so free models that ignore JSON mode still return every required field.
+RESEARCH_BRIEF_SKELETON = """{
+  "brief_id": "short id",
+  "topic": "<the requested topic, exactly>",
+  "category": "<the requested category, exactly>",
+  "target_audience": "who this is for",
+  "learning_objective": "one sentence",
+  "difficulty": "beginner | intermediate | advanced",
+  "key_concepts": ["at least two concepts about the topic"],
+  "technical_explanation": "a paragraph about the topic",
+  "practical_example": {"language": "python", "code": "short example", "explanation": "what it shows"},
+  "common_mistakes": ["at least one"],
+  "official_references": [{"title": "doc title", "url": "https://...", "checked_at": "YYYY-MM-DD"}],
+  "recommended_formats": ["reel", "carousel", "guide"],
+  "differentiation": "what makes this angle useful",
+  "confidence_level": "high | medium | low",
+  "version_caveats": [],
+  "checked_at": "YYYY-MM-DD"
+}"""
+
+
+def _topic_terms(topic: str) -> list[str]:
+    """Distinct non-stop words of a topic, in order."""
+    terms: list[str] = []
+    for term in re.findall(r"[a-z0-9]+", topic.casefold()):
+        if term not in _STOP_WORDS and term not in terms:
+            terms.append(term)
+    return terms
+
+
 class ResearchAgent(BaseAgent):
     """Discovers technical topics and produces evidence-backed research briefs."""
 
@@ -34,7 +66,10 @@ class ResearchAgent(BaseAgent):
             f"Previously covered topics: {existing_topics[:10]}\n"
             f"Current brief to revise: {current_brief}\n"
             f"QA feedback and blockers to resolve: {revision_feedback}\n"
-            "Return a complete JSON object matching the research_brief schema. The topic/category values must match the requested values exactly. Before responding, verify that every key concept and the technical explanation directly discuss the requested topic. If you cannot research that exact topic, do not substitute another topic; return a concise topic-specific limitation."
+            "Return a complete JSON object matching the research_brief schema. The topic/category values must match the requested values exactly. Before responding, verify that every key concept and the technical explanation directly discuss the requested topic. If you cannot research that exact topic, do not substitute another topic; return a concise topic-specific limitation.\n"
+            f"Use these exact words from the topic in key_concepts and technical_explanation: {', '.join(_topic_terms(topic))}.\n"
+            "Return ONLY the JSON object, with every one of these fields:\n"
+            + RESEARCH_BRIEF_SKELETON
         )
         return system_prompt, user_prompt
 
@@ -54,11 +89,7 @@ class ResearchAgent(BaseAgent):
                 f"Research category mismatch: expected {expected_category!r}, got {actual_category!r}"
             )
 
-        stop_words = {"what", "is", "are", "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "vs"}
-        topic_terms = {
-            term for term in re.findall(r"[a-z0-9]+", expected_topic.casefold())
-            if term not in stop_words
-        }
+        topic_terms = set(_topic_terms(expected_topic))
         example = output.get("practical_example", {})
         evidence_text = " ".join([
             " ".join(str(x) for x in output.get("key_concepts", [])),

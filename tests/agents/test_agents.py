@@ -180,3 +180,11 @@ def test_rejected_answer_is_retried_before_fallback(tmp_path: Path) -> None:
     assert len(calls) == 2
     assert "previous answer was rejected" in calls[1]
     assert res.used_fallback is False
+
+
+def test_research_prompt_lists_required_fields_and_topic_words() -> None:
+    agent = ResearchAgent.__new__(ResearchAgent)
+    _sys, user = agent.build_prompts({"topic": "What Is a Vector Database?", "category": "AI Engineering"})
+    assert "vector, database" in user
+    for field in ("target_audience", "common_mistakes", "official_references", "confidence_level"):
+        assert f'"{field}"' in user
