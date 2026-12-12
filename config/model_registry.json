@@ -98,7 +98,7 @@
       "license_name": "Apache-2.0",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "ollama-qwen2.5-7b"
+      "fallback": null
     },
     "ollama-qwen2.5-7b": {
       "provider": "ollama",
