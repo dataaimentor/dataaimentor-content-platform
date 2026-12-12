@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,8 @@ from content_platform.core.state_manager import StateManager
 from content_platform.core.task_manager import TaskManager
 from content_platform.generators.caption_generator import CaptionGenerator
 from content_platform.intelligence.growth_playbook import apply_curated_hook
+from content_platform.reel_studio import ReelStudio
+from content_platform.reel_studio.studio import studio_enabled
 from content_platform.generators.carousel_generator import CarouselGenerator
 from content_platform.generators.guide_generator import GuideGenerator
 from content_platform.generators.reel_generator import ReelGenerator
@@ -30,6 +33,8 @@ from content_platform.renderers.reel_renderer import ReelRenderer
 from content_platform.storage.archive_manager import ArchiveManager
 from content_platform.storage.local_storage import LocalStorage
 from content_platform.utils.config_loader import PlatformConfig
+
+logger = logging.getLogger(__name__)
 
 
 class ContentPipeline:
@@ -76,6 +81,12 @@ class ContentPipeline:
         self.carousel_gen = CarouselGenerator(self.state)
         self.guide_gen = GuideGenerator(self.state)
         self.caption_gen = CaptionGenerator()
+        self.reel_studio = ReelStudio(
+            data_dir=self.state.data_dir,
+            forbidden_phrases=list(
+                config.quality_rules.get("factual_integrity", {}).get("forbidden_unverified_phrases", [])
+            ),
+        )
 
         templates_dir = config.resolve_path("templates_dir")
         reel_cfg = config.settings["rendering"]["reel"]
@@ -87,6 +98,19 @@ class ContentPipeline:
         )
         self.carousel_renderer = CarouselRenderer(config.root_dir / "fonts")
         self.pdf_renderer = PDFRenderer(templates_dir / "guides" / "guide_template.html")
+
+    def _edit_reel(self, spec: dict[str, Any], brief: dict[str, Any], strategy: dict[str, Any]) -> dict[str, Any]:
+        """Let the reel studio's agents tighten the spec; keep the original if anything goes wrong."""
+        if not studio_enabled(self.config.settings):
+            return spec
+        try:
+            edited, report = self.reel_studio.run(spec, brief, strategy)
+            self.reel_gen.state.validate(edited, self.reel_gen.SCHEMA_FILE)
+        except Exception as exc:  # noqa: BLE001 - never block the daily reel on the studio
+            logger.warning("Reel studio skipped (%s); rendering the generator's reel.", exc)
+            return spec
+        logger.info("Reel studio: %s", "; ".join(report.as_dict()["notes"]))
+        return edited
 
     def run_for_topic(
         self,
@@ -164,6 +188,7 @@ class ContentPipeline:
                 attempt_dir = output_root / fmt / cid / f"attempt_{qa_attempt}"
                 if fmt == "reel":
                     spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
+                    spec = self._edit_reel(spec, brief, strategy)
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
@@ -251,6 +276,12 @@ class ContentPipeline:
                     "blockers": final_blockers,
                 })
                 continue
+
+            if fmt == "reel" and spec.get("studio"):
+                try:
+                    self.reel_studio.remember_hook(cid, brief["topic"], spec["hook"], spec["studio"]["hook_pattern"])
+                except OSError as exc:
+                    logger.warning("Could not save hook history (%s).", exc)
 
             stored_records = []
             for idx, mpath in enumerate(media_paths):

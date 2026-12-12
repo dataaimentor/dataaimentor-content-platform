@@ -31,5 +31,6 @@
     "dm_template": "Hey {{username}}! Thanks for commenting on our post.\n\nHere's your free guide:\n\n{{guide_title}}\n\n{{direct_pdf_url}}\n\nYou can open or download the PDF directly.\n\nSave it for future reference and follow @dataaimentor for more Data Engineering and AI learning resources!"
   },
   "orchestrator": {"mode": "sequential", "stop_on_critical_failure": true},
-  "qa_rework": {"max_retries": 3, "auto_approve_min_score_exclusive": 7.5}
+  "qa_rework": {"max_retries": 3, "auto_approve_min_score_exclusive": 7.5},
+  "reel_studio": {"enabled": true}
 }
