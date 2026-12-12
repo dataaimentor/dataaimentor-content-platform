@@ -20,6 +20,20 @@ class ProviderError(RuntimeError):
 class RateLimitError(ProviderError):
     """Raised when a provider returns HTTP 429 or quota exhaustion."""
 
+    def __init__(self, message: str, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+def _retry_after_seconds(exc: urllib.error.HTTPError) -> float | None:
+    """Read the Retry-After header (seconds) that Groq and OpenRouter send with HTTP 429."""
+    headers = getattr(exc, "headers", None)
+    value = headers.get("retry-after") if headers is not None else None
+    try:
+        return max(0.0, float(value)) if value is not None else None
+    except (TypeError, ValueError):
+        return None
+
 
 class AuthenticationError(ProviderError):
     """Raised when a provider API key is missing or rejected."""
@@ -219,6 +233,7 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
         user_prompt: str,
         timeout_seconds: int = 30,
         expect_json: bool = True,
+        max_tokens: int | None = None,
     ) -> ProviderResponse:
         api_key = os.environ.get(self.api_key_env, "").strip()
         if not api_key:
@@ -237,6 +252,8 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
         }
         if expect_json:
             payload["response_format"] = {"type": "json_object"}
+        if max_tokens:
+            payload["max_tokens"] = int(max_tokens)
 
         req = urllib.request.Request(
             url,
@@ -253,7 +270,10 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                 body = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
-                raise RateLimitError(f"{self.provider_name} rate limit exceeded (HTTP 429)") from exc
+                raise RateLimitError(
+                    f"{self.provider_name} rate limit exceeded (HTTP 429){_http_error_detail(exc)}",
+                    retry_after=_retry_after_seconds(exc),
+                ) from exc
             if exc.code in (401, 403):
                 raise AuthenticationError(f"{self.provider_name} authentication failed (HTTP {exc.code})") from exc
             raise ProviderError(
