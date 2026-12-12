@@ -45,6 +45,8 @@ The registry's default aliases stay on the offline `mock` adapters, so CI and th
 
 An unknown model key fails the run at start-up instead of silently falling back.
 
+The key `openrouter-qwen-2.5-free` keeps its old name so existing repository variables still work, but it now points at `qwen/qwen3.8-27b:free` and falls back to `qwen/qwen3-30b-a3b:free`. OpenRouter retires free model ids without notice; the original `qwen/qwen-2.5-72b-instruct:free` returned HTTP 404 on 12 Dec 2026. If a run fails with an OpenRouter 404, the log now shows OpenRouter's own message, and the fix is a new `model_id` in `config/model_registry.json` taken from openrouter.ai.
+
 The workflow validates that the OAuth JSON includes `refresh_token`, `client_id`, and `client_secret` before spending time generating a Reel. Credential values are never printed in the workflow log.
 
 ## 3. Run publishing
