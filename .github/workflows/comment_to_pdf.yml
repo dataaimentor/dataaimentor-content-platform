@@ -1,0 +1,60 @@
+name: Comment keyword -> 20-page PDF by DM
+
+# Every 15 minutes: people who commented a post's keyword (for example "SQL") get one
+# Instagram private reply with that post's 20-page PDF guide. Read the code in
+# src/content_platform/lead_magnet/comment_poller.py. Set the repository variable
+# COMMENT_DM_ENABLED=false to stop sending (the run then only reads and reports).
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send private replies (off = read-only dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comment-to-pdf
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (no browser needed)
+        run: pip install jsonschema
+      - name: Reply to keyword comments
+        env:
+          PYTHONPATH: src
+          META_LOGIN_FLOW: unified_login
+          META_API_VERSION: v27.0
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ vars.META_PAGE_ID }}
+          SEND: ${{ (github.event_name == 'schedule' && vars.COMMENT_DM_ENABLED != 'false') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+        run: |
+          if [ "$SEND" = "true" ]; then
+            python scripts/poll_comment_keywords.py --send
+          else
+            python scripts/poll_comment_keywords.py
+          fi
+      - name: Save who already got a PDF (comment ids only)
+        if: always()
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add data/lead_magnet/private_replies.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: record comment keyword PDF replies [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

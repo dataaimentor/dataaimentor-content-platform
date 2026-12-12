@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from content_platform.intelligence.growth_playbook import hashtags_for, playbook_entry
+from content_platform.lead_magnet.catalog import LeadMagnetCatalog
 
 FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a minute."
 
@@ -41,11 +42,14 @@ class CaptionGenerator:
             ref_line = f"\n\nReference: {first}"
 
         hashtags = hashtags_for(category, pillar)
+        guide = LeadMagnetCatalog.load().for_topic(topic, category)
 
         lines = [hook, "", f"📌 {topic}"]
         if objective:
             lines.append(objective)
-        lines += ["", f"💬 {question}", "", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
+        # The PDF line sits right after the value lines: posts that offered a PDF for a keyword
+        # got almost every comment the account has received (comment_poller.py sends it).
+        lines += ["", LeadMagnetCatalog.caption_cta_for(guide), "", f"💬 {question}", "", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
         caption = "\n".join(lines) + ref_line + "\n\n" + " ".join(hashtags)
         return {
             "caption": caption,
@@ -53,4 +57,5 @@ class CaptionGenerator:
             "cta": FOLLOW_CTA,
             "hook": hook,
             "question": question,
+            "lead_magnet": {"guide_id": guide.id, "keyword": guide.keyword, "title": guide.title},
         }

@@ -1,0 +1,334 @@
+{
+  "version": "1.0",
+  "note": "20-page study guides sent by Instagram private reply to people who comment a post's keyword. The PDFs are built and hosted by the dataaimentor/guides repo (GitHub Pages); this repo only links to them. raw_url is the fallback when Pages does not answer.",
+  "pages_base_url": "https://dataaimentor.github.io/guides",
+  "raw_base_url": "https://raw.githubusercontent.com/dataaimentor/guides/main/docs",
+  "generic_keywords": [
+    "GUIDE",
+    "PDF"
+  ],
+  "dm_template": "Here's the free 20-page {title} PDF you asked for 📘\n\n{url}\n\nSave it for later, and follow @dataaimentor for a new Data & AI lesson every day.",
+  "guides": [
+    {
+      "id": "agentic-ai",
+      "file": "guide-2026-11-29-agentic-ai.pdf",
+      "title": "Agentic AI Roadmap",
+      "keyword": "AGENTS",
+      "categories": [
+        "AI Agents",
+        "Agentic Workflows",
+        "AI Automation"
+      ],
+      "terms": [
+        "agent",
+        "agents",
+        "agentic",
+        "tool calling",
+        "handoff",
+        "planner"
+      ]
+    },
+    {
+      "id": "ai-data-engineering",
+      "file": "guide-2026-11-29-ai-data-engineering.pdf",
+      "title": "AI Data Engineering Roadmap",
+      "keyword": "AIDATA",
+      "categories": [],
+      "terms": [
+        "ai data engineering",
+        "feature store",
+        "feature stores"
+      ]
+    },
+    {
+      "id": "ai-engineering",
+      "file": "guide-2026-11-29-ai-engineering.pdf",
+      "title": "AI Engineering Roadmap",
+      "keyword": "AIENG",
+      "categories": [
+        "AI Engineering Careers"
+      ],
+      "terms": [
+        "ai engineer",
+        "ai engineering",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "generative-ai-llm",
+      "file": "guide-2026-11-29-generative-ai-llm.pdf",
+      "title": "Generative AI and LLM Engineering",
+      "keyword": "LLM",
+      "categories": [
+        "GenAI",
+        "LLM Engineering"
+      ],
+      "terms": [
+        "llm",
+        "prompt",
+        "prompts",
+        "token",
+        "tokens",
+        "temperature",
+        "hallucinate",
+        "quantization",
+        "fine-tuning",
+        "streaming server-sent"
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "file": "guide-2026-11-30-data-engineering.pdf",
+      "title": "Data Engineering Roadmap",
+      "keyword": "ROADMAP",
+      "categories": [
+        "Data Engineering",
+        "System Design",
+        "Cloud Architecture",
+        "Azure",
+        "Google Cloud Platform",
+        "BigQuery",
+        "Microsoft Fabric"
+      ],
+      "terms": [
+        "pipeline",
+        "pipelines",
+        "data lake",
+        "small files",
+        "timezone",
+        "exactly-once",
+        "clickstream"
+      ]
+    },
+    {
+      "id": "data-modelling",
+      "file": "guide-2026-11-30-data-modelling.pdf",
+      "title": "Data Modelling Masterclass",
+      "keyword": "MODEL",
+      "categories": [
+        "Data Warehousing",
+        "Snowflake"
+      ],
+      "terms": [
+        "schema",
+        "star schema",
+        "snowflake schema",
+        "surrogate",
+        "natural keys",
+        "dimension",
+        "warehouse"
+      ]
+    },
+    {
+      "id": "mcp-tools",
+      "file": "guide-2026-11-30-mcp-tools.pdf",
+      "title": "MCP and Agent Tools Guide",
+      "keyword": "MCP",
+      "categories": [
+        "MCP"
+      ],
+      "terms": [
+        "mcp",
+        "model context protocol",
+        "function calling"
+      ]
+    },
+    {
+      "id": "data-preparation",
+      "file": "guide-2026-12-01-data-preparation.pdf",
+      "title": "Data Preparation Playbook",
+      "keyword": "CLEAN",
+      "categories": [
+        "ETL and ELT"
+      ],
+      "terms": [
+        "data quality",
+        "cleaning",
+        "null",
+        "nulls",
+        "deduplicate",
+        "duplicates",
+        "nested json",
+        "flatten"
+      ]
+    },
+    {
+      "id": "sql",
+      "file": "guide-2026-12-01-sql.pdf",
+      "title": "SQL for Data Engineers",
+      "keyword": "SQL",
+      "categories": [
+        "SQL",
+        "Data Engineering Interviews"
+      ],
+      "terms": [
+        "sql",
+        "join",
+        "count",
+        "row_number",
+        "rank",
+        "query",
+        "index",
+        "indexes",
+        "salary"
+      ]
+    },
+    {
+      "id": "apache-spark",
+      "file": "guide-2026-12-02-apache-spark.pdf",
+      "title": "Apache Spark and PySpark",
+      "keyword": "SPARK",
+      "categories": [
+        "Apache Spark",
+        "PySpark"
+      ],
+      "terms": [
+        "spark",
+        "pyspark",
+        "repartition",
+        "coalesce",
+        "shuffle"
+      ]
+    },
+    {
+      "id": "databricks-lakehouse",
+      "file": "guide-2026-12-02-databricks-lakehouse.pdf",
+      "title": "Databricks Lakehouse Guide",
+      "keyword": "LAKEHOUSE",
+      "categories": [
+        "Databricks"
+      ],
+      "terms": [
+        "databricks",
+        "delta",
+        "lakehouse",
+        "medallion",
+        "liquid clustering",
+        "unity catalog"
+      ]
+    },
+    {
+      "id": "python-data",
+      "file": "guide-2026-12-02-python-data.pdf",
+      "title": "Python for Data Engineers",
+      "keyword": "PYTHON",
+      "categories": [
+        "Python"
+      ],
+      "terms": [
+        "python",
+        "pandas",
+        "polars",
+        "logging"
+      ]
+    },
+    {
+      "id": "airflow",
+      "file": "guide-2026-12-03-airflow.pdf",
+      "title": "Apache Airflow Orchestration",
+      "keyword": "AIRFLOW",
+      "categories": [
+        "Airflow"
+      ],
+      "terms": [
+        "airflow",
+        "dag",
+        "dags",
+        "catchup",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "dbt",
+      "file": "guide-2026-12-03-dbt.pdf",
+      "title": "dbt Analytics Engineering",
+      "keyword": "DBT",
+      "categories": [],
+      "terms": [
+        "dbt",
+        "analytics engineering"
+      ]
+    },
+    {
+      "id": "kafka-streaming",
+      "file": "guide-2026-12-03-kafka-streaming.pdf",
+      "title": "Kafka and Real Time Streaming",
+      "keyword": "KAFKA",
+      "categories": [],
+      "terms": [
+        "kafka",
+        "streaming",
+        "consumer lag",
+        "window",
+        "windows",
+        "debezium",
+        "cdc",
+        "change data capture"
+      ]
+    },
+    {
+      "id": "mlops-llmops",
+      "file": "guide-2026-12-04-mlops-llmops.pdf",
+      "title": "MLOps and LLMOps Roadmap",
+      "keyword": "MLOPS",
+      "categories": [],
+      "terms": [
+        "mlops",
+        "llmops",
+        "observability",
+        "evaluation",
+        "evals",
+        "drift"
+      ]
+    },
+    {
+      "id": "rag",
+      "file": "guide-2026-12-04-rag.pdf",
+      "title": "RAG Engineering Masterclass",
+      "keyword": "RAG",
+      "categories": [
+        "RAG"
+      ],
+      "terms": [
+        "rag",
+        "retrieval",
+        "rerank",
+        "reranking",
+        "chunk",
+        "chunks",
+        "graphrag",
+        "grounding"
+      ]
+    },
+    {
+      "id": "vector-databases",
+      "file": "guide-2026-12-04-vector-databases.pdf",
+      "title": "Vector Databases Guide",
+      "keyword": "VECTOR",
+      "categories": [
+        "Vector Databases"
+      ],
+      "terms": [
+        "vector",
+        "embedding",
+        "embeddings",
+        "hnsw",
+        "ivf",
+        "semantic caching",
+        "metadata filtering"
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "file": "guide-2026-12-05-machine-learning.pdf",
+      "title": "Machine Learning Roadmap",
+      "keyword": "ML",
+      "categories": [],
+      "terms": [
+        "machine learning",
+        "model training",
+        "overfitting"
+      ]
+    }
+  ]
+}
