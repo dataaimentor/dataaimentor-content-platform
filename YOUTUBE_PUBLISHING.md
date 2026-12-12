@@ -1,47 +1,58 @@
 # YouTube Publishing Setup
 
-The platform can cross-publish its generated **Reel MP4** to YouTube. The same rendered video is uploaded (no second AI generation). Carousel PNGs and PDF guides are not directly uploadable as videos in this first version.
+The platform generates a vertical Reel MP4 and uploads it to YouTube as a **public** video after an explicit workflow confirmation. The same rendered video is uploaded; no second video-generation pass is performed. Carousel PNGs and PDF guides are not directly uploaded in this version.
 
-## 1. Create the Google API project
+## 1. Google Cloud and OAuth
 
-1. Open the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create/select a project and enable **YouTube Data API v3**.
-3. Configure the OAuth consent screen. Add your Google account as a test user while the app is in Testing.
-4. Create an OAuth Client ID. Choose **Desktop app** for the one-time local authorization flow.
-5. Download the OAuth client JSON file into the repository root as `client_secrets.json`.
+1. Create/select a Google Cloud project and enable **YouTube Data API v3**.
+2. Configure the OAuth consent screen and add the channel-owning Google account as a test user while the app is in Testing.
+3. Create a **Web application** OAuth client.
+4. Add this exact Authorized redirect URI: `https://developers.google.com/oauthplayground`.
+5. Open [Google OAuth Playground](https://developers.google.com/oauthplayground/), enable **Use your own OAuth credentials**, and enter the Web client ID and secret.
+6. Set access type to **Offline** and force a consent prompt.
+7. Authorize the scope `https://www.googleapis.com/auth/youtube.upload`, then exchange the authorization code for tokens.
 
-Official guides: [YouTube API authorization](https://developers.google.com/youtube/data/guides/authentication) and [uploading a video](https://developers.google.com/youtube/data/guides/uploading_a_video).
+Build the GitHub secret JSON using the access token (as `token`), refresh token, Web client ID and Web client secret:
 
-## 2. Authorize your YouTube channel
-
-From the repository root, install dependencies and run the helper:
-
-```bash
-pip install -r requirements.txt
-python scripts/authorize_youtube.py
+```json
+{
+  "token": "ACCESS_TOKEN",
+  "refresh_token": "REFRESH_TOKEN",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "client_id": "WEB_CLIENT_ID",
+  "client_secret": "WEB_CLIENT_SECRET",
+  "scopes": ["https://www.googleapis.com/auth/youtube.upload"]
+}
 ```
 
-A browser opens for Google consent. Sign in with the Google account that owns/manages the target YouTube channel and approve the `youtube.upload` scope. The helper writes the refresh-token JSON to `secrets/youtube-token.json`. Keep both `client_secrets.json` and the token file out of Git; the repository ignores them.
+OAuth Playground may call the access token `access_token` and the scope `scope`; the uploader normalizes those field names. Never commit OAuth client files or tokens to Git.
 
-## 3. Add the GitHub Actions secret
+## 2. Configure GitHub Actions secrets
 
-In the repository, open **Settings → Secrets and variables → Actions → New repository secret**:
+In **Settings → Secrets and variables → Actions**, create these repository secrets:
 
-- Name: `YOUTUBE_OAUTH_TOKEN_JSON`
-- Value: paste the complete contents of `secrets/youtube-token.json`.
+- `YOUTUBE_OAUTH_TOKEN_JSON`: the complete authorized-user JSON shown above.
+- `OPENROUTER_API_KEY`: an API key for the configured Qwen 2.5 72B Instruct model. The model is listed as Apache-2.0 in `config/model_registry.json`; mock inference is not used for the publishing agents.
 
-The workflow uses the refresh token to renew short-lived access tokens. Keep the secret private and revoke access from your Google Account security page if it is ever exposed.
+The workflow validates that the OAuth JSON includes `refresh_token`, `client_id`, and `client_secret` before spending time generating a Reel. Credential values are never printed in the workflow log.
 
-## 4. Run the workflow
+## 3. Run public publishing
 
-Open **Actions → Generate and Publish YouTube Reel → Run workflow**. Enter the topic and choose visibility. Start with **private** or **unlisted**. Check the `confirm_publish` checkbox to authorize the upload; otherwise the job is intentionally skipped.
+Open **Actions → Generate and Publish YouTube Reel → Run workflow**. Enter the topic, category and pillar, then enable the explicit public-publishing confirmation checkbox.
 
-The workflow generates one Reel with `AUTO_PUBLISH=false`, then uploads that MP4 to YouTube. It does not enable or trigger Instagram publishing. Upload is resumable and subscriber notifications are disabled.
+The workflow:
+1. Uses the configured Qwen model for research, strategy and QA.
+2. Blocks generation if research is a deterministic fallback or does not match the requested topic/category.
+3. Generates one Reel with Instagram auto-publishing disabled.
+4. Uploads that Reel to YouTube with `privacyStatus=public`.
+5. Preserves generated media as a run artifact for 14 days.
+
+The uploader only supports public visibility. YouTube may still impose its own restrictions on API projects that have not passed the required compliance audit; complete Google's required audit if public uploads are rejected. Do not attempt to bypass platform restrictions.
 
 ## Important notes
 
-- A YouTube API project that has not passed Google's compliance audit may have uploads restricted to private visibility. If public uploads are rejected or remain private, complete Google's required API audit; do not work around the restriction.
-- YouTube Shorts classification is determined by YouTube. Use vertical/square video and meet YouTube's current Shorts duration/format rules; the workflow does not force a Short classification.
-- This workflow uploads the generated Reel only. A carousel is not a video; a future enhancement can render carousel slides into a narrated/animated MP4 for a separate YouTube upload.
-- The upload job requires a valid refresh token. If authorization is revoked or expires, repeat the OAuth authorization and replace the GitHub secret.
-- The workflow is manual and requires an explicit confirmation checkbox. No automatic YouTube publishing schedule is enabled.
+- OAuth consent apps left in Testing can have refresh tokens that expire after seven days for these scopes. Move the app through Google's applicable production/verification process before relying on long-running unattended publishing.
+- If a token or client secret is exposed, revoke it and generate fresh credentials before updating the GitHub secret.
+- YouTube Shorts classification is determined by YouTube; the workflow does not force a Short classification.
+- This workflow uploads the generated Reel only. Carousel slides and PDF guides need a separate video-rendering workflow.
+- Publishing is manual and requires an explicit confirmation checkbox. No automatic YouTube publishing schedule is enabled.
