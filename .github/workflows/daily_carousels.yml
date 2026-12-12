@@ -1,9 +1,11 @@
 name: Daily Midday Post (13:00 IST)
 
 on:
-  schedule:
-    # 07:30 UTC = 13:00 IST daily
-    - cron: "30 7 * * *"
+  # Schedule paused on 12 Dec 2026: @dataaimentor now gets 3 posts a day (08:00 IST reel here, plus the guides lessons at 14:30 and 19:30 IST); the 13:00 IST post split reach with them.
+  # To post on a schedule again, uncomment the schedule lines below (or revert this PR).
+  # schedule:
+  #  # 07:30 UTC = 13:00 IST daily
+  #  - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       topic:
