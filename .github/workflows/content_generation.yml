@@ -27,7 +27,9 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    env:
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +38,20 @@ jobs:
       - run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
+      - name: Cache local Ollama model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen3-4b
+      - name: Start local Ollama and load Qwen3 4B
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          ollama pull qwen3:4b
       - name: Run pipeline (preview only, AUTO_PUBLISH=false)
         env:
           PYTHONPATH: src
