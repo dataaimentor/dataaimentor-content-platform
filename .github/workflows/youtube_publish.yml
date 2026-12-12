@@ -46,10 +46,16 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
+      - name: Validate open-source model API credential
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for Qwen inference)"; exit 1; }
       - name: Generate the approved-quality Reel
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "false"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python scripts/run_pipeline.py \\
             --topic "${{ inputs.topic }}" \\
