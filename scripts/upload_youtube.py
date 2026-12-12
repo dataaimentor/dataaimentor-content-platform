@@ -22,6 +22,20 @@ def load_credentials(token_path: Path) -> Credentials:
     if not token_path.exists():
         raise FileNotFoundError(f"OAuth token file not found: {token_path}")
     info = json.loads(token_path.read_text(encoding="utf-8"))
+    # OAuth Playground names the short-lived access token "access_token";
+    # google-auth's authorized-user format expects "token".
+    if not info.get("token") and info.get("access_token"):
+        info["token"] = info["access_token"]
+    if not info.get("scopes") and info.get("scope"):
+        info["scopes"] = info["scope"].split()
+    info.setdefault("token_uri", "https://oauth2.googleapis.com/token")
+    missing = [key for key in ("refresh_token", "client_id", "client_secret") if not info.get(key)]
+    if missing:
+        raise ValueError(
+            "YOUTUBE_OAUTH_TOKEN_JSON is missing required OAuth fields: "
+            + ", ".join(missing)
+            + ". Include the Web OAuth client ID and client secret."
+        )
     creds = Credentials.from_authorized_user_info(info, SCOPES)
     if creds.expired and creds.refresh_token:
         creds.refresh(Request())
