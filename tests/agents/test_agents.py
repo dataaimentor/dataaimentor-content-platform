@@ -145,3 +145,38 @@ def test_research_rejects_unrelated_content_for_requested_topic() -> None:
             brief,
             {"topic": "What Is a Vector Database?", "category": "AI Engineering"},
         )
+
+
+def test_research_accepts_plural_topic_terms() -> None:
+    agent = ResearchAgent.__new__(ResearchAgent)
+    brief = {
+        "brief_id": "brief-test",
+        "topic": "What Is a Vector Database?",
+        "category": "AI Engineering",
+        "key_concepts": ["Vector embeddings", "Approximate nearest neighbour indexes"],
+        "technical_explanation": "Vector databases store embeddings and answer similarity queries.",
+        "practical_example": {"explanation": "Index embeddings and query the closest vectors.", "code": ""},
+    }
+    out = agent.postprocess(brief, {"topic": "What Is a Vector Database?", "category": "AI Engineering"})
+    assert out["topic"] == "What Is a Vector Database?"
+
+
+def test_rejected_answer_is_retried_before_fallback(tmp_path: Path) -> None:
+    calls: list[str] = []
+    default_mock = MockProviderAdapter()
+
+    def handler(model_id: str, system_prompt: str, user_prompt: str) -> str:
+        calls.append(user_prompt)
+        if len(calls) == 1:
+            return '{"topic": "Something Else", "category": "Databricks"}'
+        return default_mock._default_response(system_prompt, user_prompt)
+
+    orch = _build_orchestrator(tmp_path, custom_mock=handler)
+    task, res = orch.execute_task(
+        "research_agent",
+        "research_topic",
+        {"topic": "Databricks Delta Lake", "category": "Databricks"},
+    )
+    assert len(calls) == 2
+    assert "previous answer was rejected" in calls[1]
+    assert res.used_fallback is False

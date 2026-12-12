@@ -66,7 +66,11 @@ class ResearchAgent(BaseAgent):
             str(example.get("explanation", "")) if isinstance(example, dict) else "",
             str(example.get("code", "")) if isinstance(example, dict) else "",
         ]).casefold()
-        missing_terms = sorted(term for term in topic_terms if not re.search(rf"\b{re.escape(term)}\b", evidence_text))
+        # Accept plural forms ("databases" for "database") so a correct brief is not rejected.
+        missing_terms = sorted(
+            term for term in topic_terms
+            if not re.search(rf"\b{re.escape(term)}(?:s|es)?\b", evidence_text)
+        )
         if missing_terms:
             raise ValueError(
                 "Research content is not grounded in the requested topic; missing topic terms: "
