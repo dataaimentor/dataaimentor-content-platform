@@ -1735,18 +1735,18 @@
       "approved_at": "2026-12-12T14:43:19.408225+00:00",
       "qa_score": 8.8,
       "priority": 80,
-      "publishing_status": "pending",
-      "creation_id": null,
-      "instagram_media_id": null,
-      "permalink": null,
-      "published_at": null,
+      "publishing_status": "published",
+      "creation_id": "17916781089565207",
+      "instagram_media_id": "17885552793628092",
+      "permalink": "https://www.instagram.com/reel/Dg2i8WHNr8E/",
+      "published_at": "2026-12-12T14:44:11+0000",
       "webhook_delivery_status": null,
       "retry_count": 0,
       "max_retries": 3,
       "last_error": null,
       "error_details": null,
       "created_at": "2026-12-12T14:43:19.408225+00:00",
-      "updated_at": "2026-12-12T14:43:19.408225+00:00"
+      "updated_at": "2026-12-12T14:44:19.231196+00:00"
     }
   ]
 }

@@ -3524,7 +3524,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "a23f0c56a3d36ae7",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "Python Glossary - Generator",
@@ -3558,7 +3558,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_1_709cfcec5c.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "17885552793628092",
       "associated_guide_id": "cnt-a2cd14e2de",
       "associated_pdf_filename": "guide_0_285d2f1b1f.pdf",
       "associated_pdf_path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a2cd14e2de/guide_0_285d2f1b1f.pdf",
@@ -3566,8 +3566,8 @@
       "lead_magnet_enabled": true,
       "comment_trigger_enabled": true,
       "created_at": "2026-12-12T14:43:01.843959+00:00",
-      "updated_at": "2026-12-12T14:43:20.071138+00:00",
-      "published_at": null
+      "updated_at": "2026-12-12T14:44:19.234338+00:00",
+      "published_at": "2026-12-12T14:44:11+0000"
     },
     {
       "content_id": "cnt-a2cd14e2de",
