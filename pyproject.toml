@@ -13,10 +13,12 @@ dependencies = [
     "jsonschema>=4.20",
     "Pillow>=10.1",
     "playwright>=1.45",
-    "edge-tts>=7.0",
     "imageio-ffmpeg>=0.5",
     "Pygments>=2.17",
     "tzdata>=2024.1",
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "kokoro-onnx>=0.4.9,<0.7",
 ]
 
 [project.optional-dependencies]
