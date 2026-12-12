@@ -51,6 +51,23 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           test -n "$OPENROUTER_API_KEY" || { echo "Missing OPENROUTER_API_KEY repository secret (required for Qwen inference)"; exit 1; }
+      - name: Configure and validate YouTube OAuth token
+        env:
+          YOUTUBE_OAUTH_TOKEN_JSON: ${{ secrets.YOUTUBE_OAUTH_TOKEN_JSON }}
+        run: |
+          test -n "$YOUTUBE_OAUTH_TOKEN_JSON" || { echo "Missing YOUTUBE_OAUTH_TOKEN_JSON secret"; exit 1; }
+          mkdir -p secrets
+          printf '%s' "$YOUTUBE_OAUTH_TOKEN_JSON" > secrets/youtube-token.json
+          chmod 600 secrets/youtube-token.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          info = json.loads(Path("secrets/youtube-token.json").read_text())
+          missing = [key for key in ("refresh_token", "client_id", "client_secret") if not info.get(key)]
+          if missing:
+              raise SystemExit("YOUTUBE_OAUTH_TOKEN_JSON is missing required fields: " + ", ".join(missing))
+          print("YouTube OAuth JSON structure validated; credential values were not displayed.")
+          PY
       - name: Generate the approved-quality Reel
         env:
           PYTHONPATH: src
@@ -62,14 +79,6 @@ jobs:
             --category "${{ inputs.category }}" \\
             --pillar "${{ inputs.pillar }}" \\
             --formats reel
-      - name: Configure YouTube OAuth token
-        env:
-          YOUTUBE_OAUTH_TOKEN_JSON: ${{ secrets.YOUTUBE_OAUTH_TOKEN_JSON }}
-        run: |
-          test -n "$YOUTUBE_OAUTH_TOKEN_JSON" || { echo "Missing YOUTUBE_OAUTH_TOKEN_JSON secret"; exit 1; }
-          mkdir -p secrets
-          printf '%s' "$YOUTUBE_OAUTH_TOKEN_JSON" > secrets/youtube-token.json
-          chmod 600 secrets/youtube-token.json
       - name: Upload generated Reel publicly to YouTube
         env:
           YOUTUBE_TOKEN_FILE: secrets/youtube-token.json
