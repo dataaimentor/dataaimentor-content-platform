@@ -1,23 +1,18 @@
 # Model & Provider Strategy
 
-## Provider-Independent Gateway
+## Strict local inference
 
-`InferenceGateway` decouples all agents from specific LLM providers via `ModelRouter` and `BaseProviderAdapter`:
+Production model inference runs only on the local Ollama daemon. The default model is Qwen3 4B (Apache-2.0), loaded on the GitHub Actions runner for each job. No hosted model inference endpoints, proprietary model APIs, or API-key fallbacks are configured.
 
-- `mock` (`MockProviderAdapter`) — Default for offline development and CI.
-- `github_models` (`OpenAICompatibleAdapter`) — Free-tier GitHub Models via `GITHUB_TOKEN`.
-- `groq` (`OpenAICompatibleAdapter`) — Free-tier Groq via `GROQ_API_KEY`.
-- `openrouter` (`OpenAICompatibleAdapter`) — Free-tier `:free` OpenRouter models via `OPENROUTER_API_KEY`.
-- `ollama` (`OllamaAdapter`) — Local models via `OLLAMA_BASE_URL` (default `http://localhost:11434`).
+- ollama — local inference through OLLAMA_BASE_URL (default http://127.0.0.1:11434).
+- mock — deterministic test adapter only; never used as a production fallback.
 
-## Licensing Classification
+The model router explicitly rejects every provider other than ollama and mock. If local Ollama is unavailable, production inference fails closed instead of silently switching to a hosted service.
 
-`config/model_registry.json` explicitly separates models by `license_category`:
-- `osi_approved` (e.g., MIT, Apache-2.0)
-- `open_weight` (e.g., Llama Community License)
-- `proprietary` (e.g., GitHub Models hosted proprietary endpoints)
+## Runtime
 
-## Cost Control
+Workflows install Ollama, start the local daemon, and pull qwen3:4b before invoking content-generation agents. The model weights are cached between workflow runs when GitHub Actions cache is available. GitHub Actions still supplies the ephemeral compute runner; model inference itself is local to that runner. For a persistent, owner-controlled GPU host, configure a self-hosted GitHub Actions runner and point Ollama to its loopback service.
 
-- `allow_paid_fallback` is `false` by default; `ModelRouter.resolve()` raises `ModelPolicyError` if a paid model is requested while disabled.
-- Fallbacks are explicit per model in `config/model_registry.json` and never silently switch to paid APIs.
+## Licensing
+
+The configured Qwen3 4B model is distributed under Apache-2.0. Verify model card and license before changing the model tag. The mock adapter is deterministic test-only behavior.
