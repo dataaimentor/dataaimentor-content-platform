@@ -13,6 +13,10 @@ venv/
 .env
 .env.*
 !.env.example
+client_secrets.json
+secrets/
+token.json
+youtube-token.json
 
 # Generated Media & Outputs (do not commit large binaries)
 output/reels/**/*.mp4
