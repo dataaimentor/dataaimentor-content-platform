@@ -5,9 +5,9 @@
     "prefer_free_tier_and_open_source": true
   },
   "aliases": {
-    "default_reasoning": "mock-reasoning",
-    "default_qa": "mock-qa",
-    "default_fast": "mock-fast"
+    "default_reasoning": "openrouter-qwen-2.5-free",
+    "default_qa": "openrouter-qwen-2.5-free",
+    "default_fast": "openrouter-qwen-2.5-free"
   },
   "providers": {
     "mock": {
@@ -89,7 +89,7 @@
       "license_name": "Llama 3.3 Community License",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "ollama-qwen2.5-7b"
+      "fallback": null
     },
     "openrouter-qwen-2.5-free": {
       "provider": "openrouter",
