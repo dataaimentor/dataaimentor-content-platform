@@ -43,7 +43,8 @@ jobs:
   generate-and-upload:
     if: ${{ inputs.confirm_publish == true }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Free OpenRouter models average about 90 s per call; a reel with QA revisions can take 30+ minutes.
+    timeout-minutes: 60
     env:
       # Repository variable YOUTUBE_CONTENT_MODEL can override the model; Qwen on OpenRouter by default.
       CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'openrouter-qwen-2.5-free' }}

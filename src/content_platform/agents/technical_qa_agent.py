@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from typing import Any
 
 from content_platform.agents.base_agent import BaseAgent
@@ -24,6 +26,24 @@ DEFAULT_FACTUAL_RULES: dict[str, Any] = {
 }
 
 
+# Keys that describe the content itself; ids, file paths and references are left out.
+_REVIEW_SKIP_KEYS = {"content_id", "references", "output_path", "media_path", "cover_path"}
+_REVIEW_MAX_CHARS = 8000
+
+
+def _content_for_review(content_spec: dict[str, Any]) -> str:
+    """The script, scenes, slides or sections a reviewer needs, as compact JSON.
+
+    Before 12 Dec the QA prompt held only the topic and objective, so a real model
+    answered "No content was provided for review" and scored every reel 0.
+    """
+    body = {k: v for k, v in content_spec.items() if k not in _REVIEW_SKIP_KEYS}
+    text = json.dumps(body, ensure_ascii=False, default=str)
+    if len(text) > _REVIEW_MAX_CHARS:
+        text = text[:_REVIEW_MAX_CHARS] + " ...[truncated]"
+    return text
+
+
 class TechnicalQAAgent(BaseAgent):
     """Independently evaluates technical accuracy, factual integrity, and clarity."""
 
@@ -44,7 +64,9 @@ class TechnicalQAAgent(BaseAgent):
             f"Topic: {content_spec.get('topic') or content_spec.get('title', '')}\n"
             f"Learning Objective: {content_spec.get('learning_objective', '')}\n"
             f"References: {content_spec.get('references', [])}\n"
-            "Critically review this content."
+            "Content to review (JSON):\n"
+            f"{_content_for_review(content_spec)}\n"
+            "Critically review this content. Scores are numbers from 0 to 10."
         )
         return system_prompt, user_prompt
 
