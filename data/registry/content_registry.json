@@ -3512,6 +3512,117 @@
       "created_at": "2026-12-12T08:59:35.356151+00:00",
       "updated_at": "2026-12-12T09:00:42.524182+00:00",
       "published_at": "2026-12-12T09:00:37+0000"
+    },
+    {
+      "content_id": "cnt-7b6470e5e8",
+      "content_title": "Building Idempotent AI Automation Pipelines",
+      "topic": "Building Idempotent AI Automation Pipelines",
+      "category": "AI Automation",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a23f0c56a3d36ae7",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-12",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_0_c404c1f45f.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_1_709cfcec5c.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": "cnt-a2cd14e2de",
+      "associated_pdf_filename": "guide_0_285d2f1b1f.pdf",
+      "associated_pdf_path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a2cd14e2de/guide_0_285d2f1b1f.pdf",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_285d2f1b1f.pdf",
+      "lead_magnet_enabled": true,
+      "comment_trigger_enabled": true,
+      "created_at": "2026-12-12T14:43:01.843959+00:00",
+      "updated_at": "2026-12-12T14:43:20.071138+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-a2cd14e2de",
+      "content_title": "Building Idempotent AI Automation Pipelines",
+      "topic": "Building Idempotent AI Automation Pipelines",
+      "category": "AI Automation",
+      "pillar": "AI Engineering",
+      "format": "guide",
+      "content_format": "guide",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a23f0c56a3d36ae7",
+      "status": "qa_passed",
+      "sources": [
+        {
+          "title": "Python Glossary - Generator",
+          "url": "https://docs.python.org/3/glossary.html#term-generator",
+          "checked_at": "2026-12-12",
+          "version_note": "Python 3.11+"
+        }
+      ],
+      "qa_score": 8.8,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.8,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a2cd14e2de/guide_0_285d2f1b1f.pdf"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-12T14:43:19.431845+00:00",
+      "updated_at": "2026-12-12T14:43:20.050716+00:00",
+      "published_at": null
     }
   ]
 }

@@ -504,6 +504,22 @@
       "learning_objective": "Understand how Context Window Management and Compaction Patterns works in production pipelines and when to apply it.",
       "concept_fingerprint": "197681bfd73c63fe",
       "recorded_at": "2026-12-12T08:59:35.356151+00:00"
+    },
+    {
+      "content_id": "cnt-7b6470e5e8",
+      "topic": "Building Idempotent AI Automation Pipelines",
+      "category": "AI Automation",
+      "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a23f0c56a3d36ae7",
+      "recorded_at": "2026-12-12T14:43:01.843959+00:00"
+    },
+    {
+      "content_id": "cnt-a2cd14e2de",
+      "topic": "Building Idempotent AI Automation Pipelines",
+      "category": "AI Automation",
+      "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "a23f0c56a3d36ae7",
+      "recorded_at": "2026-12-12T14:43:19.431845+00:00"
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-7b6470e5e8",
+  "title": "Building Idempotent AI Automation Pipelines",
+  "content_format": "reel",
+  "topic": "Building Idempotent AI Automation Pipelines",
+  "category": "AI Automation",
+  "created_at": "2026-12-12T14:43:19.425220+00:00",
+  "updated_at": "2026-12-12T14:43:20.085699+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": "cnt-a2cd14e2de",
+  "associated_reel_id": null,
+  "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_285d2f1b1f.pdf",
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8/script.md",
+      "size_bytes": 2768,
+      "sha256": "61b7dccd3601058ac11e7ae5166d50636ef8364c60dc53b31f08cadceb55cb96"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8/caption.md",
+      "size_bytes": 352,
+      "sha256": "de5e3363f4225014f79f1d1bb3e9e1ac87f21761a82ba9c3c1bfc7d5bcacd54b"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8/video.mp4",
+      "size_bytes": 892601,
+      "sha256": "c404c1f45f689e3cc32672b5dd4e406206be1151adb6ef340508d445d835cc2c"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8/cover.jpg",
+      "size_bytes": 207147,
+      "sha256": "709cfcec5c7ecd557cc74b92fd9aa7510841f54d4626371ab05c1a8805d4f9d3"
+    },
+    {
+      "filename": "audio.wav",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8/audio.wav",
+      "size_bytes": 1786094,
+      "sha256": "da68a13277cf358ae6a9cd471c8c962a10f76a41a63ac4b5f4cf4aaece0990c3"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-2e81cd085c3e",
+    "task-d5665b2b3db4"
+  ]
+}

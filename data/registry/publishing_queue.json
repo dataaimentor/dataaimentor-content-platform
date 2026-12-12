@@ -1709,6 +1709,44 @@
       "error_details": null,
       "created_at": "2026-12-12T08:59:35.717549+00:00",
       "updated_at": "2026-12-12T09:00:42.520966+00:00"
+    },
+    {
+      "content_id": "cnt-7b6470e5e8",
+      "idempotency_key": "pub-cnt-7b6470e5e8-c2b6d372",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Building Idempotent AI Automation Pipelines\n\nLearning objective: Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.\n\nSave this breakdown and follow @dataaimentor.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#DataAIMentor #DataEngineering #AIEngineering #TechEducation",
+      "hashtags": [
+        "#DataAIMentor",
+        "#DataEngineering",
+        "#AIEngineering",
+        "#TechEducation"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_0_c404c1f45f.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_1_709cfcec5c.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-12T14:43:19.408225+00:00",
+      "qa_score": 8.8,
+      "priority": 80,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-12T14:43:19.408225+00:00",
+      "updated_at": "2026-12-12T14:43:19.408225+00:00"
     }
   ]
 }

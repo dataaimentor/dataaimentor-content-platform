@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-12T08:59:35.731538+00:00",
+  "updated_at": "2026-12-12T14:43:20.087376+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -613,6 +613,24 @@
         "cover.jpg",
         "audio.mp3"
       ]
+    },
+    {
+      "content_id": "cnt-7b6470e5e8",
+      "title": "Building Idempotent AI Automation Pipelines",
+      "created_at": "2026-12-12T14:43:19.425220+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": "cnt-a2cd14e2de",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_285d2f1b1f.pdf",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.wav"
+      ]
     }
   ],
   "carousels": [
@@ -1159,6 +1177,20 @@
         "guide.md",
         "guide.pdf"
       ]
+    },
+    {
+      "content_id": "cnt-a2cd14e2de",
+      "title": "Building Idempotent AI Automation Pipelines",
+      "created_at": "2026-12-12T14:43:20.067239+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_reel_id": "cnt-7b6470e5e8",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-12-building-idempotent-ai-automation-pipeline-14e2de",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ]
     }
   ],
   "research": [
@@ -1467,6 +1499,12 @@
       "title": "Context Window Management and Compaction Patterns",
       "created_at": "2026-12-12T08:59:35.351013+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-context-window-management-and-compaction-p--37284"
+    },
+    {
+      "content_id": "brief-46475",
+      "title": "Building Idempotent AI Automation Pipelines",
+      "created_at": "2026-12-12T14:43:01.838771+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-building-idempotent-ai-automation-pipeline--46475"
     }
   ],
   "content_plans": [
@@ -1724,6 +1762,11 @@
       "plan_id": "plan_brief-37284_81a92a",
       "created_at": "2026-12-12T08:59:35.354247+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-37284_81a92a.json"
+    },
+    {
+      "plan_id": "plan_brief-46475_2b3db4",
+      "created_at": "2026-12-12T14:43:01.841909+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-46475_2b3db4.json"
     }
   ]
 }

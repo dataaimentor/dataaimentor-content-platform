@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-a2cd14e2de",
+  "title": "Building Idempotent AI Automation Pipelines",
+  "content_format": "guide",
+  "topic": "Building Idempotent AI Automation Pipelines",
+  "category": "AI Automation",
+  "created_at": "2026-12-12T14:43:20.067239+00:00",
+  "updated_at": "2026-12-12T14:43:20.086696+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-7b6470e5e8",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-12-building-idempotent-ai-automation-pipeline-14e2de/guide.md",
+      "size_bytes": 5696,
+      "sha256": "b67c1d63b7d3e2fab5605ee161250bd98607d4e05cae68d88a6d0e1ec03462bb"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-12-building-idempotent-ai-automation-pipeline-14e2de/guide.pdf",
+      "size_bytes": 104130,
+      "sha256": "285d2f1b1f5d6ec9857e52ee3b940a480996ca8eea7f9a39834efce77b758352"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-2e81cd085c3e",
+    "task-d5665b2b3db4"
+  ]
+}
