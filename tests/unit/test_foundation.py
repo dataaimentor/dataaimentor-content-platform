@@ -114,6 +114,33 @@ def test_model_router_blocks_paid_by_default() -> None:
         router.resolve("paid_alias")
 
 
+def test_default_model_routes_to_local_ollama() -> None:
+    cfg = load_platform_config()
+    resolved = ModelRouter(cfg.models).resolve("default_reasoning")
+    assert resolved.provider == "ollama"
+    assert resolved.model_id == "qwen3:4b"
+
+
+def test_model_router_rejects_hosted_open_weight_provider() -> None:
+    registry = {
+        "cost_control": {"allow_paid_fallback": False},
+        "aliases": {"default": "remote-model"},
+        "providers": {"groq": {"enabled": True}},
+        "models": {
+            "remote-model": {
+                "provider": "groq",
+                "model_id": "qwen3:4b",
+                "license_category": "osi_approved",
+                "license_name": "Apache-2.0",
+                "is_paid": False,
+                "fallback": None,
+            }
+        },
+    }
+    with pytest.raises(ModelPolicyError, match="local Ollama"):
+        ModelRouter(registry).resolve("default")
+
+
 def test_inference_gateway_mock_and_fallback() -> None:
     cfg = load_platform_config()
     test_registry = {**cfg.models, "aliases": {**cfg.models["aliases"], "default_reasoning": "mock-reasoning"}}
