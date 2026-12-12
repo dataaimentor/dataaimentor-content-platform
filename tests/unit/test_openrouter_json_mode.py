@@ -11,15 +11,14 @@ from content_platform.models.model_router import ModelRouter
 from content_platform.utils.config_loader import load_platform_config
 
 
-def test_qwen_alias_has_fallback_and_no_json_mode(monkeypatch) -> None:
+def test_youtube_alias_uses_free_router_without_json_mode(monkeypatch) -> None:
     monkeypatch.delenv("CONTENT_MODEL", raising=False)
     router = ModelRouter(load_platform_config().models)
     primary = router.resolve("openrouter-qwen-2.5-free")
+    assert primary.provider == "openrouter"
+    assert primary.model_id == "openrouter/free"
+    assert primary.is_paid is False
     assert primary.supports_json is False
-    fallback = router.get_fallback(primary)
-    assert fallback is not None
-    assert fallback.provider == "openrouter"
-    assert fallback.supports_json is False
 
 
 def _adapter() -> provider_adapters.OpenAICompatibleAdapter:
