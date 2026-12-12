@@ -1,8 +1,7 @@
-"""1080x1920 vertical Reel renderer using Playwright, Edge TTS, and FFmpeg."""
+"""1080x1920 vertical Reel renderer using Playwright, local Kokoro/Piper TTS, and FFmpeg."""
 
 from __future__ import annotations
 
-import asyncio
 import html
 import math
 import os
@@ -10,10 +9,11 @@ import shutil
 import struct
 import subprocess
 import wave
+import urllib.request
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-import edge_tts
 import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
@@ -32,7 +32,7 @@ class ReelRenderer:
         self,
         template_path: Path,
         fps: int = 24,
-        tts_voice: str = "en-US-AndrewNeural",
+        tts_voice: str = "af_heart",
         tts_rate: str = "+18%",
         logo_path: Path | None = None,
         tts_backend: str | None = None,
@@ -43,7 +43,7 @@ class ReelRenderer:
         self.tts_voice = tts_voice
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
-        self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
+        self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "kokoro")).strip().lower()
         self.piper_model_path = (piper_model_path or os.environ.get("PIPER_VOICE_MODEL", "")).strip()
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -134,23 +134,43 @@ class ReelRenderer:
             logger.warning("Piper TTS failed (%s); falling back.", exc)
             return False
 
+    def _synthesize_kokoro_wav(self, script: str, wav_path: Path) -> bool:
+        """Synthesize locally with Kokoro-82M ONNX (Apache-2.0)."""
+        import numpy as np
+        import soundfile as sf
+
+        model_dir = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
+        model_dir.mkdir(parents=True, exist_ok=True)
+        base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+        files = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
+        for name in files:
+            target = model_dir / name
+            if not target.exists() or target.stat().st_size < 1_000_000:
+                temporary = target.with_suffix(target.suffix + ".part")
+                urllib.request.urlretrieve(base + name, temporary)
+                temporary.replace(target)
+
+        from kokoro_onnx import Kokoro
+        engine = Kokoro(str(model_dir / files[0]), str(model_dir / files[1]))
+        samples, sample_rate = engine.create(script, voice=self.tts_voice, speed=1.0, lang="en-us")
+        samples = np.asarray(samples, dtype=np.float32)
+        if samples.size < sample_rate * 0.5 or float(np.abs(samples).max()) < 0.01:
+            raise RuntimeError("Kokoro returned empty or silent audio")
+        sf.write(wav_path, samples, sample_rate)
+        return wav_path.exists() and wav_path.stat().st_size > 1000
+
     def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
-        """Synthesize voiceover with Piper (open-source) or edge-tts, with WAV fallback."""
+        """Use local Kokoro first, local Piper second, then deterministic tone fallback."""
         wav_path = audio_path.with_suffix(".wav")
         if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
             return wav_path
-
         try:
-            async def _run() -> None:
-                comm = edge_tts.Communicate(script, voice=self.tts_voice, rate=self.tts_rate)
-                await comm.save(str(audio_path))
-
-            asyncio.run(_run())
-            if audio_path.exists() and audio_path.stat().st_size > 1000:
-                return audio_path
+            if self._synthesize_kokoro_wav(script, wav_path):
+                return wav_path
         except Exception as exc:
-            logger.warning("edge-tts failed (%s); generating fallback WAV audio.", exc)
-
+            logger.warning("Local Kokoro TTS failed (%s); trying local Piper.", exc)
+        if self._synthesize_piper_wav(script, wav_path):
+            return wav_path
         self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
         return wav_path
 
