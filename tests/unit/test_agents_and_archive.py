@@ -21,8 +21,14 @@ from content_platform.storage.archive_manager import ArchiveManager, DuplicateAr
 from content_platform.utils.config_loader import load_platform_config
 
 
+def _test_config():
+    base = load_platform_config()
+    aliases = {**base.models['aliases'], 'default_reasoning': 'mock-reasoning', 'default_qa': 'mock-qa', 'default_fast': 'mock-fast'}
+    return replace(base, models={**base.models, 'aliases': aliases})
+
+
 def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
-    base_cfg = load_platform_config()
+    base_cfg = _test_config()
     settings = {
         **base_cfg.settings,
         "paths": {
@@ -37,7 +43,7 @@ def _isolated_pipeline(tmp_path: Path) -> ContentPipeline:
 
 
 def test_1_each_agent_executes_independently(tmp_path: Path) -> None:
-    cfg = load_platform_config()
+    cfg = _test_config()
     sm = StateManager(tmp_path, cfg.resolve_path("schemas_dir"))
     gw = InferenceGateway(ModelRouter(cfg.models))
 
