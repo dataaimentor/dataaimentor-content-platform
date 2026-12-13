@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-12T14:43:20.087376+00:00",
+  "updated_at": "2026-12-13T04:07:35.190715+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -630,6 +630,24 @@
         "video.mp4",
         "cover.jpg",
         "audio.wav"
+      ]
+    },
+    {
+      "content_id": "cnt-03bbdbf014",
+      "title": "SQL Execution Order Explained",
+      "created_at": "2026-12-13T04:07:35.189183+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.8,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-13-sql-execution-order-explained-dbf014",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
       ]
     }
   ],
@@ -1505,6 +1523,12 @@
       "title": "Building Idempotent AI Automation Pipelines",
       "created_at": "2026-12-12T14:43:01.838771+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-building-idempotent-ai-automation-pipeline--46475"
+    },
+    {
+      "content_id": "brief-80075",
+      "title": "SQL Execution Order Explained",
+      "created_at": "2026-12-13T04:07:23.884046+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-13-sql-execution-order-explained--80075"
     }
   ],
   "content_plans": [
@@ -1767,6 +1791,11 @@
       "plan_id": "plan_brief-46475_2b3db4",
       "created_at": "2026-12-12T14:43:01.841909+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-46475_2b3db4.json"
+    },
+    {
+      "plan_id": "plan_brief-80075_b52b89",
+      "created_at": "2026-12-13T04:07:23.886393+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-80075_b52b89.json"
     }
   ]
 }

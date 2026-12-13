@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-80075_b52b89",
+  "topic": "SQL Execution Order Explained",
+  "brief_id": "brief-80075",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "SQL doesn't run in the order you write it.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "Which clause surprised you the most?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

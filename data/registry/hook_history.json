@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": [
+    {
+      "content_id": "cnt-03bbdbf014",
+      "topic": "SQL Execution Order Explained",
+      "hook": "SQL doesn't run in the order you write it.",
+      "hook_pattern": "contrarian",
+      "at": "2026-12-13T04:07:35+00:00"
+    }
+  ]
+}

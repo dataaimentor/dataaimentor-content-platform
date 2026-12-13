@@ -520,6 +520,14 @@
       "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "a23f0c56a3d36ae7",
       "recorded_at": "2026-12-12T14:43:19.431845+00:00"
+    },
+    {
+      "content_id": "cnt-03bbdbf014",
+      "topic": "SQL Execution Order Explained",
+      "category": "SQL",
+      "learning_objective": "Understand how SQL Execution Order Explained works in production pipelines and when to apply it.",
+      "concept_fingerprint": "cae7d45233086df5",
+      "recorded_at": "2026-12-13T04:07:23.887761+00:00"
     }
   ]
 }
