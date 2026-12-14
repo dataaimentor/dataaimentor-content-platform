@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-0860141a54",
+  "title": "NULL Join Keys Silently Dropping Rows",
+  "content_format": "reel",
+  "topic": "NULL Join Keys Silently Dropping Rows",
+  "category": "SQL",
+  "created_at": "2026-12-14T04:05:59.188531+00:00",
+  "updated_at": "2026-12-14T04:05:59.188531+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54/script.md",
+      "size_bytes": 640,
+      "sha256": "47361fe8a12f5c73f6d3c1c31f05620dc178d1869580a414632f1baaac569f1e"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54/caption.md",
+      "size_bytes": 530,
+      "sha256": "2f4a7be62e7839b037dfad8eb1644af7d312776076c280a4f59f6e3af697f4d5"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54/video.mp4",
+      "size_bytes": 279198,
+      "sha256": "0c1bc82c39fc66f3a6c8fc7bc43ddfa100c0bf5939a04cdbd9b9f07325449f74"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54/cover.jpg",
+      "size_bytes": 170981,
+      "sha256": "57b426616c22e8d9b3ce47d109e7befaec49828ca3abc47e63ad1bf8ce179043"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54/audio.mp3",
+      "size_bytes": 67968,
+      "sha256": "e02ae04713b8235a76d581b6f605000e9683747c0f04d400f0bd4bc628b5a37a"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-acbc989f1050",
+    "task-bda3062fc2e0"
+  ]
+}

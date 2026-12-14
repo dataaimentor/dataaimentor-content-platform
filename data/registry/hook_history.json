@@ -7,6 +7,13 @@
       "hook": "SQL doesn't run in the order you write it.",
       "hook_pattern": "contrarian",
       "at": "2026-12-13T04:07:35+00:00"
+    },
+    {
+      "content_id": "cnt-0860141a54",
+      "topic": "NULL Join Keys Silently Dropping Rows",
+      "hook": "Your JOIN is silently dropping rows.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-14T04:05:58+00:00"
     }
   ]
 }

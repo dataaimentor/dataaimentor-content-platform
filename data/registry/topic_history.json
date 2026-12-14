@@ -528,6 +528,14 @@
       "learning_objective": "Understand how SQL Execution Order Explained works in production pipelines and when to apply it.",
       "concept_fingerprint": "cae7d45233086df5",
       "recorded_at": "2026-12-13T04:07:23.887761+00:00"
+    },
+    {
+      "content_id": "cnt-0860141a54",
+      "topic": "NULL Join Keys Silently Dropping Rows",
+      "category": "SQL",
+      "learning_objective": "Understand how NULL Join Keys Silently Dropping Rows works in production pipelines and when to apply it.",
+      "concept_fingerprint": "9f73d2b38b98428b",
+      "recorded_at": "2026-12-14T04:05:52.593386+00:00"
     }
   ]
 }
