@@ -4442,6 +4442,16 @@
         "status": "COMPLETED",
         "used_fallback": false
       }
+    },
+    {
+      "timestamp": "2026-12-15T04:00:34.915138+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-c2460a56a6",
+        "provider": "meta",
+        "event_id": "pub-ev-4f8d0b6b2aa5"
+      }
     }
   ]
 }
