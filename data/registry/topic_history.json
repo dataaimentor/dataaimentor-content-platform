@@ -536,6 +536,14 @@
       "learning_objective": "Understand how NULL Join Keys Silently Dropping Rows works in production pipelines and when to apply it.",
       "concept_fingerprint": "9f73d2b38b98428b",
       "recorded_at": "2026-12-14T04:05:52.593386+00:00"
+    },
+    {
+      "content_id": "cnt-c2460a56a6",
+      "topic": "Small Files Problem in Data Lakes",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Small Files Problem in Data Lakes works in production pipelines and when to apply it.",
+      "concept_fingerprint": "b28a0922245fd906",
+      "recorded_at": "2026-12-15T03:59:36.963171+00:00"
     }
   ]
 }

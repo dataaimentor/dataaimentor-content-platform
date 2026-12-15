@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-07295_e5b021",
+  "topic": "Small Files Problem in Data Lakes",
+  "brief_id": "brief-07295",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Thousands of tiny files are slowing your lake.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "How many files sit in your biggest table?"
+  },
+  "formats": [
+    "reel"
+  ]
+}
