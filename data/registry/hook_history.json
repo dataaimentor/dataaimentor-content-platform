@@ -21,6 +21,13 @@
       "hook": "Thousands of tiny files are slowing your lake.",
       "hook_pattern": "mistake",
       "at": "2026-12-15T03:59:43+00:00"
+    },
+    {
+      "content_id": "cnt-5e87e923fe",
+      "topic": "Why LLMs Hallucinate on Your Company Data",
+      "hook": "Your chatbot isn't lying. It's guessing.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-16T03:01:19+00:00"
     }
   ]
 }

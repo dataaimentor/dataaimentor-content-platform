@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-43859_3686a3",
+  "topic": "Why LLMs Hallucinate on Your Company Data",
+  "brief_id": "brief-43859",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Your chatbot isn't lying. It's guessing.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "What's the wildest answer your chatbot has given?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

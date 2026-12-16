@@ -544,6 +544,14 @@
       "learning_objective": "Understand how Small Files Problem in Data Lakes works in production pipelines and when to apply it.",
       "concept_fingerprint": "b28a0922245fd906",
       "recorded_at": "2026-12-15T03:59:36.963171+00:00"
+    },
+    {
+      "content_id": "cnt-5e87e923fe",
+      "topic": "Why LLMs Hallucinate on Your Company Data",
+      "category": "LLM Engineering",
+      "learning_objective": "Understand how Why LLMs Hallucinate on Your Company Data works in production pipelines and when to apply it.",
+      "concept_fingerprint": "54d95744fe92105c",
+      "recorded_at": "2026-12-16T03:01:13.358048+00:00"
     }
   ]
 }

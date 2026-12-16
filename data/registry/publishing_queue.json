@@ -1861,6 +1861,44 @@
       "error_details": null,
       "created_at": "2026-12-15T03:59:43.756375+00:00",
       "updated_at": "2026-12-15T04:00:34.894805+00:00"
+    },
+    {
+      "content_id": "cnt-5e87e923fe",
+      "idempotency_key": "pub-cnt-5e87e923fe-2c33a2f2",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Your chatbot isn't lying. It's guessing.\n\n📌 Why LLMs Hallucinate on Your Company Data\nGround answers in retrieved sources and refuse when retrieval finds nothing.\n\n📘 Comment LLM and I'll DM you the free 20-page Generative AI and LLM Engineering PDF.\n\n💬 What's the wildest answer your chatbot has given?\n\n🔖 Save this for your next interview or code review.\n➕ Follow @dataaimentor for one Data & AI lesson a day, in under a minute.\n\nReference: https://docs.python.org/3/glossary.html#term-generator\n\n#llm #genai #aiengineering #dataaimentor",
+      "hashtags": [
+        "#llm",
+        "#genai",
+        "#aiengineering",
+        "#dataaimentor"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5e87e923fe/reel_0_1efc8f90a1.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5e87e923fe/reel_1_a1c0e7d920.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-16T03:01:19.306849+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-16T03:01:19.306849+00:00",
+      "updated_at": "2026-12-16T03:01:19.306849+00:00"
     }
   ]
 }

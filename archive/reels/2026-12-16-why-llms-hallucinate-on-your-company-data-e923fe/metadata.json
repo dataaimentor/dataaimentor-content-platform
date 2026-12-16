@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-5e87e923fe",
+  "title": "Why LLMs Hallucinate on Your Company Data",
+  "content_format": "reel",
+  "topic": "Why LLMs Hallucinate on Your Company Data",
+  "category": "LLM Engineering",
+  "created_at": "2026-12-16T03:01:19.325193+00:00",
+  "updated_at": "2026-12-16T03:01:19.325193+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe/script.md",
+      "size_bytes": 688,
+      "sha256": "a5ae83da2884e084da051f7c5b9a1aad7faac6e441f7d91c971c839e755af51b"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe/caption.md",
+      "size_bytes": 553,
+      "sha256": "14ee4cfaebf37637e0f84a45108272b14eb9aa992b48045c8ba7d28e846db7c1"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe/video.mp4",
+      "size_bytes": 292152,
+      "sha256": "1efc8f90a13168864d1e7ecc8bed348b9cb27bd5ba36fe4139560457dc9a0309"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe/cover.jpg",
+      "size_bytes": 173137,
+      "sha256": "a1c0e7d92072f69ecc5db5b591317665b63fc90eda96012ddd3cbc8b00431fa4"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe/audio.mp3",
+      "size_bytes": 72864,
+      "sha256": "1e8c3acea2e75c000f67bdf3fc5851dbc9219ce2ed6998974d263adcbc861dcf"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-c139b39f1f19",
+    "task-46630a3686a3"
+  ]
+}
