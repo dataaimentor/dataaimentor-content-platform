@@ -1,0 +1,22 @@
+{
+  "content_id": "brief-80563",
+  "title": "COUNT Star vs COUNT Column in SQL",
+  "content_format": "research",
+  "topic": "COUNT Star vs COUNT Column in SQL",
+  "category": "SQL",
+  "created_at": "2026-12-17T03:05:28.528166+00:00",
+  "updated_at": "2026-12-17T03:05:28.528166+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-26aeb47b17ab"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-17-count-star-vs-count-column-in-sql--80563/research.md",
+      "size_bytes": 822,
+      "sha256": "e9dfe2957b3f401a464e0dd02d0a1c34c55b66ec11c837c06c07430abb240ded"
+    }
+  ]
+}

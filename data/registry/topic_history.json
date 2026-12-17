@@ -552,6 +552,14 @@
       "learning_objective": "Understand how Why LLMs Hallucinate on Your Company Data works in production pipelines and when to apply it.",
       "concept_fingerprint": "54d95744fe92105c",
       "recorded_at": "2026-12-16T03:01:13.358048+00:00"
+    },
+    {
+      "content_id": "cnt-738656e940",
+      "topic": "COUNT Star vs COUNT Column in SQL",
+      "category": "SQL",
+      "learning_objective": "Understand how COUNT Star vs COUNT Column in SQL works in production pipelines and when to apply it.",
+      "concept_fingerprint": "34c8fd1230174faf",
+      "recorded_at": "2026-12-17T03:05:28.534089+00:00"
     }
   ]
 }

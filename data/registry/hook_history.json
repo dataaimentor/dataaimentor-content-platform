@@ -28,6 +28,13 @@
       "hook": "Your chatbot isn't lying. It's guessing.",
       "hook_pattern": "mistake",
       "at": "2026-12-16T03:01:19+00:00"
+    },
+    {
+      "content_id": "cnt-738656e940",
+      "topic": "COUNT Star vs COUNT Column in SQL",
+      "hook": "COUNT(*) and COUNT(col) are not the same.",
+      "hook_pattern": "contrarian",
+      "at": "2026-12-17T03:05:37+00:00"
     }
   ]
 }

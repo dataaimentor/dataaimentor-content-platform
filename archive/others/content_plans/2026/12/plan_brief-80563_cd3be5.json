@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-80563_cd3be5",
+  "topic": "COUNT Star vs COUNT Column in SQL",
+  "brief_id": "brief-80563",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "COUNT(*) and COUNT(col) are not the same.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "Did you know this before today?"
+  },
+  "formats": [
+    "reel"
+  ]
+}
