@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data AI Mentor</title>
+<style>
+  {{FONT_FACE_CSS}}
+
+  :root {
+    --neon: #3dff7a;
+    --neon-dim: rgba(61, 255, 122, 0.55);
+    --neon-faint: rgba(61, 255, 122, 0.14);
+    --ink: #ffffff;
+    --muted: #b9c8bc;
+    --danger: #ff4d5e;
+    --dur: 5s;
+    --progress: {{PROGRESS_PCT}}%;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Every animation is scrubbed frame-by-frame via window.__setTime(t). */
+    animation-play-state: paused !important;
+  }
+
+  html, body { width: 100vw; height: 100vh; }
+
+  body {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Safe area: clear of Instagram UI at the top (~12%) and bottom (~18%). */
+    padding: 6.5vh 7vw 18.5vh;
+    font-family: "Poppins", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120vw 70vh at 85% -10%, rgba(61, 255, 122, 0.16), transparent 60%),
+      radial-gradient(100vw 60vh at -20% 105%, rgba(61, 255, 122, 0.10), transparent 60%),
+      linear-gradient(165deg, #07130b 0%, #040a06 55%, #020503 100%);
+  }
+
+  /* Faint blueprint grid, fading toward the edges. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(61, 255, 122, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61, 255, 122, 0.055) 1px, transparent 1px);
+    background-size: 9vw 9vw;
+    -webkit-mask-image: radial-gradient(90vw 75vh at 50% 42%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(90vw 75vh at 50% 42%, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Slow-breathing neon glow behind the stage. */
+  .glow {
+    position: absolute;
+    width: 95vw;
+    height: 95vw;
+    left: 50%;
+    top: 38%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61, 255, 122, 0.20) 0%, transparent 65%);
+    transform: translate(-50%, -50%);
+    animation: glow-pulse 4s ease-in-out infinite alternate both;
+    pointer-events: none;
+  }
+  @keyframes glow-pulse {
+    from { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); }
+    to   { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
+  }
+
+  /* ---------- Scene progress bar (very top) ---------- */
+  .progress-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 0.9vh;
+    background: rgba(255, 255, 255, 0.10);
+    z-index: 50;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #1db954, var(--neon));
+    box-shadow: 0 0 2.5vw var(--neon-dim);
+    animation: progress-fill var(--dur) linear both;
+  }
+  @keyframes progress-fill {
+    from { width: 0; }
+    to   { width: var(--progress); }
+  }
+
+  /* ---------- Header ---------- */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4vw;
+    animation: fade-down 0.6s ease-out both;
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-2.5vh); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .brand { display: flex; align-items: center; gap: 3vw; min-width: 0; }
+  .brand img {
+    width: 11vw;
+    height: 11vw;
+    border-radius: 50%;
+    border: 0.55vw solid var(--neon);
+    box-shadow: 0 0 4vw rgba(61, 255, 122, 0.45);
+    object-fit: cover;
+    flex: none;
+  }
+  .brand-name { font-size: 4.7vw; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  .brand-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3vw;
+    color: var(--neon);
+    white-space: nowrap;
+  }
+  .badge {
+    flex: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 2.9vw;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon);
+    border: 0.35vw solid var(--neon-dim);
+    background: var(--neon-faint);
+    border-radius: 999px;
+    padding: 1.4vw 3.4vw;
+  }
+
+  /* ---------- Stage ---------- */
+  .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3vh;
+    padding-top: 2vh;
+  }
+
+  .kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4vw;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3vw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fade-up 0.6s ease-out 0.1s both;
+  }
+  .kicker .topic {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kicker .step { flex: none; color: var(--neon); font-weight: 700; }
+
+  /* Kinetic headline: renderer wraps each word in a span carrying --i. */
+  .headline {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.26em;
+    row-gap: 0.06em;
+    font-size: clamp(28px, 10.5vw, 130px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .headline span {
+    display: inline-block;
+    will-change: transform, opacity;
+    animation: word-in 0.55s cubic-bezier(0.2, 1.35, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .headline .emphasis {
+    color: var(--neon);
+    animation:
+      word-in 0.55s cubic-bezier(0.2, 1.35, 0.3, 1) both,
+      emphasis-glow 1.8s ease-in-out infinite alternate both;
+    animation-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms + 450ms);
+  }
+  @keyframes word-in {
+    0%   { opacity: 0; transform: translateY(0.55em) scale(0.8); }
+    60%  { opacity: 1; transform: translateY(-0.04em) scale(1.06); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes emphasis-glow {
+    from { text-shadow: 0 0 1.2vw rgba(61, 255, 122, 0.35); }
+    to   { text-shadow: 0 0 4.5vw rgba(61, 255, 122, 0.85); }
+  }
+
+  .body-text {
+    font-size: clamp(16px, 4.7vw, 54px);
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    animation: fade-up 0.7s ease-out 0.4s both;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(3vh); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Scene sections: only the matching one is shown ---------- */
+  .scene-visual { display: none; }
+  body.scene-hook .visual-hook,
+  body.scene-before_after .visual-before-after,
+  body.scene-comparison .visual-before-after,
+  body.scene-tool_card .visual-tool-card,
+  body.scene-code .visual-tool-card,
+  body.scene-counter .visual-counter,
+  body.scene-cta .visual-cta,
+  body.scene-concept .visual-generic,
+  body.scene-takeaway .visual-generic,
+  body:not(.scene-hook):not(.scene-before_after):not(.scene-comparison):not(.scene-tool_card):not(.scene-code):not(.scene-counter):not(.scene-cta):not(.scene-concept):not(.scene-takeaway) .visual-generic {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Per-scene headline sizing / alignment. */
+  body.scene-hook .headline { font-size: clamp(32px, 12.5vw, 150px); }
+  body.scene-before_after .headline,
+  body.scene-comparison .headline,
+  body.scene-tool_card .headline,
+  body.scene-code .headline { font-size: clamp(26px, 9.2vw, 112px); }
+  body.scene-cta .stage { align-items: center; text-align: center; }
+  body.scene-cta .kicker { align-self: stretch; }
+  body.scene-cta .headline { justify-content: center; font-size: clamp(30px, 11.5vw, 138px); }
+  body.scene-counter .headline { justify-content: center; text-align: center; }
+  body.scene-counter .body-text { text-align: center; }
+
+  /* ---------- Hook visual ---------- */
+  .visual-hook { align-items: flex-start; gap: 1.6vh; }
+  .hook-chevrons {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13vw;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--neon);
+    text-shadow: 0 0 4vw rgba(61, 255, 122, 0.6);
+    animation: chevron-push 1.1s ease-in-out infinite alternate both;
+  }
+  @keyframes chevron-push {
+    from { transform: translateX(0); opacity: 0.75; }
+    to   { transform: translateX(3.5vw); opacity: 1; }
+  }
+  .hook-note {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3.2vw;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fade-up 0.7s ease-out 0.7s both;
+  }
+
+  /* ---------- Before / after split panels ---------- */
+  .visual-before-after { gap: 0; }
+  .ba-panel {
+    border-radius: 4.5vw;
+    padding: 4.2vw 5vw;
+    border: 0.4vw solid;
+  }
+  .ba-before {
+    background: rgba(255, 77, 94, 0.08);
+    border-color: rgba(255, 77, 94, 0.55);
+    animation: slide-from-left 0.65s cubic-bezier(0.2, 1.1, 0.3, 1) 0.45s both;
+  }
+  .ba-after {
+    background: rgba(61, 255, 122, 0.10);
+    border-color: var(--neon-dim);
+    box-shadow: 0 0 6vw rgba(61, 255, 122, 0.22);
+    animation: slide-from-right 0.65s cubic-bezier(0.2, 1.1, 0.3, 1) 0.8s both;
+  }
+  @keyframes slide-from-left {
+    from { opacity: 0; transform: translateX(-10vw); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slide-from-right {
+    from { opacity: 0; transform: translateX(10vw); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .ba-label {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3vw;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    border-radius: 999px;
+    padding: 1vw 3vw;
+    margin-bottom: 2vw;
+  }
+  .ba-before .ba-label { color: #fff; background: var(--danger); }
+  .ba-after .ba-label { color: #04140a; background: var(--neon); }
+  .ba-text {
+    font-size: clamp(18px, 5.4vw, 62px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ba-before .ba-text { color: #f3c2c7; }
+  .ba-vs {
+    align-self: center;
+    z-index: 2;
+    width: 11vw;
+    height: 11vw;
+    margin: -3.2vw 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #0a1a0f;
+    border: 0.45vw solid var(--neon);
+    color: var(--neon);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3.6vw;
+    font-weight: 700;
+    animation: pop-in 0.5s cubic-bezier(0.2, 1.6, 0.3, 1) 0.65s both;
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ---------- Numbered tool card + terminal ---------- */
+  .visual-tool-card { gap: 2.2vh; }
+  .card-numeral {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    line-height: 0.9;
+    display: flex;
+    align-items: baseline;
+    gap: 3vw;
+    animation: slide-from-left 0.6s cubic-bezier(0.2, 1.1, 0.3, 1) 0.25s both;
+  }
+  .card-numeral .index {
+    font-size: clamp(64px, 24vw, 280px);
+    color: transparent;
+    -webkit-text-stroke: 0.55vw var(--neon);
+    text-shadow: 0 0 5vw rgba(61, 255, 122, 0.25);
+  }
+  .card-numeral .total {
+    font-size: clamp(20px, 6.5vw, 76px);
+    color: var(--muted);
+  }
+  .card-numeral .total::before { content: "/ "; color: var(--neon); }
+  /* Legacy code scenes have no card number: terminal only. */
+  body.scene-code .card-numeral { display: none; }
+
+  .terminal {
+    background: rgba(2, 10, 5, 0.92);
+    border: 0.4vw solid rgba(61, 255, 122, 0.4);
+    border-radius: 4vw;
+    overflow: hidden;
+    box-shadow: 0 4vw 10vw rgba(0, 0, 0, 0.55), 0 0 5vw rgba(61, 255, 122, 0.12);
+    animation: terminal-in 0.65s cubic-bezier(0.2, 1.15, 0.3, 1) 0.35s both;
+  }
+  @keyframes terminal-in {
+    from { opacity: 0; transform: translateY(4vh) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+    padding: 2.8vw 4vw;
+    background: rgba(61, 255, 122, 0.07);
+    border-bottom: 0.3vw solid rgba(61, 255, 122, 0.22);
+  }
+  .dot { width: 3vw; height: 3vw; border-radius: 50%; flex: none; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .terminal-title {
+    margin-left: 2vw;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3vw;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .terminal-body { padding: 4vw 4.5vw; }
+  .term-line {
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(13px, 3.9vw, 44px);
+    line-height: 1.55;
+    min-height: 1.55em;
+    color: #d9ffe3;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .term-line::before { content: "› "; color: var(--neon); font-weight: 700; }
+  .term-cursor {
+    display: inline-block;
+    width: 2.2vw;
+    height: 4.2vw;
+    margin-top: 1vw;
+    background: var(--neon);
+    animation: cursor-blink 0.9s steps(1) infinite both;
+  }
+  @keyframes cursor-blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+  }
+
+  /* ---------- Counter ---------- */
+  .visual-counter { align-items: center; text-align: center; gap: 1.6vh; }
+  .counter-value {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    line-height: 1;
+    animation: counter-in 0.7s cubic-bezier(0.2, 1.4, 0.3, 1) 0.3s both;
+  }
+  @keyframes counter-in {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .counter-value [data-counter] {
+    font-size: clamp(72px, 25vw, 300px);
+    color: var(--ink);
+    text-shadow: 0 0 6vw rgba(61, 255, 122, 0.45);
+  }
+  .counter-suffix {
+    font-size: clamp(36px, 12vw, 140px);
+    color: var(--neon);
+  }
+  .counter-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(14px, 4vw, 46px);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fade-up 0.7s ease-out 0.8s both;
+  }
+
+  /* ---------- CTA endcard ---------- */
+  .visual-cta { align-items: center; text-align: center; gap: 2.4vh; }
+  .cta-comment {
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(16px, 4.6vw, 52px);
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: var(--muted);
+    animation: fade-up 0.6s ease-out 0.45s both;
+  }
+  .keyword-pill {
+    font-size: clamp(34px, 11vw, 128px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #04140a;
+    background: linear-gradient(180deg, #7dffab, var(--neon));
+    border-radius: 999px;
+    padding: 2.6vw 9vw;
+    box-shadow: 0 0 8vw rgba(61, 255, 122, 0.55);
+    animation:
+      pop-in 0.55s cubic-bezier(0.2, 1.7, 0.3, 1) 0.6s both,
+      pill-pulse 1.6s ease-in-out 1.2s infinite alternate both;
+  }
+  @keyframes pill-pulse {
+    from { box-shadow: 0 0 5vw rgba(61, 255, 122, 0.4); }
+    to   { box-shadow: 0 0 11vw rgba(61, 255, 122, 0.85); }
+  }
+  .cta-sub {
+    font-size: clamp(16px, 4.8vw, 54px);
+    font-weight: 600;
+    color: var(--ink);
+    animation: fade-up 0.7s ease-out 0.95s both;
+  }
+  .cta-follow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 3.4vw;
+    letter-spacing: 0.18em;
+    color: var(--neon);
+    animation: fade-up 0.7s ease-out 1.15s both;
+  }
+
+  /* ---------- Generic (concept / takeaway / fallback) ---------- */
+  .visual-generic { gap: 2vh; }
+  .generic-bars { display: flex; flex-direction: column; gap: 2vw; }
+  .generic-bar {
+    height: 2.6vw;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--neon), rgba(61, 255, 122, 0.15));
+    transform-origin: left center;
+    animation: bar-grow 0.8s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+  }
+  .generic-bar:nth-child(1) { width: 100%; animation-delay: 0.55s; }
+  .generic-bar:nth-child(2) { width: 72%; animation-delay: 0.75s; }
+  .generic-bar:nth-child(3) { width: 46%; animation-delay: 0.95s; }
+  @keyframes bar-grow {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+  .generic-mark {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 4vw;
+    letter-spacing: 0.3em;
+    color: var(--neon);
+    animation: fade-up 0.7s ease-out 1s both;
+  }
+
+  /* ---------- Caption bar (above the bottom safe zone) ---------- */
+  .caption-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 3.5vw;
+    background: rgba(0, 0, 0, 0.72);
+    border: 0.3vw solid rgba(61, 255, 122, 0.3);
+    border-left: 1.2vw solid var(--neon);
+    border-radius: 3.5vw;
+    padding: 3vw 4.5vw;
+    animation: fade-up 0.7s ease-out 0.25s both;
+  }
+  .caption-tag {
+    flex: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 2.8vw;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #04140a;
+    background: var(--neon);
+    border-radius: 1.4vw;
+    padding: 0.7vw 1.8vw;
+    margin-top: 0.6vw;
+  }
+  .caption-text {
+    font-size: clamp(15px, 4.3vw, 48px);
+    line-height: 1.4;
+    font-weight: 500;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body class="{{SCENE_CLASS}}" data-dur="{{DURATION_SEC}}">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <div class="glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      {{LOGO_IMG}}
+      <div>
+        <div class="brand-name">Data AI Mentor</div>
+        <div class="brand-sub">@dataaimentor</div>
+      </div>
+    </div>
+    <div class="badge">{{SCENE_BADGE}}</div>
+  </header>
+
+  <main class="stage">
+    <div class="kicker">
+      <span class="topic">{{TOPIC_SHORT}}</span>
+      <span class="step">Step {{STEP_LABEL}}</span>
+    </div>
+
+    <h1 class="headline">{{HEADLINE_WORDS}}</h1>
+    <p class="body-text">{{BODY}}</p>
+
+    <section class="scene-visual visual-hook">
+      <div class="hook-chevrons">&gt;&gt;&gt;</div>
+      <div class="hook-note">Watch this</div>
+    </section>
+
+    <section class="scene-visual visual-before-after">
+      <div class="ba-panel ba-before">
+        <span class="ba-label">✕ Before</span>
+        <div class="ba-text">{{BEFORE}}</div>
+      </div>
+      <div class="ba-vs">VS</div>
+      <div class="ba-panel ba-after">
+        <span class="ba-label">✓ After</span>
+        <div class="ba-text">{{AFTER}}</div>
+      </div>
+    </section>
+
+    <section class="scene-visual visual-tool-card">
+      <div class="card-numeral">
+        <span class="index">{{CARD_INDEX}}</span>
+        <span class="total">{{CARD_TOTAL}}</span>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">~/dataaimentor</span>
+        </div>
+        <div class="terminal-body">
+          {{TERMINAL_LINES}}
+          <span class="term-cursor"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-visual visual-counter">
+      <div class="counter-value"><span data-counter data-from="{{COUNTER_FROM}}" data-to="{{COUNTER_TO}}">{{COUNTER_FROM}}</span><span class="counter-suffix">{{COUNTER_SUFFIX}}</span></div>
+      <div class="counter-label">{{COUNTER_LABEL}}</div>
+    </section>
+
+    <section class="scene-visual visual-cta">
+      <div class="cta-comment">Comment</div>
+      <div class="keyword-pill">{{KEYWORD}}</div>
+      <div class="cta-sub">and I&rsquo;ll DM you the free PDF guide</div>
+      <div class="cta-follow">Follow @dataaimentor</div>
+    </section>
+
+    <section class="scene-visual visual-generic">
+      <div class="generic-bars">
+        <div class="generic-bar"></div>
+        <div class="generic-bar"></div>
+        <div class="generic-bar"></div>
+      </div>
+      <div class="generic-mark">// save this</div>
+    </section>
+  </main>
+
+  <footer class="caption-bar">
+    <span class="caption-tag">CC</span>
+    <div class="caption-text">{{NARRATION_SHORT}}</div>
+  </footer>
+
+<script>
+  (function () {
+    var dur = parseFloat(document.body.dataset.dur);
+    if (isFinite(dur) && dur > 0) {
+      document.body.style.setProperty('--dur', dur + 's');
+    }
+  })();
+
+  window.__setTime = function (t) {
+    document.getAnimations().forEach(a => { a.currentTime = t * 1000; });
+    /* counter */
+    const c = document.querySelector('[data-counter]');
+    if (c) {
+      const from = +c.dataset.from, to = +c.dataset.to, dur = +document.body.dataset.dur || 5;
+      const p = Math.min(1, Math.max(0, (t - 0.3) / (dur - 1)));
+      const e = 1 - Math.pow(1 - p, 3);
+      c.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN');
+    }
+    /* terminal typing */
+    document.querySelectorAll('.term-line').forEach((el, i) => {
+      const txt = el.dataset.text || '';
+      const start = 0.6 + i * 1.1;
+      const p = Math.min(1, Math.max(0, (t - start) / 0.9));
+      el.textContent = txt.slice(0, Math.ceil(txt.length * p));
+      el.style.opacity = p > 0 ? 1 : 0;
+    });
+  };
+
+  window.__setTime(0);
+</script>
+</body>
+</html>

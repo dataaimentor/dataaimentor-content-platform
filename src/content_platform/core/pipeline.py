@@ -104,6 +104,25 @@ class ContentPipeline:
         self.carousel_renderer = CarouselRenderer(config.root_dir / "fonts")
         self.pdf_renderer = PDFRenderer(templates_dir / "guides" / "guide_template.html")
 
+    def _motion_mode(self, strategy: dict[str, Any], deep_reel: bool) -> bool:
+        """Growth sprint (58 -> 5,000 by 1 Jan 2027): motion_tutorial is the
+        majority format. Deterministic by day so the experiment stays readable;
+        MOTION_TUTORIAL=1/0 overrides. Deep reels keep the explainer format."""
+        import os
+        from datetime import date
+
+        env = os.environ.get("MOTION_TUTORIAL", "").strip()
+        if env in ("0", "1"):
+            return env == "1" and not deep_reel
+        if deep_reel:
+            return False
+        if strategy.get("archetype") == "motion_tutorial":
+            return True
+        sprint = (self.config.strategy.get("growth_sprint") or {})
+        share = float(sprint.get("motion_share", 0.75))
+        # e.g. share 0.75 -> motion on 3 of every 4 days
+        return (date.today().toordinal() % 4) < round(share * 4)
+
     def _edit_reel(self, spec: dict[str, Any], brief: dict[str, Any], strategy: dict[str, Any]) -> dict[str, Any]:
         """Let the reel studio's agents tighten the spec; keep the original if anything goes wrong."""
         if not studio_enabled(self.config.settings):
@@ -198,7 +217,10 @@ class ContentPipeline:
             for qa_attempt in range(1, max_qa_attempts + 1):
                 attempt_dir = output_root / fmt / cid / f"attempt_{qa_attempt}"
                 if fmt == "reel":
-                    spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel, keyword=reel_keyword)
+                    spec = self.reel_gen.generate(
+                        cid, brief, strategy, deep_mode=deep_reel, keyword=reel_keyword,
+                        motion_mode=self._motion_mode(strategy, deep_reel),
+                    )
                     spec = self._edit_reel(spec, brief, strategy)
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}

@@ -40,6 +40,9 @@
     "advanced": 0.2
   },
   "reel_archetypes": [
+    "motion_tutorial",
+    "motion_tutorial",
+    "motion_tutorial",
     "mistake_vs_correct",
     "myth_vs_fact",
     "real_world_scenario",
@@ -88,6 +91,22 @@
       "One comment ask per caption: the PDF keyword. Do not add a second generic comment question.",
       "Every Reel ends on a saveable checklist/decision frame and a specific follow reason.",
       "Review after 14 days against the baseline; keep, change or revert based on saves, shares and profile visits per 1000 views, not raw views alone."
+    ]
+  },
+  "growth_sprint": {
+    "goal": "@dataaimentor 58 -> 5000 followers by 2027-01-01 (CEO mandate 2026-12-18)",
+    "motion_share": 0.75,
+    "primary_metric": "comments_per_1000_views",
+    "targets": {
+      "comments_per_1000_views_min": 20,
+      "profile_visits_per_1000_views_min": 25,
+      "saves_plus_shares_per_1000_views_min": 25
+    },
+    "rules": [
+      "motion_tutorial is the majority format: kinetic hook, before/after, 3 numbered fixes, counter, comment-keyword CTA.",
+      "Hooks lead with mistake/myth/interview trap/career stakes; tool-list and numbered-fix framing preferred.",
+      "Per-reel specific keyword + PDF; CTA is caption line 1 and the end card.",
+      "Review daily against comments/1k views; kill archetypes underperforming motion_tutorial for 3 straight posts."
     ]
   }
 }

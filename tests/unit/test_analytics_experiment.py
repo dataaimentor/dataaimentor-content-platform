@@ -87,11 +87,15 @@ def test_strategy_config_matches_one_reel_per_day_experiment() -> None:
     settings = json.loads((ROOT / "config" / "settings.json").read_text(encoding="utf-8"))
     assert strategy["daily_reels_target"] == 1
     assert strategy["total_planned_reels"] == 30
-    assert strategy["reel_archetypes"][:3] == [
+    # Growth sprint (18 Dec 2026): motion_tutorial is the majority archetype,
+    # contrast archetypes remain in rotation behind it.
+    assert strategy["reel_archetypes"][:3] == ["motion_tutorial"] * 3
+    assert strategy["reel_archetypes"][3:6] == [
         "mistake_vs_correct",
         "myth_vs_fact",
         "real_world_scenario",
     ]
+    assert strategy["growth_sprint"]["motion_share"] == 0.75
     assert strategy["analytics_experiment"]["baseline"]["profile_visits"] == 132
     assert settings["publishing"]["schedule"]["slots_ist"] == ["08:00"]
     assert settings["publishing"]["schedule"]["daily_posts_target"] == 1

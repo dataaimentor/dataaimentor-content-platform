@@ -28,7 +28,8 @@ class ContentStrategyAgent(BaseAgent):
             f"Learning Objective: {brief.get('learning_objective', '')}\n"
             f"Content format: {content_format}\n"
             f"QA feedback requiring rework: {qa_feedback}\n"
-            "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats, and a concise rework_rationale. When feedback is supplied, materially revise the hook/approach to address it."
+            "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats, and a concise rework_rationale. When feedback is supplied, materially revise the hook/approach to address it. "
+            "Also return motion_cards: exactly 3 objects {title (<=6 words, a fix/tool/trap), body (<=25 words), terminal_lines (1-3 short code/CLI lines, <=54 chars each)} for a numbered-fix tutorial reel, plus lead_magnet_keyword (one specific uppercase word for this topic). Hooks must lead with a mistake, myth, interview trap or career stakes, never a lesson title."
         )
         return system_prompt, user_prompt
 

@@ -2,10 +2,35 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
 from content_platform.lead_magnet.per_reel import derive_keyword, suggested_keyword_from
+
+
+def _emphasis(text: str) -> list[str]:
+    """Words worth popping in kinetic type: numbers, acronyms, negations."""
+    out: list[str] = []
+    for w in re.findall(r"[A-Za-z0-9_']+", text or ""):
+        if any(c.isdigit() for c in w) or (len(w) >= 3 and w.isupper()) or w.lower() in {
+            "not", "never", "stop", "wrong", "slow", "breaks", "fails", "free",
+        }:
+            if w not in out:
+                out.append(w)
+    return out[:4]
+
+
+def _terminal_lines(code: str, fallback: str) -> list[str]:
+    lines = [ln.rstrip()[:54] for ln in (code or "").splitlines() if ln.strip()]
+    if not lines:
+        lines = [f"$ {fallback}"[:54]]
+    return lines[:4]
+
+
+def _clip(text: str, limit: int) -> str:
+    text = " ".join((text or "").split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
 class ReelGenerator:
@@ -16,6 +41,116 @@ class ReelGenerator:
     def __init__(self, state_manager: StateManager) -> None:
         self.state = state_manager
 
+    def _motion_scenes(
+        self, brief: dict[str, Any], strategy: dict[str, Any], topic: str, hook: str, kw: str
+    ) -> list[dict[str, Any]]:
+        example = brief.get("practical_example", {}) or {}
+        mistakes = [m for m in brief.get("common_mistakes", []) if m]
+        concepts = [c for c in brief.get("key_concepts", []) if c]
+        objective = brief.get("learning_objective", f"Master {topic} in production.")
+        # Optional LLM-filled cards from the strategy agent; validated, else
+        # deterministic cards from the brief. Never invent facts here.
+        llm_cards = strategy.get("motion_cards")
+        cards: list[dict[str, Any]] = []
+        if isinstance(llm_cards, list):
+            for c in llm_cards[:3]:
+                if isinstance(c, dict) and c.get("title") and c.get("body"):
+                    cards.append(c)
+        if len(cards) < 3:
+            cards = [
+                {
+                    "title": _clip(concepts[0], 42) if concepts else f"How {topic} really works",
+                    "body": _clip(brief.get("technical_explanation", objective), 150),
+                    "terminal_lines": _terminal_lines("", f"explain {topic.lower()}"),
+                },
+                {
+                    "title": "See it in code",
+                    "body": _clip(example.get("explanation", "The production pattern, end to end."), 150),
+                    "terminal_lines": _terminal_lines(
+                        example.get("code", ""),
+                        f"run {topic.lower()} example",
+                    )
+                    + ([f"✓ {_clip(str(example.get('expected_output')), 48)}"]
+                       if example.get("expected_output") else []),
+                },
+                {
+                    "title": "The trap that bites in prod",
+                    "body": _clip(mistakes[0], 150) if mistakes else _clip(objective, 150),
+                    "terminal_lines": _terminal_lines(
+                        "", f"check: {_clip(mistakes[0], 40).lower()}" if mistakes else "verify before deploy"
+                    ),
+                },
+            ]
+        before = _clip(mistakes[0], 110) if mistakes else f"Guessing how {topic} behaves in production."
+        scenes: list[dict[str, Any]] = [
+            {
+                "scene_type": "hook",
+                "headline": hook,
+                "body": f"3 fixes. One PDF. Comment {kw}.",
+                "narration": hook,
+                "duration_sec": 3.0,
+                "emphasis_words": _emphasis(hook),
+                "sfx": "riser",
+                "keyword": kw,
+            },
+            {
+                "scene_type": "before_after",
+                "headline": "Before vs after",
+                "body": _clip(objective, 130),
+                "before": before,
+                "after": _clip(objective, 110),
+                "narration": (
+                    f"Before: {before} After these three fixes, {objective[0].lower() + objective[1:] if objective else ''}"
+                ),
+                "duration_sec": 6.0,
+                "emphasis_words": ["Before", "after"],
+                "sfx": "whoosh",
+            },
+        ]
+        for i, card in enumerate(cards[:3], start=1):
+            title = _clip(str(card["title"]), 48)
+            body = _clip(str(card["body"]), 160)
+            scenes.append(
+                {
+                    "scene_type": "tool_card",
+                    "headline": title,
+                    "body": body,
+                    "card_index": i,
+                    "terminal_lines": [
+                        _clip(str(ln), 54) for ln in (card.get("terminal_lines") or [])[:4]
+                    ] or _terminal_lines("", title.lower()),
+                    "narration": f"Fix {i}. {title}. {body}",
+                    "duration_sec": 7.0,
+                    "emphasis_words": _emphasis(title),
+                    "sfx": "pop",
+                }
+            )
+        scenes.append(
+            {
+                "scene_type": "counter",
+                "headline": "3 fixes unlocked",
+                "body": "Save this before your next interview or on-call.",
+                "counter": {"from": 0, "to": 3, "label": "fixes unlocked", "suffix": "/3"},
+                "narration": "That's all three fixes. Save this, and share it with one engineer who needs it.",
+                "duration_sec": 5.0,
+                "emphasis_words": ["3"],
+                "sfx": "ding",
+            }
+        )
+        scenes.append(
+            {
+                "scene_type": "cta",
+                "headline": f"Comment {kw} for the PDF",
+                "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
+                "narration": f"Comment {kw} and I'll DM you the free {topic} PDF. Follow Data AI Mentor for daily fixes.",
+                "duration_sec": 4.5,
+                "emphasis_words": [kw],
+                "sfx": "ding",
+                "keyword": kw,
+            }
+        )
+        return scenes
+
     def generate(
         self,
         content_id: str,
@@ -23,8 +158,15 @@ class ReelGenerator:
         strategy: dict[str, Any] | None = None,
         deep_mode: bool = False,
         keyword: str | None = None,
+        motion_mode: bool = False,
     ) -> dict[str, Any]:
-        """Build and validate a ReelSpec. Set deep_mode=True for >30s deep explainer Reels."""
+        """Build and validate a ReelSpec.
+
+        deep_mode: >30s deep explainer. motion_mode: motion_tutorial archetype
+        (kinetic hook -> before/after -> 3 numbered cards -> counter -> CTA,
+        ~40-45s), modelled on high-comment tutorial reels: numbered fixes,
+        terminal panels and a comment-keyword end card.
+        """
         strategy = strategy or {}
         topic = brief["topic"]
         archetype = strategy.get("archetype", "concept_explanation")
@@ -38,7 +180,10 @@ class ReelGenerator:
         # the PDF is built after QA, so the scene does not promise one.
         kw = keyword or derive_keyword(topic, hook, suggested_keyword_from(strategy, brief))
 
-        if deep_mode:
+        if motion_mode:
+            archetype = "motion_tutorial"
+            scenes = self._motion_scenes(brief, strategy, topic, hook, kw)
+        elif deep_mode:
             scenes: list[dict[str, Any]] = [
                 {
                     "scene_type": "hook",
