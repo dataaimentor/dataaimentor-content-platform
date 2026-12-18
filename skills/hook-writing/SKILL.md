@@ -15,6 +15,9 @@ First 2 seconds decide the reel.
 - Never generic title: no 'X Explained/Overview/matters in production'
 - Same-model/same-topic framing for system_vs
 
+## Seven hook types (choose one per reel, fill the blanks)
+Pattern adapted from @therealbrianmark carousel Dg7hU_WlROn (structure only, original Data+AI templates in growth_playbook.HOOK_FORMULA_TYPES): unpopular opinion, bold claim, blunt confession, flip the advice, just-changed update, unusual routine, story open. Premise: first 1-3s decide if offer/proof/CTA is ever seen. Hook-formula reel/carousel: premise -> 7 types, one example each -> pick one, film 3-7 openings, keep winner -> keyword PDF with all templates.
+
 ## Examples
 - Skip the long courses. These 3 sites teach AI visually.
 - ChatGPT alone vs ChatGPT + MCP. Same task.

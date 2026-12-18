@@ -90,6 +90,13 @@ ARCHETYPES: list[dict[str, Any]] = [
             "benefit-stack + barrier-removal, proof panels."},
     {"id": "motion_tutorial", "format": "reel",
      "why": "Numbered fixes, unlock list, mechanism proof, keyword CTA."},
+    {"id": "hook_formula_list", "format": "reel", "duration": "30-45s",
+     "why": "7 named hook types with fill-in templates (pattern adapted "
+            "from @therealbrianmark Dg7hU_WlROn, structure only): premise "
+            "first-3-seconds decide -> one type per beat with a Data+AI "
+            "example -> pick one, film variations, keep winner -> keyword "
+            "PDF with all templates. Carousel twin: cover + 7 type slides "
+            "+ action plan + CTA. Unique palette/format/font per reel."},
 ]
 
 HOOK_FORMULAS = [
@@ -99,6 +106,10 @@ HOOK_FORMULAS = [
     "complete notes, N pages",
     "contrarian experiment / benchmark",
     "mistake / interview trap",
+    # Seven hook types (growth_playbook.HOOK_FORMULA_TYPES)
+    "unpopular opinion", "bold claim", "blunt confession",
+    "flip the advice", "just-changed update", "unusual routine",
+    "story open",
 ]
 
 # Every scene type must animate at least these layers simultaneously.

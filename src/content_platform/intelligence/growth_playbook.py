@@ -24,6 +24,7 @@ from typing import Any
 # Topics added for growth. Ordered so the next posts lead with the Data Engineering
 # fundamentals that reached the most people, with AI topics mixed in.
 GROWTH_TOPICS: list[dict[str, str]] = [
+    {"topic": "7 Hook Formulas for Data and AI Reels", "category": "AI Engineering Careers", "pillar": "AI Engineering", "difficulty": "beginner", "learning_objective": "Open any Data or AI reel with one of seven proven hook types: unpopular opinion, bold claim, blunt confession, flipped advice, just-changed news, unusual routine, story open. Fill the blanks, shoot several openings, keep the winner.", "hook": "Your first 3 seconds decide everything.", "question": "Which hook type fits your next reel?"},
     {"topic": "SQL Execution Order Explained", "category": "SQL", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Read any query in the order the engine runs it: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.", "hook": "SQL doesn't run in the order you write it.", "question": "Which clause surprised you the most?"},
     {"topic": "NULL Join Keys Silently Dropping Rows", "category": "SQL", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Spot and fix joins that lose rows because NULL never equals NULL.", "hook": "Your JOIN is silently dropping rows.", "question": "Have NULL keys ever broken one of your reports?"},
     {"topic": "Small Files Problem in Data Lakes", "category": "Data Engineering", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Compact many tiny files into fewer large ones so lake queries stop paying per-file overhead.", "hook": "Thousands of tiny files are slowing your lake.", "question": "How many files sit in your biggest table?"},
@@ -57,6 +58,44 @@ GROWTH_TOPICS: list[dict[str, str]] = [
     {"topic": "Natural Keys vs Surrogate Keys in Warehouses", "category": "Data Warehousing", "pillar": "Data Engineering", "difficulty": "intermediate", "learning_objective": "Use surrogate keys so source-system key changes don't break history.", "hook": "Natural keys will break your warehouse.", "question": "Surrogate or natural keys: what does your team use?"},
     {"topic": "Second Highest Salary SQL Puzzle", "category": "Data Engineering Interviews", "pillar": "Data Engineering", "difficulty": "beginner", "learning_objective": "Solve Nth-highest problems with DENSE_RANK, subqueries and LIMIT OFFSET.", "hook": "Can you solve this in one query?", "question": "Drop your query in the comments."},
 ]
+
+
+# Seven hook types (pattern adapted 19 Dec 2026 from a public carousel by
+# @therealbrianmark, Dg7hU_WlROn: premise -> 7 named hook types, each with a
+# fill-in template -> pick one, film variations, keep winner -> keyword CTA.
+# Structure/angle only; every template/example below is original Data+AI copy,
+# no wording, claims, view counts or assets copied.)
+HOOK_FORMULA_TYPES: list[dict[str, str]] = [
+    {"id": "unpopular_opinion", "name": "The unpopular opinion",
+     "template": "Unpopular opinion: {common_practice} is quietly {hidden_cost}.",
+     "example": "Unpopular opinion: daily standups hide pipeline failures."},
+    {"id": "bold_claim", "name": "The bold claim",
+     "template": "{small_change} beats {expensive_default} for {outcome}.",
+     "example": "One SQL window function beats a week of Python loops."},
+    {"id": "blunt_confession", "name": "The blunt confession",
+     "template": "I {mistake} in production. Here is what it cost.",
+     "example": "I dropped the wrong table in production. Here is the fix."},
+    {"id": "flip_the_advice", "name": "Flip the advice",
+     "template": "Stop {standard_advice}. Do {opposite} first.",
+     "example": "Stop tuning the model. Fix the data first."},
+    {"id": "just_changed", "name": "The just-changed update",
+     "template": "{tool} just changed {feature}. Your {workflow} is now outdated.",
+     "example": "Spark just changed shuffle defaults. Your tuning is outdated."},
+    {"id": "unusual_routine", "name": "The unusual routine",
+     "template": "The {role} habit that catches {failure} before users do.",
+     "example": "The 10-minute check that catches bad data before dashboards."},
+    {"id": "story_open", "name": "The story open",
+     "template": "At {time}, {alarm} fired. The cause was {surprise}.",
+     "example": "At 3 AM the pipeline failed. The cause was one timezone."},
+]
+
+def hook_formula(hook_type: str) -> dict[str, str] | None:
+    """Return one hook formula by id, or None."""
+    key = (hook_type or "").strip().casefold()
+    for entry in HOOK_FORMULA_TYPES:
+        if entry["id"] == key:
+            return dict(entry)
+    return None
 
 # Hooks for topics already in the curated bank that have not been posted yet.
 BANK_HOOKS: dict[str, dict[str, str]] = {
