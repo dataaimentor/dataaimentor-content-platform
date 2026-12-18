@@ -5752,6 +5752,16 @@
         "status": "COMPLETED",
         "used_fallback": false
       }
+    },
+    {
+      "timestamp": "2026-12-18T10:22:57.342577+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-1383a43990",
+        "provider": "meta",
+        "event_id": "pub-ev-5d3c65209d8b"
+      }
     }
   ]
 }

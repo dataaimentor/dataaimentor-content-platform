@@ -4240,7 +4240,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
       "concept_fingerprint": "c5c98a23caf478c1",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "Kimball Group - Fundamental Dimensional Modeling Techniques",
@@ -4278,7 +4278,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1383a43990/reel_1_c5f6723700.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "17943852918409819",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,
@@ -4286,8 +4286,8 @@
       "lead_magnet_enabled": false,
       "comment_trigger_enabled": false,
       "created_at": "2026-12-18T10:20:36.865170+00:00",
-      "updated_at": "2026-12-18T10:22:07.020510+00:00",
-      "published_at": null
+      "updated_at": "2026-12-18T10:22:57.330676+00:00",
+      "published_at": "2026-12-18T10:22:50+0000"
     }
   ]
 }
