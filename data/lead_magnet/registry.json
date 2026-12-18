@@ -16,6 +16,14 @@
       "pages": 10,
       "content_id": "cnt-355e6ac915",
       "date": "2026-12-18"
+    },
+    {
+      "keyword": "SAMPLING",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-sampling.pdf",
+      "title": "LLM Temperature and Top-p Explained Guide",
+      "pages": 10,
+      "content_id": "cnt-0fd7eea4dc",
+      "date": "2026-12-18"
     }
   ]
 }

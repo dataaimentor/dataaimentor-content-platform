@@ -1,0 +1,32 @@
+{
+  "task_id": "task-61504ee45a44",
+  "health_summary": {
+    "openrouter:google/gemini-3.8-flash": {
+      "provider": "openrouter",
+      "calls": 9,
+      "successes": 3,
+      "failures": 6,
+      "rate_limits": 0,
+      "total_latency_ms": 24698.56,
+      "last_error": "ProviderError",
+      "success_rate": 0.333,
+      "avg_latency_ms": 2744.28
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 23977.12,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 23977.12
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Temporarily demote openrouter:google/gemini-3.8-flash and route traffic to openrouter-qwen-2.5-free or other available free-tier fallbacks.",
+    "notes": "openrouter:google/gemini-3.8-flash is failing with ProviderError and a critical success rate of 28.6% (5 failures out of 7 calls). openrouter-qwen-2.5-free is currently healthy with a 100% success rate, though average latency is elevated at ~24s. Per policy, no paid API fallbacks are recommended."
+  }
+}

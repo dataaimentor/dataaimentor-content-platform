@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_llm-temp-topp-001_0b8105",
+  "topic": "LLM Temperature and Top-p Explained",
+  "brief_id": "llm-temp-topp-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Numbered-Fix Tutorial",
+    "hook": "Same prompt, different answer. Here's why.",
+    "target_audience": "Junior AI engineers and full-stack developers integrating LLM APIs into production applications.",
+    "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
+    "companion_formats": [
+      "Carousel diagram comparing logits vs cumulative probability",
+      "Deep-dive technical newsletter breakdown",
+      "Interactive Python notebook demonstrating greedy vs nucleus sampling"
+    ],
+    "rework_rationale": "Initial content strategy tailored to dispel common misconceptions about temperature eliminating hallucinations.",
+    "motion_cards": [
+      {
+        "title": "Trap: Temperature Modifies Logit Distribution",
+        "body": "Temperature divides raw logits before softmax. Lowering it sharpens differences, but does not cut off the tail of nonsensical tokens.",
+        "terminal_lines": [
+          "scaled_logits = raw_logits / temperature",
+          "probabilities = softmax(scaled_logits)"
+        ]
+      },
+      {
+        "title": "Fix: Top-p Eliminates Tail Tokens",
+        "body": "Top-p caps candidates to the smallest subset whose cumulative probability exceeds p, cleanly lopping off low-probability edge tokens.",
+        "terminal_lines": [
+          "sorted_probs = torch.sort(probabilities, desc=True)",
+          "cumulative_probs = torch.cumsum(sorted_probs, dim=-1)",
+          "mask = cumulative_probs > top_p"
+        ]
+      },
+      {
+        "title": "Rule: Never Tune Both Simultaneously",
+        "body": "Intertwining temperature and top-p makes debugging randomness impossible. Fix top-p to 1.0 while tuning temperature, or lock temperature to 1.0.",
+        "terminal_lines": [
+          "response = client.chat.completions.create(",
+          "    model='gpt-4o', temperature=0.2, top_p=1.0",
+          ")"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SAMPLING",
+    "comment_question": "What temperature do you use in production?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size."
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "google/gemini-3.8-flash",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free requested=openrouter/google/gemini-3.8-flash reason=openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size."
+  ]
+}

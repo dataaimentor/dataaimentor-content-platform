@@ -15,6 +15,24 @@
    "combo_id": "u10238131",
    "position": 54,
    "content_id": "cnt-355e6ac915"
+  },
+  {
+   "hue": 11,
+   "scheme": "triadic",
+   "format": "list",
+   "font": "archivo-jetbrains",
+   "layout": "bottom-third",
+   "mascot": "spark",
+   "cta": "keyword-stamp",
+   "pace": 1.16,
+   "anim": 1,
+   "sticker_pack": "ransom-tiles",
+   "theme": "dark",
+   "topic": "LLM Temperature and Top-p Explained",
+   "archetype": "Numbered-Fix Tutorial",
+   "combo_id": "u66906155",
+   "position": 55,
+   "content_id": "cnt-0fd7eea4dc"
   }
  ]
 }

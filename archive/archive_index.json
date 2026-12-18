@@ -319,6 +319,11 @@
       "plan_id": "plan_brief-79134_8f0566",
       "created_at": "2026-12-18T22:05:49.512328+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79134_8f0566.json"
+    },
+    {
+      "plan_id": "plan_llm-temp-topp-001_0b8105",
+      "created_at": "2026-12-18T22:22:14.632948+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_llm-temp-topp-001_0b8105.json"
     }
   ],
   "carousels": [
@@ -1389,9 +1394,27 @@
       "quality_score": 4.0,
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915",
       "approval_status": "awaiting_approval"
+    },
+    {
+      "content_id": "cnt-0fd7eea4dc",
+      "title": "LLM Temperature and Top-p Explained",
+      "created_at": "2026-12-18T22:24:30.702143+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "review",
+      "quality_score": 4.5,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-llm-temperature-and-top-p-explained-eea4dc",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ]
     }
   ],
-  "updated_at": "2026-12-18T22:05:49.512627+00:00",
+  "updated_at": "2026-12-18T22:24:30.716048+00:00",
   "version": "1.0",
   "research": [
     {
@@ -1777,6 +1800,12 @@
       "title": "SQL Interview Question: Find Duplicate Rows",
       "created_at": "2026-12-18T22:05:49.507290+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-sql-interview-question-find-duplicate-rows--79134"
+    },
+    {
+      "content_id": "llm-temp-topp-001",
+      "title": "LLM Temperature and Top-p Explained",
+      "created_at": "2026-12-18T22:22:14.630441+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-llm-temperature-and-top-p-explained-pp-001"
     }
   ],
   "guides": [

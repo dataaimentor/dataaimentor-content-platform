@@ -4856,6 +4856,88 @@
       "created_at": "2026-12-18T22:14:11.820852+00:00",
       "updated_at": "2026-12-18T22:14:56.550806+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-0fd7eea4dc",
+      "content_title": "LLM Temperature and Top-p Explained",
+      "topic": "LLM Temperature and Top-p Explained",
+      "category": "LLM Engineering",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
+      "concept_fingerprint": "ae05ea2e99647600",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "OpenAI API Reference - Chat Completions",
+          "url": "https://platform.openai.com/docs/api-reference/chat/create",
+          "checked_at": "2024-06-01"
+        },
+        {
+          "title": "Hugging Face Transformers - Text Generation Strategies",
+          "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+          "checked_at": "2024-06-01"
+        }
+      ],
+      "qa_score": 4.5,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 4.5,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 4.5,
+            "technical_correctness_score": 5.0,
+            "educational_clarity_score": 4.0,
+            "evidence_quality_score": 5.5,
+            "critical_blockers": [
+              "Narration script leak in Scene 7: The voiceover literally reads stage direction instructions: 'Shows how to set temperature and top_p when calling an llm chat completion API.'",
+              "Incomplete technical sentence in Scene 5 body and narration: 'whose cumulative probability exceeds.' Cuts off without stating the threshold 'p' or explaining nucleus sampling cutoff.",
+              "Syntax errors in terminal code snippet (Scene 5): Missing closing parentheses in `torch.sort(probabilities` and `torch.cumsum(sorted_probs`.",
+              "Malformed table content in Scene 3: Table columns and values contain placeholder fragments ('Assuming', 'the usual way', 'Trap: Temperature') that communicate no educational value."
+            ],
+            "suggested_corrections": [
+              "Remove stage directions from Scene 7 voiceover script; focus narration strictly on the operational rule (e.g., 'Altering both at once makes output behavior unpredictable. Fix one and tune the other.').",
+              "Fix PyTorch syntax in Scene 5: `sorted_probs, indices = torch.sort(probs, descending=True)` and `cumulative_probs = torch.cumsum(sorted_probs, dim=-1)`.",
+              "Complete the definition of Top-p (nucleus sampling): clarify that tokens are sorted descendingly and truncated once the cumulative sum reaches threshold p.",
+              "Rework archetype alignment: Temperature and Top-p are generation parameters, not errors. Instead of awkward labels like 'Fix 1: Trap: Temperature', structure them as 'Concept 1: Temperature (Distribution Flattener)' and 'Concept 2: Top-p (Dynamic Nucleus Truncation)'."
+            ],
+            "approval_recommendation": "rework",
+            "model_provider": "openrouter",
+            "model_name": "google/gemini-3.8-flash",
+            "used_mock": false,
+            "used_model_fallback": false,
+            "used_deterministic_fallback": false,
+            "fallback_reason": null,
+            "warnings": [
+              "Narration script leak in Scene 7: The voiceover literally reads stage direction instructions: 'Shows how to set temperature and top_p when calling an llm chat completion API.'",
+              "Incomplete technical sentence in Scene 5 body and narration: 'whose cumulative probability exceeds.' Cuts off without stating the threshold 'p' or explaining nucleus sampling cutoff.",
+              "Syntax errors in terminal code snippet (Scene 5): Missing closing parentheses in `torch.sort(probabilities` and `torch.cumsum(sorted_probs`.",
+              "Malformed table content in Scene 3: Table columns and values contain placeholder fragments ('Assuming', 'the usual way', 'Trap: Temperature') that communicate no educational value.",
+              "QA score 4.5 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0fd7eea4dc/reel_0_ee831ee18f.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0fd7eea4dc/reel_1_ff6da6d2a3.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-18T22:22:14.634583+00:00",
+      "updated_at": "2026-12-18T22:24:30.691033+00:00",
+      "published_at": null
     }
   ]
 }

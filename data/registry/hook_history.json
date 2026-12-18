@@ -63,6 +63,13 @@
       "hook": "One timezone bug can wreck a whole report.",
       "hook_pattern": "mistake",
       "at": "2026-12-18T11:13:42+00:00"
+    },
+    {
+      "content_id": "cnt-0fd7eea4dc",
+      "topic": "LLM Temperature and Top-p Explained",
+      "hook": "Same prompt, different answer. Here's why.",
+      "hook_pattern": "statement",
+      "at": "2026-12-18T22:24:30+00:00"
     }
   ]
 }

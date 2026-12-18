@@ -1,0 +1,32 @@
+{
+  "content_id": "llm-temp-topp-001",
+  "title": "LLM Temperature and Top-p Explained",
+  "content_format": "research",
+  "topic": "LLM Temperature and Top-p Explained",
+  "category": "LLM Engineering",
+  "created_at": "2026-12-18T22:22:14.630441+00:00",
+  "updated_at": "2026-12-18T22:22:14.630441+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3.5-super-vl:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3.5-super-vl:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "google/gemini-3.8-flash",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size."
+  },
+  "agent_execution_ids": [
+    "task-60d801e46c63"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-llm-temperature-and-top-p-explained-pp-001/research.md",
+      "size_bytes": 1255,
+      "sha256": "b5c1e543955792720997c79abe2580d7bc2b1283210b3a0969a47a87222c6697"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 544 >>
+stream
+BT /F2 20 Tf 56 756 Td (LLM Temperature and Top-p Explained Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment SAMPLING on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 609 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: LLM Temperature and Top-p Explained) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 400 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Same prompt, different answer. Here's why.) Tj ET
+BT /F1 11 Tf 56 684 Td (Understand how temperature and top-p control randomness and diversity in LLM text) Tj ET
+BT /F1 11 Tf 56 668 Td (generation.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1279 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: LLM Temperature and Top-p Explained) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (In an llm, temperature and top-p are decoding hyperparameters explained as tools to shape) Tj ET
+BT /F1 11 Tf 56 700 Td (token selection probability.) Tj ET
+BT /F1 11 Tf 56 668 Td (Temperature scales logits before the softmax function: higher temperature flattens the) Tj ET
+BT /F1 11 Tf 56 652 Td (probability distribution, increasing randomness, while lower temperature sharpens it,) Tj ET
+BT /F1 11 Tf 56 636 Td (favoring high-probability tokens.) Tj ET
+BT /F1 11 Tf 56 604 Td (Top-p, also called nucleus sampling, selects the smallest set of tokens whose cumulative) Tj ET
+BT /F1 11 Tf 56 588 Td (probability exceeds p, effectively truncating the low-probability tail.) Tj ET
+BT /F1 11 Tf 56 556 Td (Together these parameters let engineers tune the trade-off between creativity and) Tj ET
+BT /F1 11 Tf 56 540 Td (determinism in generated text.) Tj ET
+BT /F1 11 Tf 56 508 Td (- llm temperature sampling controls randomness in token selection) Tj ET
+BT /F1 11 Tf 56 476 Td (- top-p nucleus sampling explained as a cumulative probability cutoff) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 868 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Shows how to set temperature and top_p when calling an llm chat completion API.) Tj ET
+BT /F1 11 Tf 56 684 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 652 Td (from openai import OpenAI) Tj ET
+BT /F1 11 Tf 56 620 Td (client = OpenAI\(\)) Tj ET
+BT /F1 11 Tf 56 588 Td (response = client.chat.completions.create\() Tj ET
+BT /F1 11 Tf 56 556 Td (model="gpt-3.5-turbo",) Tj ET
+BT /F1 11 Tf 56 524 Td (messages=[{"role": "user", "content": "Write a short poem."}],) Tj ET
+BT /F1 11 Tf 56 492 Td (temperature=0.7,) Tj ET
+BT /F1 11 Tf 56 460 Td (top_p=0.9,) Tj ET
+BT /F1 11 Tf 56 428 Td (\)) Tj ET
+BT /F1 11 Tf 56 396 Td (print\(response.choices[0].message.content\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1120 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one.) Tj ET
+BT /F1 11 Tf 56 684 Td (- Unlocked: Trap: Temperature Modifies Logit) Tj ET
+BT /F1 11 Tf 56 652 Td (- Trap: Temperature Modifies Logit: Temperature divides raw logits before softmax.) Tj ET
+BT /F1 11 Tf 56 620 Td (- Unlocked: Fix: Top-p Eliminates Tail Tokens) Tj ET
+BT /F1 11 Tf 56 588 Td (- Fix: Top-p Eliminates Tail Tokens: Top-p caps candidates to the smallest subset whose) Tj ET
+BT /F1 11 Tf 56 572 Td (cumulative probability exceeds.) Tj ET
+BT /F1 11 Tf 56 540 Td (- Unlocked: Rule: Never Tune Both Simultaneously) Tj ET
+BT /F1 11 Tf 56 508 Td (- Rule: Never Tune Both Simultaneously: Intertwining temperature and top-p makes debugging) Tj ET
+BT /F1 11 Tf 56 492 Td (randomness impossible.) Tj ET
+BT /F1 11 Tf 56 460 Td (- All unlocked: Understand how temperature and top-p control randomness and diversity in LLM) Tj ET
+BT /F1 11 Tf 56 444 Td (text.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 530 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Assuming temperature=0 guarantees fully deterministic output across all providers and) Tj ET
+BT /F1 11 Tf 56 700 Td (implementations) Tj ET
+BT /F1 11 Tf 56 668 Td (- Setting top_p=1.0 disables nucleus sampling and includes every token in the vocabulary,) Tj ET
+BT /F1 11 Tf 56 652 Td (which can increase unexpected randomness) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 782 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain llm temperature sampling controls randomness in token selection without) Tj ET
+BT /F1 11 Tf 56 700 Td (looking it up.) Tj ET
+BT /F1 11 Tf 56 668 Td (- [ ] I can explain top-p nucleus sampling explained as a cumulative probability cutoff) Tj ET
+BT /F1 11 Tf 56 652 Td (without looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] Understand how temperature and top-p control randomness and diversity in LLM text) Tj ET
+BT /F1 11 Tf 56 604 Td (generation.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1074 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain LLM Temperature and Top-p Explained to a new teammate in two minutes. What do you) Tj ET
+BT /F1 11 Tf 56 700 Td (say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does llm temperature sampling controls randomness in token selection behave under) Tj ET
+BT /F1 11 Tf 56 652 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does top-p nucleus sampling explained as a cumulative probability cutoff behave under) Tj ET
+BT /F1 11 Tf 56 604 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: A teammate hits this in review: "Assuming temperature=0 guarantees fully deterministic) Tj ET
+BT /F1 11 Tf 56 556 Td (output across all providers and implementations" How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 519 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- OpenAI API Reference - Chat Completions:) Tj ET
+BT /F1 11 Tf 56 700 Td (https://platform.openai.com/docs/api-reference/chat/create) Tj ET
+BT /F1 11 Tf 56 668 Td (- Hugging Face Transformers - Text Generation Strategies:) Tj ET
+BT /F1 11 Tf 56 652 Td (https://huggingface.co/docs/transformers/main_classes/text_generation) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SAMPLING - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000749 00000 n 
+0000000886 00000 n 
+0000001546 00000 n 
+0000001683 00000 n 
+0000002134 00000 n 
+0000002271 00000 n 
+0000003602 00000 n 
+0000003740 00000 n 
+0000004660 00000 n 
+0000004799 00000 n 
+0000005972 00000 n 
+0000006111 00000 n 
+0000006693 00000 n 
+0000006832 00000 n 
+0000007666 00000 n 
+0000007805 00000 n 
+0000008932 00000 n 
+0000009071 00000 n 
+0000009642 00000 n 
+0000009781 00000 n 
+0000009901 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+9952
+%%EOF

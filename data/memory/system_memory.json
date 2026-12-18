@@ -2,1016 +2,6 @@
   "version": "1.0",
   "model_telemetry": [
     {
-      "timestamp": "2026-12-03T04:42:31.763834+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 81,
-      "completion_tokens": 417
-    },
-    {
-      "timestamp": "2026-12-03T04:42:31.784751+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 123,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-03T04:42:41.999991+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 73,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-03T04:42:42.028814+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-03T10:10:54.294366+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 82,
-      "completion_tokens": 420
-    },
-    {
-      "timestamp": "2026-12-03T10:10:54.327492+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-03T10:10:54.798425+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 76,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-03T10:10:54.840568+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-03T15:59:40.937177+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 81,
-      "completion_tokens": 417
-    },
-    {
-      "timestamp": "2026-12-03T15:59:40.957922+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 123,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-03T16:00:04.881875+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 73,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-03T16:00:05.288740+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 85,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-03T16:00:05.320674+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-04T03:53:00.741539+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 422
-    },
-    {
-      "timestamp": "2026-12-04T03:53:00.763724+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-04T03:53:19.526261+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-04T03:53:19.552694+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-04T08:47:05.828689+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 417
-    },
-    {
-      "timestamp": "2026-12-04T08:47:05.848529+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 122,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-04T08:47:06.133397+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 73,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-04T08:47:06.182190+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-04T14:43:24.144971+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 420
-    },
-    {
-      "timestamp": "2026-12-04T14:43:24.167633+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-04T14:43:49.444099+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 75,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-04T14:43:49.829027+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 88,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-04T14:43:49.861945+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-05T03:29:00.929204+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 85,
-      "completion_tokens": 424
-    },
-    {
-      "timestamp": "2026-12-05T03:29:00.954447+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 129,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-05T03:29:13.002639+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-05T03:29:13.035639+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-05T08:30:15.567607+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 418
-    },
-    {
-      "timestamp": "2026-12-05T08:30:15.605423+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 124,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-05T08:30:16.075788+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 75,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-05T08:30:16.124380+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-05T14:25:37.274908+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 418
-    },
-    {
-      "timestamp": "2026-12-05T14:25:37.301589+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 123,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-05T14:26:05.932074+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 73,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-05T14:26:06.435482+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 86,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-05T14:26:06.475408+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-06T03:18:01.727944+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.08,
-      "error_type": null,
-      "prompt_tokens": 84,
-      "completion_tokens": 424
-    },
-    {
-      "timestamp": "2026-12-06T03:18:01.752137+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 130,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-06T03:18:12.207223+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-06T03:18:12.234823+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-06T08:27:03.110082+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 82,
-      "completion_tokens": 420
-    },
-    {
-      "timestamp": "2026-12-06T08:27:03.250680+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-06T08:27:03.596396+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 76,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-06T08:27:03.636728+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-06T14:21:05.997525+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 418
-    },
-    {
-      "timestamp": "2026-12-06T14:21:06.043068+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 124,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-06T14:21:26.551026+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.07,
-      "error_type": null,
-      "prompt_tokens": 74,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-06T14:21:27.141768+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 86,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-06T14:21:27.197239+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 115,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-07T03:27:28.711225+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.07,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 422
-    },
-    {
-      "timestamp": "2026-12-07T03:27:28.748541+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-07T03:27:49.632243+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-07T03:27:49.682177+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-07T09:04:27.322859+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 420
-    },
-    {
-      "timestamp": "2026-12-07T09:04:27.351016+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-07T09:04:27.654104+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 76,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-07T09:04:27.689119+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-07T14:41:53.680774+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 421
-    },
-    {
-      "timestamp": "2026-12-07T14:41:53.711716+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-07T14:42:19.961298+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-07T14:42:20.463675+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 89,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-07T14:42:20.530687+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-08T03:26:54.699560+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 421
-    },
-    {
-      "timestamp": "2026-12-08T03:26:54.753779+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-08T03:27:10.742729+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-08T03:27:10.784208+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.211560+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 81,
-      "completion_tokens": 419
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.258045+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.609181+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 76,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.668577+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-08T14:43:12.276972+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 87,
-      "completion_tokens": 425
-    },
-    {
-      "timestamp": "2026-12-08T14:43:12.309356+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 131,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-08T14:43:59.125051+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 81,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-08T14:43:59.664464+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 93,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-08T14:43:59.714039+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-09T03:47:56.910009+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.07,
-      "error_type": null,
-      "prompt_tokens": 81,
-      "completion_tokens": 419
-    },
-    {
-      "timestamp": "2026-12-09T03:47:56.952394+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 124,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-09T03:48:15.390207+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 74,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-09T03:48:15.441521+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-09T09:34:21.065348+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.07,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 417
-    },
-    {
-      "timestamp": "2026-12-09T09:34:21.108455+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 122,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-09T09:34:21.564089+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 73,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-09T09:34:21.616274+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 115,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-09T15:15:19.661360+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.08,
-      "error_type": null,
-      "prompt_tokens": 84,
-      "completion_tokens": 422
-    },
-    {
-      "timestamp": "2026-12-09T15:15:19.710793+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 128,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-09T15:15:49.420832+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 78,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-09T15:15:50.010775+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 90,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-09T15:15:50.073070+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-10T04:04:42.075971+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.06,
-      "error_type": null,
-      "prompt_tokens": 88,
-      "completion_tokens": 427
-    },
-    {
-      "timestamp": "2026-12-10T04:04:42.111685+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 133,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-10T04:05:04.413754+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 83,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-10T04:05:04.456000+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-10T09:38:38.404658+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.08,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 420
-    },
-    {
-      "timestamp": "2026-12-10T09:38:38.444546+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 126,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-10T09:38:38.793826+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-10T09:38:38.838668+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-10T13:47:26.014255+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 79,
-      "completion_tokens": 421
-    },
-    {
-      "timestamp": "2026-12-10T13:47:26.063362+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
       "timestamp": "2026-12-10T13:48:20.741165+00:00",
       "model_key": "mock-qa",
       "provider": "mock",
@@ -3910,6 +2900,106 @@
       "error_type": null,
       "prompt_tokens": 126,
       "completion_tokens": 32
+    },
+    {
+      "timestamp": "2026-12-18T22:21:19.780759+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:21:37.647867+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:21:40.867623+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:22:04.850097+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 23977.12,
+      "error_type": null,
+      "prompt_tokens": 490,
+      "completion_tokens": 2702
+    },
+    {
+      "timestamp": "2026-12-18T22:22:05.137372+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:22:14.608452+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 9466.53,
+      "error_type": null,
+      "prompt_tokens": 252,
+      "completion_tokens": 1405
+    },
+    {
+      "timestamp": "2026-12-18T22:24:21.449813+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:24:30.666285+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 9211.34,
+      "error_type": null,
+      "prompt_tokens": 2529,
+      "completion_tokens": 1193
+    },
+    {
+      "timestamp": "2026-12-18T22:24:30.954290+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:24:36.979649+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 6020.69,
+      "error_type": null,
+      "prompt_tokens": 265,
+      "completion_tokens": 664
     }
   ],
   "events": [
@@ -7811,6 +6901,81 @@
         "used_mock": true,
         "used_model_fallback": true,
         "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:21:18.895858+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-60d801e46c63",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:22:04.873329+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-60d801e46c63",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-super-vl:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size."
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:22:04.894086+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-c4fb3b0b8105",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:22:14.626830+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-c4fb3b0b8105",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "google/gemini-3.8-flash",
+        "used_mock": false,
+        "used_model_fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:24:30.731119+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-61504ee45a44",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:24:36.997666+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-61504ee45a44",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "google/gemini-3.8-flash",
+        "used_mock": false,
+        "used_model_fallback": false,
+        "fallback_reason": null
       }
     }
   ]

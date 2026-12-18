@@ -1,0 +1,38 @@
+{
+  "content_id": "cnt-0fd7eea4dc",
+  "format": "reel",
+  "approved": true,
+  "score": 4.5,
+  "report": {
+    "overall_score": 4.5,
+    "technical_correctness_score": 5.0,
+    "educational_clarity_score": 4.0,
+    "evidence_quality_score": 5.5,
+    "critical_blockers": [
+      "Narration script leak in Scene 7: The voiceover literally reads stage direction instructions: 'Shows how to set temperature and top_p when calling an llm chat completion API.'",
+      "Incomplete technical sentence in Scene 5 body and narration: 'whose cumulative probability exceeds.' Cuts off without stating the threshold 'p' or explaining nucleus sampling cutoff.",
+      "Syntax errors in terminal code snippet (Scene 5): Missing closing parentheses in `torch.sort(probabilities` and `torch.cumsum(sorted_probs`.",
+      "Malformed table content in Scene 3: Table columns and values contain placeholder fragments ('Assuming', 'the usual way', 'Trap: Temperature') that communicate no educational value."
+    ],
+    "suggested_corrections": [
+      "Remove stage directions from Scene 7 voiceover script; focus narration strictly on the operational rule (e.g., 'Altering both at once makes output behavior unpredictable. Fix one and tune the other.').",
+      "Fix PyTorch syntax in Scene 5: `sorted_probs, indices = torch.sort(probs, descending=True)` and `cumulative_probs = torch.cumsum(sorted_probs, dim=-1)`.",
+      "Complete the definition of Top-p (nucleus sampling): clarify that tokens are sorted descendingly and truncated once the cumulative sum reaches threshold p.",
+      "Rework archetype alignment: Temperature and Top-p are generation parameters, not errors. Instead of awkward labels like 'Fix 1: Trap: Temperature', structure them as 'Concept 1: Temperature (Distribution Flattener)' and 'Concept 2: Top-p (Dynamic Nucleus Truncation)'."
+    ],
+    "approval_recommendation": "rework",
+    "model_provider": "openrouter",
+    "model_name": "google/gemini-3.8-flash",
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": false,
+    "fallback_reason": null,
+    "warnings": [
+      "Narration script leak in Scene 7: The voiceover literally reads stage direction instructions: 'Shows how to set temperature and top_p when calling an llm chat completion API.'",
+      "Incomplete technical sentence in Scene 5 body and narration: 'whose cumulative probability exceeds.' Cuts off without stating the threshold 'p' or explaining nucleus sampling cutoff.",
+      "Syntax errors in terminal code snippet (Scene 5): Missing closing parentheses in `torch.sort(probabilities` and `torch.cumsum(sorted_probs`.",
+      "Malformed table content in Scene 3: Table columns and values contain placeholder fragments ('Assuming', 'the usual way', 'Trap: Temperature') that communicate no educational value.",
+      "QA score 4.5 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

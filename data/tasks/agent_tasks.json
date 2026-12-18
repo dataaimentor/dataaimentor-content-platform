@@ -12215,6 +12215,207 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-60d801e46c63",
+      "idempotency_key": "research_agent:research_topic:69687d15",
+      "created_at": "2026-12-18T22:21:18.877636+00:00",
+      "updated_at": "2026-12-18T22:22:04.861227+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "LLM Temperature and Top-p Explained",
+        "category": "LLM Engineering"
+      },
+      "output_ref": {
+        "brief_id": "llm-temp-topp-001",
+        "topic": "LLM Temperature and Top-p Explained",
+        "category": "LLM Engineering",
+        "target_audience": "Developers and data scientists working with large language models",
+        "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "llm temperature sampling controls randomness in token selection",
+          "top-p nucleus sampling explained as a cumulative probability cutoff"
+        ],
+        "technical_explanation": "In an llm, temperature and top-p are decoding hyperparameters explained as tools to shape token selection probability. Temperature scales logits before the softmax function: higher temperature flattens the probability distribution, increasing randomness, while lower temperature sharpens it, favoring high-probability tokens. Top-p, also called nucleus sampling, selects the smallest set of tokens whose cumulative probability exceeds p, effectively truncating the low-probability tail. Together these parameters let engineers tune the trade-off between creativity and determinism in generated text.",
+        "practical_example": {
+          "language": "python",
+          "code": "from openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-3.5-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a short poem.\"}],\n    temperature=0.7,\n    top_p=0.9,\n)\nprint(response.choices[0].message.content)",
+          "explanation": "Shows how to set temperature and top_p when calling an llm chat completion API."
+        },
+        "common_mistakes": [
+          "Assuming temperature=0 guarantees fully deterministic output across all providers and implementations",
+          "Setting top_p=1.0 disables nucleus sampling and includes every token in the vocabulary, which can increase unexpected randomness"
+        ],
+        "official_references": [
+          {
+            "title": "OpenAI API Reference - Chat Completions",
+            "url": "https://platform.openai.com/docs/api-reference/chat/create",
+            "checked_at": "2024-06-01"
+          },
+          {
+            "title": "Hugging Face Transformers - Text Generation Strategies",
+            "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+            "checked_at": "2024-06-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on the interaction between temperature and top-p rather than treating them in isolation, with a concrete API example.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2024-06-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-c4fb3b0b8105",
+      "idempotency_key": "content_strategy_agent:plan_content:2dbe5fae",
+      "created_at": "2026-12-18T22:22:04.879393+00:00",
+      "updated_at": "2026-12-18T22:22:14.614736+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "llm-temp-topp-001",
+          "topic": "LLM Temperature and Top-p Explained",
+          "category": "LLM Engineering",
+          "target_audience": "Developers and data scientists working with large language models",
+          "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "llm temperature sampling controls randomness in token selection",
+            "top-p nucleus sampling explained as a cumulative probability cutoff"
+          ],
+          "technical_explanation": "In an llm, temperature and top-p are decoding hyperparameters explained as tools to shape token selection probability. Temperature scales logits before the softmax function: higher temperature flattens the probability distribution, increasing randomness, while lower temperature sharpens it, favoring high-probability tokens. Top-p, also called nucleus sampling, selects the smallest set of tokens whose cumulative probability exceeds p, effectively truncating the low-probability tail. Together these parameters let engineers tune the trade-off between creativity and determinism in generated text.",
+          "practical_example": {
+            "language": "python",
+            "code": "from openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-3.5-turbo\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a short poem.\"}],\n    temperature=0.7,\n    top_p=0.9,\n)\nprint(response.choices[0].message.content)",
+            "explanation": "Shows how to set temperature and top_p when calling an llm chat completion API."
+          },
+          "common_mistakes": [
+            "Assuming temperature=0 guarantees fully deterministic output across all providers and implementations",
+            "Setting top_p=1.0 disables nucleus sampling and includes every token in the vocabulary, which can increase unexpected randomness"
+          ],
+          "official_references": [
+            {
+              "title": "OpenAI API Reference - Chat Completions",
+              "url": "https://platform.openai.com/docs/api-reference/chat/create",
+              "checked_at": "2024-06-01"
+            },
+            {
+              "title": "Hugging Face Transformers - Text Generation Strategies",
+              "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+              "checked_at": "2024-06-01"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on the interaction between temperature and top-p rather than treating them in isolation, with a concrete API example.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2024-06-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Numbered-Fix Tutorial",
+        "hook": "Setting temperature to 0 won't guarantee factual outputs if you misunderstand how token sampling actually prunes hallucinations.",
+        "target_audience": "Junior AI engineers and full-stack developers integrating LLM APIs into production applications.",
+        "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
+        "companion_formats": [
+          "Carousel diagram comparing logits vs cumulative probability",
+          "Deep-dive technical newsletter breakdown",
+          "Interactive Python notebook demonstrating greedy vs nucleus sampling"
+        ],
+        "rework_rationale": "Initial content strategy tailored to dispel common misconceptions about temperature eliminating hallucinations.",
+        "motion_cards": [
+          {
+            "title": "Trap: Temperature Modifies Logit Distribution",
+            "body": "Temperature divides raw logits before softmax. Lowering it sharpens differences, but does not cut off the tail of nonsensical tokens.",
+            "terminal_lines": [
+              "scaled_logits = raw_logits / temperature",
+              "probabilities = softmax(scaled_logits)"
+            ]
+          },
+          {
+            "title": "Fix: Top-p Eliminates Tail Tokens",
+            "body": "Top-p caps candidates to the smallest subset whose cumulative probability exceeds p, cleanly lopping off low-probability edge tokens.",
+            "terminal_lines": [
+              "sorted_probs = torch.sort(probabilities, desc=True)",
+              "cumulative_probs = torch.cumsum(sorted_probs, dim=-1)",
+              "mask = cumulative_probs > top_p"
+            ]
+          },
+          {
+            "title": "Rule: Never Tune Both Simultaneously",
+            "body": "Intertwining temperature and top-p makes debugging randomness impossible. Fix top-p to 1.0 while tuning temperature, or lock temperature to 1.0.",
+            "terminal_lines": [
+              "response = client.chat.completions.create(",
+              "    model='gpt-4o', temperature=0.2, top_p=1.0",
+              ")"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SAMPLING"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-61504ee45a44",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:75c63897",
+      "created_at": "2026-12-18T22:24:30.719460+00:00",
+      "updated_at": "2026-12-18T22:24:36.986048+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 7,
+            "successes": 2,
+            "failures": 5,
+            "rate_limits": 0,
+            "total_latency_ms": 18677.870000000003,
+            "last_error": "ProviderError",
+            "success_rate": 0.286,
+            "avg_latency_ms": 2668.27
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 23977.12,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 23977.12
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Temporarily demote openrouter:google/gemini-3.8-flash and route traffic to openrouter-qwen-2.5-free or other available free-tier fallbacks.",
+        "notes": "openrouter:google/gemini-3.8-flash is failing with ProviderError and a critical success rate of 28.6% (5 failures out of 7 calls). openrouter-qwen-2.5-free is currently healthy with a 100% success rate, though average latency is elevated at ~24s. Per policy, no paid API fallbacks are recommended."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }
