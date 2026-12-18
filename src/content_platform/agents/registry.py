@@ -19,6 +19,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from content_platform.agents.departments import seat_of, skills_for
+
 
 @dataclass(frozen=True)
 class AgentSpec:
@@ -32,8 +34,31 @@ class AgentSpec:
     fallback: str         # warn-not-block behaviour on failure
     implementation: str   # real | wrapper | scaffold
 
+    @property
+    def department(self) -> str:
+        return seat_of(self.id)["department"]
+
+    @property
+    def pair_role(self) -> str:
+        return seat_of(self.id)["pair_role"]
+
+    @property
+    def partner(self) -> str:
+        return seat_of(self.id)["partner"]
+
+    @property
+    def monitor(self) -> str:
+        return seat_of(self.id)["monitor"]
+
+    @property
+    def skills(self) -> tuple[str, ...]:
+        """All skills this agent carries (primary + department + common)."""
+        return skills_for(self.id, self.skill)
+
     def as_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return {**asdict(self), "department": self.department,
+                "pair_role": self.pair_role, "partner": self.partner,
+                "monitor": self.monitor, "skills": list(self.skills)}
 
 
 AGENTS: tuple[AgentSpec, ...] = (
@@ -73,7 +98,7 @@ AGENTS: tuple[AgentSpec, ...] = (
               ("spec.storyboard",),
               "warn; renderer uses scene_type defaults", "real"),
     AgentSpec("uniqueness_agent", "UniquenessAgent", "direct",
-              "Combinatorial combination (palette/format/font/layout/mascot/CTA/pace/anim), anti-repeat re-roll",
+              "Combinatorial combination (palette/theme/format/font/layout/mascot/CTA/pace/anim/sticker pack), anti-repeat re-roll",
               "uniqueness", ("topic", "archetype", "history"),
               ("spec.uniqueness", "spec.format", "spec.voice_pace"),
               "warn; similarity re-rolls, exact duplicate is catastrophic in QualityGate", "real"),
@@ -140,6 +165,10 @@ AGENTS: tuple[AgentSpec, ...] = (
 )
 
 assert len(AGENTS) == 20, "roster must stay exactly 20 agents"
+# Department seats: 8 departments x (maker+critic) + 4 monitors = 20.
+assert sum(1 for a in AGENTS if a.pair_role == "maker") == 8
+assert sum(1 for a in AGENTS if a.pair_role == "critic") == 8
+assert sum(1 for a in AGENTS if a.pair_role == "monitor") == 4
 assert len({a.id for a in AGENTS}) == 20
 assert len({a.name for a in AGENTS}) == 20
 

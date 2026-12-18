@@ -6,3 +6,8 @@ Attribution
   small teams; not OSI open-source. See remotion/README.md.
 - Manim, librosa, Blender, pixelfx, Lemo Opuscar: optional skills registered
   in skills/registry.json, disabled by default.
+- Sticker packs / light-paper format: original procedural SVG/React
+  implementation inspired by @surya_kethepalli and @elevatedecodes style
+  (no assets copied). Emoji/icon glyphs are drawn in code; doodle strokes
+  follow Lucide (ISC) / Tabler (MIT) conventions. Caveat and Patrick Hand
+  fonts are SIL OFL 1.1, fetched from google/fonts at render.

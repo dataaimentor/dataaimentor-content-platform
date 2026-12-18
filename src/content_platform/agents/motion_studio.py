@@ -37,6 +37,8 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
+from content_platform.agents.departments import (
+    DEPARTMENTS, MONITORS, Blackboard, departments_as_dicts)
 from content_platform.agents.registry import AGENTS, AGENTS_BY_ID
 from content_platform.agents.shotcraft import frame_qa, storyboard
 from content_platform.agents.skills import load_skills
@@ -334,7 +336,22 @@ class ClutterCritic:
                 report.blockers.append(
                     f"{scene.get('scene_type')} scene stacks table+terminal: "
                     "one focal element only")
-        report.notes.append("One focal element/scene, <=24 on-screen words")
+        # Sticker packs are accent only: cap 2/scene, never over headline
+        # or captions (enforced in remotion/src/stickers.tsx by slicing
+        # to maxStickersPerScene; critic flags any spec asking for more).
+        u = spec.get("uniqueness") or {}
+        cap = int(u.get("max_stickers_per_scene") or 2)
+        if cap > 2:
+            report.blockers.append(
+                f"Sticker cap {cap}/scene exceeds clutter limit 2")
+        for scene in spec.get("scenes", []):
+            n = len(scene.get("stickers") or [])
+            if n > 2:
+                report.blockers.append(
+                    f"{scene.get('scene_type')} scene asks {n} stickers "
+                    "(>2): cluttered frame")
+        report.notes.append(
+            "One focal element/scene, <=24 on-screen words, <=2 stickers/scene")
         return report
 
 
@@ -400,7 +417,10 @@ class UniquenessAgent:
             f"Combination {u['combo_id']} of {u['space_size']:,}: "
             f"{u['scheme']} palette hue {u['hue']}, {u['format']} format, "
             f"{u['font']} fonts, {u['layout']} layout, {u['mascot']} mascot, "
-            f"{u['cta']} CTA, pace {u['pace']}, anim seed {u['anim']}")
+            f"{u['cta']} CTA, pace {u['pace']}, anim seed {u['anim']}, "
+            f"sticker pack {u.get('sticker_pack', 'none')} "
+            f"(max {u.get('max_stickers_per_scene', 2)}/scene), "
+            f"{u.get('theme', 'dark')} theme")
         for warning in uniqueness_blockers(u, history):
             report.notes.append(f"uniqueness warning: {warning}")
         return report
@@ -606,18 +626,29 @@ class MotionStudio:
         topic = str(spec.get("topic", ""))
         audit: list[dict[str, Any]] = []
         extras: dict[str, Any] = {}
+        # Shared blackboard: department pairs collaborate by posting
+        # reports here (same protocol exposed over MCP); monitors
+        # arbitrate pair consensus after the roster runs.
+        blackboard = Blackboard()
 
         def run_agent(agent_id, fn, catastrophic=False):
             """Invoke one roster agent; never raise, never block (except
             fact-check blockers are recorded as catastrophic)."""
             spec_meta = AGENTS_BY_ID[agent_id]
             entry = {"agent": agent_id, "name": spec_meta.name,
-                     "skill": spec_meta.skill, "stage": spec_meta.stage,
+                     "skill": spec_meta.skill, "skills": list(spec_meta.skills),
+                     "stage": spec_meta.stage,
+                     "department": spec_meta.department,
+                     "pair_role": spec_meta.pair_role,
+                     "partner": spec_meta.partner,
+                     "monitor": spec_meta.monitor,
                      "implementation": spec_meta.implementation,
                      "status": "ok", "notes": [], "warnings": [], "blockers": []}
+            raw_blockers = 0
             try:
                 result = fn()
                 if isinstance(result, AgentReport):
+                    raw_blockers = len(result.blockers)
                     entry["notes"] = list(result.notes)
                     entry["warnings"] = list(result.warnings)
                     if catastrophic:
@@ -642,6 +673,12 @@ class MotionStudio:
             elif entry["warnings"] and entry["status"] == "ok":
                 entry["status"] = "warn"
             audit.append(entry)
+            # Collaborate via blackboard (MCP-exposed): partner/monitor
+            # read this report; pair consensus computed after roster.
+            blackboard.post(agent_id, "report",
+                            "; ".join(entry["notes"][:2]) or entry["status"],
+                            warnings=len(entry["warnings"]),
+                            blockers=raw_blockers if not catastrophic else 0)
             return entry
 
         # Order = registry order. Uniqueness runs before typography/
@@ -712,6 +749,10 @@ class MotionStudio:
             # 20 roster ids + legacy renderer label (renderer, not an agent)
             "agents": [a.id for a in AGENTS] + ["render_agent(remotion)"],
             "agent_audit": audit,
+            "departments": departments_as_dicts(),
+            "department_consensus": blackboard.department_status(),
+            "monitors": MONITORS,
+            "blackboard": blackboard.as_dict(),
             "agent_registry": [a.as_dict() for a in AGENTS],
             "topic_scout": extras.get("topic_scout", {}),
             "hook": extras.get("hook_agent", {}),

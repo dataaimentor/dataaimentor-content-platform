@@ -22,6 +22,7 @@ export type Palette = {
   base: string; base2: string; primary: string; secondary: string;
   tertiary: string; ink: string; dim: string; success: string;
   danger: string; onPrimary: string;
+  theme?: string; stage?: string; highlight?: string; panel?: string;
 };
 
 export type ReelProps = {
@@ -36,6 +37,11 @@ export type ReelProps = {
   mascot?: string;
   ctaVariant?: string;
   comboId?: string;
+  stickerPack?: string;
+  stickerSeed?: number;
+  maxStickersPerScene?: number;
+  theme?: string;
+  category?: string;
 };
 
 export const FPS = 30;

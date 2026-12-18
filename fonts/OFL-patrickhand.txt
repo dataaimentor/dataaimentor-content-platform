@@ -1,0 +1,1 @@
+SIL Open Font License 1.1 - patrickhand (OFL). Full text: https://openfontlicense.org - font fetched at render from google/fonts (ofl/patrickhand), see ensure_fonts in remotion_renderer.py.

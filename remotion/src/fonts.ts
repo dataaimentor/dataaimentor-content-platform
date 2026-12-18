@@ -2,7 +2,8 @@ import {cancelRender, continueRender, delayRender} from "remotion";
 // Open-source fonts shipped in the repo (fonts/, OFL licences), bundled by
 // webpack — no network fetch at render time. Font pairing rotates per reel
 // (uniqueness engine): Poppins / Space Grotesk / Archivo / Sora / Manrope
-// headlines with JetBrains Mono / IBM Plex Mono.
+// headlines with JetBrains Mono / IBM Plex Mono, plus OFL marker-display
+// Caveat / Patrick Hand (@elevatedecodes light-paper format).
 import poppinsRegular from "../../fonts/Poppins-Regular.ttf";
 import poppinsMedium from "../../fonts/Poppins-Medium.ttf";
 import poppinsBold from "../../fonts/Poppins-Bold.ttf";
@@ -13,6 +14,8 @@ import sora from "../../fonts/Sora.ttf";
 import manrope from "../../fonts/Manrope.ttf";
 import plexMono from "../../fonts/IBMPlexMono-Regular.ttf";
 import plexMonoBold from "../../fonts/IBMPlexMono-Bold.ttf";
+import caveat from "../../fonts/Caveat.ttf";
+import patrickHand from "../../fonts/PatrickHand.ttf";
 
 export const POPPINS = "Poppins";
 export const MONO = "JetBrains Mono";
@@ -33,6 +36,8 @@ Promise.all(
     ["Manrope", manrope, "400 800"],
     ["IBM Plex Mono", plexMono, "400"],
     ["IBM Plex Mono", plexMonoBold, "700"],
+    ["Caveat", caveat, "400 700"],
+    ["Patrick Hand", patrickHand, "400"],
   ].map(([family, url, weight]) => {
     const face = new FontFace(family as string, `url(${url})`, {
       weight: weight as string,

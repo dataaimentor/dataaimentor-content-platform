@@ -3,6 +3,7 @@ import {AbsoluteFill, Easing, Sequence, spring, useCurrentFrame} from "remotion"
 import {FPS, Palette as PaletteProp, ReelProps, Scene} from "./types";
 import {MONO, POPPINS} from "./fonts";
 import logo from "../../assets/logo.png";
+import {PillBadges, StageCubes, StickerLayer} from "./stickers";
 
 /* Minimalist format system (user feedback 18 Dec 2026: previous frames
    were "full of scrap" — chrome + checklist + headline + panel +
@@ -18,8 +19,7 @@ import logo from "../../assets/logo.png";
      cinematic @reach.ai_ — single subject, no text clutter
    No progress bar, no slide numbers (earlier feedback). */
 
-type Palette = {base: string; base2: string; primary: string; secondary: string;
-  tertiary: string; ink: string; dim: string; success: string; danger: string; onPrimary: string};
+type Palette = PaletteProp;
 const PALETTES: Record<string, Palette> = {
   sunset: {base: "#150830", base2: "#2a0e4f", primary: "#ff6b6b", secondary: "#ffb020",
     tertiary: "#38e1ff", ink: "#fff7ed", dim: "rgba(255,247,237,0.62)",
@@ -33,20 +33,26 @@ const PALETTES: Record<string, Palette> = {
   royal: {base: "#1b0b3d", base2: "#2e1065", primary: "#fbbf24", secondary: "#38e1ff",
     tertiary: "#fb7185", ink: "#fffbeb", dim: "rgba(255,251,235,0.62)",
     success: "#4ade80", danger: "#f43f5e", onPrimary: "#2a1a02"},
+  // Light paper (@elevatedecodes): off-white bg, stage ellipse, ink text.
+  paper: {base: "#f3f4ee", base2: "#e9e7db", primary: "#1d9e57", secondary: "#4285f4",
+    tertiary: "#b7791f", ink: "#1a1a1a", dim: "rgba(26,26,26,0.62)",
+    success: "#1d9e57", danger: "#d92d20", onPrimary: "#ffffff",
+    theme: "light-paper", stage: "#ddd7cb", highlight: "#d8c690",
+    panel: "rgba(255,255,255,0.85)"},
 };
 const ARCHETYPE_PALETTE: Record<string, string> = {
-  opportunity_alert: "berry", opportunity_card: "berry", roadmap: "berry", roadmap_series: "berry",
+  opportunity_alert: "paper", opportunity_card: "paper", roadmap: "berry", roadmap_series: "berry",
   handbook_carousel: "royal", free_list: "royal", community_prompt: "royal",
   oss_tool_showcase: "ocean", curiosity: "ocean", curiosity_reel: "ocean", day_series: "ocean",
   contrarian_benchmark: "sunset", motion_tutorial: "sunset", interview_trap: "sunset",
   result_first: "sunset", system_vs: "sunset",
 };
-type Format = "trap" | "list" | "split" | "kinetic" | "screen" | "cinematic";
+type Format = "trap" | "list" | "split" | "kinetic" | "screen" | "cinematic" | "manual";
 const ARCHETYPE_FORMAT: Record<string, Format> = {
   interview_trap: "trap", motion_tutorial: "trap", contrarian_benchmark: "trap",
   oss_tool_showcase: "list", free_list: "list", roadmap: "list", roadmap_series: "list",
   handbook_carousel: "list", system_vs: "split",
-  opportunity_alert: "kinetic", opportunity_card: "kinetic",
+  opportunity_alert: "manual", opportunity_card: "manual",
   curiosity: "screen", curiosity_reel: "screen", day_series: "screen", result_first: "screen",
   community_prompt: "cinematic",
 };
@@ -74,7 +80,7 @@ const Background: React.FC<{accent: string}> = ({accent}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   return (
-    <AbsoluteFill style={{background: `linear-gradient(170deg, ${P.base2}, ${P.base} 60%, #070313)`, overflow: "hidden"}}>
+    <AbsoluteFill style={{background: `linear-gradient(170deg, ${P.base2}, ${P.base} 60%, ${P.theme?.startsWith("light") ? P.stage || P.base : "#070313"})`, overflow: "hidden"}}>
       <div style={{position: "absolute", width: 1100, height: 1100,
         left: 540 + Math.sin(t * 0.6) * 200 - 550, top: 760 + Math.cos(t * 0.5) * 240 - 550,
         borderRadius: "50%", background: `radial-gradient(circle, ${accent}2e, transparent 62%)`}} />
@@ -130,7 +136,7 @@ const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress
     : [["", "before", "after"], ["rows", "guessed", "verified"], ["result", "breaks", "ships"]];
   return (
     <div style={{borderRadius: 28, overflow: "hidden", border: `2px solid ${P.primary}55`,
-      background: "rgba(8,4,24,0.72)", transform: `scale(${0.97 + progress * 0.05})`}}>
+      background: P.panel || "rgba(8,4,24,0.72)", transform: `scale(${0.97 + progress * 0.05})`}}>
       {rows.map((row, r) => {
         const drop = ease(frame / 14 - r * 0.22);
         const last = r === rows.length - 1;
@@ -159,7 +165,7 @@ const CodeActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
   let budget = Math.floor(ease(progress * 1.25) * totalChars);
   return (
     <div style={{borderRadius: 28, border: `2px solid ${P.tertiary}55`,
-      background: "rgba(8,4,24,0.78)", padding: "44px",
+      background: P.panel || "rgba(8,4,24,0.78)", padding: "44px",
       transform: `scale(${0.97 + progress * 0.05})`}}>
       {lines.map((line, i) => {
         const shown = line.slice(0, Math.max(0, budget));
@@ -191,7 +197,7 @@ const LockedList: React.FC<{scene: Scene}> = ({scene}) => {
           <div key={i} style={{display: "flex", alignItems: "center", gap: 28,
             padding: "40px 44px", borderRadius: 28,
             border: `3px solid ${active ? P.primary : done ? P.success : "rgba(255,250,240,0.16)"}`,
-            background: active ? `${P.primary}1f` : "rgba(8,4,24,0.55)",
+            background: active ? `${P.primary}1f` : (P.panel || "rgba(8,4,24,0.55)"),
             opacity: done || active ? 1 : 0.45,
             transform: `translateX(${(1 - enter) * 90}px) scale(${active ? 1 + Math.sin(frame * 0.16) * 0.012 : 1})`}}>
             <div style={{fontSize: 52, color: done ? P.success : P.dim}}>{done ? "✓" : active ? "›" : "🔒"}</div>
@@ -223,7 +229,7 @@ const Cta: React.FC<{scene: Scene; progress: number}> = ({scene, progress}) => {
         Comment<br /><span style={{color: P.primary}}>{kw}</span>
       </div>
       <div style={{width: pill ? "72%" : "88%", borderRadius: pill ? 999 : variant === "dm-card" ? 36 : 999, border: `3px solid ${P.primary}88`,
-        background: "rgba(8,4,24,0.75)", padding: "34px 44px", display: "flex",
+        background: P.panel || "rgba(8,4,24,0.75)", padding: "34px 44px", display: "flex",
         justifyContent: "space-between", alignItems: "center"}}>
         <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 52, color: P.ink}}>
           {typed}<span style={{color: P.primary, opacity: frame % 20 < 12 ? 1 : 0}}>▌</span>
@@ -246,8 +252,11 @@ const Captions: React.FC<{scene: Scene; progress: number}> = ({scene, progress})
   return (
     <div style={{position: "absolute", left: 0, right: 0, bottom: 104, display: "flex",
       justifyContent: "center", zIndex: 50, padding: "0 60px"}}>
-      <div style={{background: "rgba(5,2,16,0.82)", borderRadius: 24, padding: "20px 34px",
-        fontFamily: POPPINS, fontWeight: 800, fontSize: 42, color: P.ink, textAlign: "center", maxWidth: 880}}>
+      <div style={{background: P.theme?.startsWith("light") ? "rgba(255,255,255,0.88)" : "rgba(5,2,16,0.82)",
+        borderRadius: 24, padding: "20px 34px",
+        fontFamily: POPPINS, fontWeight: 800, fontSize: 42, color: P.ink, textAlign: "center", maxWidth: 880,
+        fontStyle: P.theme?.startsWith("light") ? "italic" : "normal",
+        boxShadow: P.theme?.startsWith("light") ? "0 12px 36px rgba(26,26,26,0.14)" : undefined}}>
         {shown.map((w, i) => (
           <span key={i} style={{color: i === shown.length - 1 ? P.secondary : P.ink}}>{w} </span>
         ))}
@@ -358,7 +367,7 @@ const ScreenScene: React.FC<{scene: Scene; progress: number}> = ({scene, progres
   return (
     <AbsoluteFill style={{zIndex: 20}}>
       <div style={{position: "absolute", top: 90, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
-        <div style={{background: "rgba(5,2,16,0.85)", border: `2px solid ${P.primary}77`,
+        <div style={{background: P.panel || "rgba(5,2,16,0.85)", border: `2px solid ${P.primary}77`,
           borderRadius: 999, padding: "22px 44px", fontFamily: POPPINS, fontWeight: 800,
           fontSize: 42, color: P.ink}}>✓ {words(active, 5)}</div>
       </div>
@@ -390,6 +399,90 @@ const CinematicScene: React.FC<{scene: Scene; progress: number}> = ({scene, prog
   );
 };
 
+
+
+/* Manual/book-on-stage format (@elevatedecodes transfer): one hero book
+   standing on an elliptical stage, floating pastel cubes, pill badges
+   (handle left, category right), sand highlight bar behind sub-head,
+   numbered curriculum cards for promise/mechanism beats. Calm object-led
+   motion — the light-paper opposite of the dark kinetic formats.
+   Opportunity template beats map onto existing scene types:
+   hook=announcement, promise=proof/curriculum, mechanism=card detail,
+   payoff=code/DM proof, cta=acted keyword CTA. */
+const ManualScene: React.FC<{scene: Scene; progress: number; handle: string;
+  category: string; seed: number}> = ({scene, progress, handle, category, seed}) => {
+  const P = usePal(); const F = useFonts();
+  const frame = useCurrentFrame();
+  if (scene.type === "cta") return <Frame top={520}><Cta scene={scene} progress={progress} /></Frame>;
+  const rise = spring({frame, fps: FPS, config: {damping: 15, stiffness: 110, mass: 0.9}});
+  const bob = Math.sin(frame * 0.05) * 12;
+  const cards = scene.checklist.slice(0, 3);
+  const showCards = (scene.type === "promise" || scene.type === "mechanism") && cards.length > 0;
+  return (
+    <AbsoluteFill style={{zIndex: 20}}>
+      <StageCubes P={P} seed={seed} />
+      <PillBadges P={P} handle={handle} category={category} />
+      <div style={{position: "absolute", top: 1280, left: "50%",
+        transform: "translateX(-50%)", width: 760, height: 190,
+        borderRadius: "50%", background: P.stage || "#ddd7cb",
+        boxShadow: "inset 0 18px 44px rgba(26,26,26,0.12)"}} />
+      <div style={{position: "absolute", top: 560, left: "50%", zIndex: 10,
+        transform: `translate(-50%, ${(1 - rise) * 180 + bob}px) ` +
+          `perspective(1300px) rotateY(${-16 + Math.sin(frame * 0.035) * 7}deg)`,
+        width: 520, height: 700, borderRadius: "18px 36px 36px 18px",
+        background: `linear-gradient(155deg, ${P.primary}, ${P.secondary})`,
+        boxShadow: "34px 54px 90px rgba(26,26,26,0.30)",
+        padding: "64px 56px", display: "flex", flexDirection: "column", gap: 30}}>
+        <div style={{position: "absolute", left: 0, top: 0, bottom: 0, width: 34,
+          borderRadius: "18px 0 0 18px", background: "rgba(0,0,0,0.22)"}} />
+        <div style={{fontFamily: F.mono, fontSize: 30, letterSpacing: 5,
+          color: "rgba(255,255,255,0.85)", textTransform: "uppercase"}}>
+          {scene.kicker || category || "Data & AI"}</div>
+        <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 76,
+          lineHeight: 1.08, color: "#ffffff"}}>
+          {words(scene.headline, 7)}</div>
+        {scene.keyword ? (
+          <div style={{marginTop: "auto", alignSelf: "flex-start",
+            fontFamily: F.mono, fontWeight: 700, fontSize: 36, color: "#14532d",
+            background: "#dff2e3", borderRadius: 999, padding: "16px 32px"}}>
+            Comment {scene.keyword}</div>) : null}
+      </div>
+      <Frame top={1400}>
+        <div style={{display: "inline-block",
+          background: `linear-gradient(transparent 58%, ${P.highlight || "#d8c690"} 58%)`,
+          padding: "0 14px"}}>
+          <Sub text={scene.body} />
+        </div>
+        {showCards && (
+          <div style={{display: "flex", gap: 24, marginTop: 44}}>
+            {cards.map((card, i) => {
+              const enter = spring({frame: frame - 8 - i * 7, fps: FPS,
+                config: {damping: 14, stiffness: 160}});
+              const active = scene.activeIndex === i + 1 || i < scene.unlocked;
+              return (
+                <div key={i} style={{flex: 1, borderRadius: 26, padding: "30px 28px",
+                  background: P.panel || "rgba(255,255,255,0.85)",
+                  border: `3px solid ${active ? P.primary : "rgba(26,26,26,0.12)"}`,
+                  opacity: clamp01(enter * 1.5),
+                  transform: `translateY(${(1 - enter) * 90}px)`}}>
+                  <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 34,
+                    color: P.primary}}>{String(i + 1).padStart(2, "0")}</div>
+                  <div style={{fontFamily: F.headline, fontWeight: 800, fontSize: 38,
+                    color: P.ink, marginTop: 12, lineHeight: 1.15}}>
+                    {words(card, 4)}</div>
+                  <div style={{display: "flex", gap: 10, marginTop: 22}}>
+                    {[0, 1, 2].map((d) => (
+                      <div key={d} style={{width: 20, height: 20, borderRadius: 10,
+                        background: d <= i ? P.secondary : "rgba(26,26,26,0.18)"}} />
+                    ))}
+                  </div>
+                </div>);
+            })}
+          </div>)}
+      </Frame>
+    </AbsoluteFill>
+  );
+};
 
 /* ShotCraft per-recipe animation branching: every recipe card is a
    distinct Remotion behaviour (transform + one overlay), selected per
@@ -473,7 +566,7 @@ const RecipeOverlay: React.FC<{recipe: string; progress: number}> = ({recipe, pr
         {["A", "B", "C"].map((c, i) => (
           <div key={c} style={{padding: "20px 46px", borderRadius: 999,
             fontFamily: MONO, fontWeight: 700, fontSize: 44,
-            background: i === 1 && progress > 0.45 ? P.primary : "rgba(8,4,24,0.7)",
+            background: i === 1 && progress > 0.45 ? P.primary : (P.panel || "rgba(8,4,24,0.7)"),
             color: i === 1 && progress > 0.45 ? P.onPrimary : P.dim,
             opacity: i !== 1 && progress > 0.45 ? 0.3 : 1}}>{c}</div>))}
       </div>;
@@ -620,8 +713,10 @@ const Outro: React.FC<{handle: string}> = ({handle}) => {
 };
 
 const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
-  layout: string; mascot: string}> =
-({scene, format, handle, layout, mascot}) => {
+  layout: string; mascot: string; stickerPack: string; stickerSeed: number;
+  maxStickers: number; category: string}> =
+({scene, format, handle, layout, mascot, stickerPack, stickerSeed,
+  maxStickers, category}) => {
   const P = usePal();
   const frame = useCurrentFrame();
   const duration = Math.round(scene.durationSec * FPS);
@@ -636,15 +731,24 @@ const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
         transformOrigin: layout === "offset-right" ? "62% 45%"
           : layout === "bottom-third" ? "50% 68%"
           : layout === "top-heavy" ? "50% 28%" : "50% 45%"}}>
-        <div style={{position: "absolute", top: 56, left: 72, zIndex: 40,
-          fontFamily: MONO, fontSize: 30, color: P.dim}}>{handle}</div>
+        {format !== "manual" && stickerPack !== "pill-badges" && (
+          <div style={{position: "absolute", top: 56, left: 72, zIndex: 40,
+            fontFamily: MONO, fontSize: 30, color: P.dim}}>{handle}</div>)}
         {format === "trap" && <TrapScene scene={scene} progress={progress} />}
         {format === "list" && <ListScene scene={scene} progress={progress} />}
         {format === "split" && <SplitScene scene={scene} progress={progress} />}
         {format === "kinetic" && <KineticScene scene={scene} progress={progress} />}
         {format === "screen" && <ScreenScene scene={scene} progress={progress} />}
         {format === "cinematic" && <CinematicScene scene={scene} progress={progress} />}
+        {format === "manual" && <ManualScene scene={scene} progress={progress}
+          handle={handle} category={category} seed={stickerSeed} />}
         <RecipeOverlay recipe={scene.recipe || ""} progress={progress} />
+        {/* Manual format already carries 2 pill-badge stickers; only a
+            torn-paper frame may add (clutter cap 2/scene). */}
+        <StickerLayer pack={format === "manual" && stickerPack !== "torn-paper"
+            ? "none" : stickerPack} P={P} scene={scene}
+          seed={stickerSeed} progress={progress} handle={handle}
+          category={category} maxStickers={maxStickers} />
         <Mascot kind={mascot} />
         <Captions scene={scene} progress={progress} />
       </div>
@@ -674,7 +778,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
           return (
             <Sequence key={i} from={from} durationInFrames={duration} name={scene.type}>
               <SceneView scene={scene} format={format} handle={handle}
-                layout={props.layout || "left-hero"} mascot={props.mascot || "orb"} />
+                layout={props.layout || "left-hero"} mascot={props.mascot || "orb"}
+                stickerPack={props.stickerPack || "none"}
+                stickerSeed={props.stickerSeed || 0}
+                maxStickers={props.maxStickersPerScene ?? 2}
+                category={props.category || "Data & AI"} />
             </Sequence>
           );
         })}

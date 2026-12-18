@@ -1,0 +1,1 @@
+SIL Open Font License 1.1 - caveat (OFL). Full text: https://openfontlicense.org - font fetched at render from google/fonts (ofl/caveat), see ensure_fonts in remotion_renderer.py.

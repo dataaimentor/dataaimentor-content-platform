@@ -149,6 +149,18 @@
       "description": "Optional, disabled by default.",
       "optional": true,
       "enabled": false
+    },
+    {
+      "id": "sticker-packs",
+      "title": "Sticker Packs",
+      "path": "skills/sticker-packs/SKILL.md",
+      "description": "Scrapbook stickers + light-paper manual format, max 2/scene."
+    },
+    {
+      "id": "department-collaboration",
+      "title": "Department Collaboration",
+      "path": "skills/department-collaboration/SKILL.md",
+      "description": "Maker+critic pairs per department, MCP blackboard, monitor arbitration, pair consensus."
     }
   ],
   "archetype_skills": {
@@ -169,7 +181,9 @@
       "uniqueness",
       "community",
       "publishing",
-      "archiving"
+      "archiving",
+      "sticker-packs",
+      "department-collaboration"
     ],
     "system_vs": [
       "hook-writing",
@@ -187,7 +201,9 @@
       "uniqueness",
       "community",
       "publishing",
-      "archiving"
+      "archiving",
+      "sticker-packs",
+      "department-collaboration"
     ],
     "opportunity_alert": [
       "hook-writing",
@@ -197,7 +213,12 @@
       "caption-cta",
       "opportunity-verification",
       "qa-critique",
-      "shotcraft"
+      "shotcraft",
+      "sticker-packs",
+      "department-collaboration",
+      "uniqueness",
+      "palette",
+      "typography"
     ],
     "handbook_carousel": [
       "hook-writing",
@@ -205,7 +226,12 @@
       "pdf-generation",
       "qa-critique",
       "analytics-feedback",
-      "shotcraft"
+      "shotcraft",
+      "sticker-packs",
+      "department-collaboration",
+      "uniqueness",
+      "palette",
+      "typography"
     ],
     "default": [
       "hook-writing",
@@ -221,7 +247,9 @@
       "uniqueness",
       "community",
       "publishing",
-      "archiving"
+      "archiving",
+      "sticker-packs",
+      "department-collaboration"
     ]
   }
 }
