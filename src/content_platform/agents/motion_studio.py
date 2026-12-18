@@ -168,6 +168,14 @@ class VisualDirectorAgent:
                 report.blockers.append(
                     f"Scene {scene.get('scene_type')} has <3 simultaneous motions")
         report.notes.append("Every scene: >=6 simultaneous motions, mascot + captions throughout")
+        report.notes.append(
+            "Cinematic grammar (@reach.ai_ pattern, open-source rendition): "
+            "recurring mascot with fixed poses acting out the problem, "
+            "tracking/push/orbit camera, parallax layers, particles, scale "
+            "contrast, hero tableau payoff, 5-beat visual story, split-screen "
+            "breakdown; per-Reel PDF carries a prompt/workflow section. "
+            "Photoreal AI video (Seedance/Runway/Higgsfield) is proprietary "
+            "and not replicated; optional future Wan/LTX ComfyUI GPU B-roll, cached.")
         return report
 
 
