@@ -4868,7 +4868,7 @@
       "difficulty": "beginner",
       "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
       "concept_fingerprint": "ae05ea2e99647600",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "OpenAI API Reference - Chat Completions",
@@ -4928,7 +4928,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0fd7eea4dc/reel_1_ff6da6d2a3.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "17955563088055850",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,
@@ -4936,8 +4936,8 @@
       "lead_magnet_enabled": false,
       "comment_trigger_enabled": false,
       "created_at": "2026-12-18T22:22:14.634583+00:00",
-      "updated_at": "2026-12-18T22:24:30.691033+00:00",
-      "published_at": null
+      "updated_at": "2026-12-18T22:25:24.279793+00:00",
+      "published_at": "2026-12-18T22:25:17+0000"
     }
   ]
 }

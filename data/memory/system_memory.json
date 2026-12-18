@@ -6977,6 +6977,16 @@
         "used_model_fallback": false,
         "fallback_reason": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T22:25:24.289763+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-0fd7eea4dc",
+        "provider": "meta",
+        "event_id": "pub-ev-5c4869c1b6b9"
+      }
     }
   ]
 }
