@@ -6,6 +6,7 @@ from typing import Any
 
 from content_platform.intelligence.growth_playbook import hashtags_for, playbook_entry
 from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+from content_platform.lead_magnet.per_reel import caption_cta as per_reel_caption_cta
 
 FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a minute."
 
@@ -30,6 +31,7 @@ class CaptionGenerator:
         spec: dict[str, Any],
         category: str = "Data Engineering",
         pillar: str = "",
+        per_reel: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Generate caption text, hashtags, and formatted full_caption."""
         topic = spec.get("topic") or spec.get("title", "Data & AI Engineering")
@@ -43,13 +45,14 @@ class CaptionGenerator:
             else "Save this for your next interview or code review, and share it with one engineer who needs it."
         )
         hashtags = hashtags_for(category, pillar)
-        guide = LeadMagnetCatalog.load().for_topic(topic, category)
+        guide = None if per_reel else LeadMagnetCatalog.load().for_topic(topic, category)
 
         # CTA first line: posts that offered a PDF for a keyword got almost every comment
         # the account has received (comment_poller.py sends it), and the first line is the
         # only one visible before "more". It is the caption's only comment ask; `question`
         # stays in the returned dict for on-screen use instead of competing with the keyword.
-        lines = [LeadMagnetCatalog.caption_cta_for(guide), "", hook, "", f"📌 {topic}"]
+        cta_line = per_reel_caption_cta(per_reel) if per_reel else LeadMagnetCatalog.caption_cta_for(guide)
+        lines = [cta_line, "", hook, "", f"📌 {topic}"]
         if objective:
             lines.append(objective)
         lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
@@ -60,5 +63,10 @@ class CaptionGenerator:
             "cta": FOLLOW_CTA,
             "hook": hook,
             "question": question,
-            "lead_magnet": {"guide_id": guide.id, "keyword": guide.keyword, "title": guide.title},
+            "lead_magnet": (
+                {"guide_id": f"reel-{per_reel['keyword'].lower()}", "keyword": per_reel["keyword"],
+                 "title": per_reel["title"], "pages": per_reel.get("pages"), "url": per_reel.get("url")}
+                if per_reel else
+                {"guide_id": guide.id, "keyword": guide.keyword, "title": guide.title}
+            ),
         }

@@ -56,10 +56,18 @@ AUTO_PUBLISH=true PYTHONPATH=src python scripts/publish_scheduled.py --live-test
 
 ## 5. Comment keyword → PDF by DM (this repo's Reels)
 
-Every Reel published from this repo ends its caption (and final scene) with a single
-comment ask, e.g. “📘 Comment SQL and I'll DM you the free 20-page SQL for Data
-Engineers PDF.” The keyword and guide are chosen by
-`src/content_platform/lead_magnet/catalog.py` to match the Reel's topic.
+Every Reel published from this repo opens its caption (and ends its final scene)
+with a single comment ask specific to that Reel, e.g. “📘 Comment RANK and I'll DM
+you the free 6-page ROW_NUMBER vs RANK vs DENSE_RANK Guide PDF.” The keyword is
+derived from the Reel's topic/hook (or an LLM-suggested keyword in the script JSON)
+by `src/content_platform/lead_magnet/per_reel.py`, avoiding generic catalog and
+already-registered keywords. At generate time the pipeline builds that Reel's own
+PDF from its script/research brief (concept, worked example, mistakes, checklist,
+interview questions) at `data/lead_magnet/pdfs/reel-<keyword>.pdf` and appends
+`data/lead_magnet/registry.json`; the daily workflows' `git add -A` persist step
+commits both before publishing, and the DM link is the raw.githubusercontent URL
+of the committed PDF (same hosting as Reel media; this repo has no Pages site).
+Carousels still offer the generic catalog guide.
 
 How delivery works:
 
@@ -68,8 +76,12 @@ How delivery works:
 - The poller (`src/content_platform/lead_magnet/comment_poller.py`) lists recent
   posts, keeps those whose caption says “Comment KEYWORD”, reads their comments, and
   sends each matching commenter **one Instagram private reply** containing that
-  post's 20-page PDF link (GitHub Pages first, raw file as fallback). `GUIDE`/`PDF`
-  also count as asking.
+  post's PDF link. Resolution order: (1) the per-Reel registry
+  (`data/lead_magnet/registry.json`), (2) the guides-repo pattern
+  `https://dataaimentor.github.io/guides/reel-<keyword>.pdf` if a HEAD check finds
+  it (guides lesson Reels), (3) the generic catalog guide
+  (`config/lead_magnets.json`, GitHub Pages first, raw fallback) so older posts
+  offering SQL/SPARK/ROADMAP keep working. `GUIDE`/`PDF` also count as asking.
 - Instagram rules honoured: one private reply per comment, only within 7 days of
   the comment, never to the account itself. Outcomes are recorded by comment ID only
   (no usernames) in `data/lead_magnet/private_replies.json`, which the workflow

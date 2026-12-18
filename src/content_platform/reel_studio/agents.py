@@ -436,7 +436,7 @@ class OnScreenTextEditor(Agent):
 
 class LeadMagnetMatcher(Agent):
     name = "Lead Magnet Matcher"
-    role = "Matches the reel to the 20-page guide whose keyword the CTA asks for."
+    role = "CTA asks for this Reel's own per-Reel PDF keyword."
 
     def run(self, ctx: StudioContext) -> None:
         guide = ctx.guide
@@ -449,9 +449,9 @@ class LeadMagnetMatcher(Agent):
             ctas = ctx.scenes("cta")
         cta = ctas[-1]
         cta["headline"] = f"Comment {kw} for the PDF"
-        cta["body"] = f"Comment {kw} and get the free 20-page {title} PDF in your DMs."
-        cta["narration"] = f"Comment {kw} and I'll DM you the free twenty-page guide. Follow for more."
-        ctx.spec["cta"] = f"Comment {kw} for the free 20-page {title} PDF."
+        cta["body"] = f"Comment {kw} and get the free {title} PDF in your DMs."
+        cta["narration"] = f"Comment {kw} and I'll DM you the free guide. Follow for more."
+        ctx.spec["cta"] = f"Comment {kw} for the free {title} PDF."
         ctx.spec["lead_magnet"] = {"guide_id": guide.id, "keyword": kw, "title": title}
         ctx.note(self.name, f"CTA asks for {kw} ({title}).")
 

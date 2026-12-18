@@ -3,7 +3,14 @@
 Every run (GitHub Actions, every 15 minutes):
 1. list the account's recent posts and keep those whose caption says "Comment KEYWORD";
 2. read each post's comments and keep those that contain the keyword (or GUIDE / PDF);
-3. send each commenter one Instagram private reply with the post's 20-page PDF link.
+3. send each commenter one Instagram private reply with that post's PDF link.
+
+Which PDF a keyword resolves to (per-Reel keywords since 18 Dec 2026), in order:
+1. the dynamic per-Reel registry (data/lead_magnet/registry.json, this repo);
+2. the guides-repo URL pattern https://dataaimentor.github.io/guides/reel-<keyword>.pdf
+   if a HEAD check says it exists (guides Reels register there, not here);
+3. the generic catalog guide (config/lead_magnets.json) so old posts offering
+   SQL / SPARK / ROADMAP etc. keep working.
 
 Instagram rules this follows: a private reply goes to the author of one comment, only once per
 comment, and only within 7 days of the comment. Comments by the account itself are skipped.
@@ -14,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -24,6 +32,12 @@ from pathlib import Path
 from typing import Any, Callable
 
 from content_platform.lead_magnet.catalog import Guide, LeadMagnetCatalog
+from content_platform.lead_magnet.per_reel import (
+    REGISTRY_PATH,
+    dm_text as per_reel_dm_text,
+    guides_pattern_url,
+    registry_entry_for,
+)
 from content_platform.lead_magnet.meta_messaging_client import AUTH_ERROR_CODES, MetaMessagingClient, MetaMessagingError
 from content_platform.utils.logging import redact_secrets
 
@@ -70,7 +84,7 @@ def default_get_json(token: str) -> GetJson:
 def default_url_check(url: str) -> bool:
     try:
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "dataaimentor-lead-magnet"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             return 200 <= resp.status < 400
     except Exception:  # noqa: BLE001 - any failure means "use the fallback link"
         return False
@@ -126,12 +140,15 @@ class CommentKeywordPoller:
         media_limit: int = 30,
         sleep_fn: Callable[[float], None] = time.sleep,
         log: Callable[[str], None] = print,
+        registry_path: Path | None = None,
     ) -> None:
         self.catalog, self.state, self.ig_user_id = catalog, state, ig_user_id
         self.get_json, self.sender, self.graph_base = get_json, sender, graph_base.rstrip("/")
         self.url_check, self.now = url_check, now or datetime.now(timezone.utc)
         self.max_sends, self.media_limit, self.sleep_fn, self.log = max_sends, media_limit, sleep_fn, log
         self._url_cache: dict[str, str] = {}
+        self.registry_path = Path(registry_path or REGISTRY_PATH)
+        self._offer_cache: dict[str, dict[str, Any] | None] = {}
 
     def _get(self, path: str, **params: Any) -> dict[str, Any]:
         return self.get_json(f"{self.graph_base}/{path}?{urllib.parse.urlencode(params)}")
@@ -141,6 +158,35 @@ class CommentKeywordPoller:
             urls = self.catalog.pdf_urls(guide)
             self._url_cache[guide.id] = next((u for u in urls if self.url_check(u)), urls[-1])
         return self._url_cache[guide.id]
+
+    def resolve_offer(self, caption: str) -> dict[str, Any] | None:
+        """The PDF a caption's keyword delivers: registry -> guides pattern -> catalog."""
+        keyword = self.catalog.keyword_from_caption(caption)
+        if not keyword:
+            return None
+        if keyword in self._offer_cache:
+            return self._offer_cache[keyword]
+        offer: dict[str, Any] | None = None
+        entry = registry_entry_for(keyword, self.registry_path)
+        if entry and entry.get("url"):
+            offer = {"keyword": keyword, "id": f"reel-{keyword.lower()}",
+                     "title": entry.get("title") or f"{keyword.title()} Guide",
+                     "pages": entry.get("pages"), "url": entry["url"]}
+        if offer is None:
+            pattern_url = guides_pattern_url(keyword)
+            if pattern_url and self.url_check(pattern_url):
+                m = re.search(r"free (?:(\d+)-page )?(.+?) PDF", caption or "")
+                offer = {"keyword": keyword, "id": f"reel-{keyword.lower()}",
+                         "title": (m.group(2).strip() if m else f"{keyword.title()} Guide"),
+                         "pages": int(m.group(1)) if m and m.group(1) else None,
+                         "url": pattern_url}
+        if offer is None:
+            _kw, guide = self.catalog.for_caption(caption)
+            if guide:
+                offer = {"keyword": keyword, "id": guide.id, "title": guide.title,
+                         "pages": 20, "url": self.pdf_url(guide), "guide": guide}
+        self._offer_cache[keyword] = offer
+        return offer
 
     def recent_posts(self) -> list[dict[str, Any]]:
         data = self._get(f"{self.ig_user_id}/media", fields="id,caption,timestamp,comments_count", limit=self.media_limit)
@@ -161,9 +207,10 @@ class CommentKeywordPoller:
     def run(self, send: bool) -> PollResult:
         res = PollResult()
         for post in self.recent_posts():
-            keyword, guide = self.catalog.for_caption(post.get("caption") or "")
-            if not keyword or not guide:
+            offer = self.resolve_offer(post.get("caption") or "")
+            if not offer:
                 continue
+            keyword = offer["keyword"]
             res.posts_with_offer += 1
             if not int(post.get("comments_count") or 0):
                 continue
@@ -182,24 +229,26 @@ class CommentKeywordPoller:
                 ts = _parse_ts(c.get("timestamp", ""))
                 if ts and self.now - ts > REPLY_WINDOW:
                     res.skipped_expired += 1
-                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="expired")
+                    self.state.put(cid, media_id=post["id"], guide=offer["id"], status="expired")
                     continue
                 if not send or self.sender is None:
                     res.would_send += 1
-                    self.log(f"[dry-run] would send '{guide.title}' for comment {cid} on media {post['id']}")
+                    self.log(f"[dry-run] would send '{offer["title"]}' for comment {cid} on media {post['id']}")
                     continue
                 if res.sent >= self.max_sends:
                     res.stopped_reason = f"reached {self.max_sends} replies this run; the rest go next run"
                     return res
                 try:
-                    out = self.sender.send_private_reply(cid, self.catalog.dm_text(guide, self.pdf_url(guide)))
-                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="sent",
+                    dm = (self.catalog.dm_text(offer["guide"], offer["url"]) if offer.get("guide")
+                          else per_reel_dm_text(offer))
+                    out = self.sender.send_private_reply(cid, dm)
+                    self.state.put(cid, media_id=post["id"], guide=offer["id"], status="sent",
                                    attempts=int(prev.get("attempts", 0)) + 1, message_id=out.get("message_id"))
                     res.sent += 1
                     self.sleep_fn(1.0)
                 except MetaMessagingError as exc:
                     res.failed += 1
-                    self.state.put(cid, media_id=post["id"], guide=guide.id, status="failed",
+                    self.state.put(cid, media_id=post["id"], guide=offer["id"], status="failed",
                                    attempts=int(prev.get("attempts", 0)) + 1, error=str(exc)[:300])
                     self.log(f"private reply failed for comment {cid}: {exc}")
                     if exc.error_code in PERMISSION_CODES:

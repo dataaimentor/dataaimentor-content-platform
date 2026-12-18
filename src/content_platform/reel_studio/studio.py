@@ -8,7 +8,7 @@ Order and why:
   5. Code Reviewer        - only short, valid, on-topic code.
   6. Retention Editor     - hook as the big line in the first second, with an open loop.
   7. On-screen Text Editor- short headlines and bodies; lists become bullet points.
-  8. Lead Magnet Matcher  - CTA asks for the keyword of the matching 20-page guide.
+  8. Lead Magnet Matcher  - CTA asks for this Reel's own per-Reel PDF keyword.
   9. Brand Guard          - forbidden claims and wrong brand names out.
  10. Voiceover Editor     - narration the voice reads cleanly; rebuilds the script.
  11. Pacing Editor        - each scene lasts as long as its narration (no cut-off voice).
@@ -129,17 +129,27 @@ class ReelStudio:
     def recent_hooks(self) -> list[str]:
         return [str(h.get("hook", "")) for h in load_json_list(self.hook_history_path, "hooks") if h.get("hook")]
 
-    def _guide_for(self, topic: str, category: str) -> Any:
-        catalog = self.catalog
-        if catalog is None:
-            try:
-                from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+    def _guide_for(self, topic: str, category: str, spec: dict[str, Any] | None = None) -> Any:
+        """This Reel's per-Reel offer (keyword + title), not a generic catalog guide.
 
-                catalog = self.catalog = LeadMagnetCatalog.load()
-            except Exception as exc:  # noqa: BLE001 - the CTA still works without a guide
-                logger.warning("Lead magnet catalog unavailable (%s); keeping the generator's CTA.", exc)
-                return None
-        return catalog.for_topic(topic, category)
+        The pipeline/reel generator already chose the keyword and put it in the CTA
+        scene; preserve it so scene, caption and PDF agree. Derive one only when
+        the spec carries none.
+        """
+        from types import SimpleNamespace
+
+        from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+        from content_platform.lead_magnet.per_reel import derive_keyword
+
+        keyword = None
+        for scene in (spec or {}).get("scenes", []):
+            if scene.get("scene_type") == "cta":
+                keyword = LeadMagnetCatalog.keyword_from_caption(
+                    f"{scene.get('headline', '')} {scene.get('body', '')}"
+                )
+        keyword = keyword or derive_keyword(topic, str((spec or {}).get("hook") or ""))
+        title = topic if "guide" in topic.lower() else f"{topic} Guide"
+        return SimpleNamespace(id=f"reel-{keyword.lower()}", keyword=keyword, title=title)
 
     @staticmethod
     def _curated_for(topic: str, entry: dict[str, Any] | None) -> dict[str, Any]:
@@ -167,7 +177,7 @@ class ReelStudio:
             forbidden_phrases=self.forbidden_phrases,
             recent_hooks=self.recent_hooks(),
             analytics_records=load_json_list(self.data_dir / "registry" / "analytics_history.json", "records"),
-            guide=self._guide_for(topic, str(brief.get("category", "") if brief else "")),
+            guide=self._guide_for(topic, str(brief.get("category", "") if brief else ""), spec),
         )
         report = StudioReport(agents=[a.name for a in self.team])
         self.analyst.run(ctx)

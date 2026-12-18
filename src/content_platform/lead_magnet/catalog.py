@@ -72,15 +72,18 @@ class LeadMagnetCatalog:
                 best, best_score = g, score
         return best or self.by_id("data-engineering") or self.guides[0]
 
+    @staticmethod
+    def keyword_from_caption(caption: str) -> str | None:
+        """The all-caps keyword a caption offers ("Comment RANK ..."), or None."""
+        for m in _KEYWORD_RE.finditer(caption or ""):
+            if m.group(1).isupper():
+                return m.group(1).upper()
+        return None
+
     def for_caption(self, caption: str) -> tuple[str | None, Guide | None]:
         """(keyword, guide) offered by a caption, or (None, None) when it offers no PDF."""
         caption = caption or ""
-        keyword = None
-        for m in _KEYWORD_RE.finditer(caption):
-            word = m.group(1)
-            if word.isupper():
-                keyword = word.upper()
-                break
+        keyword = self.keyword_from_caption(caption)
         if not keyword:
             return None, None
         low = caption.lower()

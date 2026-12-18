@@ -46,7 +46,7 @@ def test_studio_opens_on_hook_and_removes_placeholder_text(tmp_path: Path, deep:
             assert not is_placeholder(text), text
         assert sc["duration_sec"] + 0.05 >= speak_seconds(sc["narration"])  # voice never cut off
     assert scenes[-1]["scene_type"] == "cta" and "SQL" in scenes[-1]["headline"]
-    assert edited["lead_magnet"]["keyword"] == "SQL"
+    assert edited["lead_magnet"]["keyword"] == "SQLORDER"  # per-Reel, not generic SQL
     assert 12.0 <= sum(s["duration_sec"] for s in scenes) <= 60.0
     assert edited["voiceover_script"] == " ".join(s["narration"] for s in scenes)
     assert report.passed, report.as_dict()
