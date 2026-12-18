@@ -164,8 +164,7 @@ const Sub: React.FC<{text: string; align?: "left" | "center"}> = ({text, align =
 const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}) => {
   const P = usePal();
   const frame = useCurrentFrame();
-  const rows = scene.tableRows.length ? scene.tableRows
-    : [["", "before", "after"], ["rows", "guessed", "verified"], ["result", "breaks", "ships"]];
+  const rows = scene.tableRows;
   return (
     <div style={{width: "100%", borderRadius: 36, overflow: "hidden", border: `3px solid ${P.primary}55`,
       background: P.panel || "rgba(8,4,24,0.72)", transform: `scale(${0.97 + progress * 0.05})`,
@@ -176,7 +175,10 @@ const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress
         return (
           <div key={r} style={{display: "flex", opacity: drop,
             transform: `translateY(${(1 - drop) * -46}px)`,
-            background: r === 0 ? `${P.primary}26` : last && progress > 0.55 ? `${P.success}22` : "transparent",
+            background: r === 0 ? `${P.primary}26`
+              : r === 1 + (Math.floor(frame / 16) % Math.max(1, rows.length - 1))
+                ? `${P.tertiary}1f`
+              : last && progress > 0.55 ? `${P.success}22` : "transparent",
             borderTop: r ? "1px solid rgba(255,250,240,0.10)" : "none"}}>
             {row.map((cell, c) => (
               <div key={c} style={{flex: 1, padding: "27px 36px", fontFamily: MONO,
@@ -209,7 +211,10 @@ const CodeActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
         const done = line.startsWith("✓");
         return (
           <div key={i} style={{fontFamily: MONO, fontSize: 50, lineHeight: 1.58,
-            color: done ? P.success : P.ink, whiteSpace: "pre-wrap", wordBreak: "break-all"}}>
+            color: done ? P.success : P.ink, whiteSpace: "pre-wrap", wordBreak: "break-all",
+            background: i === Math.floor(frame / 18) % Math.max(1, lines.length)
+              ? `${P.primary}1a` : "transparent", borderRadius: 14,
+            padding: "0 14px", margin: "0 -14px"}}>
             {shown}
             {active && <span style={{color: P.primary, opacity: frame % 20 < 12 ? 1 : 0}}>▌</span>}
           </div>
@@ -347,6 +352,99 @@ const TickChips: React.FC<{scene: Scene}> = ({scene}) => {
   );
 };
 
+
+/* Presenter character hero (@balasagar.webdesigner / @reach.ai_ identity
+   pattern): an animated character in a saturated hoodie is the hero —
+   opposite of empty kinetic text. Procedural SVG (open, no assets):
+   bob, head tilt, blink, talking mouth, pointing arm. Hoodie colour =
+   palette primary, so every unique combination re-skins the character. */
+const Presenter: React.FC<{size?: number; point?: boolean}> = ({size = 520, point = true}) => {
+  const P = usePal();
+  const frame = useCurrentFrame();
+  const bob = Math.sin(frame * 0.09) * 10;
+  const tilt = Math.sin(frame * 0.045) * 4;
+  const blink = frame % 96 > 90 ? 0.12 : 1;
+  const mouth = 6 + Math.abs(Math.sin(frame * 0.55)) * 12;
+  const arm = point ? 24 + Math.sin(frame * 0.07) * 8 : 18;
+  const skin = "#f2c29b", hair = "#1c1420";
+  return (
+    <svg width={size} height={size} viewBox="0 0 520 520"
+      style={{transform: `translateY(${bob}px)`, overflow: "visible",
+        filter: "drop-shadow(0 42px 60px rgba(0,0,0,0.45))"}}>
+      {/* pointing arm behind body */}
+      <g transform={`rotate(${arm} 380 340)`}>
+        <rect x={368} y={196} width={64} height={196} rx={32} fill={P.primary} />
+        <circle cx={400} cy={188} r={34} fill={skin} />
+        <rect x={388} y={118} width={22} height={64} rx={11} fill={skin} />
+      </g>
+      {/* hoodie body */}
+      <path d="M110 520 C110 392 168 318 260 318 C352 318 410 392 410 520 Z" fill={P.primary} />
+      <path d="M196 520 C196 452 224 414 260 414 C296 414 324 452 324 520 Z"
+        fill="rgba(0,0,0,0.18)" />
+      <rect x={238} y={352} width={16} height={74} rx={8} fill="#ffffff" opacity={0.9} />
+      <rect x={268} y={352} width={16} height={74} rx={8} fill="#ffffff" opacity={0.9} />
+      {/* resting arm */}
+      <rect x={74} y={360} width={62} height={160} rx={31} fill={P.primary}
+        transform="rotate(14 105 440)" />
+      <circle cx={128} cy={512} r={30} fill={skin} />
+      {/* head */}
+      <g transform={`rotate(${tilt} 260 220)`}>
+        <circle cx={260} cy={218} r={118} fill={skin} />
+        <path d="M142 218 C136 116 196 66 262 68 C338 70 386 128 378 218 C352 158 316 138 260 140 C204 142 166 162 142 218 Z"
+          fill={hair} />
+        <ellipse cx={216} cy={232} rx={13} ry={15 * blink} fill="#17111c" />
+        <ellipse cx={304} cy={232} rx={13} ry={15 * blink} fill="#17111c" />
+        <path d="M192 202 Q216 190 240 202" stroke={hair} strokeWidth={9}
+          fill="none" strokeLinecap="round" />
+        <path d="M280 202 Q304 190 328 202" stroke={hair} strokeWidth={9}
+          fill="none" strokeLinecap="round" />
+        <ellipse cx={260} cy={292} rx={30} ry={mouth} fill="#7c3f2c" />
+        <circle cx={178} cy={272} r={17} fill="#f0a184" opacity={0.65} />
+        <circle cx={342} cy={272} r={17} fill="#f0a184" opacity={0.65} />
+      </g>
+      {/* headset mic — creator identity */}
+      <path d="M150 210 C150 330 210 368 300 360" stroke={P.tertiary} strokeWidth={13}
+        fill="none" strokeLinecap="round" />
+      <circle cx={308} cy={358} r={17} fill={P.tertiary} />
+    </svg>
+  );
+};
+
+/* Receipt card + dual text layer (@balasagar.webdesigner): spoken
+   caption line (Captions) PLUS a huge caps receipt callout every beat —
+   tool/topic name, real domain, proof stat >=180px, benefit. No proof
+   in the brief = no receipt rendered (never invented numbers). */
+const ReceiptCard: React.FC<{scene: Scene; progress: number; compact?: boolean}> = ({scene, progress, compact}) => {
+  const P = usePal(); const F = useFonts();
+  const frame = useCurrentFrame();
+  const r = scene.receipt;
+  if (!r) return null;
+  const enter = spring({frame, fps: FPS, config: {damping: 14, stiffness: 150, mass: 0.8}});
+  const statCap = compact ? 118 : 196;
+  const statSize = Math.min(statCap, fitFontSize(r.stat, SAFE.contentWidth - 120, statCap, 0.66));
+  return (
+    <div style={{width: "100%", borderRadius: 40, padding: compact ? "36px 44px" : "52px 56px",
+      background: P.panel || "rgba(8,4,24,0.78)",
+      border: `4px solid ${P.primary}88`,
+      boxShadow: "0 44px 110px rgba(0,0,0,0.5)",
+      transform: `translateY(${(1 - enter) * 120}px) rotate(${(1 - enter) * -2.5}deg) scale(${0.96 + progress * 0.05})`}}>
+      <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", gap: 28}}>
+        <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 72,
+          lineHeight: 1.05, color: P.ink, textTransform: "uppercase"}}>{words(r.name, 4)}</div>
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 40, color: P.tertiary,
+          border: `3px solid ${P.tertiary}77`, borderRadius: 999, padding: "14px 30px",
+          whiteSpace: "nowrap"}}>{r.domain}</div>
+      </div>
+      <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: statSize,
+        lineHeight: 1.02, color: P.secondary, textTransform: "uppercase",
+        marginTop: 30, transform: `scale(${1 + Math.sin(frame * 0.1) * 0.012})`,
+        transformOrigin: "left center"}}>{r.stat}</div>
+      {!compact && <div style={{fontFamily: F.headline, fontWeight: 700, fontSize: 52,
+        lineHeight: 1.25, color: P.dim, marginTop: 24}}>{words(r.benefit, 10)}</div>}
+    </div>
+  );
+};
+
 const TrapScene: React.FC<{scene: Scene; progress: number}> = ({scene, progress}) => {
   if (scene.type === "cta")
     return <Frame justify="center"><Cta scene={scene} progress={progress} /></Frame>;
@@ -363,12 +461,12 @@ const TrapScene: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
       {scene.checklist.length ? <LockedList scene={scene} />
         : <AccentBar progress={progress} />}
     </Frame>;
-  const useTable = scene.tableRows.length > 0 || scene.type === "hook";
   return <Frame>
     <div><Eyebrow text={scene.kicker} /><div style={{height: 30}} />
       <Headline scene={scene} /></div>
-    {useTable ? <TableActor scene={scene} progress={progress} />
-              : <CodeActor scene={scene} progress={progress} />}
+    {scene.receipt ? <ReceiptCard scene={scene} progress={progress} />
+      : scene.tableRows.length > 0 ? <TableActor scene={scene} progress={progress} />
+      : <CodeActor scene={scene} progress={progress} />}
   </Frame>;
 };
 
@@ -512,7 +610,8 @@ const ScreenScene: React.FC<{scene: Scene; progress: number}> = ({scene, progres
       </div>
       <Frame top={484}>
         <Headline scene={scene} size={104} />
-        {scene.tableRows.length ? <TableActor scene={scene} progress={progress} />
+        {scene.receipt ? <ReceiptCard scene={scene} progress={progress} />
+          : scene.tableRows.length ? <TableActor scene={scene} progress={progress} />
           : <CodeActor scene={scene} progress={progress} />}
       </Frame>
     </AbsoluteFill>
@@ -528,14 +627,11 @@ const CinematicScene: React.FC<{scene: Scene; progress: number}> = ({scene, prog
     <Frame justify="center" align="center">
       <div style={{display: "flex", flexDirection: "column", alignItems: "center", gap: 46,
         width: "100%"}}>
-        <div style={{width: 200, height: 200, borderRadius: 60,
-          background: `linear-gradient(140deg, ${P.primary}, ${P.tertiary})`,
-          boxShadow: `0 50px 120px ${P.primary}66`,
-          transform: `translateY(${Math.sin(frame * 0.08) * 16}px) rotate(${Math.sin(frame * 0.05) * 4}deg) scale(${1 + Math.sin(frame * 0.06) * 0.03})`,
-          display: "flex", alignItems: "center", justifyContent: "center",
-          fontFamily: POPPINS, fontWeight: 900, fontSize: 118, color: P.onPrimary}}>D</div>
-        <Headline scene={scene} size={160} align="center" maxLines={4} />
-        <Sub text={scene.body} align="center" />
+        <Presenter size={scene.receipt ? 300 : 560} />
+        <Headline scene={scene} size={scene.receipt ? 88 : 160} align="center" maxLines={3} />
+        {scene.receipt
+          ? <ReceiptCard scene={scene} progress={progress} compact />
+          : <Sub text={scene.body} align="center" />}
       </div>
     </Frame>
   );
@@ -807,6 +903,9 @@ const Mascot: React.FC<{kind: string}> = ({kind}) => {
       border: `16px solid ${P.primary}`, color: P.primary} :
     kind === "spark" ? {borderRadius: 18, transform: `${base.transform} rotate(45deg)`} :
     {borderRadius: 34};
+  if (kind === "bot")
+    return <div style={{position: "absolute", top: SAFE.headerTop - 26, right: 30,
+      zIndex: 38}}><Presenter size={196} point={false} /></div>;
   return <div style={{...base, ...shape}}>{kind === "ring" ? "" : "D"}</div>;
 };
 
@@ -826,8 +925,11 @@ const Poster: React.FC<{scene: Scene; handle: string}> = ({scene, handle}) => {
         width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 20,
         display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", gap: 46}}>
-        <img src={logo} style={{width: 264, height: 264, borderRadius: 60,
-          objectFit: "cover", boxShadow: `0 30px 100px ${P.primary}55`}} />
+        <div style={{display: "flex", alignItems: "flex-end", gap: 36}}>
+          <Presenter size={330} />
+          <img src={logo} style={{width: 190, height: 190, borderRadius: 46,
+            objectFit: "cover", boxShadow: `0 30px 100px ${P.primary}55`}} />
+        </div>
         <Headline scene={scene} size={148} align="center" maxLines={4} />
         {scene.keyword ? (
           <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 44,
@@ -839,7 +941,7 @@ const Poster: React.FC<{scene: Scene; handle: string}> = ({scene, handle}) => {
   );
 };
 
-const Outro: React.FC<{handle: string}> = ({handle}) => {
+const Outro: React.FC<{handle: string; keyword?: string}> = ({handle, keyword}) => {
   const P = usePal(); const F = useFonts();
   const frame = useCurrentFrame();
   const enter = ease(frame / 12);
@@ -872,6 +974,9 @@ const Outro: React.FC<{handle: string}> = ({handle}) => {
         Follow <span style={{color: P.primary}}>{handle}</span><br />
         for Data &amp; AI learning
       </div>
+      {keyword ? <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 46,
+        color: P.onPrimary, background: P.secondary, borderRadius: 999,
+        padding: "22px 52px"}}>Comment {keyword} · free PDF</div> : null}
       </div>
     </AbsoluteFill>
   );
@@ -964,7 +1069,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
           </Sequence>) : null}
         {totalFrames > FPS * 2 ? (
           <Sequence from={totalFrames - FPS * 2} durationInFrames={FPS * 2} name="outro">
-            <Outro handle={handle} />
+            <Outro handle={handle} keyword={scenes.find((sc) => sc.keyword)?.keyword} />
           </Sequence>) : null}
       </AbsoluteFill>
     </CtaCtx.Provider>

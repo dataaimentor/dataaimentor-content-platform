@@ -57,6 +57,7 @@ def build_props(spec: dict[str, Any], durations: list[float]) -> dict[str, Any]:
             "emphasis": [str(x) for x in scene.get("emphasis_words", [])],
             "recipe": str(scene.get("shot_recipe", "")),
             "recipeCategory": str(scene.get("shot_category", "")),
+            "receipt": scene.get("receipt") or None,
         })
     u = spec.get("uniqueness") or {}
     return {"topic": str(spec.get("topic", "")),
