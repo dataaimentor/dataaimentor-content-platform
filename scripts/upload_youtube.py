@@ -102,10 +102,11 @@ def description_with_lead_magnet(description: str, result_file: Path | None) -> 
         return description
     pages = f"{offer['pages']}-page " if offer.get("pages") else ""
     title = offer.get("title") or "Data & AI Guide"
+    # No direct PDF URL here: delivery is follow-gated via Instagram DM, and
+    # this workflow does not commit the registry/PDF, so a raw URL would both
+    # bypass the gate and 404.
     line = (f"📘 Comment {kw} on our Instagram @dataaimentor and we'll DM you "
             f"the free {pages}{title} PDF.")
-    if offer.get("url"):
-        line += f"\nPDF: {offer['url']}"
     return f"{line}\n\n{description}".strip()
 
 
@@ -171,9 +172,17 @@ def main() -> int:
         try:
             _, response = request.next_chunk()
         except HttpError as exc:
-            if exc.resp.status not in (500, 502, 503, 504):
-                raise
-            time.sleep(2)
+            if exc.resp.status in (500, 502, 503, 504):
+                time.sleep(2)
+                continue
+            # Surface status + API reason (never credentials) so a failed
+            # upload is diagnosable from the workflow log alone: e.g. 403
+            # quotaExceeded / uploadLimitExceeded, 401 invalid credentials,
+            # or an unaudited API project restriction.
+            raise RuntimeError(
+                f"YouTube upload rejected: HTTP {exc.resp.status} "
+                f"{exc.resp.reason}: {exc.content.decode('utf-8', 'replace')[:500]}"
+            ) from None
     video_id = response["id"]
     print(json.dumps({"video_id": video_id, "url": f"https://www.youtube.com/watch?v={video_id}", "file": str(video), "privacy": args.privacy}, indent=2))
     return 0

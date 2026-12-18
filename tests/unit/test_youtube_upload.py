@@ -48,3 +48,37 @@ def test_result_file_refuses_unapproved_reel(tmp_path: Path) -> None:
     ]}), encoding="utf-8")
     with pytest.raises(RuntimeError, match="did not pass QA"):
         upload_youtube.video_from_result(result)
+
+
+def _result_with_offer(tmp_path: Path) -> Path:
+    result = tmp_path / "result.json"
+    result.write_text(json.dumps({"items": [
+        {"format": "reel", "approved": True, "media_paths": [],
+         "lead_magnet": {"keyword": "VECTORDB", "title": "Vector DB Guide",
+                         "pages": 20, "url": "https://example.com/reel-vectordb.pdf"}},
+    ]}), encoding="utf-8")
+    return result
+
+
+def test_description_prepends_keyword_line_without_direct_pdf_url(tmp_path: Path) -> None:
+    desc = upload_youtube.description_with_lead_magnet(
+        "Follow for practical insights.", _result_with_offer(tmp_path))
+    assert desc.startswith("📘 Comment VECTORDB on our Instagram @dataaimentor")
+    assert "20-page Vector DB Guide PDF" in desc
+    assert "example.com" not in desc  # follow-gated DM only, no direct link
+    assert desc.endswith("Follow for practical insights.")
+
+
+def test_description_keyword_line_is_idempotent(tmp_path: Path) -> None:
+    result = _result_with_offer(tmp_path)
+    once = upload_youtube.description_with_lead_magnet("Body.", result)
+    assert upload_youtube.description_with_lead_magnet(once, result) == once
+
+
+def test_description_without_offer_is_unchanged(tmp_path: Path) -> None:
+    result = tmp_path / "result.json"
+    result.write_text(json.dumps({"items": [
+        {"format": "reel", "approved": True, "lead_magnet": None},
+    ]}), encoding="utf-8")
+    assert upload_youtube.description_with_lead_magnet("Body.", result) == "Body."
+    assert upload_youtube.description_with_lead_magnet("Body.", None) == "Body."
