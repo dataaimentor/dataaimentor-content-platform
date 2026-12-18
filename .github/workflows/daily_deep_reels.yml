@@ -1,11 +1,9 @@
-name: Daily Deep Explainer Reels >30s & 20-Page PDF (19:00 IST)
+name: Daily Deep Explainer Reels >30s & 20-Page PDF (21:30 IST)
 
 on:
-  # Schedule paused on 12 Dec 2026: @dataaimentor now gets 3 posts a day (08:00 IST reel here, plus the guides lessons at 14:30 and 19:30 IST); this 19:00 IST reel landed 30 minutes before a guides lesson.
-  # To post on a schedule again, uncomment the schedule lines below (or revert this PR).
-  # schedule:
-  #  # 13:30 UTC = 19:00 IST daily
-  #  - cron: "30 13 * * *"
+ schedule:
+   # 16:00 UTC = 21:30 IST daily
+   - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       topic:
