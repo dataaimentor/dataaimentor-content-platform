@@ -22,6 +22,7 @@ import json
 import os
 import shutil
 import subprocess
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -54,10 +55,20 @@ def build_props(spec: dict[str, Any], durations: list[float]) -> dict[str, Any]:
             "tableRows": [[str(c) for c in row] for row in scene.get("table_rows", [])],
             "counterTo": int(counter.get("to", len(scene.get("checklist", [])) or 3)),
             "emphasis": [str(x) for x in scene.get("emphasis_words", [])],
+            "recipe": str(scene.get("shot_recipe", "")),
+            "recipeCategory": str(scene.get("shot_category", "")),
         })
+    u = spec.get("uniqueness") or {}
     return {"topic": str(spec.get("topic", "")),
             "archetype": str(spec.get("archetype", "")),
-            "handle": "@dataaimentor", "scenes": scenes}
+            "handle": "@dataaimentor", "scenes": scenes,
+            "format": str(spec.get("format") or u.get("format") or ""),
+            "palette": u.get("palette") or None,
+            "fontPair": u.get("font_pair") or None,
+            "layout": str(u.get("layout") or "left-hero"),
+            "mascot": str(u.get("mascot") or "orb"),
+            "ctaVariant": str(u.get("cta") or "comment-thread"),
+            "comboId": str(u.get("combo_id") or "")}
 
 
 def _run(cmd: list[str], cwd: Path, timeout: int) -> None:
@@ -66,6 +77,30 @@ def _run(cmd: list[str], cwd: Path, timeout: int) -> None:
     if proc.returncode != 0:
         tail = (proc.stderr or proc.stdout or "")[-2000:]
         raise RuntimeError(f"{cmd[0]} exited {proc.returncode}: {tail}")
+
+
+# OFL fonts rotated by the uniqueness engine. Binary TTFs cannot ride the
+# connector snapshot push, so missing files are fetched once from the
+# google/fonts repo (OFL) before render; committed copies win when present.
+_FONT_URLS = {
+    "SpaceGrotesk.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+    "Archivo.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf",
+    "Sora.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/sora/Sora%5Bwght%5D.ttf",
+    "Manrope.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf",
+    "IBMPlexMono-Regular.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+    "IBMPlexMono-Bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Bold.ttf",
+}
+
+
+def ensure_fonts(repo_root: Path) -> None:
+    fonts_dir = repo_root / "fonts"
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+    for name, url in _FONT_URLS.items():
+        dest = fonts_dir / name
+        if dest.exists() and dest.stat().st_size > 10_000:
+            continue
+        urllib.request.urlretrieve(url, dest)  # noqa: S310 - fixed OFL URLs
+        logger.info("Fetched OFL font %s", name)
 
 
 def render_remotion(
@@ -82,6 +117,7 @@ def render_remotion(
     npx = shutil.which("npx")
     if not (node and npm and npx):
         raise RuntimeError("Node.js not available for Remotion render")
+    ensure_fonts(repo_root)
     rdir = remotion_dir(repo_root)
     if not (rdir / "package.json").exists():
         raise RuntimeError(f"Remotion project missing at {rdir}")

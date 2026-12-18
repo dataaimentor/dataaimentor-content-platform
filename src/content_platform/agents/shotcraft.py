@@ -36,12 +36,18 @@ def get_recipe(recipe_id: str) -> dict[str, Any] | None:
     return next((r for r in load_recipes() if r["id"] == recipe_id), None)
 
 def storyboard(spec: dict[str, Any]) -> list[dict[str, Any]]:
-    """Map every scene/beat to one shot recipe; deterministic rotation."""
+    """Map every scene/beat to one shot recipe.
+
+    Recipe choice is seeded by the reel's uniqueness combination (anim
+    dimension) so the animation sequence differs per reel and never
+    repeats a recipe inside one reel when the pool allows it."""
     recipes = load_recipes()
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for r in recipes:
         by_cat.setdefault(r["category"], []).append(r)
     used: dict[str, int] = {}
+    seen: set[str] = set()
+    seed = int((spec.get("uniqueness") or {}).get("anim", 0))
     board = []
     for i, scene in enumerate(spec.get("scenes", [])):
         beat = str(scene.get("scene_type", "mechanism"))
@@ -49,7 +55,13 @@ def storyboard(spec: dict[str, Any]) -> list[dict[str, Any]]:
         cat = cats[i % len(cats)]
         pool = by_cat.get(cat) or recipes
         idx = used.get(cat, 0)
-        recipe = pool[idx % len(pool)]
+        recipe = pool[(idx + seed) % len(pool)]
+        for _ in range(len(pool)):  # anti-repeat inside the reel
+            if recipe["id"] not in seen:
+                break
+            idx += 1
+            recipe = pool[(idx + seed) % len(pool)]
+        seen.add(recipe["id"])
         used[cat] = idx + 1
         scene["shot_recipe"] = recipe["id"]
         scene["shot_category"] = cat

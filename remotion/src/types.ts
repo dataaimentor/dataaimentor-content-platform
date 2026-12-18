@@ -14,6 +14,14 @@ export type Scene = {
   tableRows: string[][];
   counterTo: number;
   emphasis: string[];
+  recipe?: string;
+  recipeCategory?: string;
+};
+
+export type Palette = {
+  base: string; base2: string; primary: string; secondary: string;
+  tertiary: string; ink: string; dim: string; success: string;
+  danger: string; onPrimary: string;
 };
 
 export type ReelProps = {
@@ -21,6 +29,13 @@ export type ReelProps = {
   archetype?: string;
   handle: string;
   scenes: Scene[];
+  format?: string;
+  palette?: Palette | null;
+  fontPair?: {id: string; headline: string; mono: string} | null;
+  layout?: string;
+  mascot?: string;
+  ctaVariant?: string;
+  comboId?: string;
 };
 
 export const FPS = 30;
@@ -45,6 +60,8 @@ export const defaultProps: ReelProps = {
       tableRows: [],
       counterTo: 3,
       emphasis: ["OOM"],
+      recipe: "crash-zoom-hook",
+      recipeCategory: "opening",
     },
   ],
 };

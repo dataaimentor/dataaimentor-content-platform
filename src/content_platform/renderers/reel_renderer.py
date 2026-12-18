@@ -65,9 +65,10 @@ class ReelRenderer:
         return self.template_path
 
     def _is_motion(self, spec: dict[str, Any]) -> bool:
-        if spec.get("archetype") == "motion_tutorial":
-            return (self.template_path.parent / "reel_motion_v2.html").exists()
-        return any(s.get("scene_type") in MOTION_SCENE_TYPES for s in spec.get("scenes", []))
+        # ALL reels (standard, deep, every archetype) render through the
+        # ShotCraft/Remotion motion pipeline by default; static HTML is
+        # only the catastrophic-failure fallback in render().
+        return bool(spec.get("scenes"))
 
     def _font_face_css(self) -> str:
         fonts_dir = self.template_path.parents[2] / "fonts"
@@ -332,6 +333,10 @@ class ReelRenderer:
         """
         scenes = spec.get("scenes", [])
         total = len(scenes)
+        pace = float(spec.get("voice_pace") or (spec.get("uniqueness") or {}).get("pace") or 1.0)
+        if pace != 1.0:
+            base = int(str(self.tts_rate).replace("%", "").replace("+", "") or 18)
+            self.tts_rate = f"{round((100 + base) * pace - 100):+d}%"
         # 1) Per-scene TTS first: scene duration follows the voice, not vice versa.
         durations: list[float] = []
         voice_segments: list[Path] = []

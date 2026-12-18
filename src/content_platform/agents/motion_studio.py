@@ -39,6 +39,7 @@ from typing import Any
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
 from content_platform.agents.shotcraft import frame_qa, storyboard
 from content_platform.agents.skills import load_skills
+from content_platform.agents.uniqueness import apply_uniqueness, load_history, uniqueness_blockers
 from content_platform.quality.deterministic_checks import validate_motion_consistency
 
 # Competitor deep-dive (18 Dec 2026, 4,469 posts): archetypes ranked by
@@ -381,6 +382,26 @@ class AnalyticsFeedbackAgent:
         return scores
 
 
+class UniquenessAgent:
+    """Combinatorial variation: every reel unique in colour, format, font,
+    layout, mascot, CTA, voice pace and animation sequence. Critic issues
+    are warnings (re-roll happens in pick_combination), never blockers."""
+
+    def direct(self, spec: dict[str, Any]) -> AgentReport:
+        report = AgentReport("uniqueness_agent")
+        history = load_history()
+        apply_uniqueness(spec, history)
+        u = spec["uniqueness"]
+        report.notes.append(
+            f"Combination {u['combo_id']} of {u['space_size']:,}: "
+            f"{u['scheme']} palette hue {u['hue']}, {u['format']} format, "
+            f"{u['font']} fonts, {u['layout']} layout, {u['mascot']} mascot, "
+            f"{u['cta']} CTA, pace {u['pace']}, anim seed {u['anim']}")
+        for warning in uniqueness_blockers(u, history):
+            report.notes.append(f"uniqueness warning: {warning}")
+        return report
+
+
 class MotionStudio:
     """Runs the agent chain over a motion spec; attaches an audit report."""
 
@@ -393,6 +414,7 @@ class MotionStudio:
         self.caption_agent = CaptionCtaAgent()
         self.pdf_agent = PdfAgent()
         self.storyboard_agent = StoryboardAgent()
+        self.uniqueness_agent = UniquenessAgent()
         self.critics = [PromiseConsistencyCritic(), MotionDensityCritic(),
                         MutedReadabilityCritic(), ClutterCritic(), FrameQaCritic()]
         self.analytics = AnalyticsFeedbackAgent(data_dir)
@@ -404,6 +426,7 @@ class MotionStudio:
             if scene.get("keyword"):
                 keyword = str(scene["keyword"])
         reports: list[AgentReport] = [
+            self.uniqueness_agent.direct(spec),
             self.scriptwriter.review(spec),
             self.visual_director.direct(spec),
             self.storyboard_agent.direct(spec),
@@ -413,10 +436,14 @@ class MotionStudio:
         # Skills layer: reusable SKILL.md instructions per archetype,
         # applied by every agent in the chain (audit-attached).
         skills = load_skills(str(spec.get("archetype", "")))
-        spec["format"] = format_for_archetype(str(spec.get("archetype", "")))
+        # Format comes from the uniqueness combination (rotation with
+        # anti-repeat), not a fixed archetype mapping.
+        spec["format"] = (spec.get("uniqueness") or {}).get(
+            "format", format_for_archetype(str(spec.get("archetype", ""))))
         spec["motion_studio"] = {
             "storyboard": spec.get("storyboard", []),
             "format": spec["format"],
+            "uniqueness": spec.get("uniqueness", {}),
             "skills_applied": [sk["id"] for sk in skills],
             "agents": [r.agent for r in reports] + [
                 "topic_scout", "hook_agent", "voice_agent", "caption_cta", "storyboard_agent", "frame_qa_critic",
