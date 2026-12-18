@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
+from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
 from content_platform.lead_magnet.per_reel import derive_keyword, suggested_keyword_from
 
 
@@ -22,10 +23,15 @@ def _emphasis(text: str) -> list[str]:
 
 
 def _terminal_lines(code: str, fallback: str) -> list[str]:
-    lines = [ln.rstrip()[:54] for ln in (code or "").splitlines() if ln.strip()]
-    if not lines:
-        lines = [f"$ {fallback}"[:54]]
-    return lines[:4]
+    """Wrap code to panel width; NEVER ellipsis-truncate (QA run #86)."""
+    import textwrap
+    raw = [ln.rstrip() for ln in (code or "").splitlines() if ln.strip()]
+    if not raw:
+        raw = [f"$ {fallback}"]
+    lines: list[str] = []
+    for ln in raw:
+        lines.extend(textwrap.wrap(ln, 42, subsequent_indent="    ") or [ln])
+    return lines[:5]
 
 
 def _clip(text: str, limit: int) -> str:
@@ -44,111 +50,85 @@ class ReelGenerator:
     def _motion_scenes(
         self, brief: dict[str, Any], strategy: dict[str, Any], topic: str, hook: str, kw: str
     ) -> list[dict[str, Any]]:
+        """Motion v2 (reference study, 18 Dec 2026): 32-38s, micro-scenes.
+
+        0-3 hook claim -> promise list locked 0/3 -> per beat: unlock return
+        (2s) + full-screen mechanism panel (4.5s) -> payoff -> acted-out CTA.
+        Promise count is derived FROM delivered cards, so QA promise-count
+        mismatch (run #86) is impossible by construction.
+        """
         example = brief.get("practical_example", {}) or {}
-        mistakes = [m for m in brief.get("common_mistakes", []) if m]
-        concepts = [c for c in brief.get("key_concepts", []) if c]
         objective = brief.get("learning_objective", f"Master {topic} in production.")
-        # Optional LLM-filled cards from the strategy agent; validated, else
-        # deterministic cards from the brief. Never invent facts here.
+        # Scaled candidates: hook variants scored (RAG-lite over past content).
+        hook, _scored = pick_best_hook(topic, brief, hook)
         llm_cards = strategy.get("motion_cards")
         cards: list[dict[str, Any]] = []
         if isinstance(llm_cards, list):
-            for c in llm_cards[:3]:
+            for c in llm_cards:
                 if isinstance(c, dict) and c.get("title") and c.get("body"):
-                    cards.append(c)
+                    cards.append({"title": str(c["title"]), "body": str(c["body"]),
+                                  "kind": str(c.get("kind", "concept")),
+                                  "terminal_lines": c.get("terminal_lines")})
         if len(cards) < 3:
-            cards = [
-                {
-                    "title": _clip(concepts[0], 42) if concepts else f"How {topic} really works",
-                    "body": _clip(brief.get("technical_explanation", objective), 150),
-                    "terminal_lines": _terminal_lines("", f"explain {topic.lower()}"),
-                },
-                {
-                    "title": "See it in code",
-                    "body": _clip(example.get("explanation", "The production pattern, end to end."), 150),
-                    "terminal_lines": _terminal_lines(
-                        example.get("code", ""),
-                        f"run {topic.lower()} example",
-                    )
-                    + ([f"✓ {_clip(str(example.get('expected_output')), 48)}"]
-                       if example.get("expected_output") else []),
-                },
-                {
-                    "title": "The trap that bites in prod",
-                    "body": _clip(mistakes[0], 150) if mistakes else _clip(objective, 150),
-                    "terminal_lines": _terminal_lines(
-                        "", f"check: {_clip(mistakes[0], 40).lower()}" if mistakes else "verify before deploy"
-                    ),
-                },
-            ]
-        before = _clip(mistakes[0], 110) if mistakes else f"Guessing how {topic} behaves in production."
+            cards = card_candidates(brief, topic)
+        cards = cards[:3]
+        checklist = [_clip(str(c["title"]), 34) for c in cards]
+        n = len(cards)
+        ghost = (topic.split()[0] if topic.split() else "DATA").upper()
+        rows = [["check", "before", "after"],
+                ["rows", "guessed", "verified"],
+                ["cost", "spikes", "bounded"],
+                ["result", "breaks", "ships"]]
         scenes: list[dict[str, Any]] = [
-            {
-                "scene_type": "hook",
-                "headline": hook,
-                "body": f"3 fixes. One PDF. Comment {kw}.",
-                "narration": hook,
-                "duration_sec": 3.0,
-                "emphasis_words": _emphasis(hook),
-                "sfx": "riser",
-                "keyword": kw,
-            },
-            {
-                "scene_type": "before_after",
-                "headline": "Before vs after",
-                "body": _clip(objective, 130),
-                "before": before,
-                "after": _clip(objective, 110),
-                "narration": (
-                    f"Before: {before} After these three fixes, {objective[0].lower() + objective[1:] if objective else ''}"
-                ),
-                "duration_sec": 6.0,
-                "emphasis_words": ["Before", "after"],
-                "sfx": "whoosh",
-            },
+            {"scene_type": "hook", "headline": _clip(hook, 52),
+             "body": f"{n} fixes. One free PDF.",
+             "narration": hook, "duration_sec": 2.6,
+             "emphasis_words": _emphasis(hook), "sfx": "riser", "keyword": kw,
+             "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "Watch this"},
+            {"scene_type": "promise", "headline": f"{n} fixes. Locked.",
+             "body": "We unlock them one by one.",
+             "narration": f"Here are the {n} fixes. We unlock them one by one.",
+             "duration_sec": 3.0, "emphasis_words": [str(n)], "sfx": "pop",
+             "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "The list"},
         ]
-        for i, card in enumerate(cards[:3], start=1):
-            title = _clip(str(card["title"]), 48)
-            body = _clip(str(card["body"]), 160)
+        for i, card in enumerate(cards, start=1):
+            title = _clip(str(card["title"]), 44)
+            body = _clip(str(card["body"]), 150)
             scenes.append(
-                {
-                    "scene_type": "tool_card",
-                    "headline": title,
-                    "body": body,
-                    "card_index": i,
-                    "terminal_lines": [
-                        _clip(str(ln), 54) for ln in (card.get("terminal_lines") or [])[:4]
-                    ] or _terminal_lines("", title.lower()),
-                    "narration": f"Fix {i}. {title}. {body}",
-                    "duration_sec": 7.0,
-                    "emphasis_words": _emphasis(title),
-                    "sfx": "pop",
-                }
-            )
+                {"scene_type": "unlock", "headline": f"Fix {i} unlocked",
+                 "body": title,
+                 "narration": f"Fix {i}. {title}.",
+                 "duration_sec": 2.2, "card_index": i,
+                 "emphasis_words": [str(i)], "sfx": "ding",
+                 "checklist": checklist, "unlocked": i, "active_index": i,
+                 "ghost": ghost, "kicker": f"{i} of {n}"})
+            term = card.get("terminal_lines") or _terminal_lines(
+                example.get("code", "") if card.get("kind") == "code" else "",
+                f"check {title.lower()}")
+            if card.get("kind") == "code" and example.get("expected_output"):
+                term = list(term)[:4] + [f"✓ {_clip(str(example['expected_output']), 40)}"]
+            scenes.append(
+                {"scene_type": "mechanism", "headline": title, "body": body,
+                 "narration": body, "duration_sec": 4.6, "card_index": i,
+                 "terminal_lines": [_clip(str(x), 46) for x in list(term)[:5]],
+                 "table_rows": rows if i == 1 else [],
+                 "panel_kind": "table" if i == 1 else "terminal",
+                 "emphasis_words": _emphasis(title), "sfx": "whoosh",
+                 "checklist": checklist, "unlocked": i, "active_index": i,
+                 "ghost": ghost, "kicker": "Proof, not promises"})
         scenes.append(
-            {
-                "scene_type": "counter",
-                "headline": "3 fixes unlocked",
-                "body": "Save this before your next interview or on-call.",
-                "counter": {"from": 0, "to": 3, "label": "fixes unlocked", "suffix": "/3"},
-                "narration": "That's all three fixes. Save this, and share it with one engineer who needs it.",
-                "duration_sec": 5.0,
-                "emphasis_words": ["3"],
-                "sfx": "ding",
-            }
-        )
+            {"scene_type": "payoff", "headline": f"{n}/{n} unlocked",
+             "body": _clip(objective, 120),
+             "narration": "That is all of them. Save this before your next interview or on-call.",
+             "duration_sec": 4.0, "emphasis_words": [str(n)], "sfx": "ding",
+             "counter": {"from": 0, "to": n, "label": "fixes unlocked", "suffix": f"/{n}"},
+             "checklist": checklist, "unlocked": n, "ghost": ghost, "kicker": "Payoff"})
         scenes.append(
-            {
-                "scene_type": "cta",
-                "headline": f"Comment {kw} for the PDF",
-                "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
-                "narration": f"Comment {kw} and I'll DM you the free {topic} PDF. Follow Data AI Mentor for daily fixes.",
-                "duration_sec": 4.5,
-                "emphasis_words": [kw],
-                "sfx": "ding",
-                "keyword": kw,
-            }
-        )
+            {"scene_type": "cta", "headline": f"Comment {kw}",
+             "body": f"I will DM you the free {topic} PDF. Follow @dataaimentor.",
+             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow Data AI Mentor.",
+             "duration_sec": 5.0, "emphasis_words": [kw], "sfx": "pop", "keyword": kw,
+             "checklist": checklist, "unlocked": n, "ghost": ghost, "kicker": "Your turn"})
         return scenes
 
     def generate(

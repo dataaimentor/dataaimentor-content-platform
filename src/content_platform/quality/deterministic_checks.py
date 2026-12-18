@@ -66,6 +66,7 @@ def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[
     if not spec.get("references"):
         blockers.append("Missing official references.")
     blockers.extend(validate_reference_relevance(spec))
+    blockers.extend(validate_motion_consistency(spec))
 
     code_items: list[tuple[str, str]] = []
     if content_format == "reel":
@@ -101,4 +102,34 @@ def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[
         elif norm == "sql":
             blockers.extend(validate_sql_code(code))
 
+    return blockers
+
+
+def validate_motion_consistency(spec: dict[str, Any]) -> list[str]:
+    """Run #86 guards: promise count == delivered cards, unique numbering,
+    no ellipsis-truncated terminal code, CTA keyword present."""
+    blockers: list[str] = []
+    scenes = spec.get("scenes", []) or []
+    if spec.get("archetype") != "motion_tutorial":
+        return blockers
+    cards = [s for s in scenes if s.get("scene_type") in ("tool_card", "mechanism")]
+    indices = [s.get("card_index") for s in cards]
+    if len(indices) != len(set(indices)):
+        blockers.append(f"Motion card numbering not unique: {indices}")
+    promised = None
+    for s in scenes:
+        m = re.search(r"\b(\d+)\s+(?:fixes|tools|sites|ways)\b",
+                      f"{s.get('headline','')} {s.get('body','')}", re.I)
+        if m:
+            promised = int(m.group(1)); break
+    if promised is not None and promised != len(cards):
+        blockers.append(
+            f"Motion promises {promised} fixes but delivers {len(cards)} cards.")
+    for s in scenes:
+        for ln in s.get("terminal_lines", []) or []:
+            if "…" in str(ln) or str(ln).rstrip().endswith("..."):
+                blockers.append(f"Truncated terminal line: {ln}")
+    cta = [s for s in scenes if s.get("scene_type") == "cta"]
+    if not cta or not cta[-1].get("keyword"):
+        blockers.append("Motion CTA scene missing comment keyword.")
     return blockers

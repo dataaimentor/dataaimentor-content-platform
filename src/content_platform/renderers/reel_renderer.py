@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 from content_platform.renderers.audio_mixer import SfxCue, concat_voice_segments, mix_audio
 from content_platform.utils.logging import get_logger
 
-MOTION_SCENE_TYPES = {"before_after", "tool_card", "counter"}
+MOTION_SCENE_TYPES = {"before_after", "tool_card", "counter", "promise", "unlock", "mechanism", "payoff"}
 
 logger = get_logger(__name__)
 
@@ -55,7 +55,7 @@ class ReelRenderer:
 
     def _select_template(self, spec: dict[str, Any]) -> Path:
         archetype = spec.get("archetype", "")
-        motion = self.template_path.parent / "reel_motion_neon.html"
+        motion = self.template_path.parent / "reel_motion_v2.html"
         if archetype == "motion_tutorial" and motion.exists():
             return motion
         kinetic = self.template_path.parent / "reel_kinetic_dark.html"
@@ -65,7 +65,7 @@ class ReelRenderer:
 
     def _is_motion(self, spec: dict[str, Any]) -> bool:
         if spec.get("archetype") == "motion_tutorial":
-            return (self.template_path.parent / "reel_motion_neon.html").exists()
+            return (self.template_path.parent / "reel_motion_v2.html").exists()
         return any(s.get("scene_type") in MOTION_SCENE_TYPES for s in spec.get("scenes", []))
 
     def _font_face_css(self) -> str:
@@ -88,7 +88,7 @@ class ReelRenderer:
     def _render_motion_html(
         self, scene: dict[str, Any], topic: str, step_idx: int, total_steps: int, duration: float
     ) -> str:
-        template = (self.template_path.parent / "reel_motion_neon.html").read_text(encoding="utf-8")
+        template = (self.template_path.parent / "reel_motion_v2.html").read_text(encoding="utf-8")
         emphasis = {str(w).lower() for w in scene.get("emphasis_words", [])}
         words_html = " ".join(
             f"<span class='kw{' emphasis' if w.strip('.,!?').lower() in emphasis else ''}' "
@@ -103,6 +103,46 @@ class ReelRenderer:
         logo_img = ""
         if self.logo_path and self.logo_path.exists():
             logo_img = f"<img src='{html.escape(self.logo_path.resolve().as_uri())}' alt='Data AI Mentor' />"
+        checklist = scene.get("checklist") or []
+        unlocked = int(scene.get("unlocked", 0) or 0)
+        active = scene.get("active_index")
+        checklist_html = "".join(
+            f"<div class='check{' done' if i < unlocked else ''}"
+            f"{' active' if active == i + 1 else ''}'>"
+            f"<span class='box'>{'✓' if i < unlocked else i + 1}</span>"
+            f"<span>{html.escape(str(item))}</span></div>"
+            for i, item in enumerate(checklist)
+        )
+        caption_html = " ".join(
+            f"<span class='w'>{html.escape(w)}</span>"
+            for w in str(scene.get("narration", "")).split()[:22]
+        )
+        stype = scene.get("scene_type", "")
+        if stype == "cta":
+            panel_html = (
+                "<div class='comment'><div class='who'>Add a comment…</div>"
+                "<div class='typed' id='typed'></div>"
+                f"<div class='dm'>📘 Free PDF sent to your DMs</div></div>"
+            )
+        elif stype == "payoff":
+            c = scene.get("counter") or {}
+            panel_html = f"<div class='big-num'>{c.get('to', unlocked)}/{c.get('to', unlocked)}</div>"
+        elif scene.get("table_rows"):
+            rows = scene["table_rows"]
+            head = "".join(f"<th>{html.escape(str(c))}</th>" for c in rows[0])
+            body_rows = "".join(
+                "<tr class='row'>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>"
+                for r in rows[1:]
+            )
+            panel_html = (f"<div class='panel'><div class='panel-head'><span class='dot r'></span>"
+                          f"<span class='dot y'></span><span class='dot g'></span> live check</div>"
+                          f"<div class='panel-body'><table><tr>{head}</tr>{body_rows}</table></div></div>")
+        elif term_html:
+            panel_html = (f"<div class='panel'><div class='panel-head'><span class='dot r'></span>"
+                          f"<span class='dot y'></span><span class='dot g'></span> ~/dataaimentor</div>"
+                          f"<div class='panel-body'>{term_html}</div></div>")
+        else:
+            panel_html = ""
         replacements = {
             "{{FONT_FACE_CSS}}": self._font_face_css(),
             "{{SCENE_CLASS}}": f"scene-{scene.get('scene_type', 'concept')}",
@@ -126,6 +166,12 @@ class ReelRenderer:
             "{{PROGRESS_PCT}}": str(int(step_idx / max(1, total_steps) * 100)),
             "{{TOPIC_SHORT}}": html.escape(topic[:36]),
             "{{STEP_LABEL}}": f"{step_idx}/{total_steps}",
+            "{{CHECKLIST_HTML}}": checklist_html,
+            "{{UNLOCKED}}": str(scene.get("unlocked", 0)),
+            "{{GHOST}}": html.escape(str(scene.get("ghost", ""))),
+            "{{KICKER}}": html.escape(str(scene.get("kicker", ""))),
+            "{{PANEL_HTML}}": panel_html,
+            "{{CAPTION_WORDS}}": caption_html,
         }
         out = template
         for k, v in replacements.items():
@@ -273,7 +319,7 @@ class ReelRenderer:
                 frames.extend(struct.pack("<h", sample))
             wf.writeframes(bytes(frames))
 
-    CAPTURE_FPS = 10  # duplicated to 24fps output; keeps Actions render ~1-2 min
+    CAPTURE_FPS = 15  # v2: smoother than v1 10fps; 540x960 capture duplicated to 24fps
 
     def _render_motion(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Path]:
         scenes = spec.get("scenes", [])
@@ -332,13 +378,16 @@ class ReelRenderer:
         voice_path = concat_voice_segments(
             self.ffmpeg_exe, voice_segments, durations, output_dir / "voiceover.mp3"
         )
+        # Meta AI voice translation requires voice-only audio (no music/SFX).
+        # translation_safe defaults ON; set TRANSLATION_SAFE=false to re-enable SFX.
+        translation_safe = os.environ.get("TRANSLATION_SAFE", "true").strip().lower() not in ("0", "false", "no")
         cues: list[SfxCue] = []
         cursor = 0.0
         for scene, dur in zip(scenes, durations):
             sfx = str(scene.get("sfx") or "none")
-            if sfx != "none":
+            if sfx != "none" and not translation_safe:
                 cues.append(SfxCue(time_sec=round(cursor + 0.05, 2), name=sfx))
-            if scene.get("scene_type") == "tool_card":
+            if scene.get("scene_type") == "tool_card" and not translation_safe:
                 cues.append(SfxCue(time_sec=round(cursor + 0.6, 2), name="click", gain_db=-18.0))
             cursor += dur
         sfx_dir = self.template_path.parents[2] / "assets" / "sfx"
