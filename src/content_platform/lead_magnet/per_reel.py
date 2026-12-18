@@ -288,6 +288,13 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     ]
     if scene_lines:
         sections.append(("The Reel, step by step", scene_lines))
+    slide_lines = [
+        f"- {sl.get('title', '')}: {sentence_trim(' '.join(sl.get('bullets', [])), 220)}"
+        for sl in spec.get("slides", [])
+        if sl.get("slide_type") not in ("cover", "cta") and sl.get("title")
+    ]
+    if slide_lines and not scene_lines:
+        sections.append(("The carousel, slide by slide", slide_lines))
     if mistakes:
         sections.append(("Mistakes to avoid", [f"- {m}" for m in mistakes]))
     checklist = [f"- [ ] I can explain {c} without looking it up." for c in concepts[:6]]
@@ -465,6 +472,9 @@ def create_fallback_lead_magnet(spec, content_id="", keyword=None, root=None):
     lines += [sentence_trim(s.get("headline", ""), 120)
               for s in spec.get("scenes", [])
               if s.get("headline") and not is_placeholder_text(s.get("headline"), topic)]
+    lines += [sentence_trim(sl.get("title", ""), 120)
+              for sl in spec.get("slides", [])
+              if sl.get("title") and sl.get("slide_type") != "cta"]
     lines += ["Save this checklist for your next interview or code review.",
               "Follow @dataaimentor for a new Data & AI lesson every day."]
     minimal = {**spec, "topic": topic}

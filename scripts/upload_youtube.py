@@ -82,6 +82,33 @@ def video_from_result(result_file: Path) -> Path:
     raise FileNotFoundError(f"The approved reel in {result_file} has no MP4 file on disk")
 
 
+def description_with_lead_magnet(description: str, result_file: Path | None) -> str:
+    """Prepend the per-Reel keyword/PDF line from the pipeline result, if present.
+
+    The keyword is dynamic per Reel and registered for follow-gated DM delivery
+    on Instagram; YouTube viewers are pointed there (no DM automation on YT).
+    Idempotent: a description already carrying the keyword is left unchanged.
+    """
+    if not result_file:
+        return description
+    try:
+        result = json.loads(Path(result_file).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return description
+    offer = next((i.get("lead_magnet") or {} for i in result.get("items", [])
+                  if i.get("format") == "reel" and i.get("approved")), {})
+    kw = str(offer.get("keyword") or "").upper()
+    if not kw or kw in description.upper():
+        return description
+    pages = f"{offer['pages']}-page " if offer.get("pages") else ""
+    title = offer.get("title") or "Data & AI Guide"
+    line = (f"📘 Comment {kw} on our Instagram @dataaimentor and we'll DM you "
+            f"the free {pages}{title} PDF.")
+    if offer.get("url"):
+        line += f"\nPDF: {offer['url']}"
+    return f"{line}\n\n{description}".strip()
+
+
 def newest_video(search_root: Path) -> Path:
     candidates = [p for p in search_root.rglob("*.mp4") if p.is_file()]
     if not candidates:
@@ -120,12 +147,14 @@ def main() -> int:
     if not video.is_file() or video.suffix.lower() != ".mp4":
         raise FileNotFoundError(f"MP4 video does not exist: {video}")
 
+    description = description_with_lead_magnet(
+        args.description, Path(args.result_file) if args.result_file else None)
     credentials = load_credentials(token_path)
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
     body = {
         "snippet": {
             "title": args.title[:100],
-            "description": args.description[:5000],
+            "description": description[:5000],
             "tags": [tag.strip() for tag in args.tags.split(",") if tag.strip()][:500],
             "categoryId": args.category_id,
         },

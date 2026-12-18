@@ -76,7 +76,8 @@
           },
           "language": {
             "type": "string"
-          }
+          },
+          "keyword": {"type": "string"}
         }
       }
     },
@@ -84,6 +85,7 @@
       "type": "string",
       "minLength": 5
     },
+    "keyword": {"type": "string"},
     "references": {
       "type": "array",
       "minItems": 0,
