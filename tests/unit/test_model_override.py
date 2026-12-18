@@ -38,14 +38,14 @@ def test_unknown_content_model_fails_fast(monkeypatch: pytest.MonkeyPatch) -> No
 
 
 def test_raw_openrouter_model_id_override_does_not_crash(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Regression: INSTAGRAM_CONTENT_MODEL=google/gemini-2.5-flash killed the
+    # Regression: INSTAGRAM_CONTENT_MODEL=google/gemini-3.8-flash killed the
     # Daily Standard Reels run instantly with KeyError (run 50235217766).
-    monkeypatch.setenv("CONTENT_MODEL", "google/gemini-2.5-flash")
+    monkeypatch.setenv("CONTENT_MODEL", "google/gemini-3.8-flash")
     router = ModelRouter(load_platform_config().models)
     for alias in ("default_reasoning", "default_qa", "default_fast"):
         resolved = router.resolve(alias)
         assert resolved.provider == "openrouter"
-        assert resolved.model_id == "google/gemini-2.5-flash"
+        assert resolved.model_id == "google/gemini-3.8-flash"
     # Inference failure falls back to mock instead of blocking publishing.
     fallback = router.get_fallback(router.resolve("default_reasoning"))
     assert fallback is not None and fallback.provider == "mock"

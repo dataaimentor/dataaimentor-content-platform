@@ -36,7 +36,7 @@ class ModelRouter:
     Set the ``CONTENT_MODEL`` environment variable to a model key from
     ``config/model_registry.json`` (for example ``openrouter-qwen-2.5-free``),
     to a registered ``model_id``, or to a raw OpenRouter model id containing
-    ``/`` (for example ``google/gemini-2.5-flash``) to route every alias
+    ``/`` (for example ``google/gemini-3.8-flash``) to route every alias
     (``default_reasoning``, ``default_qa``, ``default_fast``) to that model
     for one run. A raw OpenRouter id is an explicit operator choice, so it
     is allowed even when the model is paid; it falls back to the mock model
@@ -84,7 +84,7 @@ class ModelRouter:
             return key
         raise KeyError(
             f"{MODEL_OVERRIDE_ENV}={override!r} is not a model key in the model registry; "
-            f"choose one of: {', '.join(sorted(self.models))}, or a raw OpenRouter model id like 'google/gemini-2.5-flash'"
+            f"choose one of: {', '.join(sorted(self.models))}, or a raw OpenRouter model id like 'google/gemini-3.8-flash'"
         )
 
     def resolve(self, alias_or_key: str) -> ResolvedModel:
