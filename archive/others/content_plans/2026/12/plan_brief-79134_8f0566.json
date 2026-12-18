@@ -1,0 +1,66 @@
+{
+  "plan_id": "plan_brief-79134_8f0566",
+  "topic": "SQL Interview Question: Find Duplicate Rows",
+  "brief_id": "brief-79134",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "The SQL question every DE interview asks.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for SQL Interview Question: Find Duplicate Rows.",
+    "motion_cards": [
+      {
+        "title": "What it returns",
+        "body": "SQL Interview Question: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "What it returns",
+        "body": "Find Duplicate Rows: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "SQL Interview Question vs Find Duplicate",
+        "body": "SQL Interview Question vs Find Duplicate Rows on the same input. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "How would you solve it? Answer below."
+  },
+  "formats": [
+    "reel",
+    "guide"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=openrouter/google/gemini-3.8-flash reason=openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'SQL Interview Question: Find Duplicate Rows'",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+  ]
+}

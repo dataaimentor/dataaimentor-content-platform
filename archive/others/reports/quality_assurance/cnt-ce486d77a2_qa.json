@@ -1,0 +1,147 @@
+{
+  "content_id": "cnt-ce486d77a2",
+  "format": "guide",
+  "approved": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "Factual check failed: references are required."
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references.",
+          "Factual check failed: references are required."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "warnings": [
+          "Missing official references.",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/google/gemini-3.8-flash); deterministic checks still ran",
+          "Missing official references.",
+          "Factual check failed: references are required.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "Factual check failed: references are required."
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references.",
+          "Factual check failed: references are required."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "warnings": [
+          "Missing official references.",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/google/gemini-3.8-flash); deterministic checks still ran",
+          "Missing official references.",
+          "Factual check failed: references are required.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    },
+    {
+      "attempt": 3,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "Factual check failed: references are required."
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references.",
+          "Factual check failed: references are required."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "warnings": [
+          "Missing official references.",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/google/gemini-3.8-flash); deterministic checks still ran",
+          "Missing official references.",
+          "Factual check failed: references are required.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    },
+    {
+      "attempt": 4,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "Factual check failed: references are required."
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references.",
+          "Factual check failed: references are required."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "warnings": [
+          "Missing official references.",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/google/gemini-3.8-flash); deterministic checks still ran",
+          "Missing official references.",
+          "Factual check failed: references are required.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    }
+  ]
+}
