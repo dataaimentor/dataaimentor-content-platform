@@ -600,6 +600,14 @@
       "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "19a66d432a55a1d0",
       "recorded_at": "2026-12-18T11:12:09.086649+00:00"
+    },
+    {
+      "content_id": "cnt-33051be8d5",
+      "topic": "SQL Interview Question: Find Duplicate Rows",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "8f8a0fdd4c49b041",
+      "recorded_at": "2026-12-18T22:02:52.678988+00:00"
     }
   ]
 }

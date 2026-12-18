@@ -2,196 +2,6 @@
   "version": "1.0",
   "model_telemetry": [
     {
-      "timestamp": "2026-11-29T21:12:50.242482+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 17,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-02T10:43:18.877272+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 83,
-      "completion_tokens": 422
-    },
-    {
-      "timestamp": "2026-12-02T10:43:18.909495+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-02T10:43:19.391357+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 78,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T10:43:19.440052+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-02T10:43:58.542119+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 82,
-      "completion_tokens": 419
-    },
-    {
-      "timestamp": "2026-12-02T10:43:58.569885+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-02T10:44:28.254128+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 75,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T10:44:28.698327+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 87,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T10:44:28.733961+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-02T10:52:19.562725+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.08,
-      "error_type": null,
-      "prompt_tokens": 83,
-      "completion_tokens": 421
-    },
-    {
-      "timestamp": "2026-12-02T10:52:19.587109+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-02T10:52:41.334965+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 77,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T10:52:41.369596+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-02T15:40:41.020794+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 80,
-      "completion_tokens": 419
-    },
-    {
-      "timestamp": "2026-12-02T15:40:41.052096+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-02T15:41:22.241948+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 75,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T15:41:25.644362+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 87,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-02T15:41:25.781453+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
       "timestamp": "2026-12-03T04:42:31.763834+00:00",
       "model_key": "mock-reasoning",
       "provider": "mock",
@@ -2680,6 +2490,516 @@
       "error_type": null,
       "prompt_tokens": 121,
       "completion_tokens": 35
+    },
+    {
+      "timestamp": "2026-12-18T22:02:43.794695+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:45.291701+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:48.361156+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:48.368374+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.69,
+      "error_type": null,
+      "prompt_tokens": 393,
+      "completion_tokens": 536
+    },
+    {
+      "timestamp": "2026-12-18T22:02:48.503692+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:49.555722+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:52.635078+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:02:52.642467+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.32,
+      "error_type": null,
+      "prompt_tokens": 223,
+      "completion_tokens": 260
+    },
+    {
+      "timestamp": "2026-12-18T22:05:38.550946+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:39.598789+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:42.892505+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:42.898896+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.09,
+      "error_type": null,
+      "prompt_tokens": 2083,
+      "completion_tokens": 75
+    },
+    {
+      "timestamp": "2026-12-18T22:05:43.001352+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:44.071961+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:47.134292+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:47.141507+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.24,
+      "error_type": null,
+      "prompt_tokens": 1202,
+      "completion_tokens": 536
+    },
+    {
+      "timestamp": "2026-12-18T22:05:47.289949+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:48.361583+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:51.407937+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:05:51.415214+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.22,
+      "error_type": null,
+      "prompt_tokens": 549,
+      "completion_tokens": 260
+    },
+    {
+      "timestamp": "2026-12-18T22:08:31.226831+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:33.637166+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:36.709362+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:36.716060+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.06,
+      "error_type": null,
+      "prompt_tokens": 2083,
+      "completion_tokens": 75
+    },
+    {
+      "timestamp": "2026-12-18T22:08:36.832975+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:38.036685+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:41.123223+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:41.129842+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.21,
+      "error_type": null,
+      "prompt_tokens": 1202,
+      "completion_tokens": 536
+    },
+    {
+      "timestamp": "2026-12-18T22:08:41.263107+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:42.330692+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:45.407540+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:08:45.414096+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.15,
+      "error_type": null,
+      "prompt_tokens": 549,
+      "completion_tokens": 260
+    },
+    {
+      "timestamp": "2026-12-18T22:10:45.465726+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:46.592094+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:49.649514+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:49.656172+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.08,
+      "error_type": null,
+      "prompt_tokens": 2083,
+      "completion_tokens": 75
+    },
+    {
+      "timestamp": "2026-12-18T22:10:49.792043+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:50.853633+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:53.915351+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:53.922198+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.21,
+      "error_type": null,
+      "prompt_tokens": 1202,
+      "completion_tokens": 536
+    },
+    {
+      "timestamp": "2026-12-18T22:10:54.104323+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:55.179278+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:58.279190+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:10:58.286093+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.16,
+      "error_type": null,
+      "prompt_tokens": 549,
+      "completion_tokens": 260
+    },
+    {
+      "timestamp": "2026-12-18T22:13:02.436467+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:13:03.491995+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:13:06.569863+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:13:06.576586+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.06,
+      "error_type": null,
+      "prompt_tokens": 2083,
+      "completion_tokens": 75
+    },
+    {
+      "timestamp": "2026-12-18T22:13:06.695230+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:13:07.772846+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T22:13:07.779587+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.04,
+      "error_type": null,
+      "prompt_tokens": 122,
+      "completion_tokens": 32
     }
   ],
   "events": [
@@ -5981,6 +6301,231 @@
         "content_id": "cnt-355e6ac915",
         "provider": "meta",
         "event_id": "pub-ev-31c021bbf34e"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:02:43.599847+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-0c6b2992ebfb",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:02:48.401828+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-0c6b2992ebfb",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:02:48.425713+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-16f70744189f",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:02:52.666565+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-16f70744189f",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:05:42.923862+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-4c0c08f3030f",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:05:47.174786+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-4c0c08f3030f",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:05:47.199882+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-26be98444282",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:05:51.439508+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-26be98444282",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:08:36.741164+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-59c380521161",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:08:41.162738+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-59c380521161",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:08:41.186019+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-751514863c73",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:08:45.437310+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-751514863c73",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:10:49.680525+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-f619bebc3c8d",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:10:53.955349+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-f619bebc3c8d",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:10:53.978875+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-2de70b0e239e",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:10:58.310141+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-2de70b0e239e",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:13:06.617920+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-8c953098b5e7",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T22:13:07.805066+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-8c953098b5e7",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 8192 tokens, but can only afford 4936. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
       }
     }
   ]
