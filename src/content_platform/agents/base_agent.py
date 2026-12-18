@@ -149,6 +149,7 @@ class BaseAgent(ABC):
                 user_prompt=prompt,
                 timeout_seconds=self.timeout_seconds,
                 max_retries=self.max_retries,
+                agent_name=self.name,
             )
             try:
                 processed = self.postprocess(raw_output, payload)

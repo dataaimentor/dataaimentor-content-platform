@@ -113,17 +113,29 @@ class InferenceGateway:
         user_prompt: str,
         timeout_seconds: int = 30,
         max_retries: int = 1,
+        agent_name: str | None = None,
     ) -> tuple[dict[str, Any], ProviderResponse]:
-        """Generate and parse a JSON object; fallback is explicit and loud."""
-        resolved = self.router.resolve(model_alias)
-        candidates: list[ResolvedModel] = [resolved]
-        candidates.extend(self.router.get_fallback_chain(resolved))
+        """Generate and parse a JSON object; fallback is explicit and loud.
 
-        if resolved.provider == "mock" and model_alias not in self._warned_mock_aliases:
+        With ``agent_name`` the candidate chain is that agent's rotated
+        per-agent chain (different starting provider per agent, mock
+        last); without it the legacy primary->fallback order applies.
+        """
+        resolved = self.router.resolve(model_alias)
+        if agent_name:
+            candidates = self.router.get_agent_chain(resolved, agent_name)
+        else:
+            candidates = [resolved]
+            candidates.extend(self.router.get_fallback_chain(resolved))
+        chain_keys = [c.model_key for c in candidates]
+
+        if candidates and candidates[0].provider == "mock" and model_alias not in self._warned_mock_aliases:
             self._warned_mock_aliases.add(model_alias)
             self._record_event({
                 "type": "mock_primary",
                 "alias": model_alias,
+                    "agent": agent_name,
+                    "chain": chain_keys,
                 "requested_provider": resolved.provider,
                 "requested_model_id": resolved.model_id,
                 "message": (
@@ -141,6 +153,8 @@ class InferenceGateway:
                 self._record_event({
                     "type": "fallback",
                     "alias": model_alias,
+                    "agent": agent_name,
+                    "chain": chain_keys,
                     "requested_provider": resolved.provider,
                     "requested_model_id": resolved.model_id,
                     "actual_provider": candidate.provider,
@@ -162,6 +176,8 @@ class InferenceGateway:
                 self._record_event({
                     "type": "missing_adapter",
                     "alias": model_alias,
+                    "agent": agent_name,
+                    "chain": chain_keys,
                     "actual_provider": candidate.provider,
                     "actual_model_id": candidate.model_id,
                     "reason": str(last_exc),
@@ -205,6 +221,8 @@ class InferenceGateway:
                         requested_model_id=resolved.model_id,
                     )
                     self.actual[model_alias] = {
+                        "agent": agent_name,
+                        "chain": chain_keys,
                         "provider": resp.provider,
                         "model_id": resp.model_id,
                         "requested_provider": resolved.provider,
@@ -213,8 +231,8 @@ class InferenceGateway:
                         "fallback_reason": resp.fallback_reason,
                     }
                     logger.info(
-                        "Inference %s: %s/%s answered (requested %s/%s%s)",
-                        model_alias, resp.provider, resp.model_id,
+                        "Inference %s%s: %s/%s answered (requested %s/%s%s)",
+                        model_alias, f"[{agent_name}]" if agent_name else "", resp.provider, resp.model_id,
                         resolved.provider, resolved.model_id,
                         ", FALLBACK" if is_fallback else "",
                     )
@@ -290,6 +308,8 @@ class InferenceGateway:
                             self._record_event({
                                 "type": "adaptive_max_tokens",
                                 "alias": model_alias,
+                    "agent": agent_name,
+                    "chain": chain_keys,
                                 "actual_provider": candidate.provider,
                                 "actual_model_id": candidate.model_id,
                                 "reason": str(exc),

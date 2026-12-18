@@ -121,5 +121,11 @@
       "supports_json": true,
       "fallback": null
     }
-  }
+  },
+  "agent_fallback_pool": [
+    "openrouter-qwen-2.5-free",
+    "groq-gpt-oss-120b",
+    "groq-gpt-oss-20b",
+    "github-gpt-4o-mini"
+  ]
 }

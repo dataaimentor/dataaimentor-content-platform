@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass
 from typing import Any
@@ -30,6 +31,52 @@ class ResolvedModel:
 
 
 MODEL_OVERRIDE_ENV = "CONTENT_MODEL"
+
+# Canonical 20-agent roster (mirrors agents/registry.AGENTS; a test asserts
+# they stay in sync). Rotation offset = roster position, so neighbouring
+# agents start on different providers and no two adjacent agents share an
+# order. Non-roster model agents (research_agent etc.) rotate by a stable
+# hash of their name -- deterministic across runs, never random.
+AGENT_ROSTER: tuple[str, ...] = (
+    "topic_scout", "opportunity_scout", "hook_agent", "scriptwriter",
+    "fact_check", "visual_director", "storyboard_agent", "uniqueness_agent",
+    "typography_agent", "palette_agent", "motion_agent", "voice_agent",
+    "caption_cta", "pdf_agent", "qa_critic", "frame_qa_critic",
+    "analytics_feedback", "community_agent", "publisher_agent",
+    "archivist_agent",
+)
+
+# Real-model pool every agent rotates through. The operator's primary
+# (e.g. raw Gemini via CONTENT_MODEL) is prepended dynamically; mock is
+# NEVER in the pool -- it is appended last, always.
+DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
+    "openrouter-qwen-2.5-free",   # openrouter/free
+    "groq-gpt-oss-120b",
+    "groq-gpt-oss-20b",
+    "github-gpt-4o-mini",
+)
+
+
+def agent_rotation_offset(agent_name: str, pool_size: int) -> int:
+    """Deterministic rotation offset for one agent."""
+    if pool_size <= 1:
+        return 0
+    if agent_name in AGENT_ROSTER:
+        return AGENT_ROSTER.index(agent_name) % pool_size
+    digest = hashlib.sha256(agent_name.encode()).hexdigest()
+    return int(digest[:8], 16) % pool_size
+
+
+def rotated_keys(agent_name: str, pool: list[str]) -> list[str]:
+    """Pool rotated by the agent's offset (deduplicated, order preserved)."""
+    seen: list[str] = []
+    for key in pool:
+        if key not in seen:
+            seen.append(key)
+    if not seen:
+        return seen
+    offset = agent_rotation_offset(agent_name, len(seen))
+    return seen[offset:] + seen[:offset]
 
 
 class ModelRouter:
@@ -157,6 +204,69 @@ class ModelRouter:
             current = nxt
         return chain
 
+    def agent_fallback_pool(self, resolved: ResolvedModel) -> list[str]:
+        """Real-model pool keys for rotation (primary first, mock excluded)."""
+        configured = self.registry.get("agent_fallback_pool") or list(
+            DEFAULT_AGENT_FALLBACK_POOL)
+        pool: list[str] = []
+        if resolved.provider != "mock":
+            pool.append(resolved.model_key)
+        for key in configured:
+            cfg = self.models.get(key, {})
+            if cfg.get("provider") == "mock":
+                continue  # mock is appended last, never rotated in
+            pool.append(key)
+        return pool
+
+    def get_agent_chain(self, resolved: ResolvedModel,
+                        agent_name: str) -> list[ResolvedModel]:
+        """Per-agent rotated candidate chain; mock last, always.
+
+        Each agent starts at a different point in the real-model pool
+        (Gemini primary / openrouter-free / Groq 120b / Groq 20b /
+        GitHub), so one provider's 402/429/credit exhaustion does not hit
+        every agent in the same order. Candidates whose API key env is
+        absent are skipped (the gateway records the chain, so the skip is
+        visible, not silent); unresolvable/paid-blocked links are skipped
+        the same way. Mock is appended last even when the alias itself
+        resolves to mock -- real models with keys get tried first.
+        """
+        chain: list[ResolvedModel] = []
+        seen: set[str] = set()
+        for key in rotated_keys(agent_name, self.agent_fallback_pool(resolved)):
+            try:
+                candidate = self.resolve(key)
+            except Exception:  # noqa: BLE001 - paid-blocked/unknown link
+                continue
+            if candidate.provider == "mock" or candidate.model_key in seen:
+                continue
+            if candidate.api_key_env and not os.environ.get(
+                    candidate.api_key_env, "").strip():
+                continue  # no credential: cannot answer, do not stall on it
+            chain.append(candidate)
+            seen.add(candidate.model_key)
+        # Mock last only: the alias's own mock, else the chain's mock,
+        # else the registry default.
+        mock_key = resolved.model_key if resolved.provider == "mock" else next(
+            (c.model_key for c in self.get_fallback_chain(resolved)
+             if c.provider == "mock"),
+            "mock-reasoning" if "mock-reasoning" in self.models else None)
+        if mock_key and mock_key not in seen:
+            try:
+                chain.append(self.resolve(mock_key))
+            except Exception:  # noqa: BLE001
+                pass
+        return chain
+
+    def agent_chain_keys(self, agent_name: str,
+                         resolved: ResolvedModel | None = None) -> list[str]:
+        """Rotated chain as model keys (for registry/describe/audit)."""
+        if resolved is None:
+            # Roster view without a run: pool + mock, as configured.
+            pool = list(self.registry.get("agent_fallback_pool")
+                        or DEFAULT_AGENT_FALLBACK_POOL)
+            return rotated_keys(agent_name, pool) + ["mock-reasoning"]
+        return [c.model_key for c in self.get_agent_chain(resolved, agent_name)]
 
     def describe(self) -> dict[str, Any]:
         """Resolved model per alias + loud warnings (mock / missing key).
@@ -195,6 +305,8 @@ class ModelRouter:
                     f"alias {alias} resolves to {resolved.provider}/{resolved.model_id} "
                     f"but {key_env} is missing/empty; inference will fail and fall back")
         return {
+            "agent_fallback_chains": {
+                agent: self.agent_chain_keys(agent) for agent in AGENT_ROSTER},
             "content_model_override": self.model_override_raw,
             "content_model_override_key": self.model_override,
             "aliases": aliases,
