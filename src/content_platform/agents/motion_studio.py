@@ -37,10 +37,13 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
+from content_platform.agents.registry import AGENTS, AGENTS_BY_ID
 from content_platform.agents.shotcraft import frame_qa, storyboard
 from content_platform.agents.skills import load_skills
-from content_platform.agents.uniqueness import apply_uniqueness, load_history, uniqueness_blockers
+from content_platform.agents.uniqueness import (
+    FONT_PAIRS, apply_uniqueness, load_history, uniqueness_blockers)
 from content_platform.quality.deterministic_checks import validate_motion_consistency
+from content_platform.quality.factual_checks import run_factual_checks
 
 # Competitor deep-dive (18 Dec 2026, 4,469 posts): archetypes ranked by
 # comment-driving power. Keyword-gated asset >> everything else.
@@ -141,6 +144,7 @@ class AgentReport:
     agent: str
     notes: list[str] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
 class TopicScoutAgent:
@@ -402,22 +406,195 @@ class UniquenessAgent:
         return report
 
 
+class FactCheckAgent:
+    """Wrapper over quality.factual_checks. Its blockers are the one
+    catastrophic class MotionStudio surfaces as blockers (false/unverified
+    claims); QualityGate re-checks with configured rules before publish."""
+
+    def review(self, spec: dict[str, Any],
+               quality_rules: dict[str, Any] | None = None) -> AgentReport:
+        report = AgentReport("fact_check",
+                             blockers=run_factual_checks(spec, quality_rules or {}))
+        if not report.blockers:
+            report.notes.append(
+                f"{len(spec.get('references') or [])} references, no unsupported claims")
+        return report
+
+
+class TypographyAgent:
+    """Font-pair + headline budget check (real, deterministic)."""
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        report = AgentReport("typography_agent")
+        pair = (spec.get("uniqueness") or {}).get("font_pair") or {}
+        known = {p["id"] for p in FONT_PAIRS}
+        if pair.get("id") not in known:
+            report.warnings.append(
+                f"Unknown font pair {pair.get('id')!r}; render falls back to Poppins/JetBrains")
+        else:
+            report.notes.append(
+                f"Fonts {pair['headline']} + {pair['mono']} (OFL, ensure_fonts fetch/fallback)")
+        for scene in spec.get("scenes", []):
+            words = len(str(scene.get("headline", "")).split())
+            if words > 9:
+                report.warnings.append(
+                    f"{scene.get('scene_type')} headline {words} words (>9) risks muted readability")
+        return report
+
+
+def _luminance(hex_colour: str) -> float | None:
+    m = re.fullmatch(r"#([0-9a-fA-F]{6})", str(hex_colour or ""))
+    if not m:
+        return None
+    rgb = [int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast_ratio(fg: str, bg: str) -> float | None:
+    a, b = _luminance(fg), _luminance(bg)
+    if a is None or b is None:
+        return None
+    hi, lo = max(a, b), min(a, b)
+    return round((hi + 0.05) / (lo + 0.05), 2)
+
+
+class PaletteAgent:
+    """WCAG contrast check on the generated uniqueness palette."""
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        report = AgentReport("palette_agent")
+        palette = (spec.get("uniqueness") or {}).get("palette") or {}
+        ratios = {k: contrast_ratio(palette.get(k, ""), palette.get("base", ""))
+                  for k in ("ink", "primary", "secondary")}
+        report.notes.append(f"Contrast on base: {ratios}")
+        if ratios.get("ink") is not None and ratios["ink"] < 4.5:
+            report.warnings.append(f"Ink/base contrast {ratios['ink']} < 4.5 (WCAG AA)")
+        spec.setdefault("palette_check", {})["contrast"] = ratios
+        return report
+
+
+class MotionAgent(MotionDensityCritic):
+    """Roster name for the motion-density critic (same real logic)."""
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        report = super().review(spec)
+        report.agent = "motion_agent"
+        return report
+
+
+class QaCritic:
+    """Aggregates promise/muted/clutter critics as warnings (publish-by-default)."""
+
+    def __init__(self) -> None:
+        self.critics = [PromiseConsistencyCritic(), MutedReadabilityCritic(),
+                        ClutterCritic()]
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        report = AgentReport("qa_critic")
+        for critic in self.critics:
+            sub = critic.review(spec)
+            report.notes.extend(sub.notes)
+            report.warnings.extend(sub.blockers)  # warn-not-block
+            report.warnings.extend(sub.warnings)
+        if not report.warnings:
+            report.notes.append("Promise/muted/clutter critics clean")
+        return report
+
+
+class CommunityAgent:
+    """Pinned comment + reply plan; DM delivery itself is the comment poller."""
+
+    def plan(self, spec: dict[str, Any], keyword: str) -> dict[str, Any]:
+        topic = str(spec.get("topic", "this"))
+        return {
+            "pinned_comment": (f"Comment {keyword} and I'll DM you the free PDF "
+                               f"on {topic}. Save this for your next interview."
+                               if keyword else "Save this for your next interview."),
+            "keyword_reply": "Thanks!! Sent you a message 📘",
+            "asks": ["comment keyword", "save", "share with one data engineer"],
+            "delivery": "scripts/poll_comment_keywords.py (comment -> DM PDF)",
+        }
+
+    def review(self, spec: dict[str, Any], keyword: str) -> AgentReport:
+        report = AgentReport("community_agent")
+        if not keyword:
+            report.warnings.append("No keyword: community loop has no gated asset")
+        report.notes.append(f"Pinned comment + {keyword or 'save/share'} ask planned")
+        return report
+
+
+class PublisherAgent:
+    """Scaffold: readiness manifest only. Actual publish stays with
+    publishing/executor.py + scripts/publish_scheduled.py (queue, Meta)."""
+
+    def manifest(self, spec: dict[str, Any], keyword: str) -> dict[str, Any]:
+        return {
+            "ready": bool(spec.get("scenes")) and bool(keyword),
+            "keyword": keyword, "archetype": spec.get("archetype"),
+            "format": spec.get("format"), "language": "en",
+            "audio": "voice-only (translation-safe)",
+            "executor": "publishing/executor.py via scripts/publish_scheduled.py",
+        }
+
+    def review(self, spec: dict[str, Any], keyword: str) -> AgentReport:
+        report = AgentReport("publisher_agent")
+        m = self.manifest(spec, keyword)
+        if not m["ready"]:
+            report.warnings.append("Publish manifest not ready (scenes/keyword); queue decides")
+        report.notes.append("Readiness manifest attached; executor remains authoritative")
+        return report
+
+
+class ArchivistAgent:
+    """Audit-completeness check + manifest; writing is ArchiveManager's job."""
+
+    def review(self, spec: dict[str, Any], audit: list[dict[str, Any]]) -> AgentReport:
+        report = AgentReport("archivist_agent")
+        seen = {e["agent"] for e in audit}
+        missing = [a.id for a in AGENTS if a.id not in seen and a.id != "archivist_agent"]
+        if missing:
+            report.warnings.append(f"Audit incomplete before archive: missing {missing}")
+        report.notes.append(
+            f"Archive manifest: combo {(spec.get('uniqueness') or {}).get('combo_id')}, "
+            f"{len(audit) + 1}/20 agent entries")
+        return report
+
+
 class MotionStudio:
-    """Runs the agent chain over a motion spec; attaches an audit report."""
+    """Runs the exactly-20 agent roster over a motion spec; audit-attached.
+
+    Every agent is invoked through _run_agent: exceptions and critic
+    blockers become warnings (warn-not-block, publish-by-default). Only
+    FactCheckAgent's false/unverified-claim blockers surface in
+    report["blockers"], and even those are finally enforced by
+    QualityGate, not here. Roster/roles/skills: agents/registry.py.
+    """
 
     def __init__(self, data_dir: Path | None = None) -> None:
         self.topic_scout = TopicScoutAgent()
+        self.opportunity_scout = OpportunityScoutAgent()
         self.hook_agent = HookAgent()
         self.scriptwriter = ScriptwriterAgent()
+        self.fact_check = FactCheckAgent()
         self.visual_director = VisualDirectorAgent()
+        self.storyboard_agent = StoryboardAgent()
+        self.uniqueness_agent = UniquenessAgent()
+        self.typography_agent = TypographyAgent()
+        self.palette_agent = PaletteAgent()
+        self.motion_agent = MotionAgent()
         self.voice_agent = VoiceAgent()
         self.caption_agent = CaptionCtaAgent()
         self.pdf_agent = PdfAgent()
-        self.storyboard_agent = StoryboardAgent()
-        self.uniqueness_agent = UniquenessAgent()
+        self.qa_critic = QaCritic()
+        self.frame_qa_critic = FrameQaCritic()
+        self.analytics = AnalyticsFeedbackAgent(data_dir)
+        self.community_agent = CommunityAgent()
+        self.publisher_agent = PublisherAgent()
+        self.archivist_agent = ArchivistAgent()
+        # Legacy critic list kept for callers/tests that inspect it.
         self.critics = [PromiseConsistencyCritic(), MotionDensityCritic(),
                         MutedReadabilityCritic(), ClutterCritic(), FrameQaCritic()]
-        self.analytics = AnalyticsFeedbackAgent(data_dir)
 
     def run(self, spec: dict[str, Any], brief: dict[str, Any] | None = None) -> dict[str, Any]:
         brief = brief or {}
@@ -425,19 +602,106 @@ class MotionStudio:
         for scene in spec.get("scenes", []):
             if scene.get("keyword"):
                 keyword = str(scene["keyword"])
-        reports: list[AgentReport] = [
-            self.uniqueness_agent.direct(spec),
-            self.scriptwriter.review(spec),
-            self.visual_director.direct(spec),
-            self.storyboard_agent.direct(spec),
-        ]
-        reports.extend(critic.review(spec) for critic in self.critics)
-        blockers = [b for r in reports for b in r.blockers]
-        # Skills layer: reusable SKILL.md instructions per archetype,
-        # applied by every agent in the chain (audit-attached).
+        keyword = keyword or str(spec.get("keyword") or "")
+        topic = str(spec.get("topic", ""))
+        audit: list[dict[str, Any]] = []
+        extras: dict[str, Any] = {}
+
+        def run_agent(agent_id, fn, catastrophic=False):
+            """Invoke one roster agent; never raise, never block (except
+            fact-check blockers are recorded as catastrophic)."""
+            spec_meta = AGENTS_BY_ID[agent_id]
+            entry = {"agent": agent_id, "name": spec_meta.name,
+                     "skill": spec_meta.skill, "stage": spec_meta.stage,
+                     "implementation": spec_meta.implementation,
+                     "status": "ok", "notes": [], "warnings": [], "blockers": []}
+            try:
+                result = fn()
+                if isinstance(result, AgentReport):
+                    entry["notes"] = list(result.notes)
+                    entry["warnings"] = list(result.warnings)
+                    if catastrophic:
+                        entry["blockers"] = list(result.blockers)
+                    else:  # warn-not-block: critic blockers demote to warnings
+                        entry["warnings"].extend(result.blockers)
+                elif isinstance(result, dict):
+                    extras[agent_id] = result
+                    entry["notes"] = [str(result.get("note") or
+                                          f"{spec_meta.name} produced {sorted(result)[:4]}")]
+                elif isinstance(result, list):
+                    extras[agent_id] = result
+                    entry["notes"] = [f"{len(result)} item(s)"]
+                elif result is not None:
+                    extras[agent_id] = result
+            except Exception as exc:  # noqa: BLE001 - fallback warn-not-block
+                entry["status"] = "fallback"
+                entry["warnings"].append(
+                    f"{spec_meta.name} failed ({exc}); fallback: {spec_meta.fallback}")
+            if entry["blockers"]:
+                entry["status"] = "blocked_catastrophic"
+            elif entry["warnings"] and entry["status"] == "ok":
+                entry["status"] = "warn"
+            audit.append(entry)
+            return entry
+
+        # Order = registry order. Uniqueness runs before typography/
+        # palette/storyboard consumers in effect: it is roster #8, but
+        # visual/storyboard only read scene data, and format is set after.
+        scores: dict[str, float] = {}
+        def _analytics():
+            nonlocal scores
+            scores = self.analytics.archetype_scores()
+            return {"archetype_scores": scores,
+                    "note": f"{len(scores)} archetype(s) scored from snapshots"}
+        # Analytics first internally so TopicScout can use it; audit entry
+        # is still emitted in roster position below via cached scores.
+        try:
+            scores = self.analytics.archetype_scores()
+        except Exception:  # noqa: BLE001
+            scores = {}
+
+        run_agent("topic_scout", lambda: self.topic_scout.scout(topic, scores))
+        candidates = brief.get("opportunities") or spec.get("opportunities") or []
+        run_agent("opportunity_scout",
+                  lambda: self.opportunity_scout.scout(list(candidates)))
+        def _hook():
+            hook, cands = self.hook_agent.pick(
+                topic, brief, str(spec.get("hook") or ""))
+            return {"hook": hook, "candidates": cands[:5],
+                    "note": f"HookAgent pick: {hook!r} (spec hook kept; generator owns it)"}
+        run_agent("hook_agent", _hook)
+        run_agent("scriptwriter", lambda: self.scriptwriter.review(spec))
+        run_agent("fact_check", lambda: self.fact_check.review(spec),
+                  catastrophic=True)
+        run_agent("visual_director", lambda: self.visual_director.direct(spec))
+        run_agent("storyboard_agent", lambda: self.storyboard_agent.direct(spec))
+        run_agent("uniqueness_agent", lambda: self.uniqueness_agent.direct(spec))
+        run_agent("typography_agent", lambda: self.typography_agent.review(spec))
+        run_agent("palette_agent", lambda: self.palette_agent.review(spec))
+        run_agent("motion_agent", lambda: self.motion_agent.review(spec))
+        run_agent("voice_agent", lambda: self.voice_agent.plan(spec))
+        caption = str(spec.get("caption") or "")
+        if caption:
+            run_agent("caption_cta",
+                      lambda: self.caption_agent.review(caption, keyword))
+        else:
+            run_agent("caption_cta", lambda: AgentReport(
+                "caption_cta",
+                notes=[f"Caption generated post-QA; keyword {keyword!r} must be line 1 "
+                       "(pipeline auto-fixes)"]))
+        run_agent("pdf_agent", lambda: self.pdf_agent.plan(keyword, topic))
+        run_agent("qa_critic", lambda: self.qa_critic.review(spec))
+        run_agent("frame_qa_critic", lambda: self.frame_qa_critic.review(spec))
+        run_agent("analytics_feedback", _analytics)
+        run_agent("community_agent",
+                  lambda: self.community_agent.review(spec, keyword))
+        run_agent("publisher_agent",
+                  lambda: self.publisher_agent.review(spec, keyword))
+        run_agent("archivist_agent",
+                  lambda: self.archivist_agent.review(spec, audit))
+
+        assert [e["agent"] for e in audit] == [a.id for a in AGENTS]
         skills = load_skills(str(spec.get("archetype", "")))
-        # Format comes from the uniqueness combination (rotation with
-        # anti-repeat), not a fixed archetype mapping.
         spec["format"] = (spec.get("uniqueness") or {}).get(
             "format", format_for_archetype(str(spec.get("archetype", ""))))
         spec["motion_studio"] = {
@@ -445,17 +709,22 @@ class MotionStudio:
             "format": spec["format"],
             "uniqueness": spec.get("uniqueness", {}),
             "skills_applied": [sk["id"] for sk in skills],
-            "agents": [r.agent for r in reports] + [
-                "topic_scout", "hook_agent", "voice_agent", "caption_cta", "storyboard_agent", "frame_qa_critic",
-                "pdf_agent", "analytics_feedback", "render_agent(remotion)"],
-            "topic_scout": self.topic_scout.scout(
-                str(spec.get("topic", "")), self.analytics.archetype_scores()),
-            "voice": self.voice_agent.plan(spec),
-            "pdf": self.pdf_agent.plan(keyword, str(spec.get("topic", ""))),
-            "notes": [n for r in reports for n in r.notes],
-            "blockers": blockers,
+            # 20 roster ids + legacy renderer label (renderer, not an agent)
+            "agents": [a.id for a in AGENTS] + ["render_agent(remotion)"],
+            "agent_audit": audit,
+            "agent_registry": [a.as_dict() for a in AGENTS],
+            "topic_scout": extras.get("topic_scout", {}),
+            "hook": extras.get("hook_agent", {}),
+            "voice": extras.get("voice_agent", {}),
+            "pdf": extras.get("pdf_agent", {}),
+            "community": self.community_agent.plan(spec, keyword),
+            "publisher": self.publisher_agent.manifest(spec, keyword),
+            "notes": [n for e in audit for n in e["notes"]],
+            "warnings": [w for e in audit for w in e["warnings"]],
+            "blockers": [b for e in audit for b in e["blockers"]],
         }
         return spec
+
 
 
 class OpportunityScoutAgent:

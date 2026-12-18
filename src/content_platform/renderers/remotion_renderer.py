@@ -92,15 +92,52 @@ _FONT_URLS = {
 }
 
 
-def ensure_fonts(repo_root: Path) -> None:
+# Committed OFL fallbacks: FontFace family names are assigned in
+# remotion/src/fonts.ts, so Poppins/JetBrains bytes under a missing
+# family's filename render correctly (different look, never a crash).
+_FONT_FALLBACKS = {
+    "SpaceGrotesk.ttf": "Poppins-Bold.ttf", "Archivo.ttf": "Poppins-Bold.ttf",
+    "Sora.ttf": "Poppins-Bold.ttf", "Manrope.ttf": "Poppins-Regular.ttf",
+    "IBMPlexMono-Regular.ttf": "JetBrainsMono-Regular.ttf",
+    "IBMPlexMono-Bold.ttf": "JetBrainsMono-Regular.ttf",
+}
+
+
+def ensure_fonts(repo_root: Path, retries: int | None = None) -> list[str]:
+    """Fetch missing OFL fonts with retry/backoff; on failure copy the
+    committed fallback font and warn — never block the render.
+    Returns names that fell back (ops playbook: font_fetch)."""
+    import time
     fonts_dir = repo_root / "fonts"
     fonts_dir.mkdir(parents=True, exist_ok=True)
+    attempts = retries if retries is not None else int(
+        os.environ.get("FONT_FETCH_RETRIES", "3"))
+    fell_back: list[str] = []
     for name, url in _FONT_URLS.items():
         dest = fonts_dir / name
         if dest.exists() and dest.stat().st_size > 10_000:
             continue
-        urllib.request.urlretrieve(url, dest)  # noqa: S310 - fixed OFL URLs
-        logger.info("Fetched OFL font %s", name)
+        for attempt in range(1, attempts + 1):
+            try:
+                urllib.request.urlretrieve(url, dest)  # noqa: S310 - fixed OFL URLs
+                logger.info("Fetched OFL font %s", name)
+                break
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Font fetch %s attempt %d/%d failed (%s)",
+                               name, attempt, attempts, exc)
+                if attempt < attempts:
+                    time.sleep(min(2 ** attempt, 8))
+        else:
+            fallback = fonts_dir / _FONT_FALLBACKS.get(name, "Poppins-Regular.ttf")
+            if fallback.exists() and fallback.stat().st_size > 10_000:
+                shutil.copyfile(fallback, dest)
+                fell_back.append(name)
+                logger.warning("Font %s fell back to %s (render continues)",
+                               name, fallback.name)
+            else:
+                logger.warning("Font %s missing and no fallback; Remotion "
+                               "will fail and v2 renderer takes over", name)
+    return fell_back
 
 
 def render_remotion(

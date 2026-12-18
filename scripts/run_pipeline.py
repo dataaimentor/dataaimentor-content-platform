@@ -45,6 +45,19 @@ def main() -> None:
         category = picked["category"]
         pillar = picked["pillar"]
 
+    # Ops self-healing without a new workflow (Muse GitHub App cannot
+    # push workflow files): OPS_MONITOR=1 polls recent Actions runs,
+    # classifies failures, reruns failed jobs per config/ops_playbooks.json.
+    # Warn-not-block: monitor failure never stops content generation.
+    import os
+    if os.environ.get("OPS_MONITOR", "").strip() == "1":
+        try:
+            from content_platform.ops.monitor import monitor_from_env
+            print("OPS_MONITOR:", monitor_from_env(
+                dry_run=os.environ.get("OPS_MONITOR_DRY_RUN") == "1"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"OPS_MONITOR warning (continuing): {exc}")
+
     pipeline = ContentPipeline(cfg)
     result = pipeline.run_for_topic(
         topic=topic,
