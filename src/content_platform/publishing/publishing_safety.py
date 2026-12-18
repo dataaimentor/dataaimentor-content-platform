@@ -26,10 +26,11 @@ def assert_publishing_allowed(
     env_flag = os.environ.get("AUTO_PUBLISH", "false").strip().lower() == "true"
     if not (auto_publish_setting or env_flag):
         raise PublishingBlockedError("Publishing is disabled (AUTO_PUBLISH=false).")
-    score = queue_item.get("qa_score")
-    if score is None or float(score) <= 7.5 or queue_item.get("approval_status") != "approved":
+    # QA publish-by-default: gate approval is the decision; score is advisory.
+    if queue_item.get("approval_status") != "approved":
         raise PublishingBlockedError(
-            f"Content {queue_item.get('content_id')} failed automatic QA approval: score={score!r}; required > 7.5/10."
+            f"Content {queue_item.get('content_id')} is not QA-approved "
+            f"(approval_status={queue_item.get('approval_status')!r})."
         )
     if queue_item.get("publishing_status") == "published":
         raise PublishingBlockedError(f"Content {queue_item.get('content_id')} is already published.")

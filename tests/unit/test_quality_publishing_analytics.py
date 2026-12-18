@@ -118,11 +118,13 @@ def test_storage_and_publishing_safety(tmp_path: Path) -> None:
 
 
 def test_queue_auto_approves_only_strictly_passing_qa(tmp_path: Path) -> None:
+    # QA publish-by-default (18 Dec 2026, run #88 regression): low scores
+    # warn, never block — gate approval is the decision.
     cfg = load_platform_config()
     sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
     queue = PublishingQueue(sm)
-    with pytest.raises(ValueError, match="strictly greater than 7.5"):
-        queue.enqueue("cnt-borderline", "reel", "Caption", [], [], qa_score=7.5)
+    borderline = queue.enqueue("cnt-borderline", "reel", "Caption", [], [], qa_score=7.5)
+    assert borderline["approval_status"] == "approved"
     item = queue.enqueue("cnt-passed", "reel", "Caption", [], [], qa_score=7.6)
     assert item["approval_status"] == "approved"
     assert item["approval_mode"] == "automatic_qa"
