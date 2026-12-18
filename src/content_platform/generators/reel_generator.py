@@ -50,6 +50,38 @@ def _body(text: str, limit: int) -> str:
     return sentence_trim(text, limit)
 
 
+def _domain_of(url: str) -> str:
+    m = re.search(r"https?://([^/]+)", url or "")
+    return (m.group(1).removeprefix("www.") if m else "")[:28]
+
+
+def _receipt(brief: dict, strategy: dict, topic: str, card: dict | None = None):
+    """Receipt card data (@balasagar pattern): name + real domain + proof
+    stat + benefit. Proof comes ONLY from the brief/strategy (expected
+    output, verified receipts, official reference domain) — never an
+    invented number. No proof -> None, scene renders terminal/table."""
+    example = brief.get("practical_example", {}) or {}
+    refs = brief.get("official_references", []) or []
+    domain = next((_domain_of(str(r.get("url", ""))) for r in refs
+                   if isinstance(r, dict) and r.get("url")), "")
+    stat = ""
+    for cand in [*(strategy.get("receipts") or []), example.get("expected_output")]:
+        if cand and str(cand).strip():
+            stat = _clip(str(cand).strip().lstrip("✓ ").strip(), 26)
+            break
+    if not stat or not domain:
+        return None
+    name = _clip(str((card or {}).get("title") or topic), 30)
+    benefit = _body(str((card or {}).get("body")
+                        or brief.get("learning_objective") or topic), 72)
+    return {"name": name, "domain": domain, "stat": stat, "benefit": benefit}
+
+
+def _speak_duration(narration: str, floor: float) -> float:
+    """Scene duration follows the voice: ~2.6 words/sec at +18% rate."""
+    return round(max(floor, len((narration or "").split()) / 2.6 + 0.4), 2)
+
+
 class ReelGenerator:
     """Generates structured Reel specs (standard or deep >30s explainer) from a ResearchBrief."""
 
@@ -86,14 +118,16 @@ class ReelGenerator:
         checklist = [_clip(str(c["title"]), 26) for c in cards]
         n = len(cards)
         ghost = (topic.split()[0] if topic.split() else "DATA").upper()
-        rows = [["check", "before", "after"],
-                ["rows", "guessed", "verified"],
-                ["cost", "spikes", "bounded"],
-                ["result", "breaks", "ships"]]
+        mistakes = [str(m) for m in brief.get("common_mistakes", []) if str(m).strip()]
+        rows = [["fix", "the trap", "the fix"]]
+        for i, card in enumerate(cards):
+            trap = _clip(mistakes[i], 22) if i < len(mistakes) else "the usual way"
+            rows.append([str(i + 1), trap, _clip(str(card["title"]), 22)])
         scenes: list[dict[str, Any]] = [
             {"scene_type": "hook", "headline": _clip(hook, 52),
              "body": f"{n} fixes. One free PDF.",
-             "narration": hook, "duration_sec": 2.6,
+             "narration": f"{hook} Comment {kw} for the free PDF.",
+             "duration_sec": _speak_duration(hook, 3.0),
              "emphasis_words": _emphasis(hook), "sfx": "riser", "keyword": kw,
              "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "Watch this"},
             {"scene_type": "promise", "headline": f"{n} fixes. Locked.",
@@ -108,7 +142,7 @@ class ReelGenerator:
             scenes.append(
                 {"scene_type": "unlock", "headline": "Unlocked",
                  "body": title,
-                 "narration": f"{title}.",
+                 "narration": f"Fix {i}: {title}.",
                  "duration_sec": 2.2, "card_index": i,
                  "emphasis_words": [str(i)], "sfx": "ding",
                  "checklist": checklist, "unlocked": i, "active_index": i,
@@ -118,9 +152,15 @@ class ReelGenerator:
                 f"check {title.lower()}")
             if card.get("kind") == "code" and example.get("expected_output"):
                 term = list(term)[:4] + [f"✓ {_clip(str(example['expected_output']), 40)}"]
+            mech_narration = body
+            if example.get("explanation") and i == len(cards):
+                mech_narration = _body(
+                    f"{body} {example['explanation']}", 240)
             scenes.append(
                 {"scene_type": "mechanism", "headline": title, "body": body,
-                 "narration": body, "duration_sec": 4.6, "card_index": i,
+                 "narration": mech_narration,
+                 "duration_sec": _speak_duration(mech_narration, 4.6),
+                 "receipt": _receipt(brief, strategy, topic, card) if i == len(cards) else None, "card_index": i,
                  # one focal element: table scene carries no terminal
                  "terminal_lines": [] if i == 1 else [_clip(str(x), 46) for x in list(term)[:5]],
                  "table_rows": rows if i == 1 else [],
@@ -175,7 +215,8 @@ class ReelGenerator:
              "body": _body(example.get("explanation", "Real run, on screen."), 130),
              "narration": "Here are the receipts from the actual run.",
              "duration_sec": 6.0, "unlocked": 2, "active_index": 3,
-             "kicker": "Proof", "terminal_lines": receipts or ["✓ verified in prod"]},
+             "kicker": "Proof", "terminal_lines": receipts,
+             "receipt": _receipt(brief, strategy, topic)},
             {**base, "scene_type": "payoff", "headline": "The system wins",
              "body": _body(brief.get("learning_objective", topic), 120),
              "narration": "That is the difference a system makes. Save this.",

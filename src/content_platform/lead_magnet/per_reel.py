@@ -337,9 +337,11 @@ def build_pdf(title: str, keyword: str, sections: list[tuple[str, list[str]]]) -
         return len(objects)
 
     font_id = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    bold_id = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
     page_ids = []
     for idx, (heading, lines) in enumerate(pages):
-        parts = [f"BT /F1 18 Tf 56 760 Td ({_esc(_ascii(heading)[:70])}) Tj ET"]
+        parts = [f"BT /F2 20 Tf 56 756 Td ({_esc(_ascii(heading)[:64])}) Tj ET",
+                 "0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg"]
         y = 716
         for ln in lines:
             if ln:
@@ -351,7 +353,8 @@ def build_pdf(title: str, keyword: str, sections: list[tuple[str, list[str]]]) -
         content_id = add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
         page_ids.append(add(
             b"<< /Type /Page /Parent 0 0 R /MediaBox [0 0 612 792] "
-            b"/Resources << /Font << /F1 %d 0 R >> >> /Contents %d 0 R >>" % (font_id, content_id)
+            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R >> >> /Contents %d 0 R >>"
+            % (font_id, bold_id, content_id)
         ))
     kids = b" ".join(b"%d 0 R" % pid for pid in page_ids)
     pages_id = add(b"<< /Type /Pages /Kids [" + kids + b"] /Count %d >>" % len(page_ids))

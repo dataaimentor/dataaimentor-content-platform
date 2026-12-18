@@ -201,6 +201,32 @@
                 "type": "string"
               }
             }
+          },
+          "receipt": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "name",
+              "domain",
+              "stat",
+              "benefit"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "stat": {
+                "type": "string"
+              },
+              "benefit": {
+                "type": "string"
+              }
+            }
           }
         }
       }

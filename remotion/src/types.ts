@@ -16,6 +16,17 @@ export type Scene = {
   emphasis: string[];
   recipe?: string;
   recipeCategory?: string;
+  receipt?: Receipt | null;
+};
+
+/* Receipt card (@balasagar.webdesigner pattern): nothing shown without
+   proof — name + real domain + proof stat + benefit. Stats come from
+   the brief/verified sources only; absent proof = no receipt. */
+export type Receipt = {
+  name: string;
+  domain: string;
+  stat: string;
+  benefit: string;
 };
 
 export type Palette = {
