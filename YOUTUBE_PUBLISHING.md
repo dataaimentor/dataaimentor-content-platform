@@ -73,3 +73,14 @@ YouTube may still impose its own restrictions on API projects that have not pass
 - YouTube Shorts classification is determined by YouTube; the workflow does not force a Short classification.
 - This workflow uploads the generated Reel only. Carousel slides and PDF guides need a separate video-rendering workflow.
 - Publishing is manual and requires an explicit confirmation checkbox. No automatic YouTube publishing schedule is enabled.
+
+## Keyword / PDF offer in the description
+
+The uploader prepends the Reel's dynamic keyword line ("📘 Comment KEYWORD on
+our Instagram @dataaimentor and we'll DM you the free … PDF") from the pipeline
+result. It deliberately does **not** include a direct PDF URL: delivery is
+follow-gated via Instagram DM. Known gap: this workflow runs with
+`contents: read` and does not commit the per-Reel registry/PDF, so a keyword
+created only by a YouTube run will not resolve in the comment poller until the
+same Reel is produced by an Instagram workflow (which persists the registry).
+Fixing that needs a persist step + `contents: write` in `youtube_publish.yml`.
