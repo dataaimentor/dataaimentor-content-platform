@@ -18,7 +18,10 @@ import edge_tts
 import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
+from content_platform.renderers.audio_mixer import SfxCue, concat_voice_segments, mix_audio
 from content_platform.utils.logging import get_logger
+
+MOTION_SCENE_TYPES = {"before_after", "tool_card", "counter"}
 
 logger = get_logger(__name__)
 
@@ -52,10 +55,96 @@ class ReelRenderer:
 
     def _select_template(self, spec: dict[str, Any]) -> Path:
         archetype = spec.get("archetype", "")
+        motion = self.template_path.parent / "reel_motion_neon.html"
+        if archetype == "motion_tutorial" and motion.exists():
+            return motion
         kinetic = self.template_path.parent / "reel_kinetic_dark.html"
         if archetype in ("practical_code_demo", "architecture_explanation", "tool_comparison") and kinetic.exists():
             return kinetic
         return self.template_path
+
+    def _is_motion(self, spec: dict[str, Any]) -> bool:
+        if spec.get("archetype") == "motion_tutorial":
+            return (self.template_path.parent / "reel_motion_neon.html").exists()
+        return any(s.get("scene_type") in MOTION_SCENE_TYPES for s in spec.get("scenes", []))
+
+    def _font_face_css(self) -> str:
+        fonts_dir = self.template_path.parents[2] / "fonts"
+        faces = []
+        for family, fname, weight in (
+            ("Poppins", "Poppins-Regular.ttf", 400),
+            ("Poppins", "Poppins-Medium.ttf", 500),
+            ("Poppins", "Poppins-Bold.ttf", 700),
+            ("JetBrains Mono", "JetBrainsMono-Regular.ttf", 400),
+        ):
+            f = fonts_dir / fname
+            if f.exists():
+                faces.append(
+                    f"@font-face{{font-family:'{family}';src:url('{f.resolve().as_uri()}');"
+                    f"font-weight:{weight};font-display:block;}}"
+                )
+        return "\n".join(faces)
+
+    def _render_motion_html(
+        self, scene: dict[str, Any], topic: str, step_idx: int, total_steps: int, duration: float
+    ) -> str:
+        template = (self.template_path.parent / "reel_motion_neon.html").read_text(encoding="utf-8")
+        emphasis = {str(w).lower() for w in scene.get("emphasis_words", [])}
+        words_html = " ".join(
+            f"<span class='kw{' emphasis' if w.strip('.,!?').lower() in emphasis else ''}' "
+            f"style='--i:{i}'>{html.escape(w)}</span>"
+            for i, w in enumerate(str(scene.get("headline", "")).split())
+        )
+        term_html = "".join(
+            f"<div class='term-line' data-text=\"{html.escape(str(ln), quote=True)}\"></div>"
+            for ln in scene.get("terminal_lines", [])[:4]
+        )
+        counter = scene.get("counter") or {}
+        logo_img = ""
+        if self.logo_path and self.logo_path.exists():
+            logo_img = f"<img src='{html.escape(self.logo_path.resolve().as_uri())}' alt='Data AI Mentor' />"
+        replacements = {
+            "{{FONT_FACE_CSS}}": self._font_face_css(),
+            "{{SCENE_CLASS}}": f"scene-{scene.get('scene_type', 'concept')}",
+            "{{DURATION_SEC}}": f"{duration:.2f}",
+            "{{LOGO_IMG}}": logo_img,
+            "{{SCENE_BADGE}}": html.escape(str(scene.get("scene_type", "concept")).replace("_", " ").upper()),
+            "{{HEADLINE_WORDS}}": words_html,
+            "{{HEADLINE}}": html.escape(str(scene.get("headline", ""))),
+            "{{BODY}}": html.escape(str(scene.get("body", ""))),
+            "{{BEFORE}}": html.escape(str(scene.get("before", ""))),
+            "{{AFTER}}": html.escape(str(scene.get("after", ""))),
+            "{{CARD_INDEX}}": f"{int(scene.get('card_index', step_idx)):02d}",
+            "{{CARD_TOTAL}}": "03",
+            "{{TERMINAL_LINES}}": term_html,
+            "{{COUNTER_FROM}}": str(counter.get("from", 0)),
+            "{{COUNTER_TO}}": str(counter.get("to", 3)),
+            "{{COUNTER_LABEL}}": html.escape(str(counter.get("label", "fixes unlocked"))),
+            "{{COUNTER_SUFFIX}}": html.escape(str(counter.get("suffix", "/3"))),
+            "{{KEYWORD}}": html.escape(str(scene.get("keyword", ""))),
+            "{{NARRATION_SHORT}}": html.escape(str(scene.get("narration", ""))[:140]),
+            "{{PROGRESS_PCT}}": str(int(step_idx / max(1, total_steps) * 100)),
+            "{{TOPIC_SHORT}}": html.escape(topic[:36]),
+            "{{STEP_LABEL}}": f"{step_idx}/{total_steps}",
+        }
+        out = template
+        for k, v in replacements.items():
+            out = out.replace(k, v)
+        return out
+
+    def _probe_duration(self, path: Path) -> float:
+        try:
+            proc = subprocess.run(
+                [self.ffmpeg_exe, "-i", str(path)], capture_output=True, text=True, timeout=30
+            )
+            import re
+
+            m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", proc.stderr)
+            if m:
+                return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+        except Exception:
+            pass
+        return 0.0
 
     def _render_scene_html(
         self,
@@ -102,6 +191,7 @@ class ReelRenderer:
             )
 
         replacements = {
+            "{{FONT_FACE_CSS}}": self._font_face_css(),
             "{{LOGO_IMG}}": logo_img,
             "{{SCENE_BADGE}}": html.escape(scene.get("scene_type", "concept").upper()),
             "{{HEADLINE}}": html.escape(scene.get("headline", "")),
@@ -140,6 +230,9 @@ class ReelRenderer:
     def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
         """Synthesize voiceover with Piper (open-source) or edge-tts, with WAV fallback."""
         wav_path = audio_path.with_suffix(".wav")
+        if self.tts_backend in ("off", "none", "silent"):
+            self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
+            return wav_path
         if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
             return wav_path
 
@@ -180,9 +273,109 @@ class ReelRenderer:
                 frames.extend(struct.pack("<h", sample))
             wf.writeframes(bytes(frames))
 
+    CAPTURE_FPS = 10  # duplicated to 24fps output; keeps Actions render ~1-2 min
+
+    def _render_motion(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Path]:
+        scenes = spec.get("scenes", [])
+        total = len(scenes)
+        # 1) Per-scene TTS first: scene duration follows the voice, not vice versa.
+        durations: list[float] = []
+        voice_segments: list[Path] = []
+        for idx, scene in enumerate(scenes, start=1):
+            seg = output_dir / f"voice_{idx}.mp3"
+            audio = self._synthesize_audio(
+                str(scene.get("narration", "")), seg, float(scene.get("duration_sec", 4.0))
+            )
+            voice_segments.append(audio)
+            if audio.suffix == ".wav":
+                # TTS is down: don't pay the retry ladder again for every scene.
+                self.tts_retry_delays = ()
+            spoken = self._probe_duration(audio)
+            spec_dur = float(scene.get("duration_sec", 4.0))
+            durations.append(round(max(spec_dur, spoken + 0.35) if spoken else spec_dur, 2))
+        total_duration = sum(durations)
+
+        # 2) Deterministic frame capture at 540x960, scrubbing CSS animations.
+        frames_dir = output_dir / "frames"
+        frames_dir.mkdir(exist_ok=True)
+        frame_paths: list[Path] = []
+        cover_src: Path | None = None
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 540, "height": 960})
+            for idx, (scene, dur) in enumerate(zip(scenes, durations), start=1):
+                html_str = self._render_motion_html(scene, spec["topic"], idx, total, dur)
+                html_file = output_dir / f"scene_{idx}.html"
+                html_file.write_text(html_str, encoding="utf-8")
+                page.goto(html_file.resolve().as_uri(), wait_until="load")
+                page.evaluate("() => document.fonts && document.fonts.ready")
+                n_frames = max(1, round(dur * self.CAPTURE_FPS))
+                for f in range(n_frames):
+                    t = f / self.CAPTURE_FPS
+                    page.evaluate(f"() => window.__setTime && window.__setTime({t:.3f})")
+                    fp = frames_dir / f"f{len(frame_paths):05d}.jpg"
+                    page.screenshot(path=str(fp), type="jpeg", quality=82)
+                    frame_paths.append(fp)
+                    if idx == 1 and cover_src is None and t >= min(1.2, dur - 0.1):
+                        cover_src = fp
+            browser.close()
+
+        cover_path = output_dir / "cover.jpg"
+        from PIL import Image
+
+        with Image.open(cover_src or frame_paths[0]) as im:
+            im.convert("RGB").resize((self.WIDTH, self.HEIGHT)).save(
+                cover_path, format="JPEG", quality=92
+            )
+
+        # 3) Voice track (segments padded to scene durations) + SFX cues.
+        voice_path = concat_voice_segments(
+            self.ffmpeg_exe, voice_segments, durations, output_dir / "voiceover.mp3"
+        )
+        cues: list[SfxCue] = []
+        cursor = 0.0
+        for scene, dur in zip(scenes, durations):
+            sfx = str(scene.get("sfx") or "none")
+            if sfx != "none":
+                cues.append(SfxCue(time_sec=round(cursor + 0.05, 2), name=sfx))
+            if scene.get("scene_type") == "tool_card":
+                cues.append(SfxCue(time_sec=round(cursor + 0.6, 2), name="click", gain_db=-18.0))
+            cursor += dur
+        sfx_dir = self.template_path.parents[2] / "assets" / "sfx"
+        mixed = mix_audio(
+            self.ffmpeg_exe, voice_path, cues, sfx_dir,
+            output_dir / "mixed_audio.m4a", total_duration,
+        )
+
+        # 4) Encode: frames -> upscale 1080x1920, 24fps.
+        video_path = output_dir / "reel.mp4"
+        cmd = [
+            self.ffmpeg_exe, "-y",
+            "-framerate", str(self.CAPTURE_FPS),
+            "-i", str(frames_dir / "f%05d.jpg"),
+            "-i", str(mixed),
+            "-vf", f"scale={self.WIDTH}:{self.HEIGHT},fps={self.fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "superfast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "128k",
+            "-t", f"{total_duration:.2f}",
+            str(video_path),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True)
+        logger.info(
+            "Motion reel: %d scenes, %.1fs, %d frames, %d sfx cues",
+            total, total_duration, len(frame_paths), len(cues),
+        )
+        return {"video": video_path, "cover": cover_path, "audio": mixed}
+
     def render(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Path]:
         """Render scenes, synthesize audio, and encode 1080x1920 MP4 + cover.jpg."""
         output_dir.mkdir(parents=True, exist_ok=True)
+        if self._is_motion(spec):
+            try:
+                return self._render_motion(spec, output_dir)
+            except Exception as exc:  # never block the daily reel on motion
+                logger.warning("Motion render failed (%s); falling back to static.", exc)
+                spec = {**spec, "archetype": "concept_explanation"}
         scenes = spec.get("scenes", [])
         total = len(scenes)
         scene_pngs: list[tuple[Path, float]] = []
