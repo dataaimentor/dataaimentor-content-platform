@@ -137,7 +137,7 @@ def _poller(tmp_path, media, comments, sender, registry_path, url_check):
     return CommentKeywordPoller(
         LeadMagnetCatalog.load(), StateFile(tmp_path / "s.json"), IG, get, sender,
         url_check=url_check, now=NOW, sleep_fn=lambda s: None, log=lambda m: None,
-        registry_path=registry_path,
+        registry_path=registry_path, follow_gate=False,
     )
 
 

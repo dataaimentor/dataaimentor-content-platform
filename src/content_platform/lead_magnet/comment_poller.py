@@ -3,7 +3,13 @@
 Every run (GitHub Actions, every 15 minutes):
 1. list the account's recent posts and keep those whose caption says "Comment KEYWORD";
 2. read each post's comments and keep those that contain the keyword (or GUIDE / PDF);
-3. send each commenter one Instagram private reply with that post's PDF link.
+3. send each commenter one Instagram private reply. With FOLLOW_GATE=true
+   (default) that reply carries no PDF link, only a "Send me the access"
+   quick reply; the tap opens the 24-hour messaging window and the consent
+   needed to check is_user_follow_business, and the PDF is delivered only
+   after the follow check passes (see lead_magnet/follow_gate.py). Each run
+   first polls conversations for taps from earlier runs, then new comments.
+   FOLLOW_GATE=false restores the old direct-PDF private reply.
 
 Which PDF a keyword resolves to (per-Reel keywords since 18 Dec 2026), in order:
 1. the dynamic per-Reel registry (data/lead_magnet/registry.json, this repo);
@@ -14,7 +20,9 @@ Which PDF a keyword resolves to (per-Reel keywords since 18 Dec 2026), in order:
 
 Instagram rules this follows: a private reply goes to the author of one comment, only once per
 comment, and only within 7 days of the comment. Comments by the account itself are skipped.
-The state file keeps comment ids and outcomes only, never usernames, because this repo is public.
+The state file keeps comment ids, outcomes and the app-scoped recipient id
+returned by Meta (needed to match taps and send follow-ups), never usernames,
+because this repo is public.
 """
 
 from __future__ import annotations
@@ -38,6 +46,7 @@ from content_platform.lead_magnet.per_reel import (
     guides_pattern_url,
     registry_entry_for,
 )
+from content_platform.lead_magnet import follow_gate as fg
 from content_platform.lead_magnet.meta_messaging_client import AUTH_ERROR_CODES, MetaMessagingClient, MetaMessagingError
 from content_platform.utils.logging import redact_secrets
 
@@ -99,6 +108,11 @@ class PollResult:
     would_send: int = 0
     failed: int = 0
     skipped_expired: int = 0
+    gate_sends: int = 0        # follow-gate follow-up DMs sent this run
+    follow_prompts: int = 0    # "not following yet" prompts sent
+    delivered: int = 0         # PDFs delivered after the follow gate
+    window_missed: int = 0     # taps seen after the 24-hour window closed
+    inbound_error: str = ""    # conversation polling failure, if any
     stopped_reason: str = ""
 
     def as_dict(self) -> dict[str, Any]:
@@ -113,6 +127,9 @@ class StateFile:
 
     def get(self, comment_id: str) -> dict[str, Any]:
         return self.data["comments"].get(comment_id, {})
+
+    def records(self) -> dict[str, dict[str, Any]]:
+        return self.data["comments"]
 
     def put(self, comment_id: str, **fields: Any) -> None:
         rec = {**self.get(comment_id), **fields, "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -141,6 +158,9 @@ class CommentKeywordPoller:
         sleep_fn: Callable[[float], None] = time.sleep,
         log: Callable[[str], None] = print,
         registry_path: Path | None = None,
+        follow_gate: bool | None = None,
+        page_id: str = "",
+        login_flow: str = "",
     ) -> None:
         self.catalog, self.state, self.ig_user_id = catalog, state, ig_user_id
         self.get_json, self.sender, self.graph_base = get_json, sender, graph_base.rstrip("/")
@@ -149,6 +169,8 @@ class CommentKeywordPoller:
         self._url_cache: dict[str, str] = {}
         self.registry_path = Path(registry_path or REGISTRY_PATH)
         self._offer_cache: dict[str, dict[str, Any] | None] = {}
+        self.follow_gate = fg.follow_gate_enabled() if follow_gate is None else follow_gate
+        self.page_id, self.login_flow = page_id, login_flow
 
     def _get(self, path: str, **params: Any) -> dict[str, Any]:
         return self.get_json(f"{self.graph_base}/{path}?{urllib.parse.urlencode(params)}")
@@ -204,8 +226,170 @@ class CommentKeywordPoller:
             data = self.get_json(url)
         return out
 
+
+    # ---- follow gate ----------------------------------------------------
+    def _offer_from_record(self, rec: dict[str, Any]) -> dict[str, Any]:
+        return {"keyword": rec.get("keyword"), "id": rec.get("guide"),
+                "title": rec.get("title") or "Data & AI Guide",
+                "pages": rec.get("pages"), "url": rec.get("pdf_url")}
+
+    def _find_gate_comment(self, event: fg.MessageEvent) -> str | None:
+        if event.comment_id and self.state.get(event.comment_id).get("status") in fg.GATE_STATUSES:
+            return event.comment_id
+        candidates = [cid for cid, rec in self.state.records().items()
+                      if rec.get("status") in fg.GATE_STATUSES
+                      and str(rec.get("recipient_id") or "") == event.sender_id]
+        return candidates[0] if candidates else None
+
+    def handle_message_event(self, event: fg.MessageEvent, send: bool = True) -> dict[str, Any]:
+        """Advance one pending offer from an inbound tap/message.
+
+        Used by conversation polling here and by the webhook handler
+        (scripts/lead_magnet_webhook.py) when a hosted webhook exists.
+        Follow-ups are sent only inside the 24-hour window the tap opened.
+        """
+        if not event.action or self.sender is None:
+            return {"status": "ignored"}
+        cid = self._find_gate_comment(event)
+        if not cid:
+            return {"status": "ignored", "reason": "no_pending_offer"}
+        rec = self.state.get(cid)
+        if rec.get("recipient_id") and str(rec["recipient_id"]) != event.sender_id:
+            return {"status": "ignored", "reason": "sender_mismatch"}
+        if event.message_id and event.message_id == rec.get("last_inbound_message_id"):
+            return {"status": "ignored", "reason": "duplicate"}
+        inbound_at = (datetime.fromtimestamp(event.timestamp_ms / 1000, tz=timezone.utc)
+                      if event.timestamp_ms else self.now)
+        recipient = str(rec.get("recipient_id") or event.sender_id)
+        base = {"recipient_id": recipient, "last_inbound_message_id": event.message_id,
+                "last_inbound_at": inbound_at.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if self.now - inbound_at > timedelta(hours=24):
+            # Meta: follow-ups only within 24h of the response. Do not send;
+            # a fresh keyword comment starts a new private reply.
+            self.state.put(cid, **base, status=fg.WINDOW_MISSED)
+            self.log(f"follow-gate tap for comment {cid} seen after 24h window; not sending")
+            return {"status": fg.WINDOW_MISSED, "comment_id": cid}
+        if not send:
+            return {"status": "would_handle", "comment_id": cid, "action": event.action}
+        offer = self._offer_from_record(rec)
+        try:
+            if event.action == fg.ACTION_VISIT:
+                text, quick = fg.visit_profile_message(cid)
+                self.sender.send_message(recipient, text, quick_replies=quick)
+                self.state.put(cid, **base, status=fg.AWAITING_FOLLOW)
+                return {"status": fg.AWAITING_FOLLOW, "comment_id": cid, "sent": 1}
+            checker = getattr(self.sender, "is_following", None)
+            following = checker(recipient) if checker else None
+            checks = int(rec.get("follow_checks", 0)) + 1
+            if following is True or (following is None and rec.get("fallback_prompt_sent")):
+                # Following, or profile field unavailable after we already
+                # asked once: deliver, logging the fallback honestly.
+                self.sender.send_message(recipient, fg.delivery_text(offer))
+                self.state.put(cid, **base, status=fg.DELIVERED, follow_checks=checks,
+                               follow_check="following" if following else "unavailable",
+                               fallback_used=following is None,
+                               delivered_at=self.now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+                return {"status": fg.DELIVERED, "comment_id": cid, "sent": 1,
+                        "fallback_used": following is None}
+            text, quick = fg.follow_prompt(cid)
+            self.sender.send_message(recipient, text, quick_replies=quick)
+            self.state.put(cid, **base, status=fg.AWAITING_FOLLOW, follow_checks=checks,
+                           follow_check="not_following" if following is False else "unavailable",
+                           fallback_prompt_sent=following is None or bool(rec.get("fallback_prompt_sent")))
+            return {"status": fg.AWAITING_FOLLOW, "comment_id": cid, "sent": 1, "follow_prompt": 1}
+        except MetaMessagingError as exc:
+            self.log(f"follow-gate follow-up failed for comment {cid}: {exc}")
+            self.state.put(cid, **base, gate_error=str(exc)[:300])
+            return {"status": "failed", "comment_id": cid, "error": str(exc),
+                    "error_code": exc.error_code}
+
+    def _conversations(self) -> list[dict[str, Any]]:
+        base_id = self.page_id if (self.page_id and self.login_flow in ("facebook_login", "unified_login")) else self.ig_user_id
+        data = self._get(f"{base_id}/conversations", platform="instagram",
+                         fields="participants,updated_time,messages{id,created_time,from,message}",
+                         limit=25)
+        return data.get("data", [])
+
+    @staticmethod
+    def _participant_ids(conv: dict[str, Any]) -> list[str]:
+        parts = conv.get("participants") or {}
+        rows = parts.get("data", []) if isinstance(parts, dict) else parts
+        return [str(r.get("id")) for r in rows if r.get("id")]
+
+    def process_inbound(self, res: PollResult) -> None:
+        """Poll conversations for quick-reply taps on pending gate offers."""
+        pending = {cid: rec for cid, rec in self.state.records().items()
+                   if rec.get("status") in fg.GATE_STATUSES}
+        if not pending or self.sender is None:
+            return
+        try:
+            conversations = self._conversations()
+        except GraphReadError as exc:
+            # Loud, but do not block new private replies: taps simply wait
+            # for a run where conversation reads work (permission fix).
+            res.inbound_error = str(exc)[:300]
+            self.log(f"conversation polling failed (follow-gate taps not processed): {exc}")
+            return
+        for cid, rec in list(pending.items()):
+            if self.state.get(cid).get("status") not in fg.GATE_STATUSES:
+                continue
+            recipient = str(rec.get("recipient_id") or "")
+            conv = next((c for c in conversations if recipient and recipient in self._participant_ids(c)), None)
+            if conv is None and not recipient:
+                # Private-reply response carried no recipient id: match the
+                # thread containing our own gate prompt for this offer.
+                title = str(rec.get("title") or "")
+                for c in conversations:
+                    msgs = ((c.get("messages") or {}).get("data") or [])
+                    if title and any(title in str(m.get("message") or "") for m in msgs):
+                        others = [pid for pid in self._participant_ids(c) if pid != self.ig_user_id]
+                        if others:
+                            conv, recipient = c, others[0]
+                            self.state.put(cid, recipient_id=recipient)
+                        break
+            if conv is None:
+                continue
+            messages = sorted(((conv.get("messages") or {}).get("data") or []),
+                              key=lambda m: str(m.get("created_time") or ""))
+            for m in messages:
+                if self.state.get(cid).get("status") not in fg.GATE_STATUSES:
+                    break
+                sender_id = str((m.get("from") or {}).get("id") or "")
+                if sender_id != recipient:
+                    continue
+                action = fg.action_from_text(str(m.get("message") or ""))
+                if not action:
+                    continue
+                ts = _parse_ts(m.get("created_time") or "")
+                started = _parse_ts(rec.get("gate_started_at") or "")
+                if ts and started and ts < started - timedelta(minutes=5):
+                    continue
+                if res.sent + res.gate_sends >= self.max_sends:
+                    res.stopped_reason = f"reached {self.max_sends} replies this run; the rest go next run"
+                    return
+                out = self.handle_message_event(fg.MessageEvent(
+                    sender_id=sender_id, text=str(m.get("message") or ""), action=action,
+                    comment_id=cid, message_id=str(m.get("id")) if m.get("id") else None,
+                    timestamp_ms=int(ts.timestamp() * 1000) if ts else None))
+                res.gate_sends += int(out.get("sent", 0))
+                res.follow_prompts += int(out.get("follow_prompt", 0))
+                res.delivered += 1 if out.get("status") == fg.DELIVERED else 0
+                res.window_missed += 1 if out.get("status") == fg.WINDOW_MISSED else 0
+                if out.get("status") == "failed":
+                    res.failed += 1
+                    if out.get("error_code") in PERMISSION_CODES:
+                        res.stopped_reason = (f"Instagram refused follow-up messages "
+                                              f"(code {out.get('error_code')}); see run log")
+                        return
+                if out.get("sent"):
+                    self.sleep_fn(1.0)
+
     def run(self, send: bool) -> PollResult:
         res = PollResult()
+        if self.follow_gate and send and self.sender is not None:
+            self.process_inbound(res)
+            if res.stopped_reason:
+                return res
         for post in self.recent_posts():
             offer = self.resolve_offer(post.get("caption") or "")
             if not offer:
@@ -224,7 +408,9 @@ class CommentKeywordPoller:
                     continue
                 res.matched += 1
                 prev = self.state.get(cid)
-                if prev.get("status") in ("sent", "expired") or int(prev.get("attempts", 0)) >= MAX_ATTEMPTS:
+                if prev.get("status") in ("sent", "expired", fg.DELIVERED, fg.WINDOW_MISSED,
+                                          fg.PENDING_ACCESS, fg.AWAITING_FOLLOW) \
+                        or int(prev.get("attempts", 0)) >= MAX_ATTEMPTS:
                     continue
                 ts = _parse_ts(c.get("timestamp", ""))
                 if ts and self.now - ts > REPLY_WINDOW:
@@ -235,15 +421,26 @@ class CommentKeywordPoller:
                     res.would_send += 1
                     self.log(f"[dry-run] would send '{offer["title"]}' for comment {cid} on media {post['id']}")
                     continue
-                if res.sent >= self.max_sends:
+                if res.sent + res.gate_sends >= self.max_sends:
                     res.stopped_reason = f"reached {self.max_sends} replies this run; the rest go next run"
                     return res
                 try:
-                    dm = (self.catalog.dm_text(offer["guide"], offer["url"]) if offer.get("guide")
-                          else per_reel_dm_text(offer))
-                    out = self.sender.send_private_reply(cid, dm)
-                    self.state.put(cid, media_id=post["id"], guide=offer["id"], status="sent",
-                                   attempts=int(prev.get("attempts", 0)) + 1, message_id=out.get("message_id"))
+                    if self.follow_gate:
+                        text, quick = fg.access_prompt(offer, cid)
+                        out = self.sender.send_private_reply(cid, text, quick_replies=quick)
+                        self.state.put(cid, media_id=post["id"], guide=offer["id"],
+                                       status=fg.PENDING_ACCESS, keyword=keyword,
+                                       title=offer["title"], pages=offer.get("pages"),
+                                       pdf_url=offer["url"], recipient_id=out.get("recipient_id"),
+                                       gate_started_at=self.now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                       attempts=int(prev.get("attempts", 0)) + 1,
+                                       message_id=out.get("message_id"))
+                    else:
+                        dm = (self.catalog.dm_text(offer["guide"], offer["url"]) if offer.get("guide")
+                              else per_reel_dm_text(offer))
+                        out = self.sender.send_private_reply(cid, dm)
+                        self.state.put(cid, media_id=post["id"], guide=offer["id"], status="sent",
+                                       attempts=int(prev.get("attempts", 0)) + 1, message_id=out.get("message_id"))
                     res.sent += 1
                     self.sleep_fn(1.0)
                 except MetaMessagingError as exc:
@@ -283,4 +480,7 @@ def build_from_env(state_path: Path, send: bool) -> CommentKeywordPoller:
         sender=sender,
         graph_base=f"{host}/{version}",
         max_sends=max_sends,
+        follow_gate=fg.follow_gate_enabled(),
+        page_id=os.environ.get("META_PAGE_ID", "").strip(),
+        login_flow=flow,
     )

@@ -67,7 +67,9 @@
     "lead_magnet_enabled": true,
     "github_pages_guides_base_url": "https://dataaimentor.github.io/guides",
     "max_retries": 2,
-    "dm_template": "Hey {{username}}! Thanks for commenting on our post.\n\nHere's your free guide:\n\n{{guide_title}}\n\n{{direct_pdf_url}}\n\nYou can open or download the PDF directly.\n\nSave it for future reference and follow @dataaimentor for more Data Engineering and AI learning resources!"
+    "dm_template": "Hey {{username}}! Thanks for commenting on our post.\n\nHere's your free guide:\n\n{{guide_title}}\n\n{{direct_pdf_url}}\n\nYou can open or download the PDF directly.\n\nSave it for future reference and follow @dataaimentor for more Data Engineering and AI learning resources!",
+    "follow_gate": true,
+    "follow_gate_note": "FOLLOW_GATE env overrides; default true. Keyword comment -> private reply 'Send me the access' quick reply (no PDF link) -> tap opens 24h window + profile consent -> is_user_follow_business check -> follow prompt loop until following -> PDF delivered. FOLLOW_GATE=false restores direct-PDF private reply."
   },
   "orchestrator": {
     "mode": "sequential",
