@@ -369,7 +369,19 @@ class ReelRenderer:
             output_dir / "mixed_audio.m4a", total_duration,
         )
 
-        # 3) Remotion render agent (real per-frame motion, 1080x1920 30fps).
+        # 3) Real-visuals engine (v6): real execution footage for trap topics.
+        if os.environ.get("REAL_VISUALS") == "1" or spec.get("visual_engine") == "real":
+            try:
+                from content_platform.renderers.real_visuals import render_real_reel
+                video_path = render_real_reel(self.template_path.parents[2], output_dir)
+                cover_path = output_dir / "cover.jpg"
+                subprocess.run([self.ffmpeg_exe, "-y", "-ss", "1.2", "-i", str(video_path),
+                                "-frames:v", "1", "-q:v", "3", str(cover_path)],
+                               check=True, capture_output=True)
+                return {"video": video_path, "cover": cover_path, "audio": mixed}
+            except Exception as exc:
+                logger.warning("Real-visuals failed (%s); falling back.", exc)
+        # 4) Remotion render agent (real per-frame motion, 1080x1920 30fps).
         try:
             silent = render_remotion(
                 spec, durations, output_dir, self.template_path.parents[2])
