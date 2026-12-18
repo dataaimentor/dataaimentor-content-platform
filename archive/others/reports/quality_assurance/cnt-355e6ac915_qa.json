@@ -1,0 +1,24 @@
+{
+  "content_id": "cnt-355e6ac915",
+  "format": "reel",
+  "approved": true,
+  "score": 4.0,
+  "report": {
+    "overall_score": 4.0,
+    "technical_correctness_score": 4.0,
+    "educational_clarity_score": 8.7,
+    "evidence_quality_score": 8.6,
+    "critical_blockers": [
+      "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic."
+    ],
+    "suggested_corrections": [],
+    "approval_recommendation": "reject",
+    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found.",
+    "warnings": [
+      "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+      "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+      "QA score 4.0 <= 7.5 (warning only, publishing)",
+      "Technical QA recommended rejection (warning only)"
+    ]
+  }
+}

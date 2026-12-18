@@ -1,1 +1,20 @@
-{"reels": []}
+{
+ "reels": [
+  {
+   "hue": 19,
+   "scheme": "split-complementary",
+   "format": "kinetic",
+   "font": "grotesk-jetbrains",
+   "layout": "full-bleed",
+   "mascot": "bot",
+   "cta": "comment-thread",
+   "pace": 1.0,
+   "anim": 3,
+   "topic": "Timezone Bugs in Data Pipelines",
+   "archetype": "mistake_vs_correct",
+   "combo_id": "u10238131",
+   "position": 54,
+   "content_id": "cnt-355e6ac915"
+  }
+ ]
+}

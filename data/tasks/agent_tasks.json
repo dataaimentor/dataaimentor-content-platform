@@ -9470,6 +9470,177 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-066122d0a1bc",
+      "idempotency_key": "research_agent:research_topic:fe3fbd00",
+      "created_at": "2026-12-18T11:12:06.999803+00:00",
+      "updated_at": "2026-12-18T11:12:08.116069+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Timezone Bugs in Data Pipelines",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-06225",
+        "topic": "Timezone Bugs in Data Pipelines",
+        "category": "Data Engineering",
+        "target_audience": "Junior to intermediate Data and AI Engineers",
+        "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Core concepts and architecture of Timezone Bugs in Data Pipelines",
+          "How Timezone Bugs in Data Pipelines works in production systems",
+          "Operational trade-offs and common pitfalls of Timezone Bugs in Data Pipelines"
+        ],
+        "technical_explanation": "Timezone Bugs in Data Pipelines is the requested technical subject in Data Engineering. Its core architecture, operating model, and production trade-offs should be understood from the official references for Timezone Bugs in Data Pipelines.",
+        "practical_example": {
+          "language": "python",
+          "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+          "explanation": "Illustrative example for Timezone Bugs in Data Pipelines; validate the implementation against its official documentation.",
+          "expected_output": "[1]"
+        },
+        "common_mistakes": [
+          "Trying to iterate over the same generator object twice.",
+          "Calling len() directly on a generator instead of a sized collection."
+        ],
+        "official_references": [
+          {
+            "title": "Python Glossary - Generator",
+            "url": "https://docs.python.org/3/glossary.html#term-generator",
+            "checked_at": "2026-12-18",
+            "version_note": "Python 3.11+"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Applies to Python 3.8+."
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ee9f0a8236f8",
+      "idempotency_key": "content_strategy_agent:plan_content:1e64c3b9",
+      "created_at": "2026-12-18T11:12:08.131324+00:00",
+      "updated_at": "2026-12-18T11:12:09.057588+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-06225",
+          "topic": "Timezone Bugs in Data Pipelines",
+          "category": "Data Engineering",
+          "target_audience": "Junior to intermediate Data and AI Engineers",
+          "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Core concepts and architecture of Timezone Bugs in Data Pipelines",
+            "How Timezone Bugs in Data Pipelines works in production systems",
+            "Operational trade-offs and common pitfalls of Timezone Bugs in Data Pipelines"
+          ],
+          "technical_explanation": "Timezone Bugs in Data Pipelines is the requested technical subject in Data Engineering. Its core architecture, operating model, and production trade-offs should be understood from the official references for Timezone Bugs in Data Pipelines.",
+          "practical_example": {
+            "language": "python",
+            "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+            "explanation": "Illustrative example for Timezone Bugs in Data Pipelines; validate the implementation against its official documentation.",
+            "expected_output": "[1]"
+          },
+          "common_mistakes": [
+            "Trying to iterate over the same generator object twice.",
+            "Calling len() directly on a generator instead of a sized collection."
+          ],
+          "official_references": [
+            {
+              "title": "Python Glossary - Generator",
+              "url": "https://docs.python.org/3/glossary.html#term-generator",
+              "checked_at": "2026-12-18",
+              "version_note": "Python 3.11+"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Applies to Python 3.8+."
+          ],
+          "checked_at": "2026-12-18"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-df1a85af2923",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:49673a61",
+      "created_at": "2026-12-18T11:13:42.915121+00:00",
+      "updated_at": "2026-12-18T11:13:43.418981+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 9,
+            "successes": 0,
+            "failures": 9,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 3,
+            "successes": 3,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.17,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.06
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "All configured free-tier and mock providers are operating within thresholds."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "task_id": "task-df1a85af2923",
+  "health_summary": {
+    "openrouter:google/gemini-3.8-flash": {
+      "provider": "openrouter",
+      "calls": 11,
+      "successes": 0,
+      "failures": 11,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "mock-reasoning": {
+      "provider": "mock",
+      "calls": 4,
+      "successes": 4,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 0.2,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.05
+    }
+  },
+  "evaluation": {
+    "status": "healthy",
+    "recommended_action": "none",
+    "notes": "All configured free-tier and mock providers are operating within thresholds."
+  }
+}

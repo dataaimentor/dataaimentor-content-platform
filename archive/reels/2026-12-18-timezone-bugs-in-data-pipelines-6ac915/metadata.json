@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-355e6ac915",
+  "title": "Timezone Bugs in Data Pipelines",
+  "content_format": "reel",
+  "topic": "Timezone Bugs in Data Pipelines",
+  "category": "Data Engineering",
+  "created_at": "2026-12-18T11:13:42.899096+00:00",
+  "updated_at": "2026-12-18T11:13:42.899096+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 4.0,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915/script.md",
+      "size_bytes": 2019,
+      "sha256": "f65cc247b71705c96292700ecc56981ffe16717c2e3dac2fef7f1383180fcbd9"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915/caption.md",
+      "size_bytes": 480,
+      "sha256": "4e8da0afeeaf0737d460056bdd2e8316caa8134a29941ba392ef009aaed81f6b"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915/video.mp4",
+      "size_bytes": 12142063,
+      "sha256": "3436b0107d13cce9fb3f5c5446b2893be6144710ac37435130eccce76397a278"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915/cover.jpg",
+      "size_bytes": 96266,
+      "sha256": "ce0ad51ae30012b24de0d65e79c39a16b5cfe5239e4cf1c08ff27baa0068031c"
+    },
+    {
+      "filename": "audio.m4a",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915/audio.m4a",
+      "size_bytes": 585032,
+      "sha256": "6935679a8296792422fca85940025fc14f940ddc4a7e025e3cb3e6c10813e688"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-066122d0a1bc",
+    "task-ee9f0a8236f8"
+  ]
+}

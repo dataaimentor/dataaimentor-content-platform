@@ -1,0 +1,206 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 495 >>
+stream
+BT /F1 18 Tf 56 760 Td (Timezone Bugs in Data Pipelines Guide) Tj ET
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment TIMEZONE on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 1 of 10) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 560 >>
+stream
+BT /F1 18 Tf 56 760 Td (Contents) Tj ET
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 2 of 10) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 298 >>
+stream
+BT /F1 18 Tf 56 760 Td (Why this matters) Tj ET
+BT /F1 11 Tf 56 716 Td (One timezone bug can wreck a whole report.) Tj ET
+BT /F1 11 Tf 56 684 Td (Store timestamps in UTC and convert only at the presentation layer.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 3 of 10) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 794 >>
+stream
+BT /F1 18 Tf 56 760 Td (The concept: Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 11 Tf 56 716 Td (Timezone Bugs in Data Pipelines is the requested technical subject in Data Engineering.) Tj ET
+BT /F1 11 Tf 56 684 Td (Its core architecture, operating model, and production trade-offs should be understood from) Tj ET
+BT /F1 11 Tf 56 668 Td (the official references for Timezone Bugs in Data Pipelines.) Tj ET
+BT /F1 11 Tf 56 636 Td (- Core concepts and architecture of Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 11 Tf 56 604 Td (- How Timezone Bugs in Data Pipelines works in production systems) Tj ET
+BT /F1 11 Tf 56 572 Td (- Operational trade-offs and common pitfalls of Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 4 of 10) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 783 >>
+stream
+BT /F1 18 Tf 56 760 Td (Worked example) Tj ET
+BT /F1 11 Tf 56 716 Td (Illustrative example for Timezone Bugs in Data Pipelines; validate the implementation) Tj ET
+BT /F1 11 Tf 56 700 Td (against its official documentation.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 636 Td (def stream_rows\(rows\):) Tj ET
+BT /F1 11 Tf 56 604 Td (for row in rows:) Tj ET
+BT /F1 11 Tf 56 572 Td (if row.get\('active'\):) Tj ET
+BT /F1 11 Tf 56 540 Td (yield row['id']) Tj ET
+BT /F1 11 Tf 56 508 Td (ids = list\(stream_rows\([{'id': 1, 'active': True}, {'id': 2, 'active': False}]\)\)) Tj ET
+BT /F1 11 Tf 56 476 Td (print\(ids\)) Tj ET
+BT /F1 11 Tf 56 444 Td (Expected output: [1]) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 5 of 10) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 1232 >>
+stream
+BT /F1 18 Tf 56 760 Td (The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one.) Tj ET
+BT /F1 11 Tf 56 684 Td (- Unlocked: Core concepts and architecture of Timezone...) Tj ET
+BT /F1 11 Tf 56 652 Td (- Core concepts and architecture of Timezone...: Timezone Bugs in Data Pipelines is the) Tj ET
+BT /F1 11 Tf 56 636 Td (requested technical subject in Data Engineer...) Tj ET
+BT /F1 11 Tf 56 604 Td (- Unlocked: Operational trade-offs and common pitfalls...) Tj ET
+BT /F1 11 Tf 56 572 Td (- Operational trade-offs and common pitfalls...: Timezone Bugs in Data Pipelines is the) Tj ET
+BT /F1 11 Tf 56 556 Td (requested technical subject in Data Engineer...) Tj ET
+BT /F1 11 Tf 56 524 Td (- Unlocked: How Timezone Bugs in Data Pipelines works i...) Tj ET
+BT /F1 11 Tf 56 492 Td (- How Timezone Bugs in Data Pipelines works: Timezone Bugs in Data Pipelines is the) Tj ET
+BT /F1 11 Tf 56 476 Td (requested technical subject in Data Engineer...) Tj ET
+BT /F1 11 Tf 56 444 Td (- All unlocked: Understand how Timezone Bugs in Data Pipelines works in production pipelines) Tj ET
+BT /F1 11 Tf 56 428 Td (and wh...) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 6 of 10) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 319 >>
+stream
+BT /F1 18 Tf 56 760 Td (Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 716 Td (- Trying to iterate over the same generator object twice.) Tj ET
+BT /F1 11 Tf 56 684 Td (- Calling len\(\) directly on a generator instead of a sized collection.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 7 of 10) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 938 >>
+stream
+BT /F1 18 Tf 56 760 Td (Production checklist) Tj ET
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain Core concepts and architecture of Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 11 Tf 56 700 Td (without looking it up.) Tj ET
+BT /F1 11 Tf 56 668 Td (- [ ] I can explain How Timezone Bugs in Data Pipelines works in production systems without) Tj ET
+BT /F1 11 Tf 56 652 Td (looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] I can explain Operational trade-offs and common pitfalls of Timezone Bugs in Data) Tj ET
+BT /F1 11 Tf 56 604 Td (Pipelines without looking it up.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] Store timestamps in UTC and convert only at the presentation layer.) Tj ET
+BT /F1 11 Tf 56 540 Td (- [ ] I have checked: Applies to Python 3.8+.) Tj ET
+BT /F1 11 Tf 56 508 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 8 of 10) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 1187 >>
+stream
+BT /F1 18 Tf 56 760 Td (Interview questions) Tj ET
+BT /F1 11 Tf 56 716 Td (Q: Explain Timezone Bugs in Data Pipelines to a new teammate in two minutes. What do you say) Tj ET
+BT /F1 11 Tf 56 700 Td (first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does Core concepts and architecture of Timezone Bugs in Data Pipelines behave under) Tj ET
+BT /F1 11 Tf 56 652 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does How Timezone Bugs in Data Pipelines works in production systems behave under) Tj ET
+BT /F1 11 Tf 56 604 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: How does Operational trade-offs and common pitfalls of Timezone Bugs in Data Pipelines) Tj ET
+BT /F1 11 Tf 56 556 Td (behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Q: A teammate hits this in review: "Trying to iterate over the same generator object twice.") Tj ET
+BT /F1 11 Tf 56 508 Td (How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 476 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 9 of 10) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 237 >>
+stream
+BT /F1 18 Tf 56 760 Td (References) Tj ET
+BT /F1 11 Tf 56 716 Td (- Python Glossary - Generator: https://docs.python.org/3/glossary.html#term-generator) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TIMEZONE - page 10 of 10) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 22 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 10 >>
+endobj
+23 0 obj
+<< /Type /Catalog /Pages 22 0 R >>
+endobj
+xref
+0 24
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000625 00000 n 
+0000000752 00000 n 
+0000001363 00000 n 
+0000001490 00000 n 
+0000001839 00000 n 
+0000001966 00000 n 
+0000002811 00000 n 
+0000002938 00000 n 
+0000003773 00000 n 
+0000003902 00000 n 
+0000005187 00000 n 
+0000005316 00000 n 
+0000005687 00000 n 
+0000005816 00000 n 
+0000006806 00000 n 
+0000006935 00000 n 
+0000008175 00000 n 
+0000008304 00000 n 
+0000008593 00000 n 
+0000008722 00000 n 
+0000008841 00000 n 
+trailer
+<< /Size 24 /Root 23 0 R >>
+startxref
+8892
+%%EOF

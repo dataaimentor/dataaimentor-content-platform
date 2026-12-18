@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-06225_8236f8",
+  "topic": "Timezone Bugs in Data Pipelines",
+  "brief_id": "brief-06225",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "One timezone bug can wreck a whole report.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "Have you been hit by a timezone bug?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

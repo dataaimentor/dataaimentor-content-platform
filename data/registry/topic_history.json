@@ -592,6 +592,14 @@
       "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
       "concept_fingerprint": "c5c98a23caf478c1",
       "recorded_at": "2026-12-18T10:20:36.865170+00:00"
+    },
+    {
+      "content_id": "cnt-355e6ac915",
+      "topic": "Timezone Bugs in Data Pipelines",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
+      "concept_fingerprint": "19a66d432a55a1d0",
+      "recorded_at": "2026-12-18T11:12:09.086649+00:00"
     }
   ]
 }
