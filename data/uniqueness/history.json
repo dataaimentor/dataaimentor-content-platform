@@ -33,6 +33,24 @@
    "combo_id": "u66906155",
    "position": 55,
    "content_id": "cnt-0fd7eea4dc"
+  },
+  {
+   "hue": 0,
+   "scheme": "triadic",
+   "format": "manual",
+   "font": "patrick-jetbrains",
+   "layout": "center-stage",
+   "mascot": "orb",
+   "cta": "comment-thread",
+   "pace": 1.0,
+   "anim": 5,
+   "sticker_pack": "emoji-pop",
+   "theme": "dark",
+   "topic": "Data Quality Checks Every Pipeline Needs",
+   "archetype": "numbered_fix_tutorial",
+   "combo_id": "u199597344",
+   "position": 56,
+   "content_id": "cnt-5fd1553c4d"
   }
  ]
 }

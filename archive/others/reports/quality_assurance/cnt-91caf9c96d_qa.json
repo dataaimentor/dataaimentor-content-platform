@@ -1,0 +1,39 @@
+{
+  "content_id": "cnt-91caf9c96d",
+  "format": "guide",
+  "approved": true,
+  "score": 1.5,
+  "report": {
+    "overall_score": 1.5,
+    "technical_correctness_score": 3.0,
+    "educational_clarity_score": 1.0,
+    "evidence_quality_score": 1.0,
+    "critical_blockers": [
+      "Sections 4 through 12 consist of auto-generated mad-lib boilerplate that repeats the guide title and learning objective verbatim rather than providing technical guidance.",
+      "The code in Section 2 does not implement data quality checks; it merely calculates summary statistics without assertions, thresholds, or pass/fail evaluation logic.",
+      "None of the referenced tools (Great Expectations, dbt, Apache Airflow, Soda) are explained or utilized in the guide.",
+      "The guide content is severely degraded by keyword stuffing and ends abruptly with truncated text."
+    ],
+    "suggested_corrections": [
+      "Completely rewrite Sections 4 through 12 with genuine technical content explaining pipeline execution models, memory considerations, schema enforcement, boundary conditions, and idempotency in the context of data quality.",
+      "Update the implementation code to demonstrate actionable data quality validation (e.g., asserting non-null constraints, unique key checks, range checks, and schema validation with explicit exception handling or return statuses).",
+      "Provide practical examples referencing established frameworks like dbt test definitions, Great Expectations suites, or SodaCL checks as listed in the references.",
+      "Populate 'expected_output' with the actual output of the provided Python code block."
+    ],
+    "approval_recommendation": "reject",
+    "model_provider": "openrouter",
+    "model_name": "google/gemini-3.8-flash",
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": false,
+    "fallback_reason": null,
+    "warnings": [
+      "Sections 4 through 12 consist of auto-generated mad-lib boilerplate that repeats the guide title and learning objective verbatim rather than providing technical guidance.",
+      "The code in Section 2 does not implement data quality checks; it merely calculates summary statistics without assertions, thresholds, or pass/fail evaluation logic.",
+      "None of the referenced tools (Great Expectations, dbt, Apache Airflow, Soda) are explained or utilized in the guide.",
+      "The guide content is severely degraded by keyword stuffing and ends abruptly with truncated text.",
+      "QA score 1.5 <= 7.5 (warning only, publishing)",
+      "Technical QA recommended rejection (warning only)"
+    ]
+  }
+}

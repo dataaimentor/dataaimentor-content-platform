@@ -12416,6 +12416,233 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-0125f3eeec22",
+      "idempotency_key": "research_agent:research_topic:8073cc06",
+      "created_at": "2026-12-18T22:37:58.846037+00:00",
+      "updated_at": "2026-12-18T22:44:12.764143+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data Quality Checks Every Pipeline Needs",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "dqc-every-pipeline",
+        "topic": "Data Quality Checks Every Pipeline Needs",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers and pipeline developers",
+        "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "data quality checks every pipeline needs",
+          "data quality checks for completeness, accuracy, consistency, and freshness",
+          "data validation for schema, null, uniqueness, and referential integrity"
+        ],
+        "technical_explanation": "data quality checks are essential; every pipeline needs data quality checks, and each pipeline needs to define data quality checks for completeness, accuracy, consistency, and freshness; these data quality checks must be embedded in the pipeline as automated data tests.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\n\ndef data_quality_checks(df):\n    return {\n        'rows': len(df),\n        'null_cells': int(df.isna().sum().sum()),\n        'duplicate_rows': int(df.duplicated().sum()),\n    }\n\ndf = pd.DataFrame({'id': [1, 2, 2], 'value': [10, None, 20]})\nprint(data_quality_checks(df))",
+          "explanation": "The code defines a function that computes data quality checks (row count, null cells, duplicate rows) for a DataFrame, simulating a pipeline that applies data quality checks to its output."
+        },
+        "common_mistakes": [
+          "Only checking schema and ignoring data quality checks for completeness, accuracy, consistency, and freshness.",
+          "Running data quality checks after the pipeline instead of embedding them in every pipeline needs.",
+          "Assuming data quality checks are a one-time event rather than continuous monitoring."
+        ],
+        "official_references": [
+          {
+            "title": "Great Expectations Documentation",
+            "url": "https://docs.greatexpectations.io/",
+            "checked_at": "2025-04-01"
+          },
+          {
+            "title": "dbt Documentation",
+            "url": "https://docs.getdbt.com/",
+            "checked_at": "2025-04-01"
+          },
+          {
+            "title": "Apache Airflow Documentation",
+            "url": "https://airflow.apache.org/docs/",
+            "checked_at": "2025-04-01"
+          },
+          {
+            "title": "Soda Documentation",
+            "url": "https://soda.dev/docs/",
+            "checked_at": "2025-04-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "This angle focuses on the concrete set of data quality checks that every pipeline needs, giving a practical checklist rather than abstract data quality definitions.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-04-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-885ac1d81f5a",
+      "idempotency_key": "content_strategy_agent:plan_content:92502a26",
+      "created_at": "2026-12-18T22:44:12.782872+00:00",
+      "updated_at": "2026-12-18T22:44:28.197711+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dqc-every-pipeline",
+          "topic": "Data Quality Checks Every Pipeline Needs",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers and pipeline developers",
+          "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "data quality checks every pipeline needs",
+            "data quality checks for completeness, accuracy, consistency, and freshness",
+            "data validation for schema, null, uniqueness, and referential integrity"
+          ],
+          "technical_explanation": "data quality checks are essential; every pipeline needs data quality checks, and each pipeline needs to define data quality checks for completeness, accuracy, consistency, and freshness; these data quality checks must be embedded in the pipeline as automated data tests.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\n\ndef data_quality_checks(df):\n    return {\n        'rows': len(df),\n        'null_cells': int(df.isna().sum().sum()),\n        'duplicate_rows': int(df.duplicated().sum()),\n    }\n\ndf = pd.DataFrame({'id': [1, 2, 2], 'value': [10, None, 20]})\nprint(data_quality_checks(df))",
+            "explanation": "The code defines a function that computes data quality checks (row count, null cells, duplicate rows) for a DataFrame, simulating a pipeline that applies data quality checks to its output."
+          },
+          "common_mistakes": [
+            "Only checking schema and ignoring data quality checks for completeness, accuracy, consistency, and freshness.",
+            "Running data quality checks after the pipeline instead of embedding them in every pipeline needs.",
+            "Assuming data quality checks are a one-time event rather than continuous monitoring."
+          ],
+          "official_references": [
+            {
+              "title": "Great Expectations Documentation",
+              "url": "https://docs.greatexpectations.io/",
+              "checked_at": "2025-04-01"
+            },
+            {
+              "title": "dbt Documentation",
+              "url": "https://docs.getdbt.com/",
+              "checked_at": "2025-04-01"
+            },
+            {
+              "title": "Apache Airflow Documentation",
+              "url": "https://airflow.apache.org/docs/",
+              "checked_at": "2025-04-01"
+            },
+            {
+              "title": "Soda Documentation",
+              "url": "https://soda.dev/docs/",
+              "checked_at": "2025-04-01"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "This angle focuses on the concrete set of data quality checks that every pipeline needs, giving a practical checklist rather than abstract data quality definitions.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-04-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Your pipeline succeeded with exit code 0, but your analytics dashboard just reported $0 in revenue.",
+        "target_audience": "Junior to mid-level data engineers and analytics engineers building production ETL/ELT pipelines.",
+        "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+        "companion_formats": [
+          "carousel",
+          "technical_newsletter"
+        ],
+        "rework_rationale": "Initial content strategy established focusing on the silent failure modes of pipelines and immediate code-level defenses.",
+        "motion_cards": [
+          {
+            "title": "Trap: Silent Primary Key Duplicates",
+            "body": "Pipelines silently append duplicate records, skewing aggregate revenue models without ever throwing a runtime error.",
+            "terminal_lines": [
+              "dbt test --select test_unique_order_id",
+              "FAIL 12 duplicates found in stg_orders"
+            ]
+          },
+          {
+            "title": "Fix: Enforce Non-Null Ingestion Constraints",
+            "body": "Block downstream transformations immediately when critical join keys or timestamps arrive empty from raw upstream APIs.",
+            "terminal_lines": [
+              "assert df.filter(col(\"user_id\").isNull()).count() == 0",
+              "ValueError: Null user_id detected in batch"
+            ]
+          },
+          {
+            "title": "Tool: Volume Anomaly Detection",
+            "body": "Alert on sudden row count drops before machine learning models train on half-empty daily syncs.",
+            "terminal_lines": [
+              "expect_table_row_count_to_be_between(min_val=1000)",
+              "Status: FAILED (observed 14 rows)"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "CHECKS"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-cb0cfb2abaad",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:313a67f0",
+      "created_at": "2026-12-18T22:47:09.232937+00:00",
+      "updated_at": "2026-12-18T22:47:42.648574+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 331017.65,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 165508.83
+          },
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 9,
+            "successes": 3,
+            "failures": 6,
+            "rate_limits": 0,
+            "total_latency_ms": 35737.45,
+            "last_error": "ProviderError",
+            "success_rate": 0.333,
+            "avg_latency_ms": 3970.83
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Switch to non-paid fallback models (free alternatives) while the failing models recover; do not switch to paid APIs without approval.",
+        "notes": [
+          "No rate limits detected on any model (rate_limits: 0 for both), so this is a provider error issue, not throttling.",
+          "openrouter-qwen-2.5-free: 1 success / 1 failure (50% success rate); last_error ProviderError; avg latency ~165.5s, suggesting slow responses may be contributing to failures.",
+          "openrouter:google/gemini-3.8-flash: 3 successes / 6 failures (33% success rate); last_error ProviderError; avg latency ~4s but still failing.",
+          "Both models show ProviderError failures; recommend falling back to non-paid/free models and re-checking these endpoints later."
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

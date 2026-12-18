@@ -632,6 +632,22 @@
       "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
       "concept_fingerprint": "ae05ea2e99647600",
       "recorded_at": "2026-12-18T22:22:14.634583+00:00"
+    },
+    {
+      "content_id": "cnt-5fd1553c4d",
+      "topic": "Data Quality Checks Every Pipeline Needs",
+      "category": "Data Engineering",
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "concept_fingerprint": "3be39631f232d61b",
+      "recorded_at": "2026-12-18T22:44:28.217920+00:00"
+    },
+    {
+      "content_id": "cnt-91caf9c96d",
+      "topic": "Data Quality Checks Every Pipeline Needs",
+      "category": "Data Engineering",
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "concept_fingerprint": "3be39631f232d61b",
+      "recorded_at": "2026-12-18T22:46:59.160435+00:00"
     }
   ]
 }

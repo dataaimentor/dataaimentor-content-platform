@@ -1,0 +1,37 @@
+{
+  "task_id": "task-cb0cfb2abaad",
+  "health_summary": {
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 2,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 364393.4,
+      "last_error": "ProviderError",
+      "success_rate": 0.667,
+      "avg_latency_ms": 121464.47
+    },
+    "openrouter:google/gemini-3.8-flash": {
+      "provider": "openrouter",
+      "calls": 9,
+      "successes": 3,
+      "failures": 6,
+      "rate_limits": 0,
+      "total_latency_ms": 35737.45,
+      "last_error": "ProviderError",
+      "success_rate": 0.333,
+      "avg_latency_ms": 3970.83
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Switch to non-paid fallback models (free alternatives) while the failing models recover; do not switch to paid APIs without approval.",
+    "notes": [
+      "No rate limits detected on any model (rate_limits: 0 for both), so this is a provider error issue, not throttling.",
+      "openrouter-qwen-2.5-free: 1 success / 1 failure (50% success rate); last_error ProviderError; avg latency ~165.5s, suggesting slow responses may be contributing to failures.",
+      "openrouter:google/gemini-3.8-flash: 3 successes / 6 failures (33% success rate); last_error ProviderError; avg latency ~4s but still failing.",
+      "Both models show ProviderError failures; recommend falling back to non-paid/free models and re-checking these endpoints later."
+    ]
+  }
+}

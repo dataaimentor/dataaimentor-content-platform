@@ -4938,6 +4938,189 @@
       "created_at": "2026-12-18T22:22:14.634583+00:00",
       "updated_at": "2026-12-18T22:25:24.279793+00:00",
       "published_at": "2026-12-18T22:25:17+0000"
+    },
+    {
+      "content_id": "cnt-5fd1553c4d",
+      "content_title": "Data Quality Checks Every Pipeline Needs",
+      "topic": "Data Quality Checks Every Pipeline Needs",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "concept_fingerprint": "3be39631f232d61b",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Great Expectations Documentation",
+          "url": "https://docs.greatexpectations.io/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "dbt Documentation",
+          "url": "https://docs.getdbt.com/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "Apache Airflow Documentation",
+          "url": "https://airflow.apache.org/docs/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "Soda Documentation",
+          "url": "https://soda.dev/docs/",
+          "checked_at": "2025-04-01"
+        }
+      ],
+      "qa_score": 4.5,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 4.5,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 4.5,
+            "technical_correctness_score": 5.0,
+            "educational_clarity_score": 4.5,
+            "evidence_quality_score": 5.5,
+            "critical_blockers": [
+              "Narration and body text contain incomplete, grammatically broken sentences in Scene 6 ('Block downstream transformations immediately when critical join keys or timestamps.') and Scene 8 ('...before machine learning models train on half-empty.').",
+              "Terminal code snippets are severely truncated or syntactically invalid: Scene 6 has a standalone 'assert' without an expression, and Scene 8 truncates Great Expectations syntax ('expect_table_row_count_to_be_between(min_val=1').",
+              "Conceptual taxonomy mismatch: The 3 items are introduced as '3 fixes', but item 1 is titled a 'Trap' ('Trap: Silent Primary Key'), item 2 is a 'Fix' ('Fix: Enforce Non-Null'), and item 3 is a 'Tool' ('Tool: Volume Anomaly Detection'). This produces confusing voiceover lines like 'Fix 1: Trap: Silent Primary Key Duplicates' and nonsensical table mapping in Scene 4."
+            ],
+            "suggested_corrections": [
+              "Standardize the 3 items as 3 fundamental checks: 1. Uniqueness (Primary Key / Dedup), 2. Completeness (Not-Null Constraints on join keys/timestamps), 3. Freshness & Volume (Row Count Anomaly Detection).",
+              "Complete the narration and body sentences in Scene 6 ('...when critical join keys or timestamps contain null values') and Scene 8 ('...before models train on half-empty partitions').",
+              "Fix code snippets in the terminal: Provide valid syntax such as 'assert df[\"user_id\"].notnull().all()' in Scene 6, and complete the function call 'expect_table_row_count_to_be_between(min_value=1000, max_value=5000)' in Scene 8.",
+              "Correct the table in Scene 4 so column headers ('Check Type', 'Failure Mode', 'Implementation') align with meaningful values instead of fragmented placeholders."
+            ],
+            "approval_recommendation": "reject",
+            "model_provider": "openrouter",
+            "model_name": "google/gemini-3.8-flash",
+            "used_mock": false,
+            "used_model_fallback": false,
+            "used_deterministic_fallback": false,
+            "fallback_reason": null,
+            "warnings": [
+              "Narration and body text contain incomplete, grammatically broken sentences in Scene 6 ('Block downstream transformations immediately when critical join keys or timestamps.') and Scene 8 ('...before machine learning models train on half-empty.').",
+              "Terminal code snippets are severely truncated or syntactically invalid: Scene 6 has a standalone 'assert' without an expression, and Scene 8 truncates Great Expectations syntax ('expect_table_row_count_to_be_between(min_val=1').",
+              "Conceptual taxonomy mismatch: The 3 items are introduced as '3 fixes', but item 1 is titled a 'Trap' ('Trap: Silent Primary Key'), item 2 is a 'Fix' ('Fix: Enforce Non-Null'), and item 3 is a 'Tool' ('Tool: Volume Anomaly Detection'). This produces confusing voiceover lines like 'Fix 1: Trap: Silent Primary Key Duplicates' and nonsensical table mapping in Scene 4.",
+              "QA score 4.5 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5fd1553c4d/reel_0_457267607d.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5fd1553c4d/reel_1_14953f4e78.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": "cnt-91caf9c96d",
+      "associated_pdf_filename": "guide_0_84b9306dc9.pdf",
+      "associated_pdf_path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-91caf9c96d/guide_0_84b9306dc9.pdf",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_84b9306dc9.pdf",
+      "lead_magnet_enabled": true,
+      "comment_trigger_enabled": true,
+      "created_at": "2026-12-18T22:44:28.217920+00:00",
+      "updated_at": "2026-12-18T22:47:09.219396+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-91caf9c96d",
+      "content_title": "Data Quality Checks Every Pipeline Needs",
+      "topic": "Data Quality Checks Every Pipeline Needs",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "guide",
+      "content_format": "guide",
+      "difficulty": "beginner",
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "concept_fingerprint": "3be39631f232d61b",
+      "status": "qa_passed",
+      "sources": [
+        {
+          "title": "Great Expectations Documentation",
+          "url": "https://docs.greatexpectations.io/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "dbt Documentation",
+          "url": "https://docs.getdbt.com/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "Apache Airflow Documentation",
+          "url": "https://airflow.apache.org/docs/",
+          "checked_at": "2025-04-01"
+        },
+        {
+          "title": "Soda Documentation",
+          "url": "https://soda.dev/docs/",
+          "checked_at": "2025-04-01"
+        }
+      ],
+      "qa_score": 1.5,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 1.5,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 1.5,
+            "technical_correctness_score": 3.0,
+            "educational_clarity_score": 1.0,
+            "evidence_quality_score": 1.0,
+            "critical_blockers": [
+              "Sections 4 through 12 consist of auto-generated mad-lib boilerplate that repeats the guide title and learning objective verbatim rather than providing technical guidance.",
+              "The code in Section 2 does not implement data quality checks; it merely calculates summary statistics without assertions, thresholds, or pass/fail evaluation logic.",
+              "None of the referenced tools (Great Expectations, dbt, Apache Airflow, Soda) are explained or utilized in the guide.",
+              "The guide content is severely degraded by keyword stuffing and ends abruptly with truncated text."
+            ],
+            "suggested_corrections": [
+              "Completely rewrite Sections 4 through 12 with genuine technical content explaining pipeline execution models, memory considerations, schema enforcement, boundary conditions, and idempotency in the context of data quality.",
+              "Update the implementation code to demonstrate actionable data quality validation (e.g., asserting non-null constraints, unique key checks, range checks, and schema validation with explicit exception handling or return statuses).",
+              "Provide practical examples referencing established frameworks like dbt test definitions, Great Expectations suites, or SodaCL checks as listed in the references.",
+              "Populate 'expected_output' with the actual output of the provided Python code block."
+            ],
+            "approval_recommendation": "reject",
+            "model_provider": "openrouter",
+            "model_name": "google/gemini-3.8-flash",
+            "used_mock": false,
+            "used_model_fallback": false,
+            "used_deterministic_fallback": false,
+            "fallback_reason": null,
+            "warnings": [
+              "Sections 4 through 12 consist of auto-generated mad-lib boilerplate that repeats the guide title and learning objective verbatim rather than providing technical guidance.",
+              "The code in Section 2 does not implement data quality checks; it merely calculates summary statistics without assertions, thresholds, or pass/fail evaluation logic.",
+              "None of the referenced tools (Great Expectations, dbt, Apache Airflow, Soda) are explained or utilized in the guide.",
+              "The guide content is severely degraded by keyword stuffing and ends abruptly with truncated text.",
+              "QA score 1.5 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-91caf9c96d/guide_0_84b9306dc9.pdf"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-18T22:46:59.160435+00:00",
+      "updated_at": "2026-12-18T22:47:09.207424+00:00",
+      "published_at": null
     }
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_dqc-every-pipeline_d81f5a",
+  "topic": "Data Quality Checks Every Pipeline Needs",
+  "brief_id": "dqc-every-pipeline",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "Your pipeline passed. Your data didn't.",
+    "target_audience": "Junior to mid-level data engineers and analytics engineers building production ETL/ELT pipelines.",
+    "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+    "companion_formats": [
+      "carousel",
+      "technical_newsletter"
+    ],
+    "rework_rationale": "Initial content strategy established focusing on the silent failure modes of pipelines and immediate code-level defenses.",
+    "motion_cards": [
+      {
+        "title": "Trap: Silent Primary Key Duplicates",
+        "body": "Pipelines silently append duplicate records, skewing aggregate revenue models without ever throwing a runtime error.",
+        "terminal_lines": [
+          "dbt test --select test_unique_order_id",
+          "FAIL 12 duplicates found in stg_orders"
+        ]
+      },
+      {
+        "title": "Fix: Enforce Non-Null Ingestion Constraints",
+        "body": "Block downstream transformations immediately when critical join keys or timestamps arrive empty from raw upstream APIs.",
+        "terminal_lines": [
+          "assert df.filter(col(\"user_id\").isNull()).count() == 0",
+          "ValueError: Null user_id detected in batch"
+        ]
+      },
+      {
+        "title": "Tool: Volume Anomaly Detection",
+        "body": "Alert on sudden row count drops before machine learning models train on half-empty daily syncs.",
+        "terminal_lines": [
+          "expect_table_row_count_to_be_between(min_val=1000)",
+          "Status: FAILED (observed 14 rows)"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "CHECKS",
+    "comment_question": "Which check would have saved you last month?"
+  },
+  "formats": [
+    "reel",
+    "guide"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "recursive/flint-v1.1:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "google/gemini-3.8-flash",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": []
+}

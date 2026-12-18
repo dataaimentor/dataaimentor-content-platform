@@ -1,0 +1,37 @@
+{
+  "content_id": "cnt-5fd1553c4d",
+  "format": "reel",
+  "approved": true,
+  "score": 4.5,
+  "report": {
+    "overall_score": 4.5,
+    "technical_correctness_score": 5.0,
+    "educational_clarity_score": 4.5,
+    "evidence_quality_score": 5.5,
+    "critical_blockers": [
+      "Narration and body text contain incomplete, grammatically broken sentences in Scene 6 ('Block downstream transformations immediately when critical join keys or timestamps.') and Scene 8 ('...before machine learning models train on half-empty.').",
+      "Terminal code snippets are severely truncated or syntactically invalid: Scene 6 has a standalone 'assert' without an expression, and Scene 8 truncates Great Expectations syntax ('expect_table_row_count_to_be_between(min_val=1').",
+      "Conceptual taxonomy mismatch: The 3 items are introduced as '3 fixes', but item 1 is titled a 'Trap' ('Trap: Silent Primary Key'), item 2 is a 'Fix' ('Fix: Enforce Non-Null'), and item 3 is a 'Tool' ('Tool: Volume Anomaly Detection'). This produces confusing voiceover lines like 'Fix 1: Trap: Silent Primary Key Duplicates' and nonsensical table mapping in Scene 4."
+    ],
+    "suggested_corrections": [
+      "Standardize the 3 items as 3 fundamental checks: 1. Uniqueness (Primary Key / Dedup), 2. Completeness (Not-Null Constraints on join keys/timestamps), 3. Freshness & Volume (Row Count Anomaly Detection).",
+      "Complete the narration and body sentences in Scene 6 ('...when critical join keys or timestamps contain null values') and Scene 8 ('...before models train on half-empty partitions').",
+      "Fix code snippets in the terminal: Provide valid syntax such as 'assert df[\"user_id\"].notnull().all()' in Scene 6, and complete the function call 'expect_table_row_count_to_be_between(min_value=1000, max_value=5000)' in Scene 8.",
+      "Correct the table in Scene 4 so column headers ('Check Type', 'Failure Mode', 'Implementation') align with meaningful values instead of fragmented placeholders."
+    ],
+    "approval_recommendation": "reject",
+    "model_provider": "openrouter",
+    "model_name": "google/gemini-3.8-flash",
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": false,
+    "fallback_reason": null,
+    "warnings": [
+      "Narration and body text contain incomplete, grammatically broken sentences in Scene 6 ('Block downstream transformations immediately when critical join keys or timestamps.') and Scene 8 ('...before machine learning models train on half-empty.').",
+      "Terminal code snippets are severely truncated or syntactically invalid: Scene 6 has a standalone 'assert' without an expression, and Scene 8 truncates Great Expectations syntax ('expect_table_row_count_to_be_between(min_val=1').",
+      "Conceptual taxonomy mismatch: The 3 items are introduced as '3 fixes', but item 1 is titled a 'Trap' ('Trap: Silent Primary Key'), item 2 is a 'Fix' ('Fix: Enforce Non-Null'), and item 3 is a 'Tool' ('Tool: Volume Anomaly Detection'). This produces confusing voiceover lines like 'Fix 1: Trap: Silent Primary Key Duplicates' and nonsensical table mapping in Scene 4.",
+      "QA score 4.5 <= 7.5 (warning only, publishing)",
+      "Technical QA recommended rejection (warning only)"
+    ]
+  }
+}

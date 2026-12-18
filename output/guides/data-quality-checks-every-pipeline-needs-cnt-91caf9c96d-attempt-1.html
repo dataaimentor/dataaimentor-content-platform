@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.6;
+    font-size: 11pt;
+    margin: 0;
+  }
+  .header {
+    border-bottom: 3px solid #0284c7;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .brand {
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0284c7;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 22pt;
+    margin: 6px 0 4px 0;
+    color: #0f172a;
+  }
+  .subtitle {
+    font-size: 11pt;
+    color: #475569;
+  }
+  .objective-box {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 12px 16px;
+    margin: 16px 0 22px 0;
+    border-radius: 6px;
+  }
+  section {
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+    page-break-before: always;
+  }
+  .toc {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #0c4a6e;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9.5pt;
+    padding: 12px 14px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .callout {
+    background: #fefce8;
+    border-left: 4px solid #ca8a04;
+    padding: 10px 14px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  .expected-output {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9pt;
+    margin-top: 8px;
+  }
+  .footer {
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 9pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">Data AI Mentor • Technical Field Guide</div>
+    <h1>Data Quality Checks Every Pipeline Needs</h1>
+    <div class="subtitle">Data AI Mentor Field Guide • Data Engineering • Difficulty: Beginner</div>
+  </div>
+
+  <div class="objective-box">
+    <strong>Learning Objective:</strong> Learn which data quality checks every pipeline needs and how to implement them.
+  </div>
+
+  <div class="toc">
+    <h3>Contents</h3>
+    <ul><li>1. Core Architecture &amp; Concepts</li><li>2. Practical Implementation</li><li>3. Common Mistakes &amp; Version Caveats</li><li>4. Execution Model &amp; Data Flow</li><li>5. Memory &amp; Resource Footprint</li><li>6. Schema &amp; Input Validation</li><li>7. Edge-Case &amp; Empty-Input Handling</li><li>8. Error Handling &amp; Retry Boundaries</li><li>9. Idempotency &amp; State Safety</li><li>10. Unit Testing Strategy</li><li>11. Integration &amp; Contract Testing</li><li>12. Observability &amp; Structured Logging</li><li>13. Performance &amp; Bottleneck Diagnosis</li><li>14. Security &amp; Least-Privilege Access</li><li>15. Configuration &amp; Environment Parity</li><li>16. Migration &amp; Backfill Patterns</li><li>17. Architecture Trade-Off Matrix</li><li>18. Production Readiness Checklist</li></ul>
+  </div>
+
+  <section><h2>1. Core Architecture &amp; Concepts</h2><p>data quality checks are essential; every pipeline needs data quality checks, and each pipeline needs to define data quality checks for completeness, accuracy, consistency, and freshness; these data quality checks must be embedded in the pipeline as automated data tests. Key concepts covered in this guide include: data quality checks every pipeline needs, data quality checks for completeness, accuracy, consistency, and freshness, data validation for schema, null, uniqueness, and referential integrity.</p><div class='callout'>Target Audience: Data engineers and pipeline developers</div></section>
+<section><h2>2. Practical Implementation</h2><p>The code defines a function that computes data quality checks (row count, null cells, duplicate rows) for a DataFrame, simulating a pipeline that applies data quality checks to its output. Review the code carefully and verify edge cases before deploying to production.</p><pre><code>import pandas as pd
+
+def data_quality_checks(df):
+    return {
+        &#x27;rows&#x27;: len(df),
+        &#x27;null_cells&#x27;: int(df.isna().sum().sum()),
+        &#x27;duplicate_rows&#x27;: int(df.duplicated().sum()),
+    }
+
+df = pd.DataFrame({&#x27;id&#x27;: [1, 2, 2], &#x27;value&#x27;: [10, None, 20]})
+print(data_quality_checks(df))</code></pre></section>
+<section><h2>3. Common Mistakes &amp; Version Caveats</h2><p>Production failures often stem from subtle misunderstandings: Only checking schema and ignoring data quality checks for completeness, accuracy, consistency, and freshness. Running data quality checks after the pipeline instead of embedding them in every pipeline needs. Assuming data quality checks are a one-time event rather than continuous monitoring.</p><div class='callout'>This angle focuses on the concrete set of data quality checks that every pipeline needs, giving a practical checklist rather than abstract data quality definitions.</div></section>
+<section><h2>4. Execution Model &amp; Data Flow</h2><p>Trace how Data Quality Checks Every Pipeline Needs processes records step by step across stages without silent state corruption. For Data Quality Checks Every Pipeline Needs, start with data quality checks every pipeline needs: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks every pipeline needs working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>5. Memory &amp; Resource Footprint</h2><p>Analyze memory allocation, streaming vs batching trade-offs, and resource bounds for Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data quality checks for completeness, accuracy, consistency, and freshness: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks for completeness, accuracy, consistency, and freshness working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>6. Schema &amp; Input Validation</h2><p>Enforce explicit schema contracts at ingestion boundaries before applying Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data validation for schema, null, uniqueness, and referential integrity: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data validation for schema, null, uniqueness, and referential integrity working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>7. Edge-Case &amp; Empty-Input Handling</h2><p>Design deterministic guards for null values, empty collections, and malformed payloads in Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data quality checks every pipeline needs: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks every pipeline needs working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>8. Error Handling &amp; Retry Boundaries</h2><p>Separate transient failures from permanent validation errors when running Data Quality Checks Every Pipeline Needs in production. For Data Quality Checks Every Pipeline Needs, start with data quality checks for completeness, accuracy, consistency, and freshness: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks for completeness, accuracy, consistency, and freshness working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>9. Idempotency &amp; State Safety</h2><p>Ensure re-running Data Quality Checks Every Pipeline Needs pipelines produces consistent results without duplicate side effects. For Data Quality Checks Every Pipeline Needs, start with data validation for schema, null, uniqueness, and referential integrity: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data validation for schema, null, uniqueness, and referential integrity working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>10. Unit Testing Strategy</h2><p>Write fast, isolated unit tests covering happy paths, boundary conditions, and failure modes for Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data quality checks every pipeline needs: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks every pipeline needs working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>11. Integration &amp; Contract Testing</h2><p>Verify end-to-end data contracts and downstream consumers for Data Quality Checks Every Pipeline Needs without relying on fragile mocks. For Data Quality Checks Every Pipeline Needs, start with data quality checks for completeness, accuracy, consistency, and freshness: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks for completeness, accuracy, consistency, and freshness working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>12. Observability &amp; Structured Logging</h2><p>Emit structured logs, latency metrics, and correlation IDs for Data Quality Checks Every Pipeline Needs without exposing secrets. For Data Quality Checks Every Pipeline Needs, start with data validation for schema, null, uniqueness, and referential integrity: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data validation for schema, null, uniqueness, and referential integrity working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>13. Performance &amp; Bottleneck Diagnosis</h2><p>Profile I/O, serialization, and compute stages in Data Quality Checks Every Pipeline Needs using reproducible measurements rather than guesswork. For Data Quality Checks Every Pipeline Needs, start with data quality checks every pipeline needs: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks every pipeline needs working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>14. Security &amp; Least-Privilege Access</h2><p>Apply least-privilege credentials, input sanitization, and safe path handling around Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data quality checks for completeness, accuracy, consistency, and freshness: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks for completeness, accuracy, consistency, and freshness working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>15. Configuration &amp; Environment Parity</h2><p>Keep environment-specific settings externalized and validated across local, CI, and production runs for Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data validation for schema, null, uniqueness, and referential integrity: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data validation for schema, null, uniqueness, and referential integrity working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>16. Migration &amp; Backfill Patterns</h2><p>Plan safe incremental rollouts and historical backfills when introducing Data Quality Checks Every Pipeline Needs into existing Data Engineering systems. For Data Quality Checks Every Pipeline Needs, start with data quality checks every pipeline needs: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks every pipeline needs working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>17. Architecture Trade-Off Matrix</h2><p>Compare Data Quality Checks Every Pipeline Needs against simpler alternatives based on operational complexity, team skills, and SLA needs. For Data Quality Checks Every Pipeline Needs, start with data quality checks for completeness, accuracy, consistency, and freshness: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data quality checks for completeness, accuracy, consistency, and freshness working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>18. Production Readiness Checklist</h2><p>Confirm schema validation, deterministic tests, rollback paths, and monitoring alerts before shipping Data Quality Checks Every Pipeline Needs. For Data Quality Checks Every Pipeline Needs, start with data validation for schema, null, uniqueness, and referential integrity: run it on one real input, record what changes, and only then generalise. Learn which data quality checks every pipeline needs and how to implement them.</p><div class='callout'>Checkpoint (Data Engineering): show data validation for schema, null, uniqueness, and referential integrity working on a real Data Quality Checks Every Pipeline Needs input before you ship.</div></section>
+<section><h2>Practical Exercises</h2><ul><li><strong>Adapt the Data Quality Checks Every Pipeline Needs example to handle malformed or empty input records gracefully.</strong><br/><em>Hint: Add explicit boundary checks and unit tests for empty inputs.</em></li></ul><h2>Revision Summary</h2><ul><li>Learn which data quality checks every pipeline needs and how to implement them.</li><li>Remember: data quality checks every pipeline needs</li><li>Remember: data quality checks for completeness, accuracy, consistency, and freshness</li><li>Remember: data validation for schema, null, uniqueness, and referential integrity</li></ul><h2>Official References</h2><ul><li>Great Expectations Documentation: <a href='https://docs.greatexpectations.io/'>https://docs.greatexpectations.io/</a></li><li>dbt Documentation: <a href='https://docs.getdbt.com/'>https://docs.getdbt.com/</a></li><li>Apache Airflow Documentation: <a href='https://airflow.apache.org/docs/'>https://airflow.apache.org/docs/</a></li><li>Soda Documentation: <a href='https://soda.dev/docs/'>https://soda.dev/docs/</a></li></ul></section>
+
+  <div class="footer">
+    © 2026 Data AI Mentor (@dataaimentor) • Educational Reference
+  </div>
+</body>
+</html>

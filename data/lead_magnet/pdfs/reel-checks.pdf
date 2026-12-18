@@ -1,0 +1,228 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 545 >>
+stream
+BT /F2 20 Tf 56 756 Td (Data Quality Checks Every Pipeline Needs Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment CHECKS on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 612 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Data Quality Checks Every Pipeline Needs) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 350 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Your pipeline passed. Your data didn't.) Tj ET
+BT /F1 11 Tf 56 684 Td (Learn which data quality checks every pipeline needs and how to implement them.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 887 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Data Quality Checks Every Pipeline Needs) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (data quality checks are essential; every pipeline needs data quality checks, and each) Tj ET
+BT /F1 11 Tf 56 700 Td (pipeline needs to define data quality checks for completeness, accuracy, consistency, and) Tj ET
+BT /F1 11 Tf 56 684 Td (freshness; these data quality checks must be embedded in the pipeline as automated data) Tj ET
+BT /F1 11 Tf 56 668 Td (tests.) Tj ET
+BT /F1 11 Tf 56 636 Td (- data quality checks every pipeline needs) Tj ET
+BT /F1 11 Tf 56 604 Td (- data quality checks for completeness, accuracy, consistency, and freshness) Tj ET
+BT /F1 11 Tf 56 572 Td (- data validation for schema, null, uniqueness, and referential integrity) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1069 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (The code defines a function that computes data quality checks \(row count, null cells,) Tj ET
+BT /F1 11 Tf 56 700 Td (duplicate rows\) for a DataFrame, simulating a pipeline that applies data quality checks to) Tj ET
+BT /F1 11 Tf 56 684 Td (its output.) Tj ET
+BT /F1 11 Tf 56 652 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 620 Td (import pandas as pd) Tj ET
+BT /F1 11 Tf 56 588 Td (def data_quality_checks\(df\):) Tj ET
+BT /F1 11 Tf 56 556 Td (return {) Tj ET
+BT /F1 11 Tf 56 524 Td ('rows': len\(df\),) Tj ET
+BT /F1 11 Tf 56 492 Td ('null_cells': int\(df.isna\(\).sum\(\).sum\(\)\),) Tj ET
+BT /F1 11 Tf 56 460 Td ('duplicate_rows': int\(df.duplicated\(\).sum\(\)\),) Tj ET
+BT /F1 11 Tf 56 428 Td (}) Tj ET
+BT /F1 11 Tf 56 396 Td (df = pd.DataFrame\({'id': [1, 2, 2], 'value': [10, None, 20]}\)) Tj ET
+BT /F1 11 Tf 56 364 Td (print\(data_quality_checks\(df\)\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1203 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one.) Tj ET
+BT /F1 11 Tf 56 684 Td (- Unlocked: Trap: Silent Primary Key Duplicates) Tj ET
+BT /F1 11 Tf 56 652 Td (- Trap: Silent Primary Key Duplicates: Pipelines silently append duplicate records, skewing) Tj ET
+BT /F1 11 Tf 56 636 Td (aggregate revenue models.) Tj ET
+BT /F1 11 Tf 56 604 Td (- Unlocked: Fix: Enforce Non-Null Ingestion Constraints) Tj ET
+BT /F1 11 Tf 56 572 Td (- Fix: Enforce Non-Null Ingestion Constraints: Block downstream transformations immediately) Tj ET
+BT /F1 11 Tf 56 556 Td (when critical join keys or timestamps.) Tj ET
+BT /F1 11 Tf 56 524 Td (- Unlocked: Tool: Volume Anomaly Detection) Tj ET
+BT /F1 11 Tf 56 492 Td (- Tool: Volume Anomaly Detection: Alert on sudden row count drops before machine learning) Tj ET
+BT /F1 11 Tf 56 476 Td (models train on half-empty.) Tj ET
+BT /F1 11 Tf 56 444 Td (- All unlocked: Learn which data quality checks every pipeline needs and how to implement) Tj ET
+BT /F1 11 Tf 56 428 Td (them.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 623 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Only checking schema and ignoring data quality checks for completeness, accuracy,) Tj ET
+BT /F1 11 Tf 56 700 Td (consistency, and freshness.) Tj ET
+BT /F1 11 Tf 56 668 Td (- Running data quality checks after the pipeline instead of embedding them in every pipeline) Tj ET
+BT /F1 11 Tf 56 652 Td (needs.) Tj ET
+BT /F1 11 Tf 56 620 Td (- Assuming data quality checks are a one-time event rather than continuous monitoring.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 865 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain data quality checks every pipeline needs without looking it up.) Tj ET
+BT /F1 11 Tf 56 684 Td (- [ ] I can explain data quality checks for completeness, accuracy, consistency, and) Tj ET
+BT /F1 11 Tf 56 668 Td (freshness without looking it up.) Tj ET
+BT /F1 11 Tf 56 636 Td (- [ ] I can explain data validation for schema, null, uniqueness, and referential integrity) Tj ET
+BT /F1 11 Tf 56 620 Td (without looking it up.) Tj ET
+BT /F1 11 Tf 56 588 Td (- [ ] Learn which data quality checks every pipeline needs and how to implement them.) Tj ET
+BT /F1 11 Tf 56 556 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1273 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Data Quality Checks Every Pipeline Needs to a new teammate in two minutes. What) Tj ET
+BT /F1 11 Tf 56 700 Td (do you say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does data quality checks every pipeline needs behave under production load, and how) Tj ET
+BT /F1 11 Tf 56 652 Td (would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does data quality checks for completeness, accuracy, consistency, and freshness) Tj ET
+BT /F1 11 Tf 56 604 Td (behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: How does data validation for schema, null, uniqueness, and referential integrity behave) Tj ET
+BT /F1 11 Tf 56 556 Td (under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Q: A teammate hits this in review: "Only checking schema and ignoring data quality checks) Tj ET
+BT /F1 11 Tf 56 508 Td (for completeness, accuracy, consistency, and freshness." How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 476 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 514 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Great Expectations Documentation: https://docs.greatexpectations.io/) Tj ET
+BT /F1 11 Tf 56 684 Td (- dbt Documentation: https://docs.getdbt.com/) Tj ET
+BT /F1 11 Tf 56 652 Td (- Apache Airflow Documentation: https://airflow.apache.org/docs/) Tj ET
+BT /F1 11 Tf 56 620 Td (- Soda Documentation: https://soda.dev/docs/) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CHECKS - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000750 00000 n 
+0000000887 00000 n 
+0000001550 00000 n 
+0000001687 00000 n 
+0000002088 00000 n 
+0000002225 00000 n 
+0000003163 00000 n 
+0000003301 00000 n 
+0000004423 00000 n 
+0000004562 00000 n 
+0000005818 00000 n 
+0000005957 00000 n 
+0000006632 00000 n 
+0000006771 00000 n 
+0000007688 00000 n 
+0000007827 00000 n 
+0000009153 00000 n 
+0000009292 00000 n 
+0000009858 00000 n 
+0000009997 00000 n 
+0000010117 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+10168
+%%EOF

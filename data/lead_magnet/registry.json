@@ -24,6 +24,14 @@
       "pages": 10,
       "content_id": "cnt-0fd7eea4dc",
       "date": "2026-12-18"
+    },
+    {
+      "keyword": "CHECKS",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-checks.pdf",
+      "title": "Data Quality Checks Every Pipeline Needs Guide",
+      "pages": 10,
+      "content_id": "cnt-5fd1553c4d",
+      "date": "2026-12-18"
     }
   ]
 }

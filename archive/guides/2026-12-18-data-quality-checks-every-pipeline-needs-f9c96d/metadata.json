@@ -1,0 +1,354 @@
+{
+  "content_id": "cnt-91caf9c96d",
+  "title": "Data Quality Checks Every Pipeline Needs",
+  "content_format": "guide",
+  "topic": "Data Quality Checks Every Pipeline Needs",
+  "category": "Data Engineering",
+  "created_at": "2026-12-18T22:47:09.216318+00:00",
+  "updated_at": "2026-12-18T22:47:09.228703+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 1.5,
+  "associated_guide_id": null,
+  "associated_reel_id": "cnt-5fd1553c4d",
+  "file_manifest": [
+    {
+      "filename": "guide.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-18-data-quality-checks-every-pipeline-needs-f9c96d/guide.md",
+      "size_bytes": 8343,
+      "sha256": "58379bdea40d7ad9213f6b66bd992a951e26f0b44ca601eefcfd85556efef971"
+    },
+    {
+      "filename": "guide.pdf",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-18-data-quality-checks-every-pipeline-needs-f9c96d/guide.pdf",
+      "size_bytes": 107441,
+      "sha256": "84b9306dc90e60601b620af83e9bc07578d104305fac9ecf6ead2e189471c665"
+    }
+  ],
+  "model_provider": "openrouter",
+  "model_name": "recursive/flint-v1.1:free",
+  "model_info": {
+    "agent_fallback_chains": {
+      "topic_scout": [
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "mock-reasoning"
+      ],
+      "opportunity_scout": [
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "mock-reasoning"
+      ],
+      "hook_agent": [
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "mock-reasoning"
+      ],
+      "scriptwriter": [
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "mock-reasoning"
+      ],
+      "fact_check": [
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "mock-reasoning"
+      ],
+      "visual_director": [
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "mock-reasoning"
+      ],
+      "storyboard_agent": [
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "mock-reasoning"
+      ],
+      "uniqueness_agent": [
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "mock-reasoning"
+      ],
+      "typography_agent": [
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "mock-reasoning"
+      ],
+      "palette_agent": [
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "mock-reasoning"
+      ],
+      "motion_agent": [
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "mock-reasoning"
+      ],
+      "voice_agent": [
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "mock-reasoning"
+      ],
+      "caption_cta": [
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "mock-reasoning"
+      ],
+      "pdf_agent": [
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "mock-reasoning"
+      ],
+      "qa_critic": [
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "mock-reasoning"
+      ],
+      "frame_qa_critic": [
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "mock-reasoning"
+      ],
+      "analytics_feedback": [
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "mock-reasoning"
+      ],
+      "community_agent": [
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "mock-reasoning"
+      ],
+      "publisher_agent": [
+        "groq-gpt-oss-20b",
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "mock-reasoning"
+      ],
+      "archivist_agent": [
+        "github-gpt-4o-mini",
+        "openrouter-qwen-2.5-free",
+        "groq-gpt-oss-120b",
+        "groq-gpt-oss-20b",
+        "mock-reasoning"
+      ]
+    },
+    "content_model_override": "google/gemini-3.8-flash",
+    "content_model_override_key": "openrouter:google/gemini-3.8-flash",
+    "aliases": {
+      "default_fast": {
+        "provider": "openrouter",
+        "model_id": "google/gemini-3.8-flash",
+        "model_key": "openrouter:google/gemini-3.8-flash",
+        "fallback": "openrouter-qwen-2.5-free",
+        "max_tokens": 4096,
+        "supports_json": true,
+        "explicit_override": true,
+        "api_key_env": "OPENROUTER_API_KEY",
+        "api_key_present": true
+      },
+      "default_qa": {
+        "provider": "openrouter",
+        "model_id": "google/gemini-3.8-flash",
+        "model_key": "openrouter:google/gemini-3.8-flash",
+        "fallback": "openrouter-qwen-2.5-free",
+        "max_tokens": 4096,
+        "supports_json": true,
+        "explicit_override": true,
+        "api_key_env": "OPENROUTER_API_KEY",
+        "api_key_present": true
+      },
+      "default_reasoning": {
+        "provider": "openrouter",
+        "model_id": "google/gemini-3.8-flash",
+        "model_key": "openrouter:google/gemini-3.8-flash",
+        "fallback": "openrouter-qwen-2.5-free",
+        "max_tokens": 4096,
+        "supports_json": true,
+        "explicit_override": true,
+        "api_key_env": "OPENROUTER_API_KEY",
+        "api_key_present": true
+      }
+    },
+    "warnings": [],
+    "actual": {
+      "default_reasoning": {
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "provider": "openrouter",
+        "model_id": "google/gemini-3.8-flash",
+        "requested_provider": "openrouter",
+        "requested_model_id": "google/gemini-3.8-flash",
+        "used_fallback": false,
+        "fallback_reason": null
+      },
+      "default_qa": {
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "provider": "openrouter",
+        "model_id": "google/gemini-3.8-flash",
+        "requested_provider": "openrouter",
+        "requested_model_id": "google/gemini-3.8-flash",
+        "used_fallback": false,
+        "fallback_reason": null
+      }
+    },
+    "events": [
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_reasoning",
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 3733. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=3359"
+      },
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_reasoning",
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size.",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=1679"
+      },
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 3391. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=3051"
+      },
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size.",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=1525"
+      },
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 3391. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=3051"
+      },
+      {
+        "type": "adaptive_max_tokens",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter:google/gemini-3.8-flash",
+          "openrouter-qwen-2.5-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "google/gemini-3.8-flash",
+        "reason": "openrouter HTTP error 402: This request's maximum cost exceeds your available credits. Add credits, or lower max_tokens or prompt size.",
+        "message": "402 credits: retrying openrouter/google/gemini-3.8-flash with max_tokens=1525"
+      }
+    ],
+    "used_mock": false,
+    "used_fallback": false,
+    "research": {
+      "provider": "openrouter",
+      "model_id": "recursive/flint-v1.1:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "google/gemini-3.8-flash",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "agent_execution_ids": [
+    "task-0125f3eeec22",
+    "task-885ac1d81f5a"
+  ]
+}

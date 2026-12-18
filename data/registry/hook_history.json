@@ -70,6 +70,13 @@
       "hook": "Same prompt, different answer. Here's why.",
       "hook_pattern": "statement",
       "at": "2026-12-18T22:24:30+00:00"
+    },
+    {
+      "content_id": "cnt-5fd1553c4d",
+      "topic": "Data Quality Checks Every Pipeline Needs",
+      "hook": "Your pipeline passed. Your data didn't.",
+      "hook_pattern": "statement",
+      "at": "2026-12-18T22:46:59+00:00"
     }
   ]
 }
