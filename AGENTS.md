@@ -126,9 +126,11 @@ Use all permutations and combinations — never hand-pick "the usual" look.
 - **First 1s: poster frame** — repo `assets/logo.png`, hook headline,
   keyword pill, @dataaimentor handle; doubles as cover. Inside safe
   zones, hero-scale type.
-- **Last 2s: outro** — logo, Like / Comment / Share pop-ins, "Follow
-  @dataaimentor for Data & AI learning". Overlays within existing
-  duration; audio untouched; nothing on the right rail.
+- **Last 2s: outro** — repo logo prominent, "Follow @dataaimentor
+  for Data & AI learning", "Comment KEYWORD for the free PDF"
+  (spoken in CTA narration + on-screen pill), Like / Comment / Share
+  pop-ins. Clean centred lockup inside safe band, no overlap/
+  clipping; overlays within existing duration, nothing on rail.
 
 ### 1.7 Real model, loud fallback, topic-specific content
 - Live runs use the real model (`INSTAGRAM_CONTENT_MODEL`, currently
@@ -160,7 +162,11 @@ rule: **QA should not block unless it is very, very worst.**
   killed run #88 must never return — regression-tested).
 - Frame QA auto-checks before render: caption band, hero width,
   bottom emptiness, rail overlap, clipping, sticker cap, hold length —
-  and auto-fixes what it can.
+  and auto-fixes what it can. Layout zone contract (19 Dec, SAMPLING
+  rejection): header strip y248–324 (ransom one row, kicker ≤12 chars,
+  no duplicate eyebrow), content y336–1152, reserved caption band
+  y1208–1372 outside all transforms, no colliding overlays; estimated
+  overlaps are catastrophic and block in QualityGate.
 
 ### 1.9 Autonomous ops — monitor, fix, rerun, no waiting on humans
 Ops agents watch GitHub Actions runs, classify failures (model_id,

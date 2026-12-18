@@ -38,3 +38,9 @@ recipes.json are original implementations for data/AI reels.
 - Exactly 20 agents: 8 departments x maker+critic + 4 monitors, MCP blackboard, pair consensus, monitor arbitrates.
 - Storyboard every beat to a recipe before render; opening first, outro last; frame QA after.
 - Recipes drive distinct Remotion animation, not just labels; capture real pages/tools as hero material.
+
+## Frame QA overlap gate (19 Dec 2026)
+- Estimated zone overlaps (headline+cards vs caption band, colliding
+  overlay recipes, outro missing spoken comment+follow) are
+  catastrophic and block in QualityGate; taste issues still warn.
+- Render stills and eyeball them before claiming a layout fix.

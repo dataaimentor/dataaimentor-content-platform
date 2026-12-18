@@ -22,7 +22,7 @@ export const SAFE = {
   headerTop: 248,
   /** Content zone: distribute focal content across this band. */
   contentTop: 336,
-  contentBottom: 1200,
+  contentBottom: 1152,
   /** Left edge of important content. */
   left: 56,
   /** Important content width: left + contentWidth = rightRailX. */
@@ -32,7 +32,12 @@ export const SAFE = {
   /** Bottom 25%: nothing important below this y. */
   bottomDangerY: 1440,
   /** Captions sit this far from the bottom (lower edge y=1340). */
-  captionBottom: 580,
+  captionBottom: 548,
+  /** Reserved caption band: fixed box, cards/headlines never enter. */
+  captionTop: 1208,
+  captionHeight: 164,
+  /** Header strip height (ransom tiles / badges live only here). */
+  headerHeight: 76,
 } as const;
 
 /** Height of the distributed content band (336..1200). */
