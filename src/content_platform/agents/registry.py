@@ -20,6 +20,8 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from content_platform.agents.departments import seat_of, skills_for
+from content_platform.models.model_router import (
+    DEFAULT_AGENT_FALLBACK_POOL, rotated_keys)
 
 
 @dataclass(frozen=True)
@@ -55,8 +57,16 @@ class AgentSpec:
         """All skills this agent carries (primary + department + common)."""
         return skills_for(self.id, self.skill)
 
+    @property
+    def model_fallback_chain(self) -> tuple[str, ...]:
+        """This agent's rotated real-model chain, mock last (see model_router)."""
+        return tuple(rotated_keys(
+            self.id, list(DEFAULT_AGENT_FALLBACK_POOL)) + ["mock-reasoning"])
+
     def as_dict(self) -> dict[str, Any]:
-        return {**asdict(self), "department": self.department,
+        return {**asdict(self),
+                "model_fallback_chain": list(self.model_fallback_chain),
+                "department": self.department,
                 "pair_role": self.pair_role, "partner": self.partner,
                 "monitor": self.monitor, "skills": list(self.skills)}
 
