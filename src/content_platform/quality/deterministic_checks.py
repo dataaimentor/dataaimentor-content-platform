@@ -30,6 +30,33 @@ def validate_sql_code(code: str) -> list[str]:
     return []
 
 
+# Fallback/mock briefs used to attach these Python references to every topic, so a SQL
+# COUNT(*) Reel shipped citing the Python generators glossary (Dec 2026 captions).
+# They are only relevant when the content is actually about Python generators.
+_FALLBACK_REFERENCE_MARKERS = (
+    "docs.python.org/3/glossary.html#term-generator",
+    "docs.python.org/3/",
+)
+
+
+def validate_reference_relevance(spec: dict[str, Any]) -> list[str]:
+    """Block known generic fallback references on unrelated topics."""
+    topic_text = " ".join(
+        str(spec.get(key, "")) for key in ("topic", "title", "category", "learning_objective")
+    ).casefold()
+    if "python" in topic_text or "generator" in topic_text:
+        return []
+    blockers: list[str] = []
+    for ref in spec.get("references", []) or []:
+        url = ref.get("url", "") if isinstance(ref, dict) else str(ref)
+        if any(marker in url for marker in _FALLBACK_REFERENCE_MARKERS):
+            blockers.append(
+                f"Reference does not match the topic: {url}. "
+                "Replace the generic fallback reference with an official source for this topic."
+            )
+    return blockers
+
+
 def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[str]:
     """Run deterministic structural and code checks on a content spec."""
     blockers: list[str] = []
@@ -38,6 +65,7 @@ def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[
         blockers.append("Missing learning_objective.")
     if not spec.get("references"):
         blockers.append("Missing official references.")
+    blockers.extend(validate_reference_relevance(spec))
 
     code_items: list[tuple[str, str]] = []
     if content_format == "reel":

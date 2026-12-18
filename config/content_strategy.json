@@ -1,7 +1,7 @@
 {
-  "daily_reels_target": 2,
+  "daily_reels_target": 1,
   "planning_horizon_days": 30,
-  "total_planned_reels": 60,
+  "total_planned_reels": 30,
   "pillars": [
     "Data Engineering",
     "AI Engineering"
@@ -35,23 +35,59 @@
     "AI Engineering Careers"
   ],
   "difficulty_mix": {
-    "beginner": 0.30,
-    "intermediate": 0.50,
-    "advanced": 0.20
+    "beginner": 0.3,
+    "intermediate": 0.5,
+    "advanced": 0.2
   },
   "reel_archetypes": [
-    "concept_explanation",
     "mistake_vs_correct",
+    "myth_vs_fact",
+    "real_world_scenario",
+    "tool_comparison",
     "interview_question",
+    "concept_explanation",
     "step_by_step_tutorial",
     "architecture_explanation",
-    "myth_vs_fact",
-    "practical_code_demo",
-    "tool_comparison",
-    "real_world_scenario"
+    "practical_code_demo"
   ],
   "deduplication": {
     "similarity_threshold": 0.72,
     "cooldown_days": 30
+  },
+  "analytics_experiment": {
+    "name": "conversion-first-14-day-test",
+    "baseline_period": "2026-11-17 to 2026-12-16",
+    "baseline": {
+      "aggregated_views_ig_fb": 8717,
+      "viewers": 5572,
+      "followers": 58,
+      "content_interactions": 283,
+      "saves": 125,
+      "shares": 47,
+      "likes": 75,
+      "comments": 18,
+      "profile_visits": 132,
+      "bio_link_taps": 3,
+      "reels_published": 59,
+      "non_follower_view_share": 0.92,
+      "reel_view_share": 0.968
+    },
+    "primary_metrics": [
+      "saves_per_1000_views",
+      "shares_per_1000_views",
+      "profile_visits_per_1000_views",
+      "comments_per_1000_views"
+    ],
+    "targets": {
+      "profile_visits_per_1000_views_min": 25,
+      "saves_plus_shares_per_1000_views_min": 25
+    },
+    "rules": [
+      "One Reel per day from this repo during the test; do not stack a second slot against guide lessons from other repos.",
+      "Lead with a contrast, mistake, myth or production pain point, not a lesson title.",
+      "One comment ask per caption: the PDF keyword. Do not add a second generic comment question.",
+      "Every Reel ends on a saveable checklist/decision frame and a specific follow reason.",
+      "Review after 14 days against the baseline; keep, change or revert based on saves, shares and profile visits per 1000 views, not raw views alone."
+    ]
   }
 }

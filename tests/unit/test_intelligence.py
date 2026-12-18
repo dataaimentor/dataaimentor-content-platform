@@ -54,17 +54,17 @@ def test_content_registry_register_and_update(tmp_path: Path) -> None:
     assert updated["qa_score"] == 8.9
 
 
-def test_30_day_60_reel_plan_generation() -> None:
+def test_30_day_30_reel_plan_generation() -> None:
     cfg = load_platform_config()
     planner = ContentPlanner(cfg.strategy)
     plan = planner.generate_plan()
 
-    assert len(plan) == 60
+    assert len(plan) == 30
     topics = [p["topic"] for p in plan]
-    assert len(set(topics)) == 60
+    assert len(set(topics)) == 30
 
     de_count = sum(1 for p in plan if p["pillar"] == "Data Engineering")
     ai_count = sum(1 for p in plan if p["pillar"] == "AI Engineering")
-    assert de_count == 30
-    assert ai_count == 30
+    assert de_count == 15
+    assert ai_count == 15
     assert len({p["archetype"] for p in plan}) >= 5
