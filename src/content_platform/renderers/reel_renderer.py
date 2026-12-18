@@ -110,7 +110,7 @@ class ReelRenderer:
         checklist_html = "".join(
             f"<div class='check{' done' if i < unlocked else ''}"
             f"{' active' if active == i + 1 else ''}'>"
-            f"<span class='box'>{'✓' if i < unlocked else i + 1}</span>"
+            f"<span class='box'>{'✓' if i < unlocked else '›' if active == i + 1 else '○'}</span>"
             f"<span>{html.escape(str(item))}</span></div>"
             for i, item in enumerate(checklist)
         )
@@ -127,7 +127,7 @@ class ReelRenderer:
             )
         elif stype == "payoff":
             c = scene.get("counter") or {}
-            panel_html = f"<div class='big-num'>{c.get('to', unlocked)}/{c.get('to', unlocked)}</div>"
+            panel_html = "<div class='big-num'>✓</div>"  # no slide counters (user feedback)
         elif scene.get("table_rows"):
             rows = scene["table_rows"]
             head = "".join(f"<th>{html.escape(str(c))}</th>" for c in rows[0])

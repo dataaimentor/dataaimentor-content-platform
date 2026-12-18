@@ -97,3 +97,64 @@ def test_remotion_project_present():
     assert "remotion" in pkg["dependencies"]
     assert (ROOT / "remotion" / "src" / "Reel.tsx").exists()
     assert "@remotion/google-fonts" not in pkg["dependencies"]  # bundled fonts, no network
+
+
+def test_no_progress_bar_or_slide_numbers_and_palette():
+    """User feedback 18 Dec 2026: no progress bar / slide numbers,
+    attractive palettes instead of green-on-black."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    reel = (root / "remotion/src/Reel.tsx").read_text()
+    assert "globalProgress" not in reel
+    assert "scene.unlocked}/" not in reel
+    assert "UNLOCKED 0/3" not in reel
+    for name in ("sunset", "ocean", "berry", "royal"):
+        assert name in reel
+    v2 = (root / "templates/reels/reel_motion_v2.html").read_text()
+    assert 'class="progress"' not in v2 and "{{UNLOCKED}}/3" not in v2
+    neon = (root / "templates/reels/reel_motion_neon.html").read_text()
+    assert "progress-track\"><div" not in neon and "STEP_LABEL" not in neon
+
+
+def test_system_vs_archetype():
+    from content_platform.agents.motion_studio import ARCHETYPES, MOTION_PLAN
+    from content_platform.generators.reel_generator import ReelGenerator
+    assert any(a["id"] == "system_vs" for a in ARCHETYPES)
+    assert "split" in MOTION_PLAN
+    brief = {"topic": "ChatGPT + MCP", "learning_objective": "Wire MCP tools.",
+             "technical_explanation": "Tools beat prompting alone.",
+             "practical_example": {"explanation": "Real run.",
+                                   "expected_output": "query answered in 4s"},
+             "official_references": [{"url": "https://modelcontextprotocol.io"}]}
+    import tempfile
+    from pathlib import Path
+    from content_platform.core.state_manager import StateManager
+    root = Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory() as tmp:
+        state = StateManager(data_dir=Path(tmp) / "data", schemas_dir=root / "schemas")
+        spec = ReelGenerator(state).generate(
+            "cnt-vs", brief,
+            {"archetype": "system_vs", "hook": "ChatGPT alone vs with MCP.",
+             "vs_left": "ChatGPT alone", "vs_right": "ChatGPT + MCP"},
+            keyword="SYSTEM", motion_mode=True)
+    assert spec["archetype"] == "system_vs"
+    assert spec["scenes"][0]["scene_type"] == "split"
+    assert spec["scenes"][-1]["scene_type"] == "cta"
+    assert "SYSTEM" in spec["scenes"][-1]["headline"]
+    # receipts only from brief, never invented
+    mech = [s for s in spec["scenes"] if s["scene_type"] == "mechanism"][0]
+    assert any("4s" in ln for ln in mech["terminal_lines"])
+
+
+def test_skills_architecture():
+    from content_platform.agents.skills import load_registry, load_skills, select_skills
+    registry = load_registry()
+    assert len(registry["skills"]) == 9
+    for archetype in ("motion_tutorial", "system_vs", "opportunity_alert"):
+        ids = select_skills(archetype)
+        assert "motion-animation" in ids and "qa-critique" in ids
+    assert "opportunity-verification" in select_skills("opportunity_alert")
+    loaded = load_skills("system_vs")
+    assert all(sk["instructions"].startswith("---") for sk in loaded)
+    motion = [sk for sk in loaded if sk["id"] == "motion-animation"][0]
+    assert "NO progress bar" in motion["instructions"]

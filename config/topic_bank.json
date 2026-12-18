@@ -3,6 +3,27 @@
   "rule": "Every topic gates a real asset (PDF/repo/list) behind one specific keyword. English. Open-source tools only.",
   "topics": [
     {
+      "topic": "ChatGPT Alone vs ChatGPT + MCP Tools",
+      "archetype": "system_vs",
+      "hook_formula": "same model, same task, with vs without system",
+      "keyword_hint": "SYSTEM",
+      "asset": "PDF: open-source MCP agent setup + receipts"
+    },
+    {
+      "topic": "Pandas vs DuckDB on the Same 10M Rows",
+      "archetype": "system_vs",
+      "hook_formula": "same data, same query, receipts",
+      "keyword_hint": "DUCKDB",
+      "asset": "PDF: benchmark notebook + queries (real run)"
+    },
+    {
+      "topic": "Our v1 Slideshow Reels vs v3 Motion System",
+      "archetype": "system_vs",
+      "hook_formula": "build in public before/after",
+      "keyword_hint": "SYSTEM",
+      "asset": "PDF: agent system architecture + prompts"
+    },
+    {
       "topic": "MCP Servers for Data Engineers",
       "archetype": "oss_tool_showcase",
       "hook_formula": "N free X",

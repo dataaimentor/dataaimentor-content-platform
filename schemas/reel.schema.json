@@ -70,7 +70,8 @@
               "promise",
               "unlock",
               "mechanism",
-              "payoff"
+              "payoff",
+              "split"
             ]
           },
           "headline": {

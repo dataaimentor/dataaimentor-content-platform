@@ -55,7 +55,9 @@ def build_props(spec: dict[str, Any], durations: list[float]) -> dict[str, Any]:
             "counterTo": int(counter.get("to", len(scene.get("checklist", [])) or 3)),
             "emphasis": [str(x) for x in scene.get("emphasis_words", [])],
         })
-    return {"topic": str(spec.get("topic", "")), "handle": "@dataaimentor", "scenes": scenes}
+    return {"topic": str(spec.get("topic", "")),
+            "archetype": str(spec.get("archetype", "")),
+            "handle": "@dataaimentor", "scenes": scenes}
 
 
 def _run(cmd: list[str], cwd: Path, timeout: int) -> None:

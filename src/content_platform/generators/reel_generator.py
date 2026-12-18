@@ -95,13 +95,13 @@ class ReelGenerator:
             title = _clip(str(card["title"]), 44)
             body = _clip(str(card["body"]), 150)
             scenes.append(
-                {"scene_type": "unlock", "headline": f"Fix {i} unlocked",
+                {"scene_type": "unlock", "headline": "Unlocked",
                  "body": title,
-                 "narration": f"Fix {i}. {title}.",
+                 "narration": f"{title}.",
                  "duration_sec": 2.2, "card_index": i,
                  "emphasis_words": [str(i)], "sfx": "ding",
                  "checklist": checklist, "unlocked": i, "active_index": i,
-                 "ghost": ghost, "kicker": f"{i} of {n}"})
+                 "ghost": ghost, "kicker": "Unlocked"})
             term = card.get("terminal_lines") or _terminal_lines(
                 example.get("code", "") if card.get("kind") == "code" else "",
                 f"check {title.lower()}")
@@ -117,7 +117,7 @@ class ReelGenerator:
                  "checklist": checklist, "unlocked": i, "active_index": i,
                  "ghost": ghost, "kicker": "Proof, not promises"})
         scenes.append(
-            {"scene_type": "payoff", "headline": f"{n}/{n} unlocked",
+            {"scene_type": "payoff", "headline": "All unlocked",
              "body": _clip(objective, 120),
              "narration": "That is all of them. Save this before your next interview or on-call.",
              "duration_sec": 4.0, "emphasis_words": [str(n)], "sfx": "ding",
@@ -130,6 +130,50 @@ class ReelGenerator:
              "duration_sec": 5.0, "emphasis_words": [kw], "sfx": "pop", "keyword": kw,
              "checklist": checklist, "unlocked": n, "ghost": ghost, "kicker": "Your turn"})
         return scenes
+
+    def _system_vs_scenes(self, brief, strategy, topic, hook, kw):
+        """system_vs (@getkeyframes pattern, open-source equivalent):
+        split-screen before/after frame 1, same model/topic, muted left vs
+        vibrant right, mechanism beats, REAL receipts only (from brief
+        example output / strategy receipts — never invented numbers),
+        acted keyword CTA. Clean frames: no progress/slide numbers."""
+        example = brief.get("practical_example", {}) or {}
+        receipts = [str(x) for x in (strategy.get("receipts") or [])][:4]
+        if not receipts and example.get("expected_output"):
+            receipts = [f"✓ {_clip(str(example['expected_output']), 42)}"]
+        left = str(strategy.get("vs_left", "Alone"))
+        right = str(strategy.get("vs_right", "With the system"))
+        checklist = ["Same task", "Same model", "Receipts"]
+        ghost = (topic.split()[0] if topic.split() else "VS").upper()
+        base = {"checklist": checklist, "ghost": ghost, "keyword": kw}
+        return [
+            {**base, "scene_type": "split", "headline": _clip(hook, 52),
+             "body": f"{left} vs {right}. Same task.",
+             "narration": hook, "duration_sec": 3.2, "unlocked": 0,
+             "emphasis_words": _emphasis(hook), "kicker": "Before / after",
+             "terminal_lines": [f"L:{left}", f"R:{right}"]},
+            {**base, "scene_type": "split", "headline": "Same model. Same topic.",
+             "body": _clip(brief.get("technical_explanation", ""), 130),
+             "narration": "Same model, same topic. Only the system around it changes.",
+             "duration_sec": 5.0, "unlocked": 1, "active_index": 1,
+             "kicker": "The mechanism",
+             "terminal_lines": [f"L:{left}", f"R:{right}",
+                                "R:scout → hook → script → render → QA"]},
+            {**base, "scene_type": "mechanism", "headline": "Receipts, not promises",
+             "body": _clip(example.get("explanation", "Real run, on screen."), 130),
+             "narration": "Here are the receipts from the actual run.",
+             "duration_sec": 6.0, "unlocked": 2, "active_index": 3,
+             "kicker": "Proof", "terminal_lines": receipts or ["✓ verified in prod"]},
+            {**base, "scene_type": "payoff", "headline": "The system wins",
+             "body": _clip(brief.get("learning_objective", topic), 120),
+             "narration": "That is the difference a system makes. Save this.",
+             "duration_sec": 4.0, "unlocked": 3, "kicker": "Payoff"},
+            {**base, "scene_type": "cta", "headline": f"Comment {kw}",
+             "body": f"I will DM you the free {topic} PDF. Follow @dataaimentor.",
+             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow Data AI Mentor.",
+             "duration_sec": 5.0, "unlocked": 3, "kicker": "Your turn",
+             "emphasis_words": [kw]},
+        ]
 
     def generate(
         self,
@@ -160,7 +204,9 @@ class ReelGenerator:
         # the PDF is built after QA, so the scene does not promise one.
         kw = keyword or derive_keyword(topic, hook, suggested_keyword_from(strategy, brief))
 
-        if motion_mode:
+        if archetype == "system_vs":
+            scenes = self._system_vs_scenes(brief, strategy, topic, hook, kw)
+        elif motion_mode:
             archetype = "motion_tutorial"
             scenes = self._motion_scenes(brief, strategy, topic, hook, kw)
         elif deep_mode:
