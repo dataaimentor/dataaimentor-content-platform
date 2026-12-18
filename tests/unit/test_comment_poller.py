@@ -95,3 +95,29 @@ def test_caption_and_reel_cta_offer_the_matching_pdf():
     assert "Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF." in out["caption"]
     kw, g = LeadMagnetCatalog.load().for_caption(out["caption"])
     assert (kw, g.id) == ("SQL", "sql")
+
+
+def test_comment_to_dm_setup_is_enabled_for_this_repos_reels():
+    """Guard the live setup: flags on, 5-minute poller, secret preflight, state file."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    settings = json.loads((root / "config/settings.json").read_text(encoding="utf-8"))
+    assert settings["lead_magnet"]["comment_automation_enabled"] is True
+    assert settings["lead_magnet"]["lead_magnet_enabled"] is True
+
+    workflow = (root / ".github/workflows/comment_to_pdf.yml").read_text(encoding="utf-8")
+    assert 'cron: "*/5 * * * *"' in workflow
+    # Scheduled runs send unless the kill switch is set; manual runs need send=true.
+    assert "vars.COMMENT_DM_ENABLED != 'false'" in workflow
+    assert "inputs.send" in workflow
+    assert "poll_comment_keywords.py --send" in workflow
+    # Preflight fails loudly instead of silently never sending.
+    assert "missing repository secret" in workflow
+    assert "secrets.META_IG_USER_ID" in workflow
+    assert "secrets.META_ACCESS_TOKEN" in workflow
+
+    state = json.loads((root / "data/lead_magnet/private_replies.json").read_text(encoding="utf-8"))
+    assert state["version"] == "1.0"
+    assert isinstance(state["comments"], dict)
