@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -13,6 +15,12 @@ from content_platform.lead_magnet.comment_webhook import (
     CommentToDMHandler,
     verify_webhook_challenge,
     verify_webhook_signature,
+)
+from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+from content_platform.lead_magnet.comment_poller import (
+    CommentKeywordPoller,
+    StateFile,
+    default_get_json,
 )
 from content_platform.lead_magnet.dashboard_api import get_lead_magnet_dashboard_rows
 from content_platform.lead_magnet.delivery_history import LeadMagnetDeliveryHistory
@@ -34,7 +42,24 @@ def build_handler_from_config() -> tuple[CommentToDMHandler, ContentRegistry, Le
         max_retries=int(lm_cfg.get("max_retries", 2)),
     )
     renderer = DMTemplateRenderer(lm_cfg.get("dm_template"))
+    # Share the poller's follow-gate state file + state machine: a webhook
+    # comment starts pending_access exactly like a polled comment, and
+    # message/postback taps advance it here instead of waiting for the
+    # 15-minute conversation poll. FOLLOW_GATE=false = direct PDF (both paths).
+    state_path = Path(os.environ.get("FOLLOW_GATE_STATE_PATH") or
+                      Path(__file__).resolve().parents[1]
+                      / "data" / "lead_magnet" / "private_replies.json")
+    gate_poller = CommentKeywordPoller(
+        catalog=LeadMagnetCatalog.load(),
+        state=StateFile(state_path),
+        ig_user_id=os.environ.get("META_IG_USER_ID", ""),
+        get_json=default_get_json(os.environ.get("META_ACCESS_TOKEN", "")),
+        sender=client,
+        page_id=os.environ.get("META_PAGE_ID", ""),
+        login_flow=pub_meta.get("login_flow") or "",
+    )
     handler = CommentToDMHandler(
+        gate_poller=gate_poller,
         registry=registry,
         delivery_history=history,
         messaging_client=client,
