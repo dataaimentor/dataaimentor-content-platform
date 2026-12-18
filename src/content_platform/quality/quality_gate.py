@@ -56,6 +56,8 @@ class QualityGate:
         warnings: list[str] = []
         warnings.extend(run_deterministic_checks(content_format, spec))
         blockers.extend(run_factual_checks(spec, self.rules))
+        if not spec.get("references"):
+            warnings.append("Missing official references (warning only, publishing)")
         if media_assets:
             media: list[str] = []
             if content_format == "reel" and "video" in media_assets:
