@@ -17,3 +17,10 @@ keys, then `McpRegistry.load(...).connect("github")`.
 
 Topic bank mined from competitor skills/MCP/integration patterns lives in
 `config/topic_bank.json` (original topics, patterns only).
+
+## Department collaboration server (enabled)
+`shotcraft-remotion` (stdlib, `integrations/mcp_skill_server.py`) also
+exposes the department blackboard: `list_departments`, `list_skills`,
+`blackboard_post`, `blackboard_read`, `department_status`,
+`pair_consensus` — maker/critic pairs collaborate and monitors arbitrate
+through the same protocol MotionStudio uses in-process.

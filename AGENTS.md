@@ -46,3 +46,22 @@ unknown), rerun failed jobs with backoff/max attempts, alert to
 `data/ops/alerts.jsonl`, and open deduped issues when self-heal is
 exhausted. Runs via `OPS_MONITOR=1` in `scripts/run_pipeline.py` (no new
 workflow needed) or `.github/workflows/ops_monitor.yml` if pushable.
+
+## Departments: 2 agents each + monitors (18 Dec 2026)
+8 departments x (maker + critic/partner) + 4 monitors = the same 20 core
+agents (`agents/departments.py`): research topic/opportunity, script
+hook/scriptwriter, design visual_director/uniqueness (format, palette/
+theme, fonts, sticker pack), editing storyboard/motion, voice
+voice/typography, caption_pdf caption/pdf, qa qa/frame_qa, ops
+publisher/archivist. Monitors: fact_check (research/script),
+palette_agent (design/editing), community_agent (voice/caption_pdf),
+analytics_feedback (qa/ops). Pairs collaborate via the shared blackboard
+(spec = shared document, per-agent reports; same protocol over MCP:
+blackboard_post/read, department_status, pair_consensus,
+list_departments, list_skills in `integrations/mcp_skill_server.py`).
+Consensus: agreed / agreed_with_warnings ship; critic blockers go to the
+monitor, who arbitrates warn-not-block (publish-by-default); only
+catastrophic classes block via QualityGate. Audit:
+`spec.motion_studio.{departments,department_consensus,monitors,blackboard}`.
+Every agent carries primary + department + common skills
+(`skills/registry.json`, incl. sticker-packs + department-collaboration).

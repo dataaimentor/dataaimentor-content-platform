@@ -80,7 +80,7 @@
       ],
       "env_keys": [],
       "enabled": true,
-      "purpose": "ShotCraft/Remotion skills: list_shots, get_recipe, storyboard, render_plan"
+      "purpose": "ShotCraft/Remotion skills + department collaboration blackboard: list_shots, get_recipe, storyboard, render_plan, list_departments, list_skills, blackboard_post/read, department_status, pair_consensus"
     },
     "blender": {
       "command": "python3",

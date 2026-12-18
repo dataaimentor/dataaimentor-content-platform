@@ -68,7 +68,13 @@ def build_props(spec: dict[str, Any], durations: list[float]) -> dict[str, Any]:
             "layout": str(u.get("layout") or "left-hero"),
             "mascot": str(u.get("mascot") or "orb"),
             "ctaVariant": str(u.get("cta") or "comment-thread"),
-            "comboId": str(u.get("combo_id") or "")}
+            "comboId": str(u.get("combo_id") or ""),
+            "stickerPack": str(u.get("sticker_pack") or "none"),
+            "stickerSeed": int(u.get("sticker_seed") or 0),
+            "maxStickersPerScene": int(u.get("max_stickers_per_scene") or 2),
+            "theme": str(u.get("theme") or "dark"),
+            "category": str(spec.get("category") or
+                            spec.get("archetype", "").replace("_", " ")).title()}
 
 
 def _run(cmd: list[str], cwd: Path, timeout: int) -> None:
@@ -89,6 +95,9 @@ _FONT_URLS = {
     "Manrope.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf",
     "IBMPlexMono-Regular.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
     "IBMPlexMono-Bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Bold.ttf",
+    # Marker-display pairings (@elevatedecodes), OFL.
+    "Caveat.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf",
+    "PatrickHand.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/PatrickHand-Regular.ttf",
 }
 
 
@@ -100,6 +109,7 @@ _FONT_FALLBACKS = {
     "Sora.ttf": "Poppins-Bold.ttf", "Manrope.ttf": "Poppins-Regular.ttf",
     "IBMPlexMono-Regular.ttf": "JetBrainsMono-Regular.ttf",
     "IBMPlexMono-Bold.ttf": "JetBrainsMono-Regular.ttf",
+    "Caveat.ttf": "Poppins-Bold.ttf", "PatrickHand.ttf": "Poppins-Bold.ttf",
 }
 
 
