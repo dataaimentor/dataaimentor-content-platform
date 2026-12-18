@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-18T06:32:08.924726+00:00",
+  "updated_at": "2026-12-18T07:32:07.318095+00:00",
   "reels": [
     {
       "content_id": "cnt-cd46b00a7d",
@@ -1673,6 +1673,12 @@
       "title": "ROW_NUMBER vs RANK vs DENSE_RANK",
       "created_at": "2026-12-18T06:30:24.550248+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-row-number-vs-rank-vs-dense-rank-e-rank"
+    },
+    {
+      "content_id": "text-to-sql-agents-breakdowns",
+      "title": "Text-to-SQL Agents: Where They Break",
+      "created_at": "2026-12-18T07:32:07.314233+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-text-to-sql-agents-where-they-break-kdowns"
     }
   ],
   "content_plans": [
@@ -1970,6 +1976,11 @@
       "plan_id": "plan_sql-row-number-rank-dense-rank_c1affd",
       "created_at": "2026-12-18T06:30:24.552775+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_sql-row-number-rank-dense-rank_c1affd.json"
+    },
+    {
+      "plan_id": "plan_text-to-sql-agents-breakdowns_04cbe9",
+      "created_at": "2026-12-18T07:32:07.317803+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_text-to-sql-agents-breakdowns_04cbe9.json"
     }
   ]
 }

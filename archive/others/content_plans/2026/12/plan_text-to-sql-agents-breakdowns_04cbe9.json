@@ -1,0 +1,48 @@
+{
+  "plan_id": "plan_text-to-sql-agents-breakdowns_04cbe9",
+  "topic": "Text-to-SQL Agents: Where They Break",
+  "brief_id": "text-to-sql-agents-breakdowns",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Numbered-Fix Tutorial",
+    "hook": "Text-to-SQL works in demos. Then production.",
+    "target_audience": "AI Engineers and Data Engineers building LLM-powered analytics agents over enterprise databases.",
+    "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+    "companion_formats": [
+      "carousel",
+      "newsletter"
+    ],
+    "rework_rationale": "Initial submission targeting production semantic drift and guardrail architecture for LLM text-to-SQL engines.",
+    "motion_cards": [
+      {
+        "title": "Trap 1: Valid Syntax, Wrong Logic",
+        "body": "Queries execute cleanly without database errors, but calculate metrics using invalid joins and hallucinated business logic.",
+        "terminal_lines": [
+          "# Clean execution, but wrong column selected",
+          "SELECT SUM(gross_amt) AS arr FROM billing; -- WRONG"
+        ]
+      },
+      {
+        "title": "Fix 1: Embed Metric Catalogs",
+        "body": "Inject vetted semantic definitions and column constraints into agent context before triggering SQL code generation.",
+        "terminal_lines": [
+          "context = semantic_layer.get_metric(\"arr\")",
+          "agent.generate(prompt, schema=catalog, context=context)"
+        ]
+      },
+      {
+        "title": "Fix 2: AST Guardrail Verification",
+        "body": "Parse generated queries into an AST to verify tenant isolation clauses and disallow unindexed table scans.",
+        "terminal_lines": [
+          "tree = sqlglot.parse_one(generated_sql)",
+          "assert validate_where_clause(tree, \"tenant_id\")"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SQLAGENT",
+    "comment_question": "Would you let an agent query your warehouse?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

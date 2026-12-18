@@ -1,0 +1,127 @@
+{
+  "content_id": "cnt-c650413e41",
+  "format": "reel",
+  "approved": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "overall_score": 4.5,
+      "blockers": [
+        "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+        "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+        "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax.",
+        "Overall QA score 4.5 must be strictly greater than 7.5."
+      ],
+      "qa_report": {
+        "overall_score": 4.5,
+        "technical_correctness_score": 5.5,
+        "educational_clarity_score": 4.0,
+        "evidence_quality_score": 5.0,
+        "critical_blockers": [
+          "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+          "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+          "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax."
+        ],
+        "suggested_corrections": [
+          "Harmonize the script structure: Either present 3 distinct fixes (e.g., Fix 1: Semantic Layer / Metric Catalog, Fix 2: AST Guardrail Verification via sqlglot, Fix 3: Golden Query Synthetic Unit Testing / Execution Equivalence against benchmark suites like BIRD) or update the count to '2 Architectural Fixes'.",
+          "Clean up narration script to avoid redundant or conflicting numbering: change 'Fix 2. Fix 1: Embed Metric Catalogs' to 'Fix 1: Embed Metric Catalogs'.",
+          "Complete the truncated code in Scene 4 terminal lines: replace 'agent.generate(prompt, schema=catalog, context=contex…' with fully valid code such as 'agent.generate(prompt, schema=catalog, metric_context=context)'.",
+          "Rewrite Scene 2 'after' block to describe the actual engineering outcome rather than copy-pasting the raw learning objective statement."
+        ],
+        "approval_recommendation": "needs_revision"
+      }
+    },
+    {
+      "attempt": 2,
+      "approved": false,
+      "overall_score": 4.2,
+      "blockers": [
+        "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+        "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+        "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+        "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery.",
+        "Overall QA score 4.2 must be strictly greater than 7.5.",
+        "Technical QA agent recommended rejection."
+      ],
+      "qa_report": {
+        "overall_score": 4.2,
+        "technical_correctness_score": 6.0,
+        "educational_clarity_score": 3.5,
+        "evidence_quality_score": 4.0,
+        "critical_blockers": [
+          "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+          "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+          "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+          "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery."
+        ],
+        "suggested_corrections": [
+          "Rewrite hook to target Text-to-SQL vulnerabilities, e.g., 'Your Text-to-SQL agent returned a 200 OK, but just hallucinated your Q3 revenue metrics.'",
+          "Provide complete, valid Python snippets without truncation (e.g., `agent.generate(prompt, schema=catalog, metric_context=context)`).",
+          "Align numbering and taxonomy: present 3 distinct fixes (e.g., 1: Semantic Layer / Metric Catalog injection, 2: AST syntax & tenant filter validation via sqlglot, 3: Execution evaluation with Spider/BIRD style execution-accuracy harnesses rather than simple dry-runs).",
+          "Rewrite Scene 2 before/after narration naturally rather than reciting prompt metadata verbatim."
+        ],
+        "approval_recommendation": "reject"
+      }
+    },
+    {
+      "attempt": 3,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+        "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+        "Overall QA score 4.0 must be strictly greater than 7.5.",
+        "Technical QA agent recommended rejection."
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+      }
+    },
+    {
+      "attempt": 4,
+      "approved": false,
+      "overall_score": 3.2,
+      "blockers": [
+        "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+        "Severe topic contamination: The hook ('Stop loading million-row ETL files into Python lists'), the before-state ('Trying to iterate over the same generator object twice'), and the provided reference link ('docs.python.org/3/glossary.html#term-generator') belong to a Python generator lesson, not Text-to-SQL agents.",
+        "Mismatched numbering and numbering semantics: The script counts '3 fixes unlocked', but Card 1 is 'Trap 1', Card 2 is 'Fix 1', and Card 3 is 'Fix 2'. Narration reads contradictory prefixes like 'Fix 1. Trap 1: Valid Syntax...' and 'Fix 2. Fix 1: Embed Metric Catalogs'.",
+        "Truncated terminal snippet in scene 4: 'agent.generate(prompt, schema=catalog, context=contex…' contains an unclosed call and trailing ellipsis.",
+        "Grammatically broken learning objective and after-state: 'Understand how Text-to-SQL Agents: Where They Break works in production pipelines'.",
+        "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+        "Overall QA score 3.2 must be strictly greater than 7.5.",
+        "Technical QA agent recommended rejection."
+      ],
+      "qa_report": {
+        "overall_score": 3.2,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 2.5,
+        "evidence_quality_score": 3.0,
+        "critical_blockers": [
+          "Severe topic contamination: The hook ('Stop loading million-row ETL files into Python lists'), the before-state ('Trying to iterate over the same generator object twice'), and the provided reference link ('docs.python.org/3/glossary.html#term-generator') belong to a Python generator lesson, not Text-to-SQL agents.",
+          "Mismatched numbering and numbering semantics: The script counts '3 fixes unlocked', but Card 1 is 'Trap 1', Card 2 is 'Fix 1', and Card 3 is 'Fix 2'. Narration reads contradictory prefixes like 'Fix 1. Trap 1: Valid Syntax...' and 'Fix 2. Fix 1: Embed Metric Catalogs'.",
+          "Truncated terminal snippet in scene 4: 'agent.generate(prompt, schema=catalog, context=contex…' contains an unclosed call and trailing ellipsis.",
+          "Grammatically broken learning objective and after-state: 'Understand how Text-to-SQL Agents: Where They Break works in production pipelines'.",
+          "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic."
+        ],
+        "suggested_corrections": [
+          "Align the hook and before/after scenes with Text-to-SQL: Replace the generator ETL hook with an actual Text-to-SQL failure mode (e.g., 'Stop letting LLMs write raw SQL directly to your production data warehouse').",
+          "Fix reference link: Replace Python generator glossary link with references on SQL semantic layers or AST validation (e.g., sqlglot documentation, metrics layer architecture).",
+          "Standardize card numbering: Either show 3 distinct failure modes (Trap 1, Trap 2, Trap 3) with solutions, or present 3 clear architectural safeguards (Guardrail 1: Semantic Layer / Metric Catalog, Guardrail 2: AST Isolation & Dialect Parsing, Guardrail 3: Read-Only Sandboxes / Query Cost Caps).",
+          "Complete the terminal snippet in Scene 4 so valid executable syntax is shown without truncation.",
+          "Refine the learning objective: 'Learn the primary production failure modes of Text-to-SQL agents and how to enforce semantic and AST guardrails.'"
+        ],
+        "approval_recommendation": "reject"
+      }
+    }
+  ]
+}

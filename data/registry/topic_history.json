@@ -576,6 +576,14 @@
       "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
       "concept_fingerprint": "11159bdc5dc96ec6",
       "recorded_at": "2026-12-18T06:30:24.554350+00:00"
+    },
+    {
+      "content_id": "cnt-c650413e41",
+      "topic": "Text-to-SQL Agents: Where They Break",
+      "category": "AI Agents",
+      "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+      "concept_fingerprint": "2d7965bb60298e02",
+      "recorded_at": "2026-12-18T07:32:07.320129+00:00"
     }
   ]
 }

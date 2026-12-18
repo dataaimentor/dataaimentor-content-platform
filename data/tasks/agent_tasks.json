@@ -8347,6 +8347,927 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-091b6e159687",
+      "idempotency_key": "research_agent:research_topic:5778039b",
+      "created_at": "2026-12-18T07:31:34.230350+00:00",
+      "updated_at": "2026-12-18T07:31:48.665141+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents"
+      },
+      "output_ref": {
+        "brief_id": "text-to-sql-agents-breakdowns",
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+        "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Schema linking degradation where text ambiguity causes agents to map to incorrect database columns",
+          "Semantic drift scenarios where they break business logic despite producing syntactically valid SQL queries"
+        ],
+        "technical_explanation": "When deploying LLMs to translate natural language text into executable SQL, autonomous agents encounter systemic edge cases where they break during production execution. Standard failures occur when database schemas exceed context windows or contain non-descriptive naming conventions, causing agents to hallucinate non-existent foreign keys or table joins. Furthermore, text-to-SQL workflows frequently break on unstated domain rules (such as soft deletes or currency normalization) where they fail to apply required WHERE clauses, resulting in catastrophic table scans or subtly inaccurate analytical metrics.",
+        "practical_example": {
+          "language": "python",
+          "code": "import sqlglot\nfrom sqlglot.optimizer import qualify\n\ndef validate_agent_sql(generated_sql: str, allowed_tables: set) -> tuple[bool, str]:\n    try:\n        parsed = sqlglot.parse_one(generated_sql, read=\"postgres\")\n        tables = {table.name.lower() for table in parsed.find_all(sqlglot.exp.Table)}\n        \n        # Guard against hallucinated or unauthorized tables\n        disallowed = tables - allowed_tables\n        if disallowed:\n            return False, f\"Agent referenced invalid tables: {disallowed}\"\n            \n        # Guard against missing LIMIT or unbounded scans\n        if not parsed.find(sqlglot.exp.Limit):\n            return False, \"Query breaks safety policy: Missing mandatory LIMIT clause.\"\n            \n        return True, \"Valid\"\n    except Exception as e:\n        return False, f\"Syntax parsing failure: {str(e)}\"\n\n# Example failure: hallucinated table and missing LIMIT\nsample_query = \"SELECT u.name, o.total FROM users u JOIN missing_table o ON u.id = o.user_id\"\nis_valid, msg = validate_agent_sql(sample_query, allowed_tables={\"users\", \"orders\"})\nprint(is_valid, msg)",
+          "explanation": "Demonstrates deterministic AST validation using sqlglot to intercept hallucinated table references and missing safety constraints before an agent's candidate SQL statement reaches the target database."
+        },
+        "common_mistakes": [
+          "Relying solely on syntactic validation (execution dry-run) rather than verifying semantic equivalence against ground-truth data.",
+          "Exposing unbounded schemas to the agent context without vector-based metadata indexing or dynamic table pruning.",
+          "Executing agent-generated SQL directly with read-write database credentials instead of enforcing read-only replicas with query timeouts."
+        ],
+        "official_references": [
+          {
+            "title": "LangChain: SQL Agent Documentation",
+            "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+            "url": "https://bird-bench.github.io/",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses squarely on post-generation failure modes and AST-level safety boundaries rather than basic naive prompt-engineering examples.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Dialect support and AST parsing depend on the underlying SQL parser engine and SQL dialect standards."
+        ],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-1ccef104cbe9",
+      "idempotency_key": "content_strategy_agent:plan_content:a1f98525",
+      "created_at": "2026-12-18T07:31:48.685861+00:00",
+      "updated_at": "2026-12-18T07:32:07.296224+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "text-to-sql-agents-breakdowns",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+          "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Schema linking degradation where text ambiguity causes agents to map to incorrect database columns",
+            "Semantic drift scenarios where they break business logic despite producing syntactically valid SQL queries"
+          ],
+          "technical_explanation": "When deploying LLMs to translate natural language text into executable SQL, autonomous agents encounter systemic edge cases where they break during production execution. Standard failures occur when database schemas exceed context windows or contain non-descriptive naming conventions, causing agents to hallucinate non-existent foreign keys or table joins. Furthermore, text-to-SQL workflows frequently break on unstated domain rules (such as soft deletes or currency normalization) where they fail to apply required WHERE clauses, resulting in catastrophic table scans or subtly inaccurate analytical metrics.",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlglot\nfrom sqlglot.optimizer import qualify\n\ndef validate_agent_sql(generated_sql: str, allowed_tables: set) -> tuple[bool, str]:\n    try:\n        parsed = sqlglot.parse_one(generated_sql, read=\"postgres\")\n        tables = {table.name.lower() for table in parsed.find_all(sqlglot.exp.Table)}\n        \n        # Guard against hallucinated or unauthorized tables\n        disallowed = tables - allowed_tables\n        if disallowed:\n            return False, f\"Agent referenced invalid tables: {disallowed}\"\n            \n        # Guard against missing LIMIT or unbounded scans\n        if not parsed.find(sqlglot.exp.Limit):\n            return False, \"Query breaks safety policy: Missing mandatory LIMIT clause.\"\n            \n        return True, \"Valid\"\n    except Exception as e:\n        return False, f\"Syntax parsing failure: {str(e)}\"\n\n# Example failure: hallucinated table and missing LIMIT\nsample_query = \"SELECT u.name, o.total FROM users u JOIN missing_table o ON u.id = o.user_id\"\nis_valid, msg = validate_agent_sql(sample_query, allowed_tables={\"users\", \"orders\"})\nprint(is_valid, msg)",
+            "explanation": "Demonstrates deterministic AST validation using sqlglot to intercept hallucinated table references and missing safety constraints before an agent's candidate SQL statement reaches the target database."
+          },
+          "common_mistakes": [
+            "Relying solely on syntactic validation (execution dry-run) rather than verifying semantic equivalence against ground-truth data.",
+            "Exposing unbounded schemas to the agent context without vector-based metadata indexing or dynamic table pruning.",
+            "Executing agent-generated SQL directly with read-write database credentials instead of enforcing read-only replicas with query timeouts."
+          ],
+          "official_references": [
+            {
+              "title": "LangChain: SQL Agent Documentation",
+              "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+              "url": "https://bird-bench.github.io/",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses squarely on post-generation failure modes and AST-level safety boundaries rather than basic naive prompt-engineering examples.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Dialect support and AST parsing depend on the underlying SQL parser engine and SQL dialect standards."
+          ],
+          "checked_at": "2025-02-18"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Numbered-Fix Tutorial",
+        "hook": "Relying on valid SQL execution to test your agent is the fastest way to leak corrupted metrics into production.",
+        "target_audience": "AI Engineers and Data Engineers building LLM-powered analytics agents over enterprise databases.",
+        "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+        "companion_formats": [
+          "carousel",
+          "newsletter"
+        ],
+        "rework_rationale": "Initial submission targeting production semantic drift and guardrail architecture for LLM text-to-SQL engines.",
+        "motion_cards": [
+          {
+            "title": "Trap 1: Valid Syntax, Wrong Logic",
+            "body": "Queries execute cleanly without database errors, but calculate metrics using invalid joins and hallucinated business logic.",
+            "terminal_lines": [
+              "# Clean execution, but wrong column selected",
+              "SELECT SUM(gross_amt) AS arr FROM billing; -- WRONG"
+            ]
+          },
+          {
+            "title": "Fix 1: Embed Metric Catalogs",
+            "body": "Inject vetted semantic definitions and column constraints into agent context before triggering SQL code generation.",
+            "terminal_lines": [
+              "context = semantic_layer.get_metric(\"arr\")",
+              "agent.generate(prompt, schema=catalog, context=context)"
+            ]
+          },
+          {
+            "title": "Fix 2: AST Guardrail Verification",
+            "body": "Parse generated queries into an AST to verify tenant isolation clauses and disallow unindexed table scans.",
+            "terminal_lines": [
+              "tree = sqlglot.parse_one(generated_sql)",
+              "assert validate_where_clause(tree, \"tenant_id\")"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SQLAGENT"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-07f221933861",
+      "idempotency_key": "research_agent:rework_research_after_qa:e654abb5",
+      "created_at": "2026-12-18T07:33:18.449251+00:00",
+      "updated_at": "2026-12-18T07:33:30.178312+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "current_brief": {
+          "brief_id": "text-to-sql-agents-breakdowns",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+          "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Schema linking degradation where text ambiguity causes agents to map to incorrect database columns",
+            "Semantic drift scenarios where they break business logic despite producing syntactically valid SQL queries"
+          ],
+          "technical_explanation": "When deploying LLMs to translate natural language text into executable SQL, autonomous agents encounter systemic edge cases where they break during production execution. Standard failures occur when database schemas exceed context windows or contain non-descriptive naming conventions, causing agents to hallucinate non-existent foreign keys or table joins. Furthermore, text-to-SQL workflows frequently break on unstated domain rules (such as soft deletes or currency normalization) where they fail to apply required WHERE clauses, resulting in catastrophic table scans or subtly inaccurate analytical metrics.",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlglot\nfrom sqlglot.optimizer import qualify\n\ndef validate_agent_sql(generated_sql: str, allowed_tables: set) -> tuple[bool, str]:\n    try:\n        parsed = sqlglot.parse_one(generated_sql, read=\"postgres\")\n        tables = {table.name.lower() for table in parsed.find_all(sqlglot.exp.Table)}\n        \n        # Guard against hallucinated or unauthorized tables\n        disallowed = tables - allowed_tables\n        if disallowed:\n            return False, f\"Agent referenced invalid tables: {disallowed}\"\n            \n        # Guard against missing LIMIT or unbounded scans\n        if not parsed.find(sqlglot.exp.Limit):\n            return False, \"Query breaks safety policy: Missing mandatory LIMIT clause.\"\n            \n        return True, \"Valid\"\n    except Exception as e:\n        return False, f\"Syntax parsing failure: {str(e)}\"\n\n# Example failure: hallucinated table and missing LIMIT\nsample_query = \"SELECT u.name, o.total FROM users u JOIN missing_table o ON u.id = o.user_id\"\nis_valid, msg = validate_agent_sql(sample_query, allowed_tables={\"users\", \"orders\"})\nprint(is_valid, msg)",
+            "explanation": "Demonstrates deterministic AST validation using sqlglot to intercept hallucinated table references and missing safety constraints before an agent's candidate SQL statement reaches the target database."
+          },
+          "common_mistakes": [
+            "Relying solely on syntactic validation (execution dry-run) rather than verifying semantic equivalence against ground-truth data.",
+            "Exposing unbounded schemas to the agent context without vector-based metadata indexing or dynamic table pruning.",
+            "Executing agent-generated SQL directly with read-write database credentials instead of enforcing read-only replicas with query timeouts."
+          ],
+          "official_references": [
+            {
+              "title": "LangChain: SQL Agent Documentation",
+              "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+              "url": "https://bird-bench.github.io/",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses squarely on post-generation failure modes and AST-level safety boundaries rather than basic naive prompt-engineering examples.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Dialect support and AST parsing depend on the underlying SQL parser engine and SQL dialect standards."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.5,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+            "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+            "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax.",
+            "Overall QA score 4.5 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.5,
+            "technical_correctness_score": 5.5,
+            "educational_clarity_score": 4.0,
+            "evidence_quality_score": 5.0,
+            "critical_blockers": [
+              "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+              "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+              "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax."
+            ],
+            "suggested_corrections": [
+              "Harmonize the script structure: Either present 3 distinct fixes (e.g., Fix 1: Semantic Layer / Metric Catalog, Fix 2: AST Guardrail Verification via sqlglot, Fix 3: Golden Query Synthetic Unit Testing / Execution Equivalence against benchmark suites like BIRD) or update the count to '2 Architectural Fixes'.",
+              "Clean up narration script to avoid redundant or conflicting numbering: change 'Fix 2. Fix 1: Embed Metric Catalogs' to 'Fix 1: Embed Metric Catalogs'.",
+              "Complete the truncated code in Scene 4 terminal lines: replace 'agent.generate(prompt, schema=catalog, context=contex…' with fully valid code such as 'agent.generate(prompt, schema=catalog, metric_context=context)'.",
+              "Rewrite Scene 2 'after' block to describe the actual engineering outcome rather than copy-pasting the raw learning objective statement."
+            ],
+            "approval_recommendation": "needs_revision"
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "text-to-sql-agents-breakdowns",
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+        "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Schema linking failure modes in text-to-SQL agents where they break on ambiguous column names and join paths",
+          "Semantic drift and unstated business logic where autonomous SQL agents fail silently without AST guardrails",
+          "Execution boundaries where agents generate syntactically valid yet catastrophic unbounded table scans"
+        ],
+        "technical_explanation": "In production analytics pipelines, text-to-SQL autonomous agents encounter brittle execution boundaries where they break under real-world schema complexity. While modern language models excel at simple single-table projections, they break on schema linking when entity names collide, when implied business logic (such as soft-delete flags or currency conversion) is absent from the prompt, or when multi-hop relational joins produce Cartesian explosions. Because generated SQL queries are often syntactically valid yet semantically incorrect, naive execution loops fail to catch these regressions. Robust architectures resolve where text-to-SQL agents fail by decoupling intent parsing with semantic layers, running AST-based deterministic guardrails with SQLGlot, and enforcing read-only database sandboxes with strict execution timeouts.",
+        "practical_example": {
+          "language": "python",
+          "code": "import sqlglot\nfrom sqlglot import exp\n\ndef audit_agent_sql(query: str, allowed_tables: set[str]) -> dict:\n    try:\n        expression = sqlglot.parse_one(query, read=\"postgres\")\n    except Exception as exc:\n        return {\"valid\": False, \"reason\": f\"Syntax error: {exc}\"}\n\n    referenced_tables = {tbl.name.lower() for tbl in expression.find_all(exp.Table)}\n    invalid_tables = referenced_tables - allowed_tables\n    if invalid_tables:\n        return {\"valid\": False, \"reason\": f\"Hallucinated tables: {invalid_tables}\"}\n\n    if \"users\" in referenced_tables:\n        has_active_filter = any(\n            isinstance(node, exp.EQ) and \"is_deleted\" in node.sql().lower()\n            for node in expression.find_all(exp.EQ)\n        )\n        if not has_active_filter:\n            return {\"valid\": False, \"reason\": \"Missing required soft-delete filter on users table\"}\n\n    if not expression.find(exp.Limit):\n        return {\"valid\": False, \"reason\": \"Missing mandatory LIMIT clause\"}\n\n    return {\"valid\": True, \"reason\": \"Passed static verification\"}\n\ncandidate_sql = \"SELECT id, name FROM users WHERE is_deleted = false LIMIT 50\"\nresult = audit_agent_sql(candidate_sql, allowed_tables={\"users\", \"orders\"})\nprint(result)",
+          "explanation": "Demonstrates deterministic AST validation using sqlglot to detect hallucinated tables, unhandled soft-delete business logic, and missing safety limits before candidate SQL executes."
+        },
+        "common_mistakes": [
+          "Relying solely on database dry-runs rather than verifying semantic equivalence against ground-truth data or AST safety policies.",
+          "Exposing unbounded relational schemas directly to agent prompts without retrieval-augmented schema pruning or semantic data dictionaries.",
+          "Executing agent-generated SQL queries using read-write credentials instead of read-only connection pools configured with strict statement timeouts."
+        ],
+        "official_references": [
+          {
+            "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+            "url": "https://bird-bench.github.io/",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "Spider: Yale Semantic Parsing and Text-to-SQL Benchmark",
+            "url": "https://yale-lily.github.io/spider",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "LangChain SQL Agent Toolkit Documentation",
+            "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on deterministic AST parsing and semantic layer integration to fix silent logic failures, rather than basic prompt-engineering tutorials.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Dialect parsing and AST expression node types depend on the specific SQL dialect configured in SQLGlot."
+        ],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e41bb95a5321",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:9cb4c950",
+      "created_at": "2026-12-18T07:33:30.197790+00:00",
+      "updated_at": "2026-12-18T07:33:30.494933+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "text-to-sql-agents-breakdowns",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+          "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Schema linking failure modes in text-to-SQL agents where they break on ambiguous column names and join paths",
+            "Semantic drift and unstated business logic where autonomous SQL agents fail silently without AST guardrails",
+            "Execution boundaries where agents generate syntactically valid yet catastrophic unbounded table scans"
+          ],
+          "technical_explanation": "In production analytics pipelines, text-to-SQL autonomous agents encounter brittle execution boundaries where they break under real-world schema complexity. While modern language models excel at simple single-table projections, they break on schema linking when entity names collide, when implied business logic (such as soft-delete flags or currency conversion) is absent from the prompt, or when multi-hop relational joins produce Cartesian explosions. Because generated SQL queries are often syntactically valid yet semantically incorrect, naive execution loops fail to catch these regressions. Robust architectures resolve where text-to-SQL agents fail by decoupling intent parsing with semantic layers, running AST-based deterministic guardrails with SQLGlot, and enforcing read-only database sandboxes with strict execution timeouts.",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlglot\nfrom sqlglot import exp\n\ndef audit_agent_sql(query: str, allowed_tables: set[str]) -> dict:\n    try:\n        expression = sqlglot.parse_one(query, read=\"postgres\")\n    except Exception as exc:\n        return {\"valid\": False, \"reason\": f\"Syntax error: {exc}\"}\n\n    referenced_tables = {tbl.name.lower() for tbl in expression.find_all(exp.Table)}\n    invalid_tables = referenced_tables - allowed_tables\n    if invalid_tables:\n        return {\"valid\": False, \"reason\": f\"Hallucinated tables: {invalid_tables}\"}\n\n    if \"users\" in referenced_tables:\n        has_active_filter = any(\n            isinstance(node, exp.EQ) and \"is_deleted\" in node.sql().lower()\n            for node in expression.find_all(exp.EQ)\n        )\n        if not has_active_filter:\n            return {\"valid\": False, \"reason\": \"Missing required soft-delete filter on users table\"}\n\n    if not expression.find(exp.Limit):\n        return {\"valid\": False, \"reason\": \"Missing mandatory LIMIT clause\"}\n\n    return {\"valid\": True, \"reason\": \"Passed static verification\"}\n\ncandidate_sql = \"SELECT id, name FROM users WHERE is_deleted = false LIMIT 50\"\nresult = audit_agent_sql(candidate_sql, allowed_tables={\"users\", \"orders\"})\nprint(result)",
+            "explanation": "Demonstrates deterministic AST validation using sqlglot to detect hallucinated tables, unhandled soft-delete business logic, and missing safety limits before candidate SQL executes."
+          },
+          "common_mistakes": [
+            "Relying solely on database dry-runs rather than verifying semantic equivalence against ground-truth data or AST safety policies.",
+            "Exposing unbounded relational schemas directly to agent prompts without retrieval-augmented schema pruning or semantic data dictionaries.",
+            "Executing agent-generated SQL queries using read-write credentials instead of read-only connection pools configured with strict statement timeouts."
+          ],
+          "official_references": [
+            {
+              "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+              "url": "https://bird-bench.github.io/",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Spider: Yale Semantic Parsing and Text-to-SQL Benchmark",
+              "url": "https://yale-lily.github.io/spider",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "LangChain SQL Agent Toolkit Documentation",
+              "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on deterministic AST parsing and semantic layer integration to fix silent logic failures, rather than basic prompt-engineering tutorials.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Dialect parsing and AST expression node types depend on the specific SQL dialect configured in SQLGlot."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.5,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+            "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+            "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax.",
+            "Overall QA score 4.5 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.5,
+            "technical_correctness_score": 5.5,
+            "educational_clarity_score": 4.0,
+            "evidence_quality_score": 5.0,
+            "critical_blockers": [
+              "Structural and counting mismatch: The script promises '3 fixes' throughout (Hook, Scene 2, Scene 6, Voiceover), but only provides 1 trap and 2 fixes (Trap 1, Fix 1, Fix 2).",
+              "Narration numbering collision: Narration introduces cards with conflicting indices, e.g., 'Fix 1. Trap 1...', 'Fix 2. Fix 1...', and 'Fix 3. Fix 2...'.",
+              "Truncated code and text strings with literal ellipses: Scene 2 truncates before/after text ('...equivalence against…', '...guardrails t…'), and Scene 4 code cuts off with an ellipsis ('context=contex…'), resulting in invalid Python syntax."
+            ],
+            "suggested_corrections": [
+              "Harmonize the script structure: Either present 3 distinct fixes (e.g., Fix 1: Semantic Layer / Metric Catalog, Fix 2: AST Guardrail Verification via sqlglot, Fix 3: Golden Query Synthetic Unit Testing / Execution Equivalence against benchmark suites like BIRD) or update the count to '2 Architectural Fixes'.",
+              "Clean up narration script to avoid redundant or conflicting numbering: change 'Fix 2. Fix 1: Embed Metric Catalogs' to 'Fix 1: Embed Metric Catalogs'.",
+              "Complete the truncated code in Scene 4 terminal lines: replace 'agent.generate(prompt, schema=catalog, context=contex…' with fully valid code such as 'agent.generate(prompt, schema=catalog, metric_context=context)'.",
+              "Rewrite Scene 2 'after' block to describe the actual engineering outcome rather than copy-pasting the raw learning objective statement."
+            ],
+            "approval_recommendation": "needs_revision"
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ae82ae19460c",
+      "idempotency_key": "research_agent:rework_research_after_qa:b73b490c",
+      "created_at": "2026-12-18T07:34:29.592791+00:00",
+      "updated_at": "2026-12-18T07:34:30.031011+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "current_brief": {
+          "brief_id": "text-to-sql-agents-breakdowns",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Data engineers, ML engineers, and backend developers building LLM-driven conversational analytics interfaces.",
+          "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Schema linking failure modes in text-to-SQL agents where they break on ambiguous column names and join paths",
+            "Semantic drift and unstated business logic where autonomous SQL agents fail silently without AST guardrails",
+            "Execution boundaries where agents generate syntactically valid yet catastrophic unbounded table scans"
+          ],
+          "technical_explanation": "In production analytics pipelines, text-to-SQL autonomous agents encounter brittle execution boundaries where they break under real-world schema complexity. While modern language models excel at simple single-table projections, they break on schema linking when entity names collide, when implied business logic (such as soft-delete flags or currency conversion) is absent from the prompt, or when multi-hop relational joins produce Cartesian explosions. Because generated SQL queries are often syntactically valid yet semantically incorrect, naive execution loops fail to catch these regressions. Robust architectures resolve where text-to-SQL agents fail by decoupling intent parsing with semantic layers, running AST-based deterministic guardrails with SQLGlot, and enforcing read-only database sandboxes with strict execution timeouts.",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlglot\nfrom sqlglot import exp\n\ndef audit_agent_sql(query: str, allowed_tables: set[str]) -> dict:\n    try:\n        expression = sqlglot.parse_one(query, read=\"postgres\")\n    except Exception as exc:\n        return {\"valid\": False, \"reason\": f\"Syntax error: {exc}\"}\n\n    referenced_tables = {tbl.name.lower() for tbl in expression.find_all(exp.Table)}\n    invalid_tables = referenced_tables - allowed_tables\n    if invalid_tables:\n        return {\"valid\": False, \"reason\": f\"Hallucinated tables: {invalid_tables}\"}\n\n    if \"users\" in referenced_tables:\n        has_active_filter = any(\n            isinstance(node, exp.EQ) and \"is_deleted\" in node.sql().lower()\n            for node in expression.find_all(exp.EQ)\n        )\n        if not has_active_filter:\n            return {\"valid\": False, \"reason\": \"Missing required soft-delete filter on users table\"}\n\n    if not expression.find(exp.Limit):\n        return {\"valid\": False, \"reason\": \"Missing mandatory LIMIT clause\"}\n\n    return {\"valid\": True, \"reason\": \"Passed static verification\"}\n\ncandidate_sql = \"SELECT id, name FROM users WHERE is_deleted = false LIMIT 50\"\nresult = audit_agent_sql(candidate_sql, allowed_tables={\"users\", \"orders\"})\nprint(result)",
+            "explanation": "Demonstrates deterministic AST validation using sqlglot to detect hallucinated tables, unhandled soft-delete business logic, and missing safety limits before candidate SQL executes."
+          },
+          "common_mistakes": [
+            "Relying solely on database dry-runs rather than verifying semantic equivalence against ground-truth data or AST safety policies.",
+            "Exposing unbounded relational schemas directly to agent prompts without retrieval-augmented schema pruning or semantic data dictionaries.",
+            "Executing agent-generated SQL queries using read-write credentials instead of read-only connection pools configured with strict statement timeouts."
+          ],
+          "official_references": [
+            {
+              "title": "BIRD-SQL: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation",
+              "url": "https://bird-bench.github.io/",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Spider: Yale Semantic Parsing and Text-to-SQL Benchmark",
+              "url": "https://yale-lily.github.io/spider",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "LangChain SQL Agent Toolkit Documentation",
+              "url": "https://python.langchain.com/docs/integrations/toolkits/sql_database/",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on deterministic AST parsing and semantic layer integration to fix silent logic failures, rather than basic prompt-engineering tutorials.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Dialect parsing and AST expression node types depend on the specific SQL dialect configured in SQLGlot."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 2,
+          "overall_score": 4.2,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+            "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+            "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+            "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery.",
+            "Overall QA score 4.2 must be strictly greater than 7.5.",
+            "Technical QA agent recommended rejection."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.2,
+            "technical_correctness_score": 6.0,
+            "educational_clarity_score": 3.5,
+            "evidence_quality_score": 4.0,
+            "critical_blockers": [
+              "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+              "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+              "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+              "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery."
+            ],
+            "suggested_corrections": [
+              "Rewrite hook to target Text-to-SQL vulnerabilities, e.g., 'Your Text-to-SQL agent returned a 200 OK, but just hallucinated your Q3 revenue metrics.'",
+              "Provide complete, valid Python snippets without truncation (e.g., `agent.generate(prompt, schema=catalog, metric_context=context)`).",
+              "Align numbering and taxonomy: present 3 distinct fixes (e.g., 1: Semantic Layer / Metric Catalog injection, 2: AST syntax & tenant filter validation via sqlglot, 3: Execution evaluation with Spider/BIRD style execution-accuracy harnesses rather than simple dry-runs).",
+              "Rewrite Scene 2 before/after narration naturally rather than reciting prompt metadata verbatim."
+            ],
+            "approval_recommendation": "reject"
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-41212",
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "target_audience": "Junior to intermediate Data and AI Engineers",
+        "learning_objective": "Understand how Text-to-SQL Agents: Where They Break works in production pipelines and when to apply it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Core concepts and architecture of Text-to-SQL Agents: Where They Break",
+          "How Text-to-SQL Agents: Where They Break works in production systems",
+          "Operational trade-offs and common pitfalls of Text-to-SQL Agents: Where They Break"
+        ],
+        "technical_explanation": "Text-to-SQL Agents: Where They Break is the requested technical subject in AI Agents. Its core architecture, operating model, and production trade-offs should be understood from the official references for Text-to-SQL Agents: Where They Break.",
+        "practical_example": {
+          "language": "python",
+          "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+          "explanation": "Illustrative example for Text-to-SQL Agents: Where They Break; validate the implementation against its official documentation.",
+          "expected_output": "[1]"
+        },
+        "common_mistakes": [
+          "Trying to iterate over the same generator object twice.",
+          "Calling len() directly on a generator instead of a sized collection."
+        ],
+        "official_references": [
+          {
+            "title": "Python Glossary - Generator",
+            "url": "https://docs.python.org/3/glossary.html#term-generator",
+            "checked_at": "2026-12-18",
+            "version_note": "Python 3.11+"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Applies to Python 3.8+."
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-9da69473128f",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:c7a2f221",
+      "created_at": "2026-12-18T07:34:30.051369+00:00",
+      "updated_at": "2026-12-18T07:34:30.452222+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-41212",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Junior to intermediate Data and AI Engineers",
+          "learning_objective": "Understand how Text-to-SQL Agents: Where They Break works in production pipelines and when to apply it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Core concepts and architecture of Text-to-SQL Agents: Where They Break",
+            "How Text-to-SQL Agents: Where They Break works in production systems",
+            "Operational trade-offs and common pitfalls of Text-to-SQL Agents: Where They Break"
+          ],
+          "technical_explanation": "Text-to-SQL Agents: Where They Break is the requested technical subject in AI Agents. Its core architecture, operating model, and production trade-offs should be understood from the official references for Text-to-SQL Agents: Where They Break.",
+          "practical_example": {
+            "language": "python",
+            "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+            "explanation": "Illustrative example for Text-to-SQL Agents: Where They Break; validate the implementation against its official documentation.",
+            "expected_output": "[1]"
+          },
+          "common_mistakes": [
+            "Trying to iterate over the same generator object twice.",
+            "Calling len() directly on a generator instead of a sized collection."
+          ],
+          "official_references": [
+            {
+              "title": "Python Glossary - Generator",
+              "url": "https://docs.python.org/3/glossary.html#term-generator",
+              "checked_at": "2026-12-18",
+              "version_note": "Python 3.11+"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Applies to Python 3.8+."
+          ],
+          "checked_at": "2026-12-18"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 2,
+          "overall_score": 4.2,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+            "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+            "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+            "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery.",
+            "Overall QA score 4.2 must be strictly greater than 7.5.",
+            "Technical QA agent recommended rejection."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.2,
+            "technical_correctness_score": 6.0,
+            "educational_clarity_score": 3.5,
+            "evidence_quality_score": 4.0,
+            "critical_blockers": [
+              "Hook mismatch: 'Stop loading million-row ETL files into Python lists' is an in-memory ETL/Pandas anti-pattern completely disconnected from Text-to-SQL LLM agents and semantic guardrails.",
+              "Truncated code and content strings: 'terminal_lines' in Scene 4 cuts off with an ellipsis ('context=contex…'), and Scene 2 'before'/'after' strings contain raw truncation ellipses ('...or A…').",
+              "Incoherent narration numbering: Scene 3 is narrated as 'Fix 1. Trap 1', Scene 4 as 'Fix 2. Fix 1', and Scene 5 as 'Fix 3. Fix 2'. The counter claims '3 fixes unlocked' despite only presenting 1 problem and 2 fixes.",
+              "Template leak in narration: The learning objective is read verbatim in Scene 2 voiceover ('After these three fixes, identify the primary architectural failure points...'), producing robotic, unpolished delivery."
+            ],
+            "suggested_corrections": [
+              "Rewrite hook to target Text-to-SQL vulnerabilities, e.g., 'Your Text-to-SQL agent returned a 200 OK, but just hallucinated your Q3 revenue metrics.'",
+              "Provide complete, valid Python snippets without truncation (e.g., `agent.generate(prompt, schema=catalog, metric_context=context)`).",
+              "Align numbering and taxonomy: present 3 distinct fixes (e.g., 1: Semantic Layer / Metric Catalog injection, 2: AST syntax & tenant filter validation via sqlglot, 3: Execution evaluation with Spider/BIRD style execution-accuracy harnesses rather than simple dry-runs).",
+              "Rewrite Scene 2 before/after narration naturally rather than reciting prompt metadata verbatim."
+            ],
+            "approval_recommendation": "reject"
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-c5a710024ac6",
+      "idempotency_key": "research_agent:rework_research_after_qa:f7dfd004",
+      "created_at": "2026-12-18T07:35:11.725971+00:00",
+      "updated_at": "2026-12-18T07:35:12.060587+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "current_brief": {
+          "brief_id": "brief-41212",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Junior to intermediate Data and AI Engineers",
+          "learning_objective": "Understand how Text-to-SQL Agents: Where They Break works in production pipelines and when to apply it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Core concepts and architecture of Text-to-SQL Agents: Where They Break",
+            "How Text-to-SQL Agents: Where They Break works in production systems",
+            "Operational trade-offs and common pitfalls of Text-to-SQL Agents: Where They Break"
+          ],
+          "technical_explanation": "Text-to-SQL Agents: Where They Break is the requested technical subject in AI Agents. Its core architecture, operating model, and production trade-offs should be understood from the official references for Text-to-SQL Agents: Where They Break.",
+          "practical_example": {
+            "language": "python",
+            "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+            "explanation": "Illustrative example for Text-to-SQL Agents: Where They Break; validate the implementation against its official documentation.",
+            "expected_output": "[1]"
+          },
+          "common_mistakes": [
+            "Trying to iterate over the same generator object twice.",
+            "Calling len() directly on a generator instead of a sized collection."
+          ],
+          "official_references": [
+            {
+              "title": "Python Glossary - Generator",
+              "url": "https://docs.python.org/3/glossary.html#term-generator",
+              "checked_at": "2026-12-18",
+              "version_note": "Python 3.11+"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Applies to Python 3.8+."
+          ],
+          "checked_at": "2026-12-18"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 3,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+            "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+            "Overall QA score 4.0 must be strictly greater than 7.5.",
+            "Technical QA agent recommended rejection."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-41212",
+        "topic": "Text-to-SQL Agents: Where They Break",
+        "category": "AI Agents",
+        "target_audience": "Junior to intermediate Data and AI Engineers",
+        "learning_objective": "Understand how Text-to-SQL Agents: Where They Break works in production pipelines and when to apply it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Core concepts and architecture of Text-to-SQL Agents: Where They Break",
+          "How Text-to-SQL Agents: Where They Break works in production systems",
+          "Operational trade-offs and common pitfalls of Text-to-SQL Agents: Where They Break"
+        ],
+        "technical_explanation": "Text-to-SQL Agents: Where They Break is the requested technical subject in AI Agents. Its core architecture, operating model, and production trade-offs should be understood from the official references for Text-to-SQL Agents: Where They Break.",
+        "practical_example": {
+          "language": "python",
+          "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+          "explanation": "Illustrative example for Text-to-SQL Agents: Where They Break; validate the implementation against its official documentation.",
+          "expected_output": "[1]"
+        },
+        "common_mistakes": [
+          "Trying to iterate over the same generator object twice.",
+          "Calling len() directly on a generator instead of a sized collection."
+        ],
+        "official_references": [
+          {
+            "title": "Python Glossary - Generator",
+            "url": "https://docs.python.org/3/glossary.html#term-generator",
+            "checked_at": "2026-12-18",
+            "version_note": "Python 3.11+"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Applies to Python 3.8+."
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-31f9d1b7533a",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:7b544a61",
+      "created_at": "2026-12-18T07:35:12.082374+00:00",
+      "updated_at": "2026-12-18T07:35:12.415033+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-41212",
+          "topic": "Text-to-SQL Agents: Where They Break",
+          "category": "AI Agents",
+          "target_audience": "Junior to intermediate Data and AI Engineers",
+          "learning_objective": "Understand how Text-to-SQL Agents: Where They Break works in production pipelines and when to apply it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Core concepts and architecture of Text-to-SQL Agents: Where They Break",
+            "How Text-to-SQL Agents: Where They Break works in production systems",
+            "Operational trade-offs and common pitfalls of Text-to-SQL Agents: Where They Break"
+          ],
+          "technical_explanation": "Text-to-SQL Agents: Where They Break is the requested technical subject in AI Agents. Its core architecture, operating model, and production trade-offs should be understood from the official references for Text-to-SQL Agents: Where They Break.",
+          "practical_example": {
+            "language": "python",
+            "code": "def stream_rows(rows):\n    for row in rows:\n        if row.get('active'):\n            yield row['id']\n\nids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\nprint(ids)",
+            "explanation": "Illustrative example for Text-to-SQL Agents: Where They Break; validate the implementation against its official documentation.",
+            "expected_output": "[1]"
+          },
+          "common_mistakes": [
+            "Trying to iterate over the same generator object twice.",
+            "Calling len() directly on a generator instead of a sized collection."
+          ],
+          "official_references": [
+            {
+              "title": "Python Glossary - Generator",
+              "url": "https://docs.python.org/3/glossary.html#term-generator",
+              "checked_at": "2026-12-18",
+              "version_note": "Python 3.11+"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Applies to Python 3.8+."
+          ],
+          "checked_at": "2026-12-18"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 3,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+            "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic.",
+            "Overall QA score 4.0 must be strictly greater than 7.5.",
+            "Technical QA agent recommended rejection."
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Reference does not match the topic: https://docs.python.org/3/glossary.html#term-generator. Replace the generic fallback reference with an official source for this topic."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found."
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-5056cfb0c059",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:a15c9df4",
+      "created_at": "2026-12-18T07:35:59.276202+00:00",
+      "updated_at": "2026-12-18T07:36:04.492992+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 24,
+            "successes": 6,
+            "failures": 18,
+            "rate_limits": 0,
+            "total_latency_ms": 77108.78,
+            "last_error": "ProviderError",
+            "success_rate": 0.25,
+            "avg_latency_ms": 3212.87
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 6,
+            "successes": 6,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.53,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.09
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "fallback_to_mock_or_free_tier",
+        "notes": "Primary model openrouter:google/gemini-3.8-flash is experiencing severe failures (25% success rate, ProviderError). Route traffic to mock-reasoning or an alternate configured free fallback endpoint. Do not switch to paid APIs without explicit approval."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

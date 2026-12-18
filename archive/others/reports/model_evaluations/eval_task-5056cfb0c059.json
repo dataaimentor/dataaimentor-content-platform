@@ -1,0 +1,32 @@
+{
+  "task_id": "task-5056cfb0c059",
+  "health_summary": {
+    "openrouter:google/gemini-3.8-flash": {
+      "provider": "openrouter",
+      "calls": 25,
+      "successes": 7,
+      "failures": 18,
+      "rate_limits": 0,
+      "total_latency_ms": 82268.06999999999,
+      "last_error": "ProviderError",
+      "success_rate": 0.28,
+      "avg_latency_ms": 3290.72
+    },
+    "mock-reasoning": {
+      "provider": "mock",
+      "calls": 6,
+      "successes": 6,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 0.53,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.09
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "fallback_to_mock_or_free_tier",
+    "notes": "Primary model openrouter:google/gemini-3.8-flash is experiencing severe failures (25% success rate, ProviderError). Route traffic to mock-reasoning or an alternate configured free fallback endpoint. Do not switch to paid APIs without explicit approval."
+  }
+}
