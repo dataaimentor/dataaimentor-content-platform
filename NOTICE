@@ -1,0 +1,8 @@
+Attribution
+- Video ShotCraft (https://github.com/Vincentwei1021/video-shotcraft),
+  Apache License 2.0: shot-card taxonomy/workflow inspiration. Recipe cards
+  in skills/shotcraft/recipes.json are original; no upstream code or assets copied.
+- Remotion (https://remotion.dev): source-available, free for individuals/
+  small teams; not OSI open-source. See remotion/README.md.
+- Manim, librosa, Blender, pixelfx, Lemo Opuscar: optional skills registered
+  in skills/registry.json, disabled by default.

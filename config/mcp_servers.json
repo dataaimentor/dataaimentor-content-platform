@@ -1,12 +1,110 @@
 {
   "enabled": false,
-  "note": "Open-source MCP servers for external connections. Disabled by default; enable per-server. Credentials ONLY via environment/secrets named in env_keys — never commit values. See MCP.md.",
+  "note": "Open-source MCP servers for external connections. Disabled by default; enable per-server. Credentials ONLY via environment/secrets named in env_keys \u2014 never commit values. See MCP.md.",
   "servers": {
-    "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "${MCP_FS_ROOT}"], "env_keys": ["MCP_FS_ROOT"], "enabled": false, "purpose": "local files / archive"},
-    "github": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"], "env_keys": ["GITHUB_PERSONAL_ACCESS_TOKEN"], "enabled": false, "purpose": "repos, PRs, issues"},
-    "postgres": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"], "env_keys": ["DATABASE_URL"], "enabled": false, "purpose": "read-only analytics queries"},
-    "google-drive": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-gdrive"], "env_keys": ["GDRIVE_CREDENTIALS_PATH"], "enabled": false, "purpose": "Drive assets/PDFs"},
-    "playwright": {"command": "npx", "args": ["-y", "@playwright/mcp"], "env_keys": [], "enabled": false, "purpose": "browser checks"},
-    "memory": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"], "env_keys": [], "enabled": false, "purpose": "agent memory graph"}
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${MCP_FS_ROOT}"
+      ],
+      "env_keys": [
+        "MCP_FS_ROOT"
+      ],
+      "enabled": false,
+      "purpose": "local files / archive"
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "enabled": false,
+      "purpose": "repos, PRs, issues"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${DATABASE_URL}"
+      ],
+      "env_keys": [
+        "DATABASE_URL"
+      ],
+      "enabled": false,
+      "purpose": "read-only analytics queries"
+    },
+    "google-drive": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive"
+      ],
+      "env_keys": [
+        "GDRIVE_CREDENTIALS_PATH"
+      ],
+      "enabled": false,
+      "purpose": "Drive assets/PDFs"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp"
+      ],
+      "env_keys": [],
+      "enabled": false,
+      "purpose": "browser checks"
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env_keys": [],
+      "enabled": false,
+      "purpose": "agent memory graph"
+    },
+    "shotcraft-remotion": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_skill_server"
+      ],
+      "env_keys": [],
+      "enabled": true,
+      "purpose": "ShotCraft/Remotion skills: list_shots, get_recipe, storyboard, render_plan"
+    },
+    "blender": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_skill_server",
+        "--optional",
+        "blender"
+      ],
+      "env_keys": [],
+      "enabled": false,
+      "purpose": "Blender MCP 3D (optional, heavy)"
+    },
+    "librosa": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_skill_server",
+        "--optional",
+        "librosa"
+      ],
+      "env_keys": [],
+      "enabled": false,
+      "purpose": "beat-sync analysis (optional)"
+    }
   }
 }

@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
+from content_platform.agents.shotcraft import frame_qa, storyboard
 from content_platform.agents.skills import load_skills
 from content_platform.quality.deterministic_checks import validate_motion_consistency
 
@@ -332,6 +333,25 @@ class ClutterCritic:
         return report
 
 
+class StoryboardAgent:
+    """ShotCraft: map every beat to a shot recipe before render."""
+
+    def direct(self, spec: dict[str, Any]) -> AgentReport:
+        board = storyboard(spec)
+        spec["storyboard"] = board
+        report = AgentReport("storyboard_agent")
+        report.notes.append(
+            "ShotCraft storyboard: " + " -> ".join(b["recipe"] for b in board))
+        return report
+
+
+class FrameQaCritic:
+    """ShotCraft frame QA: recipe per beat, opening/outro, clutter, holds."""
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        return AgentReport("frame_qa_critic", blockers=frame_qa(spec))
+
+
 class AnalyticsFeedbackAgent:
     """Scores archetypes from saved snapshots; feeds the TopicScout."""
 
@@ -372,8 +392,9 @@ class MotionStudio:
         self.voice_agent = VoiceAgent()
         self.caption_agent = CaptionCtaAgent()
         self.pdf_agent = PdfAgent()
+        self.storyboard_agent = StoryboardAgent()
         self.critics = [PromiseConsistencyCritic(), MotionDensityCritic(),
-                        MutedReadabilityCritic(), ClutterCritic()]
+                        MutedReadabilityCritic(), ClutterCritic(), FrameQaCritic()]
         self.analytics = AnalyticsFeedbackAgent(data_dir)
 
     def run(self, spec: dict[str, Any], brief: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -385,6 +406,7 @@ class MotionStudio:
         reports: list[AgentReport] = [
             self.scriptwriter.review(spec),
             self.visual_director.direct(spec),
+            self.storyboard_agent.direct(spec),
         ]
         reports.extend(critic.review(spec) for critic in self.critics)
         blockers = [b for r in reports for b in r.blockers]
@@ -393,10 +415,11 @@ class MotionStudio:
         skills = load_skills(str(spec.get("archetype", "")))
         spec["format"] = format_for_archetype(str(spec.get("archetype", "")))
         spec["motion_studio"] = {
+            "storyboard": spec.get("storyboard", []),
             "format": spec["format"],
             "skills_applied": [sk["id"] for sk in skills],
             "agents": [r.agent for r in reports] + [
-                "topic_scout", "hook_agent", "voice_agent", "caption_cta",
+                "topic_scout", "hook_agent", "voice_agent", "caption_cta", "storyboard_agent", "frame_qa_critic",
                 "pdf_agent", "analytics_feedback", "render_agent(remotion)"],
             "topic_scout": self.topic_scout.scout(
                 str(spec.get("topic", "")), self.analytics.archetype_scores()),
