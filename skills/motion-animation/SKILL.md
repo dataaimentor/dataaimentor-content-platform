@@ -28,3 +28,11 @@ Nothing static >0.8s; clean frames.
 - Exactly 20 agents: 8 departments x maker+critic + 4 monitors, MCP blackboard, pair consensus, monitor arbitrates.
 - Per-recipe ShotCraft behaviours, recipe sequence unique per reel; >=3 simultaneous motions, no hold >6s, no progress bar/slide numbers.
 - Calm object-led motion (elevatedecodes) and kinetic motion (ultra.skills) are both valid permutation values.
+
+## Motion without scrambling (19 Dec 2026)
+- Animation moves the focal object only; captions/header stay fixed
+  in reserved bands. Entrance travel <=140px, zoom <=1.07x, no
+  rotation on text blocks. Every frame must read clean if paused:
+  no overlap, no clipping, no duplicate labels (ShotCraft frame QA).
+- Outro last 2s is a clean lockup: logo, follow ask, comment-keyword
+  PDF pill, like/comment/share — nothing else moves over it.

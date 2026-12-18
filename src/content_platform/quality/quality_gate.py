@@ -55,6 +55,11 @@ class QualityGate:
         blockers: list[str] = []
         warnings: list[str] = []
         warnings.extend(run_deterministic_checks(content_format, spec))
+        if content_format == "reel":
+            # Scrambled-layout class (owner-rejected SAMPLING reel):
+            # estimated zone overlaps are catastrophic, not taste.
+            from content_platform.agents.shotcraft import layout_overlap_blockers
+            blockers.extend(layout_overlap_blockers(spec))
         blockers.extend(run_factual_checks(spec, self.rules))
         if not spec.get("references"):
             warnings.append("Missing official references (warning only, publishing)")

@@ -167,7 +167,7 @@ class ReelGenerator:
                  "panel_kind": "table" if i == 1 else "terminal",
                  "emphasis_words": _emphasis(title), "sfx": "whoosh",
                  "checklist": checklist, "unlocked": i, "active_index": i,
-                 "ghost": ghost, "kicker": "Proof, not promises"})
+                 "ghost": ghost, "kicker": "Proof only"})
         scenes.append(
             {"scene_type": "payoff", "headline": "All unlocked",
              "body": _body(objective, 84),
@@ -178,7 +178,7 @@ class ReelGenerator:
         scenes.append(
             {"scene_type": "cta", "headline": f"Comment {kw}",
              "body": f"I will DM you the free {topic} PDF. Follow @dataaimentor.",
-             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow Data AI Mentor.",
+             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow @dataaimentor for Data and AI learning.",
              "duration_sec": 5.0, "emphasis_words": [kw], "sfx": "pop", "keyword": kw,
              "checklist": checklist, "unlocked": n, "ghost": ghost, "kicker": "Your turn"})
         return scenes
@@ -202,13 +202,13 @@ class ReelGenerator:
             {**base, "scene_type": "split", "headline": _clip(hook, 52),
              "body": f"{left} vs {right}. Same task.",
              "narration": hook, "duration_sec": 3.2, "unlocked": 0,
-             "emphasis_words": _emphasis(hook), "kicker": "Before / after",
+             "emphasis_words": _emphasis(hook), "kicker": "Before after",
              "terminal_lines": [f"L:{left}", f"R:{right}"]},
             {**base, "scene_type": "split", "headline": "Same model. Same topic.",
              "body": _body(brief.get("technical_explanation", ""), 130),
              "narration": "Same model, same topic. Only the system around it changes.",
              "duration_sec": 5.0, "unlocked": 1, "active_index": 1,
-             "kicker": "The mechanism",
+             "kicker": "Mechanism",
              "terminal_lines": [f"L:{left}", f"R:{right}",
                                 "R:scout → hook → script → render → QA"]},
             {**base, "scene_type": "mechanism", "headline": "Receipts, not promises",
@@ -223,7 +223,7 @@ class ReelGenerator:
              "duration_sec": 4.0, "unlocked": 3, "kicker": "Payoff"},
             {**base, "scene_type": "cta", "headline": f"Comment {kw}",
              "body": f"I will DM you the free {topic} PDF. Follow @dataaimentor.",
-             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow Data AI Mentor.",
+             "narration": f"Comment {kw} and I will DM you the free {topic} PDF. Follow @dataaimentor for Data and AI learning.",
              "duration_sec": 5.0, "unlocked": 3, "kicker": "Your turn",
              "emphasis_words": [kw]},
         ]
@@ -336,7 +336,7 @@ class ReelGenerator:
                     "scene_type": "cta",
                     "headline": f"Comment {kw} for the PDF",
                     "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
-                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow Data AI Mentor for more.",
+                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow @dataaimentor for Data and AI learning.",
                     "duration_sec": 4.5,
                 },
             ]
@@ -377,7 +377,7 @@ class ReelGenerator:
                     "scene_type": "cta",
                     "headline": f"Comment {kw} for the PDF",
                     "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
-                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow Data AI Mentor for more.",
+                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow @dataaimentor for Data and AI learning.",
                     "duration_sec": 3.5,
                 },
             ]

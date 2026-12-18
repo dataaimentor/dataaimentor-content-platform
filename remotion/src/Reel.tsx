@@ -77,6 +77,9 @@ const FontCtx = React.createContext<{headline: string; mono: string}>(
   {headline: POPPINS, mono: MONO});
 const useFonts = () => React.useContext(FontCtx);
 const CtaCtx = React.createContext<string>("comment-thread");
+/* True when header strip already shows the kicker (ransom tiles /
+   pill badges): eyebrow must not duplicate it (SAMPLING defect). */
+const SuppressEyebrowCtx = React.createContext<boolean>(false);
 const usePal = () => React.useContext(Ctx);
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (v: number) => Easing.out(Easing.cubic)(clamp01(v));
@@ -106,8 +109,9 @@ const Background: React.FC<{accent: string}> = ({accent}) => {
 
 const Eyebrow: React.FC<{text: string}> = ({text}) => {
   const P = usePal(); const F = useFonts();
+  const suppress = React.useContext(SuppressEyebrowCtx);
   const frame = useCurrentFrame();
-  if (!text) return null;
+  if (!text || suppress) return null;
   return <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 34, letterSpacing: 8,
     color: P.tertiary, textTransform: "uppercase", opacity: ease(frame / 12),
     maxWidth: SAFE.contentWidth}}>{words(text, 6)}</div>;
@@ -121,7 +125,7 @@ const Headline: React.FC<{scene: Scene; size?: number; align?: "left" | "center"
   const ws = words(scene.headline, 9).split(/\s+/).filter(Boolean);
   const longest = Math.max(...ws.map((w) => w.length), 1);
   const fit = Math.floor(SAFE.contentWidth / (longest * 0.7));
-  let fs = Math.min(size || (scene.headline.length > 30 ? 108 : scene.headline.length > 18 ? 136 : 172), fit, 196);
+  let fs = Math.min(size || (scene.headline.length > 30 ? 96 : scene.headline.length > 18 ? 124 : 160), fit, 176);
   /* Estimate wrapped line count (uppercase bold ≈0.68em/char) and
      shrink until the headline fits maxLines — guarantees headline +
      hero actor stay inside the safe band instead of spilling over
@@ -156,9 +160,9 @@ const Sub: React.FC<{text: string; align?: "left" | "center"}> = ({text, align =
   const frame = useCurrentFrame();
   if (!text) return null;
   const e = ease(frame / 16 - 0.3);
-  return <div style={{fontFamily: F.headline, fontWeight: 600, fontSize: 50, lineHeight: 1.28,
-    color: P.dim, marginTop: 26, textAlign: align, opacity: e, maxWidth: SAFE.contentWidth,
-    transform: `translateY(${(1 - e) * 24}px)`}}>{words(text, 12)}</div>;
+  return <div style={{fontFamily: F.headline, fontWeight: 600, fontSize: 44, lineHeight: 1.25,
+    color: P.dim, marginTop: 20, textAlign: align, opacity: e, maxWidth: SAFE.contentWidth,
+    transform: `translateY(${(1 - e) * 24}px)`}}>{words(text, 10)}</div>;
 };
 
 const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}) => {
@@ -228,21 +232,21 @@ const LockedList: React.FC<{scene: Scene}> = ({scene}) => {
   const P = usePal();
   const frame = useCurrentFrame();
   return (
-    <div style={{display: "flex", flexDirection: "column", gap: 28, width: "100%"}}>
+    <div style={{display: "flex", flexDirection: "column", gap: 20, width: "100%"}}>
       {scene.checklist.slice(0, 3).map((item, i) => {
         const done = i < scene.unlocked;
         const active = scene.activeIndex === i + 1;
         const enter = spring({frame: frame - i * 7, fps: FPS, config: {damping: 15, stiffness: 150}});
         return (
           <div key={i} style={{display: "flex", alignItems: "center", gap: 32,
-            padding: "37px 48px", borderRadius: 36,
+            padding: "26px 40px", borderRadius: 32,
             border: `3px solid ${active ? P.primary : done ? P.success : "rgba(255,250,240,0.16)"}`,
             background: active ? `${P.primary}1f` : (P.panel || "rgba(8,4,24,0.55)"),
             opacity: done || active ? 1 : 0.45,
             transform: `translateX(${(1 - enter) * 90}px) scale(${active ? 1 + Math.sin(frame * 0.16) * 0.012 : 1})`}}>
-            <div style={{fontSize: 60, color: done ? P.success : P.dim}}>{done ? "✓" : active ? "›" : "🔒"}</div>
-            <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 56, lineHeight: 1.18, color: P.ink}}>
-              {words(item, 5)}
+            <div style={{fontSize: 48, color: done ? P.success : P.dim}}>{done ? "✓" : active ? "›" : "🔒"}</div>
+            <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 47, lineHeight: 1.15, color: P.ink}}>
+              {words(item, 4)}
             </div>
           </div>
         );
@@ -296,11 +300,12 @@ const Captions: React.FC<{scene: Scene; progress: number}> = ({scene, progress})
     /* Middle-lower safe band: lower edge y=1300, left of the rail —
        never behind IG's handle/caption/audio UI at the bottom. */
     <div style={{position: "absolute", left: SAFE.left, width: SAFE.contentWidth,
-      bottom: SAFE.captionBottom, display: "flex",
-      justifyContent: "center", zIndex: 50}}>
+      top: SAFE.captionTop, height: SAFE.captionHeight, display: "flex",
+      alignItems: "center", justifyContent: "center", zIndex: 50,
+      overflow: "hidden", pointerEvents: "none"}}>
       <div style={{background: P.theme?.startsWith("light") ? "rgba(255,255,255,0.92)" : "rgba(5,2,16,0.85)",
-        borderRadius: 28, padding: "24px 40px",
-        fontFamily: POPPINS, fontWeight: 800, fontSize: 50, lineHeight: 1.25, color: P.ink, textAlign: "center", maxWidth: SAFE.contentWidth,
+        borderRadius: 28, padding: "20px 36px", maxHeight: SAFE.captionHeight,
+        fontFamily: POPPINS, fontWeight: 800, fontSize: 46, lineHeight: 1.25, color: P.ink, textAlign: "center", maxWidth: SAFE.contentWidth,
         fontStyle: P.theme?.startsWith("light") ? "italic" : "normal",
         boxShadow: P.theme?.startsWith("light") ? "0 12px 36px rgba(26,26,26,0.14)" : undefined}}>
         {shown.map((w, i) => (
@@ -321,7 +326,8 @@ const Frame: React.FC<{children: React.ReactNode; top?: number;
 ({children, top = SAFE.contentTop, justify = "space-between", align = "stretch"}) => (
   <div style={{position: "absolute", top, left: SAFE.left, width: SAFE.contentWidth,
     height: SAFE.contentBottom - top, zIndex: 20, display: "flex",
-    flexDirection: "column", justifyContent: justify, alignItems: align}}>
+    flexDirection: "column", justifyContent: justify, alignItems: align,
+    overflow: "hidden", gap: 28}}>
     {children}
   </div>
 );
@@ -337,14 +343,14 @@ const AccentBar: React.FC<{progress?: number}> = ({progress = 1}) => {
 /* Unlocked checklist ticks as big chips (kinetic/list payoff fill). */
 const TickChips: React.FC<{scene: Scene}> = ({scene}) => {
   const P = usePal();
-  const done = scene.checklist.slice(0, Math.max(0, scene.unlocked));
+  const done = scene.checklist.slice(0, Math.min(2, Math.max(0, scene.unlocked)));
   if (!done.length) return <AccentBar />;
   return (
     <div style={{display: "flex", flexWrap: "wrap", gap: 22}}>
       {done.map((c, i) => (
-        <div key={i} style={{fontFamily: MONO, fontWeight: 700, fontSize: 39,
+        <div key={i} style={{fontFamily: MONO, fontWeight: 700, fontSize: 36,
           color: P.success, border: `3px solid ${P.success}88`, borderRadius: 999,
-          padding: "17px 32px", background: P.panel || "rgba(8,4,24,0.6)"}}>
+          padding: "14px 28px", background: P.panel || "rgba(8,4,24,0.6)"}}>
           ✓ {words(c, 4)}
         </div>
       ))}
@@ -451,13 +457,13 @@ const TrapScene: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
   if (scene.type === "unlock" || scene.type === "payoff")
     return <Frame>
       <Eyebrow text={scene.kicker} />
-      <div><Headline scene={scene} size={188} maxLines={4} /><Sub text={scene.body} /></div>
+      <div><Headline scene={scene} size={150} maxLines={3} /><Sub text={scene.body} /></div>
       <TickChips scene={scene} />
     </Frame>;
   if (scene.type === "promise")
     return <Frame>
       <div><Eyebrow text={scene.kicker} /><div style={{height: 30}} />
-        <Headline scene={scene} /></div>
+        <Headline scene={scene} size={112} maxLines={3} /></div>
       {scene.checklist.length ? <LockedList scene={scene} />
         : <AccentBar progress={progress} />}
     </Frame>;
@@ -476,20 +482,20 @@ const ListScene: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
   if (scene.type === "hook")
     return <Frame>
       <Eyebrow text={scene.kicker} />
-      <div><Headline scene={scene} size={188} maxLines={4} /><Sub text={scene.body} /></div>
+      <div><Headline scene={scene} size={150} maxLines={3} /><Sub text={scene.body} /></div>
       <TickChips scene={scene} />
     </Frame>;
   if (scene.type === "promise" || scene.type === "payoff")
     return <Frame>
       <div><Eyebrow text={scene.kicker} /><div style={{height: 30}} />
-        <Headline scene={scene} /></div>
+        <Headline scene={scene} size={112} maxLines={3} /></div>
       {scene.checklist.length ? <LockedList scene={scene} />
         : <AccentBar progress={progress} />}
     </Frame>;
   const name = scene.type === "unlock" ? scene.body : scene.headline;
   return <Frame>
     <Eyebrow text={scene.kicker} />
-    <div><Headline scene={{...scene, headline: name}} size={180} maxLines={4} />
+    <div><Headline scene={{...scene, headline: name}} size={148} maxLines={3} />
       {scene.type === "mechanism" && <Sub text={scene.body} />}</div>
     <div style={{display: "flex", flexDirection: "column", gap: 40}}>
       <AccentBar progress={progress} />
@@ -505,7 +511,7 @@ const SplitScene: React.FC<{scene: Scene; progress: number}> = ({scene, progress
   if (scene.type !== "split")
     return <Frame>
       <Eyebrow text={scene.kicker} />
-      <div><Headline scene={scene} size={184} maxLines={4} /><Sub text={scene.body} /></div>
+      <div><Headline scene={scene} size={150} maxLines={3} /><Sub text={scene.body} /></div>
       <TickChips scene={scene} />
     </Frame>;
   const left = (scene.terminalLines.find((l) => l.startsWith("L:")) || "L:Alone").slice(2);
@@ -587,7 +593,7 @@ const KineticScene: React.FC<{scene: Scene; progress: number}> = ({scene, progre
       </div>
       <Frame>
         <Eyebrow text={scene.kicker} />
-        <div><Headline scene={scene} size={184} maxLines={4} /><Sub text={scene.body} /></div>
+        <div><Headline scene={scene} size={150} maxLines={3} /><Sub text={scene.body} /></div>
         <TickChips scene={scene} />
       </Frame>
     </AbsoluteFill>
@@ -754,14 +760,14 @@ const RecipeOverlay: React.FC<{recipe: string; progress: number}> = ({recipe, pr
         <rect x={SAFE.left - 14} y={SAFE.contentTop - 14} width={SAFE.contentWidth + 28} height={CONTENT_HEIGHT + 28} rx={48} fill="none"
           stroke={P.secondary} strokeWidth={6} strokeDasharray={3800}
           strokeDashoffset={3800 * (1 - e)} /></svg>;
-    case "chart-live-grow":
+    case "chart-live-grow-disabled-collides":
       return <div style={{position: "absolute", left: SAFE.left, width: SAFE.contentWidth,
         top: 820, display: "flex", alignItems: "flex-end", gap: 28, height: 330, zIndex: 30}}>
         {[0.35, 0.55, 0.45, 0.8, 1].map((h, i) => (
           <div key={i} style={{flex: 1, height: `${h * ease(progress * 1.5 - i * 0.12) * 100}%`,
             borderRadius: 18, background: `linear-gradient(180deg, ${P.secondary}, ${P.primary})`}} />))}
       </div>;
-    case "gauge-readout": {
+    case "gauge-readout-disabled-collides": {
       const angle = -120 + e * 240;
       return <div style={{position: "absolute", left: SAFE.rightRailX - 340, top: SAFE.contentTop, width: 340, height: 340,
         borderRadius: "50%", border: `16px solid ${P.primary}66`, zIndex: 30}}>
@@ -772,7 +778,7 @@ const RecipeOverlay: React.FC<{recipe: string; progress: number}> = ({recipe, pr
           justifyContent: "center", fontFamily: MONO, fontWeight: 700, fontSize: 64,
           color: P.ink}}>{Math.round(e * 100)}</div></div>;
     }
-    case "cursor-click-proof": {
+    case "cursor-click-proof-disabled-collides": {
       const x = 150 + e * 500, y = 1080 - e * 460;
       const click = progress > 0.72 ? 1 - (progress - 0.72) * 2 : 0;
       return <div style={{position: "absolute", left: x, top: y, zIndex: 40}}>
@@ -798,19 +804,19 @@ const RecipeOverlay: React.FC<{recipe: string; progress: number}> = ({recipe, pr
       return <AbsoluteFill style={{zIndex: 45, opacity: progress * 0.5,
         background: "repeating-conic-gradient(rgba(255,255,255,0.16) 0 2deg, transparent 2deg 5deg)",
         mixBlendMode: "overlay"}} />;
-    case "countdown-scatter":
+    case "countdown-scatter-disabled-collides":
       return <div style={{position: "absolute", top: SAFE.headerTop, left: SAFE.rightRailX - 150, zIndex: 30,
         fontFamily: MONO, fontWeight: 700, fontSize: 150, color: P.secondary,
         transform: `rotate(${(1 - e) * -14}deg) scale(${1.6 - e * 0.6})`}}>
         {Math.max(1, 3 - Math.floor(progress * 3))}</div>;
-    case "timeline-travel":
+    case "timeline-travel-disabled-collides":
       return <div style={{position: "absolute", left: SAFE.left, width: SAFE.contentWidth, top: 1090, zIndex: 30}}>
         <div style={{height: 14, borderRadius: 7, background: "rgba(255,250,240,0.18)"}}>
           <div style={{height: "100%", width: `${e * 100}%`, borderRadius: 5,
             background: P.tertiary}} /></div>
         <div style={{width: 56, height: 56, borderRadius: 28, background: P.secondary,
           marginTop: -35, marginLeft: `calc(${e * 100}% - 28px)`}} /></div>;
-    case "chip-select-blackout":
+    case "chip-select-blackout-disabled-collides":
       return <div style={{position: "absolute", top: SAFE.contentTop, left: SAFE.left,
         width: SAFE.contentWidth, zIndex: 30,
         display: "flex", justifyContent: "center", gap: 26}}>
@@ -830,37 +836,37 @@ const recipeTransform = (recipe: string, frame: number, progress: number): strin
   const e = ease(progress * 1.35);
   const spr = spring({frame, fps: FPS, config: {damping: 13, stiffness: 170, mass: 0.8}});
   switch (recipe) {
-    case "crash-zoom-hook": return `scale(${1.16 - spr * 0.16})`;
-    case "crash-zoom-punch": return `scale(${1 + Math.sin(Math.min(1, progress * 2.4) * Math.PI) * 0.22})`;
+    case "crash-zoom-hook": return `scale(${1.06 - spr * 0.06})`;
+    case "crash-zoom-punch": return `scale(${1 + Math.sin(Math.min(1, progress * 2.4) * Math.PI) * 0.07})`;
     case "letterspace-materialize": return `scale(${0.94 + e * 0.06})`;
     case "orbit-title-open": return `perspective(1200px) rotateY(${(1 - e) * 38}deg) scale(${0.9 + e * 0.1})`;
     case "blur-slide-words": return `translateX(${(1 - e) * 160}px)`;
     case "gradient-word-sweep": return `scale(${0.98 + progress * 0.05})`;
-    case "flying-words-assemble": return `translateY(${(1 - spr) * 220}px) rotate(${(1 - spr) * -5}deg)`;
-    case "countdown-scatter": return `scale(${1 + Math.sin(progress * Math.PI * 3) * 0.03})`;
-    case "deck-deal-flyin": return `translateX(${(1 - spr) * 520}px) rotate(${(1 - spr) * 9}deg)`;
+    case "flying-words-assemble": return `translateY(${(1 - spr) * 90}px)`;
+    case "countdown-scatter-disabled-collides": return `scale(${1 + Math.sin(progress * Math.PI * 3) * 0.03})`;
+    case "deck-deal-flyin": return `translateX(${(1 - spr) * 140}px) rotate(${(1 - spr) * 3}deg)`;
     case "card-stack-fan": return `perspective(1100px) rotateY(${(1 - e) * -24}deg) rotate(${(1 - e) * 4}deg)`;
     case "row-embed-slide": return `translateY(${(1 - e) * 180}px)`;
     case "draw-svg-trace": return `scale(${0.96 + e * 0.06})`;
     case "card-flip-reveal": return `perspective(1200px) rotateY(${(1 - e) * 92}deg)`;
-    case "bottom-push-wipe": return `translateY(${(1 - e) * 340}px)`;
+    case "bottom-push-wipe": return `translateY(${(1 - e) * 120}px)`;
     case "circle-iris-match": return `scale(${0.82 + e * 0.2})`;
     case "gradient-wipe": return `translateX(${(1 - e) * -240}px)`;
     case "depth-layer-drift": return `translate(${Math.sin(frame * 0.03) * 26}px, ${Math.cos(frame * 0.025) * 20}px) scale(1.05)`;
     case "tilt-glide": return `perspective(1200px) rotateX(${(1 - e) * 14}deg) rotateY(${(1 - e) * -10}deg) translateY(${(1 - e) * 90}px)`;
     case "overhead-tour": return `scale(${1.12 - progress * 0.1}) translateY(${progress * -40}px)`;
-    case "chart-live-grow": return `translateY(${(1 - e) * 70}px)`;
-    case "gauge-readout": return `scale(${0.97 + progress * 0.04})`;
+    case "chart-live-grow-disabled-collides": return `translateY(${(1 - e) * 70}px)`;
+    case "gauge-readout-disabled-collides": return `scale(${0.97 + progress * 0.04})`;
     case "before-after-scrub": return `translateX(${(progress - 0.5) * 90}px)`;
-    case "timeline-travel": return `translateX(${(0.5 - progress) * 120}px) scale(1.04)`;
+    case "timeline-travel-disabled-collides": return `translateX(${(0.5 - progress) * 120}px) scale(1.04)`;
     case "glow-flyline": return `scale(${0.98 + progress * 0.05})`;
     case "impact-feedback": {
       const hit = progress > 0.3 && progress < 0.5 ? Math.sin(frame * 2.4) * 9 : 0;
       return `translate(${hit}px, ${-hit}px) scale(${1 + (progress > 0.3 ? 0.03 : 0)})`;
     }
     case "aurora-bg-flip": return `scale(${1.03 + Math.sin(frame * 0.04) * 0.02})`;
-    case "cursor-click-proof": return `scale(${1 + (progress > 0.72 ? 0.025 : 0)})`;
-    case "chip-select-blackout": return `scale(${0.98 + e * 0.03})`;
+    case "cursor-click-proof-disabled-collides": return `scale(${1 + (progress > 0.72 ? 0.025 : 0)})`;
+    case "chip-select-blackout-disabled-collides": return `scale(${0.98 + e * 0.03})`;
     case "typing-materialize": return `translateY(${(1 - e) * 60}px)`;
     case "beat-cut": return `scale(${1 + (Math.floor(frame / 8) % 2) * 0.045})`;
     case "speed-ramp-freeze": return `scale(${progress < 0.45 ? 1 + progress * 0.18 : 1.08})`;
@@ -945,38 +951,49 @@ const Outro: React.FC<{handle: string; keyword?: string}> = ({handle, keyword}) 
   const P = usePal(); const F = useFonts();
   const frame = useCurrentFrame();
   const enter = ease(frame / 12);
-  const actions: Array<[string, string]> = [["♥", "Like"], ["💬", "Comment"], ["↗", "Share"]];
+  const actions: Array<[string, string]> = [["\u2665", "Like"], ["\uD83D\uDCAC", "Comment"], ["\u2197", "Share"]];
+  /* Last-2s outro contract (owner, 19 Dec): repo logo prominent,
+     Follow @dataaimentor, Comment KEYWORD for the free PDF — one
+     centred column inside the safe band, fixed sizes that sum well
+     under the band height, no overlap/clipping/rail collision.
+     Spoken CTA narration carries the same ask (reel_generator). */
   return (
     <AbsoluteFill style={{zIndex: 60, opacity: enter,
-      background: `linear-gradient(170deg, ${P.base2}f2, ${P.base}f5 65%)`}}>
-      <div style={{position: "absolute", top: SAFE.topUi + 20, left: SAFE.left,
-        width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 20,
+      background: `linear-gradient(170deg, ${P.base2}, ${P.base} 65%)`}}>
+      <div style={{position: "absolute", top: SAFE.topUi + 28, left: SAFE.left,
+        width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 56,
         display: "flex", flexDirection: "column", alignItems: "center",
-        justifyContent: "center", gap: 54}}>
-      <img src={logo} style={{width: 300, height: 300, borderRadius: 68,
-        objectFit: "cover", boxShadow: `0 24px 80px ${P.primary}55`,
-        transform: `scale(${0.9 + enter * 0.1})`}} />
-      <div style={{display: "flex", gap: 84}}>
-        {actions.map(([icon, label], i) => {
-          const pop = spring({frame: frame - 6 - i * 6, fps: FPS,
-            config: {damping: 12, stiffness: 200}});
-          return (
-            <div key={label} style={{display: "flex", flexDirection: "column",
-              alignItems: "center", gap: 14, transform: `scale(${pop})`}}>
-              <div style={{fontSize: 116, color: P.primary}}>{icon}</div>
-              <div style={{fontFamily: F.headline, fontWeight: 800, fontSize: 48,
-                color: P.ink}}>{label}</div>
-            </div>);
-        })}
-      </div>
-      <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 76,
-        color: P.ink, textAlign: "center", lineHeight: 1.15, maxWidth: SAFE.contentWidth}}>
-        Follow <span style={{color: P.primary}}>{handle}</span><br />
-        for Data &amp; AI learning
-      </div>
-      {keyword ? <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 46,
-        color: P.onPrimary, background: P.secondary, borderRadius: 999,
-        padding: "22px 52px"}}>Comment {keyword} · free PDF</div> : null}
+        justifyContent: "center", gap: 40, overflow: "hidden"}}>
+        <img src={logo} style={{width: 320, height: 320, borderRadius: 72,
+          objectFit: "cover", flexShrink: 0,
+          boxShadow: `0 24px 80px ${P.primary}55`,
+          transform: `scale(${0.92 + enter * 0.08})`}} />
+        <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 72,
+          color: P.ink, textAlign: "center", lineHeight: 1.15,
+          maxWidth: SAFE.contentWidth}}>
+          Follow <span style={{color: P.primary}}>{handle}</span><br />
+          for Data &amp; AI learning
+        </div>
+        {keyword ? (
+          <div style={{fontFamily: F.mono, fontWeight: 700, textAlign: "center",
+            fontSize: Math.min(54, fitFontSize(`Comment ${keyword} for the free PDF`, SAFE.contentWidth - 96, 54, 0.62)),
+            color: P.onPrimary, background: P.secondary, borderRadius: 999,
+            padding: "26px 48px", maxWidth: SAFE.contentWidth, lineHeight: 1.2}}>
+            Comment {keyword} for the free PDF
+          </div>) : null}
+        <div style={{display: "flex", gap: 72}}>
+          {actions.map(([icon, label], i) => {
+            const pop = spring({frame: frame - 6 - i * 6, fps: FPS,
+              config: {damping: 12, stiffness: 200}});
+            return (
+              <div key={label} style={{display: "flex", flexDirection: "column",
+                alignItems: "center", gap: 10, transform: `scale(${pop})`}}>
+                <div style={{fontSize: 84, lineHeight: 1, color: P.primary}}>{icon}</div>
+                <div style={{fontFamily: F.headline, fontWeight: 800, fontSize: 42,
+                  color: P.ink}}>{label}</div>
+              </div>);
+          })}
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -993,6 +1010,7 @@ const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
   const progress = clamp01(frame / Math.max(1, duration - 1));
   const visibility = Math.min(ease(frame / 8), ease((duration - frame) / 8));
   return (
+    <SuppressEyebrowCtx.Provider value={stickerPack === "ransom-tiles" || stickerPack === "pill-badges"}>
     <AbsoluteFill style={{opacity: visibility}}>
       <Background accent={scene.type === "cta" ? P.secondary : P.primary} />
       <div style={{position: "absolute", inset: 0,
@@ -1027,9 +1045,12 @@ const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
           stickerPack !== "ransom-tiles" && stickerPack !== "emoji-pop" &&
           stickerPack !== "lottie-burst" && stickerPack !== "die-cut-icons" &&
           <Mascot kind={mascot} />}
-        <Captions scene={scene} progress={progress} />
       </div>
+      {/* Captions live in their reserved band, OUTSIDE the recipe
+          transform — animation can never drag them over cards. */}
+      <Captions scene={scene} progress={progress} />
     </AbsoluteFill>
+    </SuppressEyebrowCtx.Provider>
   );
 };
 

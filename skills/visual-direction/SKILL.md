@@ -46,3 +46,19 @@ real code executing, real tables transforming, cinematic single subject.
 - Exactly 20 agents: 8 departments x maker+critic + 4 monitors, MCP blackboard, pair consensus, monitor arbitrates.
 - Real visuals only: executed code/terminal/table, real screen-recording, presenter/mascot hero; simulated panels banned as main visual.
 - Receipt cards: name + real domain + proof stat + benefit; light-paper manual book-on-stage is a first-class format (elevatedecodes).
+
+## Layout zone contract (19 Dec 2026, SAMPLING reel rejection)
+- Prevention by construction, not collision cleanup: reserved zones
+  (header strip y248-324, content y336-1152, caption band y1208-1372,
+  x56-880) + measured/auto-fit text + flow layout. Source: Remotion
+  layout-utils practice (fitText/fitTextOnNLines, safe-area padding)
+  and ShotCraft frame QA; guides reels are the quality bar.
+- ONE focal element; headline <=3 lines; cards compact; if headline +
+  cards cannot fit the content band, shorten copy — never overflow
+  into captions. Captions are outside all animation transforms.
+- Ransom tiles: one row only, kicker <=12 chars, never duplicated by
+  an eyebrow; long kicker = no tiles. Stickers never over headline,
+  cards, captions, or rail.
+- No colliding overlays (charts/gauges/cursors/chips over focal).
+- Outro last 2s: repo logo prominent + Follow @dataaimentor +
+  Comment KEYWORD for the free PDF, spoken and on screen.

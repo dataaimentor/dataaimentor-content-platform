@@ -92,26 +92,31 @@ const RansomTiles: React.FC<{P: Palette; seed: number; text: string}> =
 ({P, seed, text}) => {
   const frame = useCurrentFrame();
   const r = rng(seed);
-  const letters = text.replace(/[^A-Za-z0-9 ]/g, "").toUpperCase()
-    .slice(0, 14).split("");
-  if (!letters.join("").trim()) return null;
+  const clean = text.replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().trim();
+  /* Zone contract: ransom strip is ONE row inside the 76px header.
+     Long kickers (SAMPLING reel: "PROOF, NOT PROMISE" wrapped to two
+     rows over the headline) are skipped entirely — never wrapped,
+     never shrunk to unreadable, never overlapping content. */
+  if (!clean || clean.length > 12) return null;
+  const letters = clean.split("");
+  const tile = Math.min(58, Math.floor((SAFE.contentWidth - letters.length * 8) / letters.length));
   return (
     <div style={{position: "absolute", top: SAFE.headerTop, left: SAFE.left,
       width: SAFE.contentWidth, zIndex: 42,
-      display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap"}}>
+      display: "flex", justifyContent: "center", gap: 8, flexWrap: "nowrap", height: SAFE.headerHeight, overflow: "hidden", alignItems: "center"}}>
       {letters.map((ch, i) => {
         const rot = (r() - 0.5) * 13;
         const font = TILE_FONTS[Math.floor(r() * TILE_FONTS.length)];
         const dark = r() > 0.28;
         const s = spring({frame: frame - i * 3, fps: FPS,
           config: {damping: 12, stiffness: 230, mass: 0.6}});
-        if (ch === " ") return <div key={i} style={{width: 34}} />;
+        if (ch === " ") return <div key={i} style={{width: Math.floor(tile * 0.55)}} />;
         return (
           <div key={i} style={{
-            fontFamily: font, fontWeight: 900, fontSize: 64, lineHeight: 1,
-            padding: "12px 15px 16px", color: dark ? "#fff8ea" : "#161616",
+            fontFamily: font, fontWeight: 900, fontSize: Math.floor(tile * 0.72), lineHeight: 1,
+            width: tile, height: tile, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: dark ? "#fff8ea" : "#161616",
             background: dark ? "#161616" : (P.highlight || "#d8c690"),
-            transform: `rotate(${rot}deg) scale(${0.5 + s * 0.58})`,
+            transform: `rotate(${rot * 0.5}deg) scale(${0.7 + s * 0.3})`,
             opacity: clamp01(s * 1.7),
             boxShadow: "0 10px 24px rgba(0,0,0,0.35)"}}>{ch}</div>
         );
@@ -160,7 +165,7 @@ const EmojiPop: React.FC<{P: Palette; seed: number}> = ({P, seed}) => {
         marginTop: bob}}>
         <EmojiFace kind={seed} P={P} size={150} />
       </Pop>
-      <Pop delay={14} rotate={9} style={{top: 980, right: SAFE.width - SAFE.rightRailX,
+      <Pop delay={14} rotate={9} style={{top: 900, right: SAFE.width - SAFE.rightRailX,
         marginTop: -bob}}>
         <EmojiFace kind={seed + 1} P={P} size={132} />
       </Pop>
@@ -183,8 +188,6 @@ const DoodleArrows: React.FC<{P: Palette; progress: number}> =
         strokeWidth={13} {...draw(560)} />
       <path d="M478 492 L542 534 L486 582" stroke={P.primary}
         strokeWidth={13} {...draw(180)} />
-      <path d="M120 1120 C 340 1170, 620 1170, 840 1110" stroke={P.secondary}
-        strokeWidth={12} {...draw(820)} />
     </svg>
   );
 };
@@ -263,7 +266,7 @@ const DieCutIcons: React.FC<{P: Palette; seed: number}> = ({P, seed}) => {
       <Pop delay={5} rotate={7} style={{top: SAFE.headerTop, right: 52, marginTop: bob}}>
         <DieCutIcon kind={seed} P={P} size={168} />
       </Pop>
-      <Pop delay={15} rotate={-7} style={{top: 960, right: SAFE.width - SAFE.rightRailX,
+      <Pop delay={15} rotate={-7} style={{top: 900, right: SAFE.width - SAFE.rightRailX,
         marginTop: -bob}}>
         <DieCutIcon kind={seed + 1} P={P} size={140} />
       </Pop>
