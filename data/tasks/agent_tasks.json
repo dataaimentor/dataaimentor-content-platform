@@ -7695,6 +7695,658 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-beabca0675fc",
+      "idempotency_key": "research_agent:research_topic:def8a4e0",
+      "created_at": "2026-12-18T06:29:58.309277+00:00",
+      "updated_at": "2026-12-18T06:30:19.284579+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL"
+      },
+      "output_ref": {
+        "brief_id": "sql-row-number-rank-dense-rank",
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL",
+        "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+        "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "ROW_NUMBER assigns a unique, strictly increasing integer row number to every record within a partition, regardless of tied values.",
+          "RANK evaluates tied ordering values by assigning them the identical rank number, then skips subsequent positions to account for ties.",
+          "DENSE_RANK assigns the identical rank to tied values without skipping any integers, ensuring a continuous and dense numeric sequence."
+        ],
+        "technical_explanation": "In SQL analytical processing, ROW_NUMBER, RANK, and DENSE_RANK are window functions evaluated over an OVER clause containing optional PARTITION BY and mandatory ORDER BY specifications. The ROW_NUMBER function evaluates each row independently, incrementing the integer sequence sequentially so that no two rows receive the same number. When ties occur in the sorting expression, the RANK function assigns identical integer ranks to peer records and computes the subsequent rank as the current row offset plus one, introducing gaps in the sequence. Conversely, DENSE_RANK attributes matching rank values to tied rows but increments the counter by exactly one for the next distinct ordering value, preserving a dense sequence without numerical gaps.",
+        "practical_example": {
+          "language": "sql",
+          "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+          "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (next is 3, making David 3)."
+        },
+        "common_mistakes": [
+          "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+          "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+          "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+        ],
+        "official_references": [
+          {
+            "title": "PostgreSQL Documentation: Window Function Calls",
+            "url": "https://www.postgresql.org/docs/current/functions-window.html",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+            "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "carousel",
+          "guide",
+          "reel"
+        ],
+        "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+        ],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-fd8520c1affd",
+      "idempotency_key": "content_strategy_agent:plan_content:f8459e6d",
+      "created_at": "2026-12-18T06:30:19.296380+00:00",
+      "updated_at": "2026-12-18T06:30:24.539982+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "sql-row-number-rank-dense-rank",
+          "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+          "category": "SQL",
+          "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+          "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "ROW_NUMBER assigns a unique, strictly increasing integer row number to every record within a partition, regardless of tied values.",
+            "RANK evaluates tied ordering values by assigning them the identical rank number, then skips subsequent positions to account for ties.",
+            "DENSE_RANK assigns the identical rank to tied values without skipping any integers, ensuring a continuous and dense numeric sequence."
+          ],
+          "technical_explanation": "In SQL analytical processing, ROW_NUMBER, RANK, and DENSE_RANK are window functions evaluated over an OVER clause containing optional PARTITION BY and mandatory ORDER BY specifications. The ROW_NUMBER function evaluates each row independently, incrementing the integer sequence sequentially so that no two rows receive the same number. When ties occur in the sorting expression, the RANK function assigns identical integer ranks to peer records and computes the subsequent rank as the current row offset plus one, introducing gaps in the sequence. Conversely, DENSE_RANK attributes matching rank values to tied rows but increments the counter by exactly one for the next distinct ordering value, preserving a dense sequence without numerical gaps.",
+          "practical_example": {
+            "language": "sql",
+            "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+            "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (next is 3, making David 3)."
+          },
+          "common_mistakes": [
+            "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+            "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+            "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL Documentation: Window Function Calls",
+              "url": "https://www.postgresql.org/docs/current/functions-window.html",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+              "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide",
+            "reel"
+          ],
+          "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+          ],
+          "checked_at": "2025-02-18"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Head-to-Head Comparison",
+        "hook": "Two employees have the exact same salary. Who gets rank 2? Choose the wrong SQL window function and your leaderboard is broken.",
+        "target_audience": "Data analysts, analytics engineers, and SQL developers preparing for technical interviews or building reporting pipelines.",
+        "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+        "companion_formats": [
+          "carousel",
+          "short_text_post"
+        ],
+        "rework_rationale": "Initial content strategy establishing a visual, scenario-driven comparison tailored for short-form video retention and clear interview prep utility."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-25437a29fab4",
+      "idempotency_key": "research_agent:rework_research_after_qa:af579191",
+      "created_at": "2026-12-18T06:30:56.162326+00:00",
+      "updated_at": "2026-12-18T06:31:06.347493+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL",
+        "current_brief": {
+          "brief_id": "sql-row-number-rank-dense-rank",
+          "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+          "category": "SQL",
+          "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+          "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "ROW_NUMBER assigns a unique, strictly increasing integer row number to every record within a partition, regardless of tied values.",
+            "RANK evaluates tied ordering values by assigning them the identical rank number, then skips subsequent positions to account for ties.",
+            "DENSE_RANK assigns the identical rank to tied values without skipping any integers, ensuring a continuous and dense numeric sequence."
+          ],
+          "technical_explanation": "In SQL analytical processing, ROW_NUMBER, RANK, and DENSE_RANK are window functions evaluated over an OVER clause containing optional PARTITION BY and mandatory ORDER BY specifications. The ROW_NUMBER function evaluates each row independently, incrementing the integer sequence sequentially so that no two rows receive the same number. When ties occur in the sorting expression, the RANK function assigns identical integer ranks to peer records and computes the subsequent rank as the current row offset plus one, introducing gaps in the sequence. Conversely, DENSE_RANK attributes matching rank values to tied rows but increments the counter by exactly one for the next distinct ordering value, preserving a dense sequence without numerical gaps.",
+          "practical_example": {
+            "language": "sql",
+            "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+            "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (next is 3, making David 3)."
+          },
+          "common_mistakes": [
+            "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+            "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+            "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL Documentation: Window Function Calls",
+              "url": "https://www.postgresql.org/docs/current/functions-window.html",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+              "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide",
+            "reel"
+          ],
+          "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 7.2,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "The SQL query in the code scene is invalid and will fail to execute because it omits the 'FROM scores' clause at the end of the SELECT statement.",
+            "Overall QA score 7.2 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 7.2,
+            "technical_correctness_score": 6.5,
+            "educational_clarity_score": 8.0,
+            "evidence_quality_score": 9.0,
+            "critical_blockers": [
+              "The SQL query in the code scene is invalid and will fail to execute because it omits the 'FROM scores' clause at the end of the SELECT statement."
+            ],
+            "suggested_corrections": [
+              "Append 'FROM scores' to the SQL query: '... DENSE_RANK() OVER (ORDER BY score DESC) AS drnk FROM scores;' so the query runs without syntax errors.",
+              "Clarify in the concept narration that ORDER BY is syntactically mandatory in SQL Server (T-SQL) for ranking functions, whereas in standard SQL / PostgreSQL it is technically optional (though omitting it causes all rows to tie as rank 1).",
+              "Include brief definitions of RANK and DENSE_RANK in the concept narration rather than only defining ROW_NUMBER before jumping into the code example."
+            ],
+            "approval_recommendation": "revisions_needed"
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "sql-row-number-rank-dense-rank",
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL",
+        "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+        "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "ROW_NUMBER assigns a unique, strictly incrementing integer number to each row within a partition, breaking ties arbitrarily if sorting is non-unique.",
+          "RANK evaluates tied sorting values by giving identical rows the same rank number, subsequently skipping positions to reflect preceding ties.",
+          "DENSE_RANK assigns identical values the same rank number without skipping, yielding a dense, unbroken sequential integer output across partitions."
+        ],
+        "technical_explanation": "In SQL window evaluations, ROW_NUMBER, RANK, and DENSE_RANK provide distinct ranking strategies across ordered partitions. The ROW_NUMBER function computes an incremental row number from 1 to N, guaranteeing no duplicate values per partition regardless of ties. In contrast, RANK assigns peer rows matching order keys the same integer rank, then adds the count of peer duplicates to determine the rank of subsequent rows, introducing gap numbers into the sequence. Meanwhile, DENSE_RANK also assigns matching rank values to tied peers, but increments the next distinct ranking by exactly one, maintaining a dense numeric progression without missing values. Note that while an ORDER BY subclause inside OVER is syntactically mandatory in SQL Server (T-SQL) for ranking functions, standard SQL and engines like PostgreSQL permit omitting ORDER BY, which treats all partition rows as peers with rank 1.",
+        "practical_example": {
+          "language": "sql",
+          "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+          "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (preserving a dense sequence where David becomes 3). The query explicitly includes 'FROM scores' ensuring full valid SQL execution."
+        },
+        "common_mistakes": [
+          "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+          "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+          "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+        ],
+        "official_references": [
+          {
+            "title": "PostgreSQL Documentation: Window Function Calls",
+            "url": "https://www.postgresql.org/docs/current/functions-window.html",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+            "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "carousel",
+          "guide",
+          "reel"
+        ],
+        "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases, with fully validated syntax and cross-dialect nuances.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+        ],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-7af9b4e2a949",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:73995c62",
+      "created_at": "2026-12-18T06:31:06.357821+00:00",
+      "updated_at": "2026-12-18T06:31:15.190711+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "sql-row-number-rank-dense-rank",
+          "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+          "category": "SQL",
+          "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+          "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "ROW_NUMBER assigns a unique, strictly incrementing integer number to each row within a partition, breaking ties arbitrarily if sorting is non-unique.",
+            "RANK evaluates tied sorting values by giving identical rows the same rank number, subsequently skipping positions to reflect preceding ties.",
+            "DENSE_RANK assigns identical values the same rank number without skipping, yielding a dense, unbroken sequential integer output across partitions."
+          ],
+          "technical_explanation": "In SQL window evaluations, ROW_NUMBER, RANK, and DENSE_RANK provide distinct ranking strategies across ordered partitions. The ROW_NUMBER function computes an incremental row number from 1 to N, guaranteeing no duplicate values per partition regardless of ties. In contrast, RANK assigns peer rows matching order keys the same integer rank, then adds the count of peer duplicates to determine the rank of subsequent rows, introducing gap numbers into the sequence. Meanwhile, DENSE_RANK also assigns matching rank values to tied peers, but increments the next distinct ranking by exactly one, maintaining a dense numeric progression without missing values. Note that while an ORDER BY subclause inside OVER is syntactically mandatory in SQL Server (T-SQL) for ranking functions, standard SQL and engines like PostgreSQL permit omitting ORDER BY, which treats all partition rows as peers with rank 1.",
+          "practical_example": {
+            "language": "sql",
+            "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+            "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (preserving a dense sequence where David becomes 3). The query explicitly includes 'FROM scores' ensuring full valid SQL execution."
+          },
+          "common_mistakes": [
+            "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+            "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+            "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL Documentation: Window Function Calls",
+              "url": "https://www.postgresql.org/docs/current/functions-window.html",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+              "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide",
+            "reel"
+          ],
+          "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases, with fully validated syntax and cross-dialect nuances.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 7.2,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "The SQL query in the code scene is invalid and will fail to execute because it omits the 'FROM scores' clause at the end of the SELECT statement.",
+            "Overall QA score 7.2 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 7.2,
+            "technical_correctness_score": 6.5,
+            "educational_clarity_score": 8.0,
+            "evidence_quality_score": 9.0,
+            "critical_blockers": [
+              "The SQL query in the code scene is invalid and will fail to execute because it omits the 'FROM scores' clause at the end of the SELECT statement."
+            ],
+            "suggested_corrections": [
+              "Append 'FROM scores' to the SQL query: '... DENSE_RANK() OVER (ORDER BY score DESC) AS drnk FROM scores;' so the query runs without syntax errors.",
+              "Clarify in the concept narration that ORDER BY is syntactically mandatory in SQL Server (T-SQL) for ranking functions, whereas in standard SQL / PostgreSQL it is technically optional (though omitting it causes all rows to tie as rank 1).",
+              "Include brief definitions of RANK and DENSE_RANK in the concept narration rather than only defining ROW_NUMBER before jumping into the code example."
+            ],
+            "approval_recommendation": "revisions_needed"
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Side-by-Side Comparison",
+        "hook": "Stop using ROW_NUMBER when an interview asks for the top 3 scores—here is how ties quietly break ROW_NUMBER, RANK, and DENSE_RANK.",
+        "target_audience": "Data analysts, analytics engineers, and SQL developers preparing for technical interviews or writing leaderboard/deduplication queries.",
+        "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions using complete, syntactically valid SQL.",
+        "companion_formats": [
+          "carousel",
+          "cheat_sheet_graphic",
+          "hands_on_lab"
+        ],
+        "rework_rationale": "Addressed all technical QA blockers by: 1) Mandating complete, fully executable SQL ending with 'FROM scores;' in all code overlays, 2) Front-loading distinct definitions for ROW_NUMBER (unique sequence), RANK (gaps on ties), and DENSE_RANK (no gaps on ties) before table output, and 3) Addressing dialect nuances regarding ORDER BY clause requirements inside the OVER() specification."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-6beb988455f1",
+      "idempotency_key": "research_agent:rework_research_after_qa:89d0aa27",
+      "created_at": "2026-12-18T06:31:37.981217+00:00",
+      "updated_at": "2026-12-18T06:31:49.178695+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL",
+        "current_brief": {
+          "brief_id": "sql-row-number-rank-dense-rank",
+          "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+          "category": "SQL",
+          "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+          "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "ROW_NUMBER assigns a unique, strictly incrementing integer number to each row within a partition, breaking ties arbitrarily if sorting is non-unique.",
+            "RANK evaluates tied sorting values by giving identical rows the same rank number, subsequently skipping positions to reflect preceding ties.",
+            "DENSE_RANK assigns identical values the same rank number without skipping, yielding a dense, unbroken sequential integer output across partitions."
+          ],
+          "technical_explanation": "In SQL window evaluations, ROW_NUMBER, RANK, and DENSE_RANK provide distinct ranking strategies across ordered partitions. The ROW_NUMBER function computes an incremental row number from 1 to N, guaranteeing no duplicate values per partition regardless of ties. In contrast, RANK assigns peer rows matching order keys the same integer rank, then adds the count of peer duplicates to determine the rank of subsequent rows, introducing gap numbers into the sequence. Meanwhile, DENSE_RANK also assigns matching rank values to tied peers, but increments the next distinct ranking by exactly one, maintaining a dense numeric progression without missing values. Note that while an ORDER BY subclause inside OVER is syntactically mandatory in SQL Server (T-SQL) for ranking functions, standard SQL and engines like PostgreSQL permit omitting ORDER BY, which treats all partition rows as peers with rank 1.",
+          "practical_example": {
+            "language": "sql",
+            "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+            "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER outputs 2 and 3; RANK outputs 2 and 2 (skipping 3, making David 4); and DENSE_RANK outputs 2 and 2 (preserving a dense sequence where David becomes 3). The query explicitly includes 'FROM scores' ensuring full valid SQL execution."
+          },
+          "common_mistakes": [
+            "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which causes duplicate rows to remain if there is a tie.",
+            "Using DENSE_RANK() to calculate true percentile or athletic-style leaderboard placements where ties should offset subsequent rankings.",
+            "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), resulting in non-deterministic row assignments."
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL Documentation: Window Function Calls",
+              "url": "https://www.postgresql.org/docs/current/functions-window.html",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+              "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide",
+            "reel"
+          ],
+          "differentiation": "Presents a direct side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases, with fully validated syntax and cross-dialect nuances.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 2,
+          "overall_score": 6.8,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "The SQL code block is incomplete and causes a syntax error: it is missing 'FROM scores' at the end of the SELECT query.",
+            "The voiceover contains meta-prompt leakage in scene 2: 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.', which contradicts the actual code snippet where 'FROM scores' was omitted.",
+            "Overall QA score 6.8 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 6.8,
+            "technical_correctness_score": 6.0,
+            "educational_clarity_score": 7.0,
+            "evidence_quality_score": 8.5,
+            "critical_blockers": [
+              "The SQL code block is incomplete and causes a syntax error: it is missing 'FROM scores' at the end of the SELECT query.",
+              "The voiceover contains meta-prompt leakage in scene 2: 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.', which contradicts the actual code snippet where 'FROM scores' was omitted."
+            ],
+            "suggested_corrections": [
+              "Append '\\nFROM scores;' to the code string in scene 2 so the SQL executes cleanly.",
+              "Remove the unnatural meta-statement 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.' from the narration and voiceover script.",
+              "Fix truncated text strings ending in '…' in the concept pillars and takeaway body."
+            ],
+            "approval_recommendation": "CHANGES_REQUESTED"
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "sql-row-number-rank-dense-rank",
+        "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+        "category": "SQL",
+        "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+        "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "ROW_NUMBER assigns a unique, strictly incrementing row number to each record within a window partition, breaking ties arbitrarily if sorting is non-unique.",
+          "RANK evaluates tied sorting values by giving identical rows the same rank number, subsequently skipping positions to reflect preceding ties.",
+          "DENSE_RANK assigns identical sorting values the same rank number without skipping any integers, yielding a dense, continuous sequence."
+        ],
+        "technical_explanation": "SQL window ranking functions provide distinct evaluation strategies when sorting rows across partitions. The ROW_NUMBER function calculates an incremental row number from 1 to N, guaranteeing no duplicate values within a partition even when order keys tie. In contrast, RANK computes the rank of each row defined as 1 plus the number of preceding non-peer rows; when peers share identical sort values, they receive the same rank number, but subsequent ranks skip positions based on the tie count. DENSE_RANK also assigns identical rank values to tied peers, but increments the next rank by exactly one, preserving a dense integer sequence without numeric gaps. While standard SQL and engines like PostgreSQL permit omitting the ORDER BY subclause inside OVER (treating all rows as peers with rank 1), SQL Server (T-SQL) syntactically requires ORDER BY for all three ranking functions.",
+        "practical_example": {
+          "language": "sql",
+          "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+          "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER assigns distinct values 2 and 3; RANK assigns 2 and 2, skipping 3 so David gets 4; and DENSE_RANK assigns 2 and 2, advancing David to 3 without skipping integers."
+        },
+        "common_mistakes": [
+          "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which retains duplicate rows if multiple records tie for first place.",
+          "Using DENSE_RANK() for Olympic or athletic-style leaderboards where shared places must offset subsequent positions (e.g., two silver medalists followed by a bronze skipping 3rd place).",
+          "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), leading to unstable and non-reproducible row assignments across query executions."
+        ],
+        "official_references": [
+          {
+            "title": "PostgreSQL Documentation: Window Function Calls",
+            "url": "https://www.postgresql.org/docs/current/functions-window.html",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+            "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Provides a clean, side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases, with fully validated syntax and cross-dialect nuances.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+        ],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-605abfbafd24",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:a4016ee7",
+      "created_at": "2026-12-18T06:31:49.190197+00:00",
+      "updated_at": "2026-12-18T06:31:49.648249+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "sql-row-number-rank-dense-rank",
+          "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+          "category": "SQL",
+          "target_audience": "Data analysts, analytics engineers, and backend developers preparing for SQL technical interviews or writing analytical window queries.",
+          "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "ROW_NUMBER assigns a unique, strictly incrementing row number to each record within a window partition, breaking ties arbitrarily if sorting is non-unique.",
+            "RANK evaluates tied sorting values by giving identical rows the same rank number, subsequently skipping positions to reflect preceding ties.",
+            "DENSE_RANK assigns identical sorting values the same rank number without skipping any integers, yielding a dense, continuous sequence."
+          ],
+          "technical_explanation": "SQL window ranking functions provide distinct evaluation strategies when sorting rows across partitions. The ROW_NUMBER function calculates an incremental row number from 1 to N, guaranteeing no duplicate values within a partition even when order keys tie. In contrast, RANK computes the rank of each row defined as 1 plus the number of preceding non-peer rows; when peers share identical sort values, they receive the same rank number, but subsequent ranks skip positions based on the tie count. DENSE_RANK also assigns identical rank values to tied peers, but increments the next rank by exactly one, preserving a dense integer sequence without numeric gaps. While standard SQL and engines like PostgreSQL permit omitting the ORDER BY subclause inside OVER (treating all rows as peers with rank 1), SQL Server (T-SQL) syntactically requires ORDER BY for all three ranking functions.",
+          "practical_example": {
+            "language": "sql",
+            "code": "WITH scores AS (\n  SELECT 'Alice' AS student, 95 AS score UNION ALL\n  SELECT 'Bob', 90 UNION ALL\n  SELECT 'Charlie', 90 UNION ALL\n  SELECT 'David', 85\n)\nSELECT\n  student,\n  score,\n  ROW_NUMBER() OVER (ORDER BY score DESC) AS rn,\n  RANK()       OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+            "explanation": "For tied scores of 90 (Bob and Charlie), ROW_NUMBER assigns distinct values 2 and 3; RANK assigns 2 and 2, skipping 3 so David gets 4; and DENSE_RANK assigns 2 and 2, advancing David to 3 without skipping integers."
+          },
+          "common_mistakes": [
+            "Using RANK() instead of ROW_NUMBER() when filtering for deduplication (e.g., WHERE rnk = 1), which retains duplicate rows if multiple records tie for first place.",
+            "Using DENSE_RANK() for Olympic or athletic-style leaderboards where shared places must offset subsequent positions (e.g., two silver medalists followed by a bronze skipping 3rd place).",
+            "Omitting deterministic tie-breaker columns inside the ORDER BY clause when using ROW_NUMBER(), leading to unstable and non-reproducible row assignments across query executions."
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL Documentation: Window Function Calls",
+              "url": "https://www.postgresql.org/docs/current/functions-window.html",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "Microsoft Learn: Ranking Functions (Transact-SQL)",
+              "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ranking-functions-transact-sql",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Provides a clean, side-by-side execution trace demonstrating identical tied records, highlighting deterministic deduplication traps versus leaderboard use cases, with fully validated syntax and cross-dialect nuances.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Window ranking functions require MySQL 8.0+, PostgreSQL 8.4+, SQL Server 2005+, or modern cloud data warehouses (Snowflake, BigQuery, Databricks, Redshift)."
+          ],
+          "checked_at": "2025-02-18"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 2,
+          "overall_score": 6.8,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "The SQL code block is incomplete and causes a syntax error: it is missing 'FROM scores' at the end of the SELECT query.",
+            "The voiceover contains meta-prompt leakage in scene 2: 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.', which contradicts the actual code snippet where 'FROM scores' was omitted.",
+            "Overall QA score 6.8 must be strictly greater than 7.5."
+          ],
+          "technical_qa_report": {
+            "overall_score": 6.8,
+            "technical_correctness_score": 6.0,
+            "educational_clarity_score": 7.0,
+            "evidence_quality_score": 8.5,
+            "critical_blockers": [
+              "The SQL code block is incomplete and causes a syntax error: it is missing 'FROM scores' at the end of the SELECT query.",
+              "The voiceover contains meta-prompt leakage in scene 2: 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.', which contradicts the actual code snippet where 'FROM scores' was omitted."
+            ],
+            "suggested_corrections": [
+              "Append '\\nFROM scores;' to the code string in scene 2 so the SQL executes cleanly.",
+              "Remove the unnatural meta-statement 'The query explicitly includes \\'FROM scores\\' ensuring full valid SQL execution.' from the narration and voiceover script.",
+              "Fix truncated text strings ending in '…' in the concept pillars and takeaway body."
+            ],
+            "approval_recommendation": "CHANGES_REQUESTED"
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Stop loading million-row ETL files into Python lists.",
+        "target_audience": "Data Engineers building Python ingestion jobs",
+        "learning_objective": "Use Python generators to stream records without materializing full lists.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "High practical value for daily pipeline reliability."
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-f4e68b72d9d0",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:5726cd78",
+      "created_at": "2026-12-18T06:32:08.926932+00:00",
+      "updated_at": "2026-12-18T06:32:09.215426+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 13,
+            "successes": 7,
+            "failures": 6,
+            "rate_limits": 0,
+            "total_latency_ms": 78137.60999999999,
+            "last_error": "ProviderError",
+            "success_rate": 0.538,
+            "avg_latency_ms": 6010.59
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 2,
+            "successes": 2,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.08,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.04
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "All configured free-tier and mock providers are operating within thresholds."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

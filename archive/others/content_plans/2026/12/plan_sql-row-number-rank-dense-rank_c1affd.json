@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_sql-row-number-rank-dense-rank_c1affd",
+  "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+  "brief_id": "sql-row-number-rank-dense-rank",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Head-to-Head Comparison",
+    "hook": "Used RANK? Your top 3 may have 4 rows.",
+    "target_audience": "Data analysts, analytics engineers, and SQL developers preparing for technical interviews or building reporting pipelines.",
+    "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+    "companion_formats": [
+      "carousel",
+      "short_text_post"
+    ],
+    "rework_rationale": "Initial content strategy establishing a visual, scenario-driven comparison tailored for short-form video retention and clear interview prep utility.",
+    "comment_question": "Which one do you use for top-N queries?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

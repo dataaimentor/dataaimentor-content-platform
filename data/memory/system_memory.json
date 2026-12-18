@@ -1950,6 +1950,186 @@
       "error_type": null,
       "prompt_tokens": 111,
       "completion_tokens": 35
+    },
+    {
+      "timestamp": "2026-12-18T06:30:19.274709+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 20823.61,
+      "error_type": null,
+      "prompt_tokens": 487,
+      "completion_tokens": 2428
+    },
+    {
+      "timestamp": "2026-12-18T06:30:24.536296+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 5219.59,
+      "error_type": null,
+      "prompt_tokens": 170,
+      "completion_tokens": 639
+    },
+    {
+      "timestamp": "2026-12-18T06:30:56.158166+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 13584.0,
+      "error_type": null,
+      "prompt_tokens": 1289,
+      "completion_tokens": 1591
+    },
+    {
+      "timestamp": "2026-12-18T06:31:06.339206+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 10155.79,
+      "error_type": null,
+      "prompt_tokens": 1676,
+      "completion_tokens": 1039
+    },
+    {
+      "timestamp": "2026-12-18T06:31:15.186907+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 8810.67,
+      "error_type": null,
+      "prompt_tokens": 493,
+      "completion_tokens": 842
+    },
+    {
+      "timestamp": "2026-12-18T06:31:37.977053+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 8374.61,
+      "error_type": null,
+      "prompt_tokens": 1284,
+      "completion_tokens": 1131
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.169869+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 11169.34,
+      "error_type": null,
+      "prompt_tokens": 1771,
+      "completion_tokens": 1500
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.358496+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.494188+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.641235+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.644778+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.04,
+      "error_type": null,
+      "prompt_tokens": 483,
+      "completion_tokens": 102
+    },
+    {
+      "timestamp": "2026-12-18T06:32:08.615964+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:32:08.753746+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:32:08.897972+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:32:08.901970+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.04,
+      "error_type": null,
+      "prompt_tokens": 1077,
+      "completion_tokens": 78
+    },
+    {
+      "timestamp": "2026-12-18T06:32:09.087351+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:32:09.208379+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T06:32:09.211978+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.02,
+      "error_type": null,
+      "prompt_tokens": 127,
+      "completion_tokens": 35
     }
   ],
   "events": [
@@ -4781,6 +4961,146 @@
         "content_id": "cnt-b2444cb187",
         "provider": "meta",
         "event_id": "pub-ev-66efacaacc2f"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:29:58.350546+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-beabca0675fc",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:30:19.292685+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-beabca0675fc",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:30:19.305441+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-fd8520c1affd",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:30:24.547552+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-fd8520c1affd",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:30:56.171664+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-25437a29fab4",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:06.354648+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-25437a29fab4",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:06.365243+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-7af9b4e2a949",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:15.198412+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-7af9b4e2a949",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:37.989078+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-6beb988455f1",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.186651+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-6beb988455f1",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.198043+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-605abfbafd24",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:31:49.655825+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-605abfbafd24",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:32:08.934469+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-f4e68b72d9d0",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T06:32:09.222880+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-f4e68b72d9d0",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
       }
     }
   ]

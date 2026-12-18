@@ -1,0 +1,57 @@
+{
+  "content_id": "cnt-7ab539de1e",
+  "title": "ROW_NUMBER vs RANK vs DENSE_RANK",
+  "content_format": "reel",
+  "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+  "category": "SQL",
+  "created_at": "2026-12-18T06:32:08.922297+00:00",
+  "updated_at": "2026-12-18T06:32:08.922297+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e/script.md",
+      "size_bytes": 2077,
+      "sha256": "e45ad952ac939ca395098a48bd82b8fcb76e7ff839b43cab375098671cf5b784"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e/caption.md",
+      "size_bytes": 517,
+      "sha256": "9b0df4fd88a9d05c1bc2c94295a5a166e832fdec6502e205b3c9104504ae5678"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e/video.mp4",
+      "size_bytes": 1315933,
+      "sha256": "f65226b2b1baef7c414578a3a979763a4592853a38e76d6386beef53c3e7daf9"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e/cover.jpg",
+      "size_bytes": 178126,
+      "sha256": "0000c1d0f200aa58258c911b730574a4baf4198083aedfc7833ef534fbbd640c"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e/audio.mp3",
+      "size_bytes": 303408,
+      "sha256": "cda36b89dd9e7a3b17b7c2ae4547a011abf64a37b7c5b6376e9acd3467ffa35c"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-beabca0675fc",
+    "task-fd8520c1affd",
+    "task-25437a29fab4",
+    "task-7af9b4e2a949",
+    "task-6beb988455f1",
+    "task-605abfbafd24"
+  ]
+}

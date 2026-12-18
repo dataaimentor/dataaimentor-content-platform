@@ -42,6 +42,13 @@
       "hook": "Spark OOM? More memory won't fix it.",
       "hook_pattern": "contrarian",
       "at": "2026-12-18T03:08:20+00:00"
+    },
+    {
+      "content_id": "cnt-7ab539de1e",
+      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+      "hook": "Used RANK? Your top 3 may have 4 rows.",
+      "hook_pattern": "statement",
+      "at": "2026-12-18T06:32:08+00:00"
     }
   ]
 }

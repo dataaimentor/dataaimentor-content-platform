@@ -1975,6 +1975,44 @@
       "error_details": null,
       "created_at": "2026-12-18T03:08:20.273394+00:00",
       "updated_at": "2026-12-18T03:09:49.620093+00:00"
+    },
+    {
+      "content_id": "cnt-7ab539de1e",
+      "idempotency_key": "pub-cnt-7ab539de1e-e9cd9590",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Used RANK? Your top 3 may have 4 rows.\n\n📌 ROW_NUMBER vs RANK vs DENSE_RANK\nDifferentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.\n\n📘 Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF.\n\n🔖 Save this for your next interview or code review, and share it with one engineer who needs it.\n➕ Follow @dataaimentor for one Data & AI lesson a day, in under a minute.\n\n#sql #sqlinterview #dataengineering #dataaimentor",
+      "hashtags": [
+        "#sql",
+        "#sqlinterview",
+        "#dataengineering",
+        "#dataaimentor"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7ab539de1e/reel_0_f65226b2b1.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7ab539de1e/reel_1_0000c1d0f2.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-18T06:32:08.909821+00:00",
+      "qa_score": 8.8,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-18T06:32:08.909821+00:00",
+      "updated_at": "2026-12-18T06:32:08.909821+00:00"
     }
   ]
 }

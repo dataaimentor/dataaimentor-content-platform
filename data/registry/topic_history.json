@@ -568,6 +568,14 @@
       "learning_objective": "Understand how Spark Out of Memory Errors and Disk Spill works in production pipelines and when to apply it.",
       "concept_fingerprint": "576dc971a7f6d77d",
       "recorded_at": "2026-12-18T03:08:15.274523+00:00"
+    },
+    {
+      "content_id": "cnt-7ab539de1e",
+      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
+      "category": "SQL",
+      "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+      "concept_fingerprint": "11159bdc5dc96ec6",
+      "recorded_at": "2026-12-18T06:30:24.554350+00:00"
     }
   ]
 }
