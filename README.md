@@ -4,7 +4,7 @@ Centralized, modular, AI-powered content production platform for **Data AI Mento
 
 ## Overview
 
-This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and prepare publication packages awaiting explicit human approval (`AUTO_PUBLISH=false`). The generated Reel MP4 can also be uploaded to YouTube through a separate, manually approved GitHub Actions workflow.
+This repository is an independent content platform designed to research technical topics, plan non-repetitive educational content, generate and render **Instagram Reels (1080×1920 MP4)**, **Instagram Carousels (1080×1350 PNGs)**, and **PDF Field Guides (A4)**, enforce deterministic and AI-assisted quality gates, store content-hashed media assets, and prepare publication packages for the scheduled publishing workflows (see `PUBLISHING.md`; manual generation stays preview-only with `AUTO_PUBLISH=false`). The generated Reel MP4 can also be uploaded to YouTube through a separate, manually approved GitHub Actions workflow.
 
 ## Quick Start
 
@@ -22,10 +22,10 @@ python -m playwright install chromium
 python -m pytest -v
 ```
 
-### Generate a 30-Day (60-Reel) Content Plan
+### Generate a 30-Day (30-Reel) Content Plan
 
 ```bash
-python scripts/research_topics.py --days 30 --daily-reels 2 --save-report
+python scripts/research_topics.py --days 30 --daily-reels 1 --save-report
 ```
 
 ### Run the End-to-End Pipeline (Mock Models, Preview Only)
@@ -52,5 +52,6 @@ python scripts/system_health.py
 - [SECURITY.md](SECURITY.md) — Secrets handling, permissions, and publishing safety
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Local and GitHub Actions setup
 - [OPERATIONS.md](OPERATIONS.md) — Running, monitoring, and troubleshooting
+- [ANALYTICS_EXPERIMENT.md](ANALYTICS_EXPERIMENT.md) — Instagram baseline, conversion targets, and the 14-day test
 - [ROADMAP.md](ROADMAP.md) — Future enhancements
 - [EXISTING_SYSTEMS.md](EXISTING_SYSTEMS.md) — Read-only inventory of existing Data AI Mentor repositories

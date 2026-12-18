@@ -11,11 +11,18 @@ FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a mi
 
 
 class CaptionGenerator:
-    """Generates hook-first Instagram captions with a comment question, CTA and hashtags.
+    """Generates hook-first Instagram captions with one comment ask, CTA and hashtags.
 
     Instagram shows only the first line before "more", so that line is the hook, not the
     topic title. Reels that opened with a problem or myth reached about 1.7 times as many
     accounts as reels that opened with a title (see growth_playbook.py).
+
+    Dec 2026 analytics (17 Nov-16 Dec): 125 saves and 47 shares against 75 likes and
+    18 comments, with only 132 profile visits from 8,717 views. So the caption keeps a
+    single comment ask (the PDF keyword), asks for a save/share, and gives a specific
+    follow reason. Reference URLs are not printed: Instagram captions are not clickable
+    and a generic fallback reference once shipped on unrelated topics. References stay
+    in the content spec and PDF guide, where they can be checked.
     """
 
     def generate(
@@ -31,16 +38,10 @@ class CaptionGenerator:
         question = entry.get("question") or f"How do you handle {topic} in your projects?"
         objective = spec.get("learning_objective", "")
         save_line = (
-            "Save this carousel for your next interview or code review."
+            "Save this carousel for your next interview or code review, and share it with one engineer who needs it."
             if spec.get("slides")
-            else "Save this for your next interview or code review."
+            else "Save this for your next interview or code review, and share it with one engineer who needs it."
         )
-        refs = spec.get("references", [])
-        ref_line = ""
-        if refs:
-            first = refs[0]["url"] if isinstance(refs[0], dict) else refs[0]
-            ref_line = f"\n\nReference: {first}"
-
         hashtags = hashtags_for(category, pillar)
         guide = LeadMagnetCatalog.load().for_topic(topic, category)
 
@@ -49,8 +50,10 @@ class CaptionGenerator:
             lines.append(objective)
         # The PDF line sits right after the value lines: posts that offered a PDF for a keyword
         # got almost every comment the account has received (comment_poller.py sends it).
-        lines += ["", LeadMagnetCatalog.caption_cta_for(guide), "", f"💬 {question}", "", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
-        caption = "\n".join(lines) + ref_line + "\n\n" + " ".join(hashtags)
+        # It is the caption's only comment ask; `question` stays in the returned dict for
+        # on-screen use instead of competing with the keyword in the caption.
+        lines += ["", LeadMagnetCatalog.caption_cta_for(guide), "", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
+        caption = "\n".join(lines) + "\n\n" + " ".join(hashtags)
         return {
             "caption": caption,
             "hashtags": hashtags,

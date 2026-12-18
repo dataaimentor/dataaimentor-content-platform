@@ -58,13 +58,18 @@ def test_apply_curated_hook_overrides_only_known_topics() -> None:
     assert apply_curated_hook("Unknown topic", {"hook": "keep"})["hook"] == "keep"
 
 
-def test_caption_opens_with_hook_and_asks_a_question() -> None:
+def test_caption_opens_with_hook_and_has_one_comment_ask() -> None:
     topic = GROWTH_TOPICS[1]
     spec = {"topic": topic["topic"], "learning_objective": topic["learning_objective"], "references": ["https://x.org"]}
     cap = CaptionGenerator().generate(spec, category=topic["category"], pillar=topic["pillar"])
     lines = cap["caption"].splitlines()
     assert lines[0] == topic["hook"]
-    assert f"💬 {topic['question']}" in lines
+    # One comment ask only: the PDF keyword. The playbook question is returned for
+    # on-screen use and must not compete with the keyword in the caption.
+    assert cap["question"] == topic["question"]
+    assert topic["question"] not in cap["caption"]
+    assert cap["caption"].count("Comment ") == 1
+    assert "Reference:" not in cap["caption"]
     assert "Learning objective:" not in cap["caption"]
     assert cap["hashtags"] == hashtags_for(topic["category"], topic["pillar"])
     assert 3 <= len(cap["hashtags"]) <= 6

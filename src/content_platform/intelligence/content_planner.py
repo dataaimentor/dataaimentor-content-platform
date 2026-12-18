@@ -9,7 +9,7 @@ from content_platform.intelligence.topic_discovery import TopicDiscovery
 
 
 class ContentPlanner:
-    """Generates balanced 30-day (60-Reel) educational content plans."""
+    """Generates balanced multi-day educational content plans (30 days x 1 Reel by default)."""
 
     def __init__(self, strategy_config: dict[str, Any]) -> None:
         self.strategy = strategy_config
