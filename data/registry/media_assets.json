@@ -1424,6 +1424,22 @@
       "size_bytes": 178380,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-738656e940/reel_1_de040fae31.jpg",
       "stored_at": "2026-12-17T03:05:37.602117+00:00"
+    },
+    {
+      "content_id": "cnt-b2444cb187",
+      "role": "reel_0",
+      "sha256": "7505e68f6379ea1ae9d046959ef337fc4959f10bc85b7926f6e910f9adab76fb",
+      "size_bytes": 427594,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b2444cb187/reel_0_7505e68f63.mp4",
+      "stored_at": "2026-12-18T03:08:20.269579+00:00"
+    },
+    {
+      "content_id": "cnt-b2444cb187",
+      "role": "reel_1",
+      "sha256": "40e9706e9a2cd45a622b65dd9d274d4a4c1e67a179db2e7214d3a8326941a05d",
+      "size_bytes": 173135,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b2444cb187/reel_1_40e9706e9a.jpg",
+      "stored_at": "2026-12-18T03:08:20.271344+00:00"
     }
   ]
 }

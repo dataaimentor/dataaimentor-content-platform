@@ -1,0 +1,21 @@
+{
+  "plan_id": "plan_brief-08963_363c42",
+  "topic": "Spark Out of Memory Errors and Disk Spill",
+  "brief_id": "brief-08963",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Spark OOM? More memory won't fix it.",
+    "target_audience": "Data Engineers building Python ingestion jobs",
+    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "High practical value for daily pipeline reliability.",
+    "comment_question": "What caused your last Spark OOM?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

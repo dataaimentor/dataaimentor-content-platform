@@ -1,0 +1,53 @@
+{
+  "content_id": "cnt-b2444cb187",
+  "title": "Spark Out of Memory Errors and Disk Spill",
+  "content_format": "reel",
+  "topic": "Spark Out of Memory Errors and Disk Spill",
+  "category": "Apache Spark",
+  "created_at": "2026-12-18T03:08:20.285258+00:00",
+  "updated_at": "2026-12-18T03:08:20.285258+00:00",
+  "generation_status": "generated",
+  "approval_status": "awaiting_approval",
+  "quality_score": 8.8,
+  "associated_guide_id": null,
+  "associated_reel_id": null,
+  "associated_pdf_url": null,
+  "file_manifest": [
+    {
+      "filename": "script.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187/script.md",
+      "size_bytes": 893,
+      "sha256": "dbfb0f30bed9063b981c197416c18bffda807f022d650aad2f8b52b8fdcbdc31"
+    },
+    {
+      "filename": "caption.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187/caption.md",
+      "size_bytes": 542,
+      "sha256": "471a3f4325c7f2b78ca785defdf05375b9d2d8df6b20bd6b42ef7873a2e250ec"
+    },
+    {
+      "filename": "video.mp4",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187/video.mp4",
+      "size_bytes": 427594,
+      "sha256": "7505e68f6379ea1ae9d046959ef337fc4959f10bc85b7926f6e910f9adab76fb"
+    },
+    {
+      "filename": "cover.jpg",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187/cover.jpg",
+      "size_bytes": 173135,
+      "sha256": "40e9706e9a2cd45a622b65dd9d274d4a4c1e67a179db2e7214d3a8326941a05d"
+    },
+    {
+      "filename": "audio.mp3",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187/audio.mp3",
+      "size_bytes": 105984,
+      "sha256": "a819874fa1550e6572353eb255af3d12d89e19165eb0a4cc28dba7ee1d04ba68"
+    }
+  ],
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "agent_execution_ids": [
+    "task-d59e255f4107",
+    "task-004ff5363c42"
+  ]
+}

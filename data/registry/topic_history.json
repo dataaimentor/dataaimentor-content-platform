@@ -560,6 +560,14 @@
       "learning_objective": "Understand how COUNT Star vs COUNT Column in SQL works in production pipelines and when to apply it.",
       "concept_fingerprint": "34c8fd1230174faf",
       "recorded_at": "2026-12-17T03:05:28.534089+00:00"
+    },
+    {
+      "content_id": "cnt-b2444cb187",
+      "topic": "Spark Out of Memory Errors and Disk Spill",
+      "category": "Apache Spark",
+      "learning_objective": "Understand how Spark Out of Memory Errors and Disk Spill works in production pipelines and when to apply it.",
+      "concept_fingerprint": "576dc971a7f6d77d",
+      "recorded_at": "2026-12-18T03:08:15.274523+00:00"
     }
   ]
 }

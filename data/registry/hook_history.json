@@ -35,6 +35,13 @@
       "hook": "COUNT(*) and COUNT(col) are not the same.",
       "hook_pattern": "contrarian",
       "at": "2026-12-17T03:05:37+00:00"
+    },
+    {
+      "content_id": "cnt-b2444cb187",
+      "topic": "Spark Out of Memory Errors and Disk Spill",
+      "hook": "Spark OOM? More memory won't fix it.",
+      "hook_pattern": "contrarian",
+      "at": "2026-12-18T03:08:20+00:00"
     }
   ]
 }
