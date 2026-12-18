@@ -96,7 +96,10 @@ def pick_best_hook(topic: str, brief: dict[str, Any], strategy_hook: str = "",
                    data_dir: Path | None = None) -> tuple[str, list[dict[str, Any]]]:
     retriever = PastContentRetriever(data_dir)
     scored = [
-        {"hook": h, "score": score_hook(h, retriever)}
+        # Strategy/LLM hook is authored for this topic; templates must beat
+        # it clearly, not by generic negativity points.
+        {"hook": h, "score": score_hook(h, retriever)
+         + (2.5 if strategy_hook and h == strategy_hook else 0.0)}
         for h in hook_candidates(topic, brief, strategy_hook)
     ]
     scored.sort(key=lambda x: x["score"], reverse=True)
@@ -121,10 +124,13 @@ def card_candidates(brief: dict[str, Any], topic: str) -> list[dict[str, str]]:
                      "kind": "code"})
     pool.append({"title": f"How {topic} really works",
                  "body": str(brief.get("learning_objective", "")), "kind": "concept"})
-    # Score: concrete body length, code/trap diversity bonus.
+    # Score: real named concepts first (DuckDB, Partition skew...), then
+    # concrete body. Generic "trap/code" cards are filler, not content.
     for p in pool:
-        p["score"] = str(round(min(3.0, len(p["body"]) / 90.0)
-                               + (1.0 if p["kind"] in {"code", "trap"} else 0.0), 3))
+        p["score"] = str(round(min(2.0, len(p["body"]) / 90.0)
+                               + (2.0 if p["kind"] == "concept"
+                                  and not p["title"].lower().startswith("how ")
+                                  else 0.0), 3))
     pool.sort(key=lambda p: float(p["score"]), reverse=True)
     picked: list[dict[str, str]] = []
     seen_titles: set[str] = set()

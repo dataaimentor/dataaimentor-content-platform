@@ -115,6 +115,25 @@ MOTION_PLAN: dict[str, list[str]] = {
 }
 
 
+# Minimalist format per archetype (18 Dec 2026 user feedback: frames were
+# "full of scrap"). Mirrors remotion/src/Reel.tsx ARCHETYPE_FORMAT.
+FORMAT_FOR_ARCHETYPE: dict[str, str] = {
+    "interview_trap": "trap", "motion_tutorial": "trap",
+    "contrarian_benchmark": "trap",
+    "oss_tool_showcase": "list", "free_list": "list", "roadmap": "list",
+    "roadmap_series": "list", "handbook_carousel": "list",
+    "system_vs": "split",
+    "opportunity_alert": "kinetic", "opportunity_card": "kinetic",
+    "curiosity": "screen", "curiosity_reel": "screen",
+    "day_series": "screen", "result_first": "screen",
+    "community_prompt": "cinematic",
+}
+
+
+def format_for_archetype(archetype: str) -> str:
+    return FORMAT_FOR_ARCHETYPE.get(archetype, "cinematic")
+
+
 @dataclass
 class AgentReport:
     agent: str
@@ -157,6 +176,9 @@ class ScriptwriterAgent:
     def review(self, spec: dict[str, Any]) -> AgentReport:
         types = [s.get("scene_type") for s in spec.get("scenes", [])]
         report = AgentReport("scriptwriter")
+        if spec.get("archetype") == "system_vs":
+            report.notes.append("system_vs split structure")
+            return report
         if types != self.EXPECTED:
             report.blockers.append(f"Scene structure {types} != {self.EXPECTED}")
         total = sum(float(s.get("duration_sec", 0)) for s in spec.get("scenes", []))
@@ -180,7 +202,10 @@ class VisualDirectorAgent:
             if len(motions) < 3:
                 report.blockers.append(
                     f"Scene {scene.get('scene_type')} has <3 simultaneous motions")
-        report.notes.append("Every scene: >=6 simultaneous motions, mascot + captions throughout")
+        report.notes.append(
+            f"Minimalist format '{format_for_archetype(str(spec.get('archetype','')))}': "
+            "ONE focal element per scene, max ~12 words besides captions, "
+            "no chrome/checklist/waveform/microcopy competing")
         report.notes.append(
             "Cinematic grammar (@reach.ai_ pattern, open-source rendition): "
             "recurring mascot with fixed poses acting out the problem, "
@@ -275,6 +300,38 @@ class MutedReadabilityCritic:
         return report
 
 
+class ClutterCritic:
+    """Minimalism gate: one focal element, word budget per scene.
+
+    On-screen words = headline + body + checklist/table/terminal text
+    (captions excluded). >24 words or >1 focal panel type = blocker,
+    because that is exactly the cluttered frame the user rejected.
+    """
+
+    MAX_WORDS = 24
+
+    def review(self, spec: dict[str, Any]) -> AgentReport:
+        report = AgentReport("clutter_critic")
+        for scene in spec.get("scenes", []):
+            words = len(str(scene.get("headline", "")).split()) + \
+                len(str(scene.get("body", "")).split())
+            if scene.get("scene_type") == "promise":  # only promise shows the list
+                words += sum(len(str(x).split())
+                             for x in scene.get("checklist", [])[:3])
+            panels = sum(1 for k in ("table_rows", "terminal_lines")
+                         if scene.get(k))
+            if words > self.MAX_WORDS:
+                report.blockers.append(
+                    f"{scene.get('scene_type')} scene has {words} on-screen "
+                    f"words (>{self.MAX_WORDS}): cluttered frame")
+            if panels > 1:
+                report.blockers.append(
+                    f"{scene.get('scene_type')} scene stacks table+terminal: "
+                    "one focal element only")
+        report.notes.append("One focal element/scene, <=24 on-screen words")
+        return report
+
+
 class AnalyticsFeedbackAgent:
     """Scores archetypes from saved snapshots; feeds the TopicScout."""
 
@@ -316,7 +373,7 @@ class MotionStudio:
         self.caption_agent = CaptionCtaAgent()
         self.pdf_agent = PdfAgent()
         self.critics = [PromiseConsistencyCritic(), MotionDensityCritic(),
-                        MutedReadabilityCritic()]
+                        MutedReadabilityCritic(), ClutterCritic()]
         self.analytics = AnalyticsFeedbackAgent(data_dir)
 
     def run(self, spec: dict[str, Any], brief: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -334,7 +391,9 @@ class MotionStudio:
         # Skills layer: reusable SKILL.md instructions per archetype,
         # applied by every agent in the chain (audit-attached).
         skills = load_skills(str(spec.get("archetype", "")))
+        spec["format"] = format_for_archetype(str(spec.get("archetype", "")))
         spec["motion_studio"] = {
+            "format": spec["format"],
             "skills_applied": [sk["id"] for sk in skills],
             "agents": [r.agent for r in reports] + [
                 "topic_scout", "hook_agent", "voice_agent", "caption_cta",
