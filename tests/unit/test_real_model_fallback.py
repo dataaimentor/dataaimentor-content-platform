@@ -78,7 +78,7 @@ def test_raw_gemini_override_describe_and_budget(monkeypatch) -> None:
     assert resolved.provider == "openrouter"
     assert resolved.model_id == "google/gemini-3.8-flash"
     # Reasoning model: 4096 was consumed by thinking before the JSON brief.
-    assert resolved.max_tokens == 8192
+    assert resolved.max_tokens == 4096  # 8192 exceeded credit affordance (402)
     info = router.describe()
     assert info["aliases"]["default_reasoning"]["api_key_present"] is False
     assert any("OPENROUTER_API_KEY is missing" in w for w in info["warnings"])
@@ -94,13 +94,13 @@ def test_mock_aliases_are_warned_in_describe(monkeypatch) -> None:
 
 def test_real_failure_falls_back_to_mock_loudly(monkeypatch, capsys) -> None:
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
-    adapter = _ScriptedAdapter([ProviderError("openrouter HTTP error 502")] * 3)
+    adapter = _ScriptedAdapter([ProviderError("openrouter HTTP error 502")] * 6)  # primary + free fallback
     gw = _gateway(monkeypatch, adapter)
     parsed, resp = gw.generate_json(
         "default_reasoning", "You are research_agent",
         "Topic: SQL RANK\nCategory: SQL", max_retries=2)
     assert parsed["topic"] == "SQL RANK"
-    assert len(adapter.calls) == 3  # real model retried before mock
+    assert len(adapter.calls) == 6  # primary+free retried before mock
     assert resp.provider == "mock"
     assert resp.used_fallback is True
     assert resp.requested_provider == "openrouter"
@@ -116,12 +116,12 @@ def test_real_failure_falls_back_to_mock_loudly(monkeypatch, capsys) -> None:
 
 def test_auth_failure_is_not_retried(monkeypatch) -> None:
     adapter = _ScriptedAdapter(
-        [AuthenticationError("Missing API key in environment variable OPENROUTER_API_KEY")])
+        [AuthenticationError("Missing API key in environment variable OPENROUTER_API_KEY")] * 2)  # primary+free
     gw = _gateway(monkeypatch, adapter)
     _parsed, resp = gw.generate_json(
         "default_reasoning", "You are research_agent",
         "Topic: Kafka Lag\nCategory: Kafka", max_retries=2)
-    assert len(adapter.calls) == 1
+    assert len(adapter.calls) == 2
     assert resp.used_fallback is True
     assert "OPENROUTER_API_KEY" in (resp.fallback_reason or "")
 
@@ -146,7 +146,7 @@ def test_truncation_retries_with_larger_max_tokens(monkeypatch) -> None:
     gw = _gateway(monkeypatch, adapter)
     parsed, resp = gw.generate_json("default_reasoning", "s", "u", max_retries=2)
     assert parsed == {"ok": True} and resp.used_fallback is False
-    assert [c["max_tokens"] for c in adapter.calls] == [8192, 16384]
+    assert [c["max_tokens"] for c in adapter.calls] == [4096, 8192]
 
 
 def test_mock_primary_is_loud(monkeypatch, capsys) -> None:

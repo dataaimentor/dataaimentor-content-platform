@@ -100,7 +100,7 @@
       "is_paid": false,
       "supports_json": true,
       "max_tokens": 4096,
-      "fallback": null
+      "fallback": "mock-reasoning"
     },
     "openrouter-qwen-2.5-free": {
       "provider": "openrouter",
@@ -109,7 +109,8 @@
       "license_name": "Varies: OpenRouter Free Models Router picks a free model per request",
       "is_paid": false,
       "supports_json": false,
-      "fallback": null
+      "fallback": "groq-gpt-oss-120b",
+      "max_tokens": 4096
     },
     "ollama-qwen2.5-7b": {
       "provider": "ollama",

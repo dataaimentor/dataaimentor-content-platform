@@ -91,6 +91,14 @@ def main() -> None:
             ))
         summary = {"mode": "immediate", "generated_count": len(generated), "results": results}
         print(json.dumps(summary, indent=2))
+        if not generated:
+            # qa_blocked / nothing approved must FAIL the workflow, not
+            # silently succeed with zero posts (19 Dec standard+deep).
+            print("::error title=Nothing published::No QA-approved reel/carousel "
+                  "in pipeline result; nothing was published. Check qa_blocked "
+                  "blockers and model fallback events in the pipeline result.",
+                  file=sys.stderr)
+            sys.exit(1)
         if any(item.get("status") != "ok" for item in results):
             sys.exit(1)
         return

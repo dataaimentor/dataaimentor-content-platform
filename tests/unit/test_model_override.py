@@ -46,9 +46,9 @@ def test_raw_openrouter_model_id_override_does_not_crash(monkeypatch: pytest.Mon
         resolved = router.resolve(alias)
         assert resolved.provider == "openrouter"
         assert resolved.model_id == "google/gemini-3.8-flash"
-    # Inference failure falls back to mock instead of blocking publishing.
+    # Inference failure falls back to free model, then mock, not blocking.
     fallback = router.get_fallback(router.resolve("default_reasoning"))
-    assert fallback is not None and fallback.provider == "mock"
+    assert fallback is not None and fallback.model_id == "openrouter/free"  # free before mock
 
 
 def test_registered_model_id_override_resolves_to_its_key(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import replace
 from typing import Any
@@ -116,9 +117,7 @@ class InferenceGateway:
         """Generate and parse a JSON object; fallback is explicit and loud."""
         resolved = self.router.resolve(model_alias)
         candidates: list[ResolvedModel] = [resolved]
-        fallback = self.router.get_fallback(resolved)
-        if fallback is not None:
-            candidates.append(fallback)
+        candidates.extend(self.router.get_fallback_chain(resolved))
 
         if resolved.provider == "mock" and model_alias not in self._warned_mock_aliases:
             self._warned_mock_aliases.add(model_alias)
@@ -135,6 +134,7 @@ class InferenceGateway:
             })
 
         last_exc: Exception | None = None
+        first_exc: Exception | None = None
         for index, candidate in enumerate(candidates):
             is_fallback = index > 0
             if is_fallback:
@@ -158,6 +158,7 @@ class InferenceGateway:
             if adapter is None:
                 last_exc = ProviderError(
                     f"no adapter registered for provider {candidate.provider!r}")
+                first_exc = first_exc or last_exc
                 self._record_event({
                     "type": "missing_adapter",
                     "alias": model_alias,
@@ -199,7 +200,7 @@ class InferenceGateway:
                     resp = replace(
                         resp,
                         used_fallback=is_fallback,
-                        fallback_reason=str(last_exc) if is_fallback else None,
+                        fallback_reason=str(first_exc or last_exc) if is_fallback else None,
                         requested_provider=resolved.provider,
                         requested_model_id=resolved.model_id,
                     )
@@ -222,6 +223,7 @@ class InferenceGateway:
                     # Free tiers answer 429 for a few seconds at a time.
                     # Wait as the provider asks instead of spending a retry.
                     last_exc = exc
+                    first_exc = first_exc or exc
                     self.health.record(
                         model_key=candidate.model_key,
                         provider=candidate.provider,
@@ -247,6 +249,7 @@ class InferenceGateway:
                     # Missing/rejected key will not fix itself on retry;
                     # go straight to fallback, loudly (event above/below).
                     last_exc = exc
+                    first_exc = first_exc or exc
                     self.health.record(
                         model_key=candidate.model_key,
                         provider=candidate.provider,
@@ -259,6 +262,7 @@ class InferenceGateway:
                     break
                 except (ProviderError, json.JSONDecodeError, ValueError) as exc:
                     last_exc = exc
+                    first_exc = first_exc or exc
                     self.health.record(
                         model_key=candidate.model_key,
                         provider=candidate.provider,
@@ -271,6 +275,29 @@ class InferenceGateway:
                         candidate.provider, candidate.model_id, exc,
                     )
                     message = str(exc).lower()
+                    if "402" in message or "more credits" in message or "fewer max_tokens" in message:
+                        # Insufficient credits for the requested ceiling:
+                        # shrink max_tokens to what the account can afford
+                        # (parsed from the error) and retry the SAME model
+                        # before falling back. 8192 -> afford 4936 killed
+                        # both 19 Dec runs; 4096 fits.
+                        afford = re.search(r"can only afford (\d+)", message)
+                        budget = int(afford.group(1)) if afford else None
+                        new_max = (max(1024, int(budget * 0.9)) if budget
+                                   else max(1024, (max_tokens or 4096) // 2))
+                        if max_tokens is None or new_max < max_tokens:
+                            max_tokens = new_max
+                            self._record_event({
+                                "type": "adaptive_max_tokens",
+                                "alias": model_alias,
+                                "actual_provider": candidate.provider,
+                                "actual_model_id": candidate.model_id,
+                                "reason": str(exc),
+                                "message": (f"402 credits: retrying "
+                                            f"{candidate.provider}/{candidate.model_id} "
+                                            f"with max_tokens={max_tokens}")})
+                            attempt += 1
+                            continue
                     if expect_json and any(marker in message for marker in (
                             "response_format", "structured output",
                             "json mode", "no endpoints found",

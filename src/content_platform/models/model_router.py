@@ -42,7 +42,8 @@ class ModelRouter:
     (``default_reasoning``, ``default_qa``, ``default_fast``) to that model
     for one run. A raw OpenRouter id is an explicit operator choice, so it
     is allowed even when the model is paid; if inference fails after retries
-    it falls back to the mock model *loudly* (gateway warning + recorded
+    it falls back through the free OpenRouter router, then Groq,
+    then mock *loudly* (gateway warning + recorded
     reason), so a bad model id never silently publishes mock content and
     never blocks publishing either. When the
     variable is unset or empty the registry's own aliases apply, which keeps
@@ -82,8 +83,10 @@ class ModelRouter:
                 "license_name": "Explicit CONTENT_MODEL override via OpenRouter",
                 "is_paid": True,
                 "supports_json": True,
-                "max_tokens": 8192,
-                "fallback": "mock-reasoning" if "mock-reasoning" in self.models else None,
+                "max_tokens": 4096,
+                "fallback": ("openrouter-qwen-2.5-free" if "openrouter-qwen-2.5-free"
+                             in self.models else
+                             "mock-reasoning" if "mock-reasoning" in self.models else None),
                 "explicit_override": True,
             }
             return key
@@ -134,6 +137,25 @@ class ModelRouter:
         if not resolved.fallback:
             return None
         return self.resolve(resolved.fallback)
+
+    def get_fallback_chain(self, resolved: ResolvedModel) -> list[ResolvedModel]:
+        """Walk fallback links (primary -> free -> cheaper -> mock), cycle-safe.
+
+        Previously only ONE fallback was tried, so a raw paid model fell
+        straight to mock on a 402 even though free models were registered.
+        """
+        chain: list[ResolvedModel] = []
+        seen = {resolved.model_key}
+        current = resolved
+        while current.fallback and current.fallback not in seen:
+            try:
+                nxt = self.resolve(current.fallback)
+            except Exception:  # noqa: BLE001 - skip unresolvable link, keep chain
+                break
+            chain.append(nxt)
+            seen.add(nxt.model_key)
+            current = nxt
+        return chain
 
 
     def describe(self) -> dict[str, Any]:
