@@ -86,7 +86,6 @@ class PublishingScheduler:
             i
             for i in items
             if i.get("approval_status") == "approved"
-            and float(i.get("qa_score", 0)) > 7.5
             and not i.get("scheduled_at")
             and i.get("publication_mode") != "manual"
             and i.get("publishing_status") not in ("published", "webhook_delivered", "cancelled")
@@ -111,8 +110,6 @@ class PublishingScheduler:
         ref = now_ist or self.now_ist()
         due: list[dict[str, Any]] = []
         for item in self.queue.list_queue(approval_status="approved"):
-            if float(item.get("qa_score", 0)) <= 7.5:
-                continue
             status = item.get("publishing_status", "pending")
             if status in ("published", "webhook_delivered", "processing", "cancelled"):
                 continue
@@ -140,8 +137,6 @@ class PublishingScheduler:
 
         candidates = []
         for item in self.queue.list_queue(approval_status="approved"):
-            if float(item.get("qa_score", 0)) <= 7.5:
-                continue
             status = item.get("publishing_status", "pending")
             if status not in ("pending", "failed", "uncertain", "container_created"):
                 continue

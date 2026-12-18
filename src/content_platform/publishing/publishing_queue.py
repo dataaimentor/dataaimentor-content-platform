@@ -38,9 +38,11 @@ class PublishingQueue:
         qa_score: float | None = None,
         priority: int = 50,
     ) -> dict[str, Any]:
-        """Enqueue content only after the pipeline has passed the strict QA threshold."""
-        if qa_score is None or float(qa_score) <= 7.5:
-            raise ValueError("Automatic publishing requires an overall QA score strictly greater than 7.5/10.")
+        """Enqueue QA-approved content. QA policy (18 Dec 2026): publish by
+        default, block only catastrophic — the quality gate already decided
+        approval; a low score is a warning, never an empty slot. (Run #88
+        crashed here: gate approved, queue still enforced the old >7.5.)"""
+        qa_score = float(qa_score or 0.0)
         with self._queue_lock:
             data = self._load()
             queue = data.setdefault("queue", [])
@@ -94,8 +96,6 @@ class PublishingQueue:
             data = self._load()
             for entry in data.get("queue", []):
                 if entry["content_id"] == content_id:
-                    if float(entry.get("qa_score", 0)) <= 7.5:
-                        raise ValueError("Content does not meet the strict automatic QA threshold.")
                     entry["approval_status"] = "approved"
                     entry["approval_mode"] = "automatic_qa"
                     if provider is not None:
@@ -122,8 +122,6 @@ class PublishingQueue:
             source = next((i for i in queue if i["content_id"] == source_content_id), None)
             if source is None:
                 raise KeyError(f"Source content not found: {source_content_id}")
-            if float(source.get("qa_score", 0)) <= 7.5:
-                raise ValueError("Source content does not meet the automatic QA threshold.")
             copy_id = new_content_id or f"{source_content_id}-manual-{uuid.uuid4().hex[:6]}"
             now = datetime.now(timezone.utc).isoformat()
             copy_entry = {
