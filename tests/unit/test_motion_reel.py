@@ -44,15 +44,17 @@ def test_motion_spec_structure(generator):
     )
     assert spec["archetype"] == "motion_tutorial"
     types = [s["scene_type"] for s in spec["scenes"]]
-    assert types == ["hook", "before_after", "tool_card", "tool_card", "tool_card", "counter", "cta"]
-    assert [s["card_index"] for s in spec["scenes"] if s["scene_type"] == "tool_card"] == [1, 2, 3]
+    assert types == ["hook", "promise", "unlock", "mechanism", "unlock", "mechanism",
+                     "unlock", "mechanism", "payoff", "cta"]
+    assert [s["card_index"] for s in spec["scenes"] if s["scene_type"] == "mechanism"] == [1, 2, 3]
     total = sum(s["duration_sec"] for s in spec["scenes"])
-    assert 35 <= total <= 50
-    assert spec["scenes"][0]["headline"] == spec["hook"]
+    assert 28 <= total <= 42
     assert "SPARKOOM" in spec["scenes"][-1]["headline"]
-    assert all(s.get("sfx") for s in spec["scenes"])
-    assert spec["scenes"][1]["before"] and spec["scenes"][1]["after"]
-    assert spec["scenes"][5]["counter"]["to"] == 3
+    assert spec["scenes"][1]["unlocked"] == 0
+    assert spec["scenes"][-2]["counter"]["to"] == 3
+    assert all(len(s.get("checklist", [])) == 3 for s in spec["scenes"])
+    from content_platform.quality.deterministic_checks import validate_motion_consistency
+    assert validate_motion_consistency(spec) == []
 
 
 def test_motion_llm_cards_used_and_validated(generator):
@@ -68,7 +70,7 @@ def test_motion_llm_cards_used_and_validated(generator):
         ],
     }
     spec = generator.generate("cnt-motion2", BRIEF, strategy, keyword="SKEW", motion_mode=True)
-    titles = [s["headline"] for s in spec["scenes"] if s["scene_type"] == "tool_card"]
+    titles = [s["headline"] for s in spec["scenes"] if s["scene_type"] == "mechanism"]
     assert titles == ["Check skew first", "Salt the hot key", "Turn on AQE"]
 
 
@@ -78,7 +80,7 @@ def test_motion_bad_llm_cards_fall_back(generator):
         {"hook": "Stop guessing.", "motion_cards": [{"nope": 1}]},
         keyword="OOM", motion_mode=True,
     )
-    assert len([s for s in spec["scenes"] if s["scene_type"] == "tool_card"]) == 3
+    assert len([s for s in spec["scenes"] if s["scene_type"] == "mechanism"]) == 3
 
 
 def test_schema_backward_compatible():
@@ -116,3 +118,25 @@ def test_motion_template_placeholders_covered(generator):
         assert "{{" not in html, f"unreplaced placeholder in scene {i}"
         assert "@font-face" in html
         assert "__setTime" in html
+
+
+def test_motion_qa_guards_run86(generator):
+    """Promise-count mismatch / numbering / truncation must block."""
+    from content_platform.quality.deterministic_checks import validate_motion_consistency
+    spec = generator.generate("cnt-q", BRIEF, {"hook": "3 fixes."},
+                              keyword="OOM", motion_mode=True)
+    bad = {**spec, "scenes": [dict(s) for s in spec["scenes"]]}
+    bad["scenes"] = [s for s in bad["scenes"] if not (
+        s["scene_type"] == "mechanism" and s["card_index"] == 3)]
+    assert any("promises 3" in b for b in validate_motion_consistency(bad))
+    bad2 = {**spec, "scenes": [dict(s) for s in spec["scenes"]]}
+    for s in bad2["scenes"]:
+        if s["scene_type"] == "mechanism":
+            s["terminal_lines"] = ["SELECT very_long_column_name…"]
+    assert any("Truncated" in b for b in validate_motion_consistency(bad2))
+
+
+def test_candidate_agents_pick_hook():
+    from content_platform.agents.candidate_agents import pick_best_hook
+    hook, scored = pick_best_hook(BRIEF["topic"], BRIEF, "Why Spark matters.")
+    assert hook and scored and scored[0]["score"] >= scored[-1]["score"]

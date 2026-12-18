@@ -118,3 +118,14 @@ Manual test:
   `.github/workflows/comment_to_pdf.yml` from `*/15 * * * *` to `*/5 * * * *`.
   Editing workflow files needs an account/app with the GitHub `workflows`
   permission, which the Muse GitHub App does not currently have.
+
+## Audio translation (Meta AI voice translation)
+
+Reels are produced in English with voice-only audio (`TRANSLATION_SAFE=true`
+default: no music bed, no SFX) so they stay eligible for Instagram's
+"Translate your voice with Meta AI". There is **no Graph API container
+parameter** for this toggle (verified Dec 2026 against container options:
+cover_url, share_to_feed, trial_params, is_ai_generated) — do not invent one.
+To enable translations, publish/schedule from the Instagram app:
+More options → Translate voice → select all languages. Scheduling ahead lets
+translations be ready at go-live.
