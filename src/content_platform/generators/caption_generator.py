@@ -11,11 +11,11 @@ FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a mi
 
 
 class CaptionGenerator:
-    """Generates hook-first Instagram captions with one comment ask, CTA and hashtags.
+    """Generates Instagram captions with the PDF comment CTA first, then hook and hashtags.
 
-    Instagram shows only the first line before "more", so that line is the hook, not the
-    topic title. Reels that opened with a problem or myth reached about 1.7 times as many
-    accounts as reels that opened with a title (see growth_playbook.py).
+    Instagram shows only the first line before "more", so that line is the comment-keyword
+    CTA ("📘 Comment KEYWORD and I'll DM you the free … PDF") — visible without expanding
+    the caption (user preference, 18 Dec 2026). The hook follows on the next lines.
 
     Dec 2026 analytics (17 Nov-16 Dec): 125 saves and 47 shares against 75 likes and
     18 comments, with only 132 profile visits from 8,717 views. So the caption keeps a
@@ -45,14 +45,14 @@ class CaptionGenerator:
         hashtags = hashtags_for(category, pillar)
         guide = LeadMagnetCatalog.load().for_topic(topic, category)
 
-        lines = [hook, "", f"📌 {topic}"]
+        # CTA first line: posts that offered a PDF for a keyword got almost every comment
+        # the account has received (comment_poller.py sends it), and the first line is the
+        # only one visible before "more". It is the caption's only comment ask; `question`
+        # stays in the returned dict for on-screen use instead of competing with the keyword.
+        lines = [LeadMagnetCatalog.caption_cta_for(guide), "", hook, "", f"📌 {topic}"]
         if objective:
             lines.append(objective)
-        # The PDF line sits right after the value lines: posts that offered a PDF for a keyword
-        # got almost every comment the account has received (comment_poller.py sends it).
-        # It is the caption's only comment ask; `question` stays in the returned dict for
-        # on-screen use instead of competing with the keyword in the caption.
-        lines += ["", LeadMagnetCatalog.caption_cta_for(guide), "", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
+        lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
         caption = "\n".join(lines) + "\n\n" + " ".join(hashtags)
         return {
             "caption": caption,
