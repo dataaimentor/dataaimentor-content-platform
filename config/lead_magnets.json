@@ -329,6 +329,20 @@
         "model training",
         "overfitting"
       ]
+    },
+    {
+      "id": "data-formats-storage",
+      "file": "guide-2026-12-18-data-formats-storage.pdf",
+      "title": "Data Formats and Storage Guide",
+      "keyword": "FORMATS",
+      "categories": [],
+      "terms": [
+        "parquet",
+        "avro",
+        "data format",
+        "object storage",
+        "columnar"
+      ]
     }
   ]
 }
