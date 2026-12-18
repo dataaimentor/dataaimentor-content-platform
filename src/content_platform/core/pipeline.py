@@ -123,9 +123,16 @@ class ContentPipeline:
         """
         try:
             spec = self.motion_studio.run(spec, brief)
-            blockers = spec.get("motion_studio", {}).get("blockers", [])
-            if blockers:  # warn/fix only — QA never empties a slot
-                logger.warning("MotionStudio critic warnings: %s", "; ".join(blockers))
+            ms = spec.get("motion_studio", {})
+            # 20-agent audit trail rides in spec["motion_studio"]["agent_audit"].
+            # Warn-not-block: only catastrophic fact-check blockers surface
+            # here, and QualityGate is the final enforcer.
+            if ms.get("warnings"):
+                logger.warning("MotionStudio agent warnings (publishing): %s",
+                               "; ".join(ms["warnings"]))
+            if ms.get("blockers"):
+                logger.warning("MotionStudio catastrophic blockers (QualityGate decides): %s",
+                               "; ".join(ms["blockers"]))
         except Exception as exc:  # noqa: BLE001 - never block the daily reel
             logger.warning("MotionStudio skipped (%s).", exc)
         if not studio_enabled(self.config.settings):

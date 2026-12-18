@@ -1,0 +1,124 @@
+{
+    "categories": {
+        "disk": {
+            "auto_fix": [
+                "rerun on a fresh runner",
+                "avoid /tmp for renders; workspace/output only"
+            ],
+            "backoff_base_seconds": 300,
+            "description": "No space left on device / runner disk full",
+            "issue": true,
+            "manual_steps": [
+                "Trim archive/output artifacts committed to repo",
+                "Check large binaries in git history"
+            ],
+            "max_attempts": 2,
+            "rerun": true
+        },
+        "font_fetch": {
+            "auto_fix": [
+                "ensure_fonts retries 3x with backoff",
+                "copy committed Poppins/JetBrains fallback bytes under missing family filename; render continues"
+            ],
+            "backoff_base_seconds": 120,
+            "description": "OFL font download failed (google/fonts raw fetch) or font file missing at render",
+            "issue": false,
+            "manual_steps": [
+                "Only if fallback also missing: restore fonts/ from git"
+            ],
+            "max_attempts": 3,
+            "rerun": true
+        },
+        "model_id": {
+            "auto_fix": [
+                "validate INSTAGRAM_CONTENT_MODEL against config/model_registry.json aliases/models; raw vendor/model ids accepted with mock fallback (ModelRouter)",
+                "recommend unsetting the Actions variable to fall back to workflow default"
+            ],
+            "backoff_base_seconds": 300,
+            "description": "Unknown/invalid model id or alias (e.g. raw vendor/model id the router rejects, HTTP 400 model not found)",
+            "issue": true,
+            "manual_steps": [
+                "Check Actions variable INSTAGRAM_CONTENT_MODEL",
+                "Confirm model exists at provider before re-setting"
+            ],
+            "max_attempts": 2,
+            "rerun": true
+        },
+        "publish_meta": {
+            "auto_fix": [
+                "rerun failed publish job after backoff (transient Meta errors)",
+                "executor reconciles uncertain Meta outcomes before re-posting (no duplicates)"
+            ],
+            "backoff_base_seconds": 900,
+            "description": "Meta/Instagram publish failure (token, container, media URL, rate limit)",
+            "issue": true,
+            "manual_steps": [
+                "Validate Meta token/permissions (publish_scheduled.py --validate-meta)",
+                "Check media URL is public"
+            ],
+            "max_attempts": 3,
+            "rerun": true
+        },
+        "qa_block": {
+            "auto_fix": [
+                "none by rerun: same spec would block again",
+                "verify blocker is truly catastrophic; promise/clutter/score are warnings (quality_gate.py)"
+            ],
+            "backoff_base_seconds": 0,
+            "description": "Quality gate blocked publishing (should be catastrophic-only: broken media, false claims, exact duplicate)",
+            "issue": true,
+            "manual_steps": [
+                "Read qa_report in archive/reports/quality_assurance/",
+                "Fix claim/media, or let next topic fill the slot"
+            ],
+            "max_attempts": 1,
+            "rerun": false
+        },
+        "render_timeout": {
+            "auto_fix": [
+                "rerun failed jobs (runner variance)",
+                "fallback chain already in code: Remotion -> v2 HTML frames -> static; MOTION_RENDERER=v2 forces v2"
+            ],
+            "backoff_base_seconds": 600,
+            "description": "Remotion/ffmpeg/Playwright render timed out or was cancelled for time",
+            "issue": true,
+            "manual_steps": [
+                "Raise REMOTION_TIMEOUT_SEC",
+                "Check npm ci cache / node_modules provisioning"
+            ],
+            "max_attempts": 2,
+            "rerun": true
+        },
+        "tts": {
+            "auto_fix": [
+                "renderer retry ladder 5/15/30s then fallback WAV; media QA blocks silent reels",
+                "TTS_BACKEND=piper with PIPER_VOICE_MODEL, or edge fallback"
+            ],
+            "backoff_base_seconds": 180,
+            "description": "TTS failure (edge-tts disconnect/1006, Piper missing model, silent audio)",
+            "issue": false,
+            "manual_steps": [
+                "Check edge-tts service status",
+                "Provision Piper voice model"
+            ],
+            "max_attempts": 2,
+            "rerun": true
+        },
+        "unknown": {
+            "auto_fix": [
+                "one rerun of failed jobs (transient runner/network)"
+            ],
+            "backoff_base_seconds": 300,
+            "description": "Unclassified workflow failure",
+            "issue": true,
+            "manual_steps": [
+                "Read run logs; add a classifier pattern + playbook for the new failure class"
+            ],
+            "max_attempts": 2,
+            "rerun": true
+        }
+    },
+    "default_repo": "dataaimentor/dataaimentor-content-platform",
+    "policy": "Self-heal first (rerun failed jobs with backoff, max attempts), alert always (data/ops/alerts.jsonl), issue only when self-heal is exhausted or unsafe. QA never blocks except catastrophic.",
+    "version": 1
+}

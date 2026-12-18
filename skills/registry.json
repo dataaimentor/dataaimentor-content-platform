@@ -63,6 +63,54 @@
       "description": "Shot recipe cards + storyboard + frame QA for Remotion reels."
     },
     {
+      "id": "topic-scout",
+      "title": "Topic Scout",
+      "path": "skills/topic-scout/SKILL.md",
+      "description": "Archetype/hook choice from evidence, not vibes."
+    },
+    {
+      "id": "fact-check",
+      "title": "Fact Check",
+      "path": "skills/fact-check/SKILL.md",
+      "description": "No false or unverified claims ship."
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "path": "skills/typography/SKILL.md",
+      "description": "Readable muted at arm's length."
+    },
+    {
+      "id": "palette",
+      "title": "Palette",
+      "path": "skills/palette/SKILL.md",
+      "description": "Generated palette, guaranteed contrast."
+    },
+    {
+      "id": "uniqueness",
+      "title": "Uniqueness",
+      "path": "skills/uniqueness/SKILL.md",
+      "description": "No two reels look or sound alike."
+    },
+    {
+      "id": "community",
+      "title": "Community",
+      "path": "skills/community/SKILL.md",
+      "description": "Comments are the growth engine."
+    },
+    {
+      "id": "publishing",
+      "title": "Publishing",
+      "path": "skills/publishing/SKILL.md",
+      "description": "Publish by default; block only catastrophic."
+    },
+    {
+      "id": "archiving",
+      "title": "Archiving",
+      "path": "skills/archiving/SKILL.md",
+      "description": "Every reel reproducible from its audit trail."
+    },
+    {
       "id": "lemo-opuscar-style",
       "title": "lemo-opuscar-style",
       "path": "skills/optional/lemo-opuscar-style/SKILL.md",
@@ -113,7 +161,15 @@
       "pdf-generation",
       "qa-critique",
       "analytics-feedback",
-      "shotcraft"
+      "shotcraft",
+      "topic-scout",
+      "fact-check",
+      "typography",
+      "palette",
+      "uniqueness",
+      "community",
+      "publishing",
+      "archiving"
     ],
     "system_vs": [
       "hook-writing",
@@ -123,7 +179,15 @@
       "caption-cta",
       "pdf-generation",
       "qa-critique",
-      "shotcraft"
+      "shotcraft",
+      "topic-scout",
+      "fact-check",
+      "typography",
+      "palette",
+      "uniqueness",
+      "community",
+      "publishing",
+      "archiving"
     ],
     "opportunity_alert": [
       "hook-writing",
@@ -149,7 +213,15 @@
       "motion-animation",
       "caption-cta",
       "qa-critique",
-      "shotcraft"
+      "shotcraft",
+      "topic-scout",
+      "fact-check",
+      "typography",
+      "palette",
+      "uniqueness",
+      "community",
+      "publishing",
+      "archiving"
     ]
   }
 }

@@ -23,3 +23,26 @@ All agents communicate through structured task records (`schemas/agent_task.sche
 ## Task Lifecycle States
 
 `CREATED` → `QUEUED` → `RUNNING` → `COMPLETED` | `FAILED` | `BLOCKED` | `NEEDS_REVIEW`
+
+## 20-Agent Reel Roster + Ops Monitor
+
+Exactly 20 named agents (`src/content_platform/agents/registry.py`: role,
+skill, inputs, outputs, fallback, implementation depth) run on every reel
+via `MotionStudio.run` (`agents/motion_studio.py`), each leaving an audit
+entry in `spec["motion_studio"]["agent_audit"]`. All are warn-not-block
+(publish-by-default); only catastrophic failures block, enforced by
+`quality/quality_gate.py`. Roster: TopicScout, OpportunityScout, HookAgent,
+Scriptwriter, FactCheckAgent, VisualDirector, StoryboardAgent,
+UniquenessAgent, TypographyAgent, PaletteAgent, MotionAgent, VoiceAgent,
+CaptionCtaAgent, PdfAgent, QaCritic, FrameQaCritic, AnalyticsFeedbackAgent,
+CommunityAgent, PublisherAgent (manifest scaffold; executor publishes),
+ArchivistAgent (manifest; ArchiveManager writes). The 4 orchestrated agents
+above remain the LLM task layer feeding this roster.
+
+Ops: `scripts/workflow_monitor.py` + `src/content_platform/ops/monitor.py`
++ `config/ops_playbooks.json` poll GitHub Actions, classify failures
+(model_id, font_fetch, render_timeout, qa_block, publish_meta, disk, tts,
+unknown), rerun failed jobs with backoff/max attempts, alert to
+`data/ops/alerts.jsonl`, and open deduped issues when self-heal is
+exhausted. Runs via `OPS_MONITOR=1` in `scripts/run_pipeline.py` (no new
+workflow needed) or `.github/workflows/ops_monitor.yml` if pushable.
