@@ -3915,7 +3915,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Understand how Spark Out of Memory Errors and Disk Spill works in production pipelines and when to apply it.",
       "concept_fingerprint": "576dc971a7f6d77d",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "Python Glossary - Generator",
@@ -3949,7 +3949,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b2444cb187/reel_1_40e9706e9a.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "18089432231550644",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,
@@ -3957,8 +3957,8 @@
       "lead_magnet_enabled": false,
       "comment_trigger_enabled": false,
       "created_at": "2026-12-18T03:08:15.274523+00:00",
-      "updated_at": "2026-12-18T03:08:20.275713+00:00",
-      "published_at": null
+      "updated_at": "2026-12-18T03:09:49.623137+00:00",
+      "published_at": "2026-12-18T03:09:40+0000"
     }
   ]
 }

@@ -1963,18 +1963,18 @@
       "approved_at": "2026-12-18T03:08:20.273394+00:00",
       "qa_score": 8.8,
       "priority": 50,
-      "publishing_status": "pending",
-      "creation_id": null,
-      "instagram_media_id": null,
-      "permalink": null,
-      "published_at": null,
+      "publishing_status": "published",
+      "creation_id": "17917580148565207",
+      "instagram_media_id": "18089432231550644",
+      "permalink": "https://www.instagram.com/reel/DhEwQbTTL2P/",
+      "published_at": "2026-12-18T03:09:40+0000",
       "webhook_delivery_status": null,
       "retry_count": 0,
       "max_retries": 3,
       "last_error": null,
       "error_details": null,
       "created_at": "2026-12-18T03:08:20.273394+00:00",
-      "updated_at": "2026-12-18T03:08:20.273394+00:00"
+      "updated_at": "2026-12-18T03:09:49.620093+00:00"
     }
   ]
 }
