@@ -12,12 +12,6 @@
     "SQL",
     "PySpark",
     "Apache Spark",
-    "Databricks",
-    "Snowflake",
-    "Microsoft Fabric",
-    "Azure",
-    "Google Cloud Platform",
-    "BigQuery",
     "Airflow",
     "Data Warehousing",
     "ETL and ELT",
@@ -32,7 +26,13 @@
     "Cloud Architecture",
     "System Design",
     "Data Engineering Interviews",
-    "AI Engineering Careers"
+    "AI Engineering Careers",
+    "Data Modelling",
+    "Delta Lake",
+    "Apache Iceberg",
+    "DuckDB",
+    "Kafka",
+    "dbt"
   ],
   "difficulty_mix": {
     "beginner": 0.3,
@@ -109,7 +109,10 @@
       "Review daily against comments/1k views; kill archetypes underperforming motion_tutorial for 3 straight posts.",
       "Keyword-gated asset on every post (competitor deep-dive 18 Dec 2026: #1 comment driver).",
       "Caption: keyword line 1, hook line 2, <=5 hashtags.",
-      "Carousels/handbooks for comments, motion reels for reach; cadence without an asset dilutes."
+      "Carousels/handbooks for comments, motion reels for reach; cadence without an asset dilutes.",
+      "Review 2026-12-18: keyword offer must be on screen and spoken in the first 3 seconds, not only caption/end card (best-converting reel: 87.3% skip rate, 2s avg watch, yet 5 follows/263 views).",
+      "Review 2026-12-18: winners are mistake/contrast hooks on SQL, data modelling and pipeline pain; kill generic lesson-title hooks.",
+      "Review 2026-12-18: open-source topics only; proprietary platform topics removed from the curated bank and categories."
     ],
     "competitor_archetypes": [
       {
@@ -151,6 +154,32 @@
         "format": "post",
         "cadence": "weekly"
       }
-    ]
+    ],
+    "review_2026_12_18": {
+      "followers": 60,
+      "baseline_followers": 58,
+      "goal_followers": 5000,
+      "deadline": "2027-01-01",
+      "needed_per_day": 353,
+      "views_30d": 9545,
+      "viewers_30d": 5938,
+      "saves_30d": 138,
+      "shares_30d": 50,
+      "comments_30d": 21,
+      "profile_visits_30d": 153,
+      "bio_link_taps_30d": 3,
+      "comments_per_1000_views": 2.2,
+      "shares_per_1000_views": 5.2,
+      "saves_per_1000_views": 14.5,
+      "profile_visits_per_1000_views": 16.0,
+      "top_reel": "Batch is cheaper? Think again. (701 views)",
+      "best_comment_reel": "Data Modelling Masterclass DATA keyword (8 comments, 5 follows, 263 views)",
+      "pipeline": "motion v3 + per-reel keyword/PDF merged 2026-12-18, not yet published; registry empty; 1 comment-to-DM sent",
+      "next_experiments": [
+        "first motion + per-reel PDF reel 2026-12-19 08:00 IST: judge comments/1k, skip rate, follows",
+        "keyword in first 3s on screen+voice",
+        "SQL/data-modelling/pipeline-pain topics first"
+      ]
+    }
   }
 }
