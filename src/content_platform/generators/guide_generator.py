@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
+from content_platform.quality.topic_specific import sanitize_brief, topic_concepts
 
 
 class GuideGenerator:
@@ -22,6 +23,8 @@ class GuideGenerator:
         target_pages: int = 3,
     ) -> dict[str, Any]:
         """Build and validate a GuideSpec from a research brief."""
+        # Mock/fallback stock filler must not reach the PDF.
+        brief, _changed = sanitize_brief(brief)
         topic = brief["topic"]
         category = brief.get("category", "Engineering")
         concepts = brief.get("key_concepts", [])
@@ -60,7 +63,7 @@ class GuideGenerator:
                     + " ".join(mistakes)
                     + (" " + " ".join(caveats) if caveats else "")
                 ),
-                "callout": brief.get("differentiation", "Verify behavior against official release notes."),
+                "callout": brief.get("differentiation", f"Check {topic} against its own release notes."),
             },
         ]
 
@@ -82,12 +85,21 @@ class GuideGenerator:
                 ("17. Architecture Trade-Off Matrix", f"Compare {topic} against simpler alternatives based on operational complexity, team skills, and SLA needs."),
                 ("18. Production Readiness Checklist", f"Confirm schema validation, deterministic tests, rollback paths, and monitoring alerts before shipping {topic}."),
             ]
-            for heading, body in extra_topics:
+            concepts_cycle = topic_concepts(topic, concepts, category)
+            for i, (heading, body) in enumerate(extra_topics):
+                concept = concepts_cycle[i % len(concepts_cycle)]
                 sections.append(
                     {
                         "heading": heading,
-                        "body": f"{body} {brief['learning_objective']}",
-                        "callout": f"Engineering Checkpoint ({category}): Verify behavior against official documentation before deployment.",
+                        "body": (
+                            f"{body} For {topic}, start with {concept}: "
+                            f"run it on one real input, record what changes, "
+                            f"and only then generalise. {brief['learning_objective']}"
+                        ),
+                        "callout": (
+                            f"Checkpoint ({category}): show {concept} working "
+                            f"on a real {topic} input before you ship."
+                        ),
                     }
                 )
 

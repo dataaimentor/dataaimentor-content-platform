@@ -90,3 +90,19 @@ def get_logger(name: str, json_format: bool = False, level: int = logging.INFO) 
         logger.addHandler(handler)
     logger.propagate = False
     return logger
+
+
+def loud_model_warning(message: str) -> None:
+    """Make a model fallback impossible to miss in a run log.
+
+    Emits a GitHub Actions ``::warning::`` annotation (visible on the run
+    summary, not buried in step output) plus a plain stderr line locally.
+    Never include secrets in ``message``; it is redacted defensively anyway.
+    """
+    import sys
+
+    text = redact_secrets(" ".join(str(message).split()))
+    get_logger("model").warning("MODEL WARNING: %s", text)
+    if os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true":
+        print(f"::warning title=Model fallback::{text}", flush=True)
+    print(f"⚠️ MODEL WARNING: {text}", file=sys.stderr, flush=True)

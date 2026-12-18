@@ -65,3 +65,20 @@ catastrophic classes block via QualityGate. Audit:
 `spec.motion_studio.{departments,department_consensus,monitors,blackboard}`.
 Every agent carries primary + department + common skills
 (`skills/registry.json`, incl. sticker-packs + department-collaboration).
+
+## Real model, loud fallback (18 Dec 2026)
+Live Instagram workflows default `CONTENT_MODEL` to
+`vars.INSTAGRAM_CONTENT_MODEL || 'google/gemini-3.8-flash'` (operator-set paid
+OpenRouter model; defaulting aligns with that intent, cost = a few Flash calls
+per run) with `OPENROUTER_API_KEY` from secrets. Pipeline prints resolved
+provider/model at start. Gateway retries the real model (backoff; larger
+`max_tokens` 8192->16384 after truncation/empty/parse failure; retry without
+`response_format` JSON mode if the provider rejects it; auth failures are not
+retried). Any fallback to mock/deterministic is LOUD: `::warning::` in Actions,
+`model_info`/`model_warnings` in the pipeline result file, actual
+provider/model in archive `metadata.json` (defaults are `unknown`, never
+mock), and `AgentResult.model_provider/model_name/used_mock/fallback_reason`.
+Warn-not-block: mock/fallback briefs are rebuilt topic-specifically
+(`quality/topic_specific.py` — no stock sentences, no Python-generator example
+on unrelated topics, no fabricated reference URLs; empty references are a QA
+warning) and narration/body trimming is sentence-boundary, never ellipsis.

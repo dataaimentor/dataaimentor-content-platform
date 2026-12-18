@@ -41,16 +41,20 @@ class ContentStrategyAgent(BaseAgent):
         return output
 
     def deterministic_fallback(self, payload: dict[str, Any]) -> dict[str, Any]:
+        from content_platform.quality.topic_specific import sanitize_strategy
+
         brief = payload.get("brief", {})
-        topic = brief.get("topic", "Data Engineering Concept")
+        strategy, _ = sanitize_strategy(
+            {"archetype": payload.get("archetype", "concept_explanation")},
+            brief, force_cards=True)
         return {
             "recommended_format": "reel",
-            "archetype": payload.get("archetype", "concept_explanation"),
-            "hook": f"How {topic} prevents silent failures in production.",
-            "target_audience": brief.get("target_audience", "Data and AI Engineers"),
-            "learning_objective": brief.get(
-                "learning_objective", f"Explain the core mechanics of {topic}."
-            ),
+            "archetype": strategy.get("archetype", "concept_explanation"),
+            "hook": strategy["hook"],
+            "target_audience": brief.get(
+                "target_audience", "Data and AI engineers"),
+            "learning_objective": strategy["learning_objective"],
             "companion_formats": ["carousel", "guide"],
-            "rationale": "Deterministic strategy fallback.",
+            "rationale": strategy.get("rationale", ""),
+            "motion_cards": strategy.get("motion_cards", []),
         }

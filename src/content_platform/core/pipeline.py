@@ -36,8 +36,10 @@ from content_platform.quality.quality_gate import QualityGate
 from content_platform.renderers.carousel_renderer import CarouselRenderer
 from content_platform.renderers.pdf_renderer import PDFRenderer
 from content_platform.renderers.reel_renderer import ReelRenderer
+from content_platform.quality.topic_specific import sanitize_brief, sanitize_strategy
 from content_platform.storage.archive_manager import ArchiveManager
 from content_platform.storage.local_storage import LocalStorage
+from content_platform.utils.logging import loud_model_warning
 from content_platform.utils.config_loader import PlatformConfig
 
 logger = logging.getLogger(__name__)
@@ -106,6 +108,34 @@ class ContentPipeline:
         self.carousel_renderer = CarouselRenderer(config.root_dir / "fonts")
         self.pdf_renderer = PDFRenderer(templates_dir / "guides" / "guide_template.html")
 
+    def _announce_model(self) -> dict[str, Any]:
+        """Print resolved provider/model at run start; warn loudly on mock/missing key."""
+        info = self.gateway.describe()
+        aliases = info.get("aliases", {})
+        summary = "; ".join(
+            f"{alias}={cfg.get('provider')}/{cfg.get('model_id')}"
+            for alias, cfg in sorted(aliases.items()) if isinstance(cfg, dict)
+        )
+        print(f"MODEL: CONTENT_MODEL={info.get('content_model_override') or 'unset'} "
+              f"resolved: {summary}", flush=True)
+        logger.info("Resolved models: %s", summary)
+        for warning in info.get("warnings", []):
+            loud_model_warning(warning)
+        return info
+
+    @staticmethod
+    def _agent_model_info(result: Any) -> dict[str, Any]:
+        return {
+            "provider": result.model_provider,
+            "model_id": result.model_name,
+            "requested_provider": result.requested_provider,
+            "requested_model_id": result.requested_model_name,
+            "used_mock": result.used_mock,
+            "used_model_fallback": result.used_model_fallback,
+            "used_deterministic_fallback": result.used_fallback,
+            "fallback_reason": result.fallback_reason,
+        }
+
     def _motion_mode(self, strategy: dict[str, Any], deep_reel: bool) -> bool:
         """ALL reels (standard, deep, every archetype) use the motion
         pipeline by default (18 Dec 2026: ShotCraft recipes + uniqueness
@@ -156,6 +186,7 @@ class ContentPipeline:
         deep_reel: bool = False,
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
+        self._announce_model()
         formats = formats or ["reel"]
         t_res, research_res = self.orchestrator.execute_task(
             "research_agent",
@@ -164,12 +195,25 @@ class ContentPipeline:
         )
         if not research_res.success:
             raise RuntimeError(f"Research failed; refusing to generate publishable content: {research_res.error}")
-        if research_res.used_fallback:
-            raise RuntimeError(
-                "Research used a deterministic fallback. Refusing to generate or publish content "
-                "without a model-grounded research brief."
-            )
-        brief = research_res.data
+        model_warnings: list[str] = []
+        if research_res.used_fallback or research_res.used_mock or research_res.used_model_fallback:
+            # Warn-not-block (publish-by-default): the brief is rebuilt
+            # topic-specifically below, and the fallback is recorded in the
+            # result file + archive metadata instead of passing as real.
+            warning = (
+                f"Research brief is NOT from the requested real model: "
+                f"actual={research_res.model_provider}/{research_res.model_name} "
+                f"requested={research_res.requested_provider}/"
+                f"{research_res.requested_model_name} "
+                f"reason={research_res.fallback_reason or research_res.error}")
+            loud_model_warning(warning)
+            model_warnings.append(warning)
+        brief, brief_changed = sanitize_brief(research_res.data)
+        if brief_changed:
+            warning = (f"Sanitized stock/filler brief fields {brief_changed} "
+                       f"into topic-specific content for {topic!r}")
+            loud_model_warning(warning)
+            model_warnings.append(warning)
         if str(brief.get("topic", "")).strip().casefold() != topic.strip().casefold():
             raise RuntimeError("Research topic does not match the requested topic; publishing blocked.")
         if str(brief.get("category", "")).strip().casefold() != category.strip().casefold():
@@ -180,24 +224,50 @@ class ContentPipeline:
             "plan_content",
             {"brief": brief},
         )
+        if strategy_res.used_fallback or strategy_res.used_mock or strategy_res.used_model_fallback:
+            warning = (
+                f"Content strategy is NOT from the requested real model: "
+                f"actual={strategy_res.model_provider}/{strategy_res.model_name} "
+                f"reason={strategy_res.fallback_reason or strategy_res.error}")
+            loud_model_warning(warning)
+            model_warnings.append(warning)
+        strategy, strategy_changed = sanitize_strategy(
+            strategy_res.data, brief,
+            force_cards=bool(strategy_res.used_fallback or strategy_res.used_mock
+                             or strategy_res.used_model_fallback))
+        if strategy_changed:
+            model_warnings.append(
+                f"Sanitized stock/filler strategy fields {strategy_changed} for {topic!r}")
         # Open the reel on the playbook's problem-first hook when the topic has one
         # (growth_playbook.py explains the Instagram numbers behind this).
-        strategy = apply_curated_hook(topic, strategy_res.data)
+        strategy = apply_curated_hook(topic, strategy)
         agent_exec_ids = [t_res["task_id"], t_strat["task_id"]]
 
         # Archive research brief and strategy plan
         try:
-            self.archive.archive_research(brief, agent_execution_ids=[t_res["task_id"]])
+            self.archive.archive_research(
+                brief, agent_execution_ids=[t_res["task_id"]],
+                model_provider=research_res.model_provider or "unknown",
+                model_name=research_res.model_name or "unknown",
+                model_info=self._agent_model_info(research_res))
         except FileExistsError:
             pass
         plan_id = f"plan_{brief['brief_id']}_{t_strat['task_id'][-6:]}"
         self.archive.archive_content_plan(
             plan_id,
-            {"plan_id": plan_id, "topic": topic, "brief_id": brief["brief_id"], "strategy": strategy, "formats": formats},
+            {"plan_id": plan_id, "topic": topic, "brief_id": brief["brief_id"],
+             "strategy": strategy, "formats": formats,
+             "model_info": {"research": self._agent_model_info(research_res),
+                            "strategy": self._agent_model_info(strategy_res)},
+             "model_warnings": model_warnings},
         )
 
         output_root = self.config.resolve_path("output_dir")
-        results: dict[str, Any] = {"brief": brief, "strategy": strategy, "items": []}
+        results: dict[str, Any] = {
+            "brief": brief, "strategy": strategy, "items": [],
+            "model_info": self.gateway.describe(),
+            "model_warnings": model_warnings,
+        }
 
         for fmt in formats:
             reg_item = self.registry.register_item(
@@ -278,12 +348,20 @@ class ContentPipeline:
                             "revision_feedback": feedback,
                         },
                     )
-                    if revised_research.used_fallback:
-                        raise RuntimeError(
-                            "Research rework used a deterministic fallback; refusing to continue with unverified content."
-                        )
+                    if (revised_research.used_fallback or revised_research.used_mock
+                            or revised_research.used_model_fallback):
+                        warning = (
+                            "Research rework fell back "
+                            f"({revised_research.model_provider}/"
+                            f"{revised_research.model_name}: "
+                            f"{revised_research.fallback_reason}); keeping "
+                            "topic-specific brief and publishing with warning")
+                        loud_model_warning(warning)
+                        model_warnings.append(warning)
                     if revised_research.success and revised_research.data:
                         brief = {**brief, **revised_research.data}
+                        brief, _changed = sanitize_brief(brief)
+                        research_res = revised_research
                         if str(brief.get("topic", "")).strip().casefold() != topic.strip().casefold():
                             raise RuntimeError("Research rework changed the requested topic; publishing blocked.")
                         agent_exec_ids.append(t_research["task_id"])
@@ -294,6 +372,11 @@ class ContentPipeline:
                     )
                     if revised_strategy.success and revised_strategy.data:
                         strategy = {**strategy, **revised_strategy.data}
+                        strategy, _changed = sanitize_strategy(
+                            strategy, brief,
+                            force_cards=bool(revised_strategy.used_mock
+                                             or revised_strategy.used_fallback))
+                        strategy_res = revised_strategy
                         agent_exec_ids.append(t_rework["task_id"])
 
             if gate is None or not gate.approved:
@@ -411,6 +494,12 @@ class ContentPipeline:
                     category=category,
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
+                    model_provider=research_res.model_provider or "unknown",
+                    model_name=research_res.model_name or "unknown",
+                    model_info={**self.gateway.describe(),
+                                "research": self._agent_model_info(research_res),
+                                "strategy": self._agent_model_info(strategy_res),
+                                "warnings": model_warnings},
                 )
             elif fmt == "carousel":
                 archive_dir = self.archive.archive_carousel(
@@ -421,6 +510,12 @@ class ContentPipeline:
                     category=category,
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
+                    model_provider=research_res.model_provider or "unknown",
+                    model_name=research_res.model_name or "unknown",
+                    model_info={**self.gateway.describe(),
+                                "research": self._agent_model_info(research_res),
+                                "strategy": self._agent_model_info(strategy_res),
+                                "warnings": model_warnings},
                 )
             else:
                 archive_dir = self.archive.archive_guide(
@@ -430,6 +525,12 @@ class ContentPipeline:
                     category=category,
                     quality_score=gate.overall_score,
                     agent_execution_ids=agent_exec_ids,
+                    model_provider=research_res.model_provider or "unknown",
+                    model_name=research_res.model_name or "unknown",
+                    model_info={**self.gateway.describe(),
+                                "research": self._agent_model_info(research_res),
+                                "strategy": self._agent_model_info(strategy_res),
+                                "warnings": model_warnings},
                 )
 
             results["items"].append(
@@ -487,5 +588,13 @@ class ContentPipeline:
             {"task_id": t_rel["task_id"], "health_summary": self.health.get_summary(), "evaluation": rel_res.data},
         )
         results["reliability"] = rel_res.data
-
+        results["model_info"] = self.gateway.describe()
+        results["model_warnings"] = model_warnings + [
+            str(e.get("message")) for e in self.gateway.events if e.get("message")
+        ]
+        if results["model_info"].get("used_mock") or results["model_info"].get("used_fallback"):
+            loud_model_warning(
+                "Run finished with MOCK/FALLBACK model content: "
+                f"actual={results['model_info'].get('actual')} "
+                f"events={len(self.gateway.events)} (see result file model_info)")
         return results

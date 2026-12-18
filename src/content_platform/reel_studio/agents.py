@@ -122,7 +122,10 @@ def trim_words(text: str, max_words: int) -> str:
     if kept:
         return " ".join(kept)
     cut = (text or "").split()[:max_words]
-    return " ".join(cut).rstrip(",;:") + "…"
+    # Sentence-boundary/word trim only: narration must never trail off
+    # with an ellipsis mid-thought.
+    trimmed = " ".join(cut).rstrip(",;:…")
+    return trimmed if trimmed.endswith((".", "!", "?")) else trimmed + "."
 
 
 def speak_seconds(text: str) -> float:

@@ -66,6 +66,12 @@ class ProviderResponse:
     latency_ms: float
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    # Set by the gateway when this response is NOT the requested model
+    # (e.g. mock after the real model failed), with the failure reason.
+    used_fallback: bool = False
+    fallback_reason: str | None = None
+    requested_provider: str | None = None
+    requested_model_id: str | None = None
 
 
 class BaseProviderAdapter(ABC):
@@ -79,6 +85,7 @@ class BaseProviderAdapter(ABC):
         user_prompt: str,
         timeout_seconds: int = 30,
         expect_json: bool = True,
+        max_tokens: int | None = None,
     ) -> ProviderResponse:
         """Generate a completion from the provider."""
 
@@ -99,6 +106,7 @@ class MockProviderAdapter(BaseProviderAdapter):
         user_prompt: str,
         timeout_seconds: int = 30,
         expect_json: bool = True,
+        max_tokens: int | None = None,
     ) -> ProviderResponse:
         start = time.perf_counter()
         if self.custom_handler is not None:
@@ -116,9 +124,29 @@ class MockProviderAdapter(BaseProviderAdapter):
         )
 
     def _default_response(self, system_prompt: str, user_prompt: str) -> str:
+        """Topic-specific deterministic mock content.
+
+        The old mock returned the same stock sentences and Python-generator
+        example for every topic; when the real model failed silently, that
+        filler was published. Mock content is now derived from the requested
+        topic/concepts (see quality/topic_specific.py) and the gateway marks
+        every mock response loudly, so it can never pass as a real model.
+        """
+        from content_platform.quality.topic_specific import (
+            build_topic_specific_brief,
+            sanitize_strategy,
+        )
+
         sys_lower = system_prompt.lower()
         prompt_lower = (system_prompt + "\n" + user_prompt).lower()
         today = datetime.now(timezone.utc).date().isoformat()
+        fields: dict[str, str] = {}
+        for line in user_prompt.splitlines():
+            for key in ("topic", "category", "learning objective"):
+                if line.lower().startswith(key + ":"):
+                    fields[key] = line.split(":", 1)[1].strip()
+        topic = fields.get("topic") or "Python Generators vs Lists for Memory-Efficient ETL"
+        category = fields.get("category") or "Data Engineering"
 
         if "technical_qa_agent" in sys_lower or "technical qa" in sys_lower:
             return json.dumps(
@@ -130,20 +158,27 @@ class MockProviderAdapter(BaseProviderAdapter):
                     "critical_blockers": [],
                     "suggested_corrections": [],
                     "approval_recommendation": "approve",
-                    "notes": "Code is syntactically valid, explanation is accurate, and no unsupported claims found.",
+                    "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
                 }
             )
 
         if "content_strategy_agent" in sys_lower or "content strategy" in sys_lower:
+            brief_stub = {
+                "topic": topic,
+                "category": category,
+                "learning_objective": fields.get("learning objective", ""),
+            }
+            strategy, _ = sanitize_strategy({}, brief_stub, force_cards=True)
             return json.dumps(
                 {
                     "recommended_format": "reel",
                     "archetype": "mistake_vs_correct",
-                    "hook": "Stop loading million-row ETL files into Python lists.",
-                    "target_audience": "Data Engineers building Python ingestion jobs",
-                    "learning_objective": "Use Python generators to stream records without materializing full lists.",
+                    "hook": strategy["hook"],
+                    "target_audience": "Data and AI engineers preparing for interviews and production work",
+                    "learning_objective": strategy["learning_objective"],
                     "companion_formats": ["carousel", "guide"],
-                    "rationale": "High practical value for daily pipeline reliability.",
+                    "rationale": strategy.get("rationale", f"Topic-specific checks for {topic}."),
+                    "motion_cards": strategy.get("motion_cards", []),
                 }
             )
 
@@ -152,68 +187,27 @@ class MockProviderAdapter(BaseProviderAdapter):
                 {
                     "status": "healthy",
                     "recommended_action": "none",
-                    "notes": "All configured free-tier and mock providers are operating within thresholds.",
+                    "notes": "MOCK reliability check: no real model evaluated provider health.",
                 }
             )
 
         if "research_agent" in sys_lower or "research brief" in prompt_lower:
-            topic = "Python Generators vs Lists for Memory-Efficient ETL"
-            category = "Data Engineering"
-            for line in user_prompt.splitlines():
-                if line.lower().startswith("topic:"):
-                    topic = line.split(":", 1)[1].strip() or topic
-                elif line.lower().startswith("category:"):
-                    category = line.split(":", 1)[1].strip() or category
-            return json.dumps(
-                {
-                    "brief_id": f"brief-{abs(hash(topic)) % 100000:05d}",
-                    "topic": topic,
-                    "category": category,
-                    "target_audience": "Junior to intermediate Data and AI Engineers",
-                    "learning_objective": f"Understand how {topic} works in production pipelines and when to apply it.",
-                    "difficulty": "intermediate",
-                    "key_concepts": [
-                        f"Core concepts and architecture of {topic}",
-                        f"How {topic} works in production systems",
-                        f"Operational trade-offs and common pitfalls of {topic}",
-                    ],
-                    "technical_explanation": (
-                        f"{topic} is the requested technical subject in {category}. "
-                        f"Its core architecture, operating model, and production trade-offs should be "
-                        f"understood from the official references for {topic}."
-                    ),
-                    "practical_example": {
-                        "language": "python",
-                        "code": (
-                            "def stream_rows(rows):\n"
-                            "    for row in rows:\n"
-                            "        if row.get('active'):\n"
-                            "            yield row['id']\n\n"
-                            "ids = list(stream_rows([{'id': 1, 'active': True}, {'id': 2, 'active': False}]))\n"
-                            "print(ids)"
-                        ),
-                        "explanation": f"Illustrative example for {topic}; validate the implementation against its official documentation.",
-                        "expected_output": "[1]",
-                    },
-                    "common_mistakes": [
-                        "Trying to iterate over the same generator object twice.",
-                        "Calling len() directly on a generator instead of a sized collection.",
-                    ],
-                    "official_references": [
-                        {
-                            "title": "Python Glossary - Generator",
-                            "url": "https://docs.python.org/3/glossary.html#term-generator",
-                            "checked_at": today,
-                            "version_note": "Python 3.11+",
-                        }
-                    ],
-                    "recommended_formats": ["reel", "carousel", "guide"],
-                    "differentiation": "Focuses on ETL memory safety and single-pass pitfalls rather than basic syntax.",
-                    "confidence_level": "high",
-                    "version_caveats": ["Applies to Python 3.8+."],
-                    "checked_at": today,
-                }
+            brief = build_topic_specific_brief(
+                topic,
+                category,
+                brief_id=f"brief-{abs(hash(topic)) % 100000:05d}",
+                checked_at=today,
             )
+            if not brief["official_references"]:
+                # Schema requires >=1 reference; this explicit placeholder is
+                # dropped by sanitize_brief before script/PDF generation and
+                # must never be presented as a real citation.
+                brief["official_references"] = [{
+                    "title": f"Official documentation for {topic} (placeholder - verify before citing)",
+                    "url": "https://example.com/official-documentation-placeholder",
+                    "checked_at": today,
+                }]
+            return json.dumps(brief)
 
         return json.dumps({"status": "ok", "message": "Mock response"})
 
@@ -291,15 +285,28 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
         choices = body.get("choices") or []
         if not choices:
             raise ProviderError(f"{self.provider_name} returned no choices")
+        finish_reason = choices[0].get("finish_reason")
         content = (choices[0].get("message") or {}).get("content")
+        if finish_reason == "length":
+            # Reasoning models (Gemini via OpenRouter) can spend the whole
+            # max_tokens budget thinking and return truncated JSON. Surface
+            # it so the gateway retries with a larger budget instead of
+            # silently falling back to mock on a JSON parse error.
+            raise ProviderError(
+                f"{self.provider_name} response truncated (finish_reason=length, "
+                f"max_tokens={max_tokens}); increase max_tokens"
+            )
         if not isinstance(content, str) or not content.strip():
-            # Some free models return only reasoning, or null content; retry instead of crashing.
-            raise ProviderError(f"{self.provider_name} returned an empty message")
+            # Some models return only reasoning, or null content; retry instead of crashing.
+            raise ProviderError(
+                f"{self.provider_name} returned an empty message "
+                f"(finish_reason={finish_reason}, max_tokens={max_tokens})"
+            )
         usage = body.get("usage", {})
         return ProviderResponse(
             content=content,
             provider=self.provider_name,
-            model_id=model_id,
+            model_id=str(body.get("model") or model_id),
             latency_ms=round(elapsed_ms, 2),
             prompt_tokens=int(usage.get("prompt_tokens", 0)),
             completion_tokens=int(usage.get("completion_tokens", 0)),
@@ -319,6 +326,7 @@ class OllamaAdapter(BaseProviderAdapter):
         user_prompt: str,
         timeout_seconds: int = 60,
         expect_json: bool = True,
+        max_tokens: int | None = None,
     ) -> ProviderResponse:
         url = f"{self.base_url}/api/chat"
         payload: dict[str, Any] = {

@@ -58,15 +58,29 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             print(f"OPS_MONITOR warning (continuing): {exc}")
 
-    pipeline = ContentPipeline(cfg)
-    result = pipeline.run_for_topic(
-        topic=topic,
-        category=category,
-        pillar=pillar,
-        formats=args.formats,
-        guide_target_pages=args.target_pages,
-        deep_reel=args.deep_reel,
-    )
+    pipeline = ContentPipeline(cfg)  # prints resolved provider/model + loud mock warnings
+    try:
+        result = pipeline.run_for_topic(
+            topic=topic,
+            category=category,
+            pillar=pillar,
+            formats=args.formats,
+            guide_target_pages=args.target_pages,
+            deep_reel=args.deep_reel,
+        )
+    except Exception as exc:
+        # Even on failure, leave a result file naming the resolved/actual
+        # model and every fallback event, so a mock run is diagnosable.
+        if args.result_file:
+            from pathlib import Path
+            Path(args.result_file).write_text(json.dumps({
+                "error": str(exc),
+                "topic": topic,
+                "model_info": pipeline.gateway.describe(),
+                "model_warnings": [
+                    str(e.get("message")) for e in pipeline.gateway.events],
+            }, indent=2) + "\n", encoding="utf-8")
+        raise
     rendered_result = json.dumps(result, indent=2)
     if args.result_file:
         from pathlib import Path
