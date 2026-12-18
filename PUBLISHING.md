@@ -63,7 +63,7 @@ Engineers PDF.” The keyword and guide are chosen by
 
 How delivery works:
 
-- `.github/workflows/comment_to_pdf.yml` runs **every 5 minutes** and executes
+- `.github/workflows/comment_to_pdf.yml` runs **every 15 minutes** and executes
   `scripts/poll_comment_keywords.py --send`.
 - The poller (`src/content_platform/lead_magnet/comment_poller.py`) lists recent
   posts, keeps those whose caption says “Comment KEYWORD”, reads their comments, and
@@ -80,8 +80,8 @@ How delivery works:
 Required configuration (Settings → Secrets and variables → Actions):
 
 - Secrets: `META_IG_USER_ID` (numeric Instagram account ID) and `META_ACCESS_TOKEN`
-  (Unified Login system-user token). A preflight step fails the run with a clear
-  error if either is missing.
+  (Unified Login system-user token). The poller fails the run with a clear error
+  naming the missing secret if either is absent.
 - Variable (optional): `META_PAGE_ID`.
 - Kill switch: set repository variable `COMMENT_DM_ENABLED=false` to stop sending;
   scheduled runs then only read and report. Unset/`true` = sending on.
@@ -96,8 +96,13 @@ Manual test:
 
 1. From a **different** Instagram account, comment the keyword (e.g. `SQL`) on the
    latest Reel from this repo.
-2. Wait ~5 minutes for the next scheduled run (or run the workflow manually from
+2. Wait up to ~15 minutes for the next scheduled run (or run the workflow manually from
    Actions → “Comment keyword -> 20-page PDF by DM” with **send** enabled).
 3. Check that account's DMs for the PDF link, then check `main` for a
    `chore: record comment keyword PDF replies` commit updating
    `data/lead_magnet/private_replies.json`.
+
+- Faster delivery (optional): change the cron in
+  `.github/workflows/comment_to_pdf.yml` from `*/15 * * * *` to `*/5 * * * *`.
+  Editing workflow files needs an account/app with the GitHub `workflows`
+  permission, which the Muse GitHub App does not currently have.

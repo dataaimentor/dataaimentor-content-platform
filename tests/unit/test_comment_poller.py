@@ -98,7 +98,7 @@ def test_caption_and_reel_cta_offer_the_matching_pdf():
 
 
 def test_comment_to_dm_setup_is_enabled_for_this_repos_reels():
-    """Guard the live setup: flags on, 5-minute poller, secret preflight, state file."""
+    """Guard the live setup: flags on, scheduled poller, secret preflight, state file."""
     import json
     from pathlib import Path
 
@@ -108,16 +108,25 @@ def test_comment_to_dm_setup_is_enabled_for_this_repos_reels():
     assert settings["lead_magnet"]["lead_magnet_enabled"] is True
 
     workflow = (root / ".github/workflows/comment_to_pdf.yml").read_text(encoding="utf-8")
-    assert 'cron: "*/5 * * * *"' in workflow
+    assert 'cron: "*/15 * * * *"' in workflow  # */5 needs the GitHub App's workflows permission
     # Scheduled runs send unless the kill switch is set; manual runs need send=true.
     assert "vars.COMMENT_DM_ENABLED != 'false'" in workflow
     assert "inputs.send" in workflow
     assert "poll_comment_keywords.py --send" in workflow
-    # Preflight fails loudly instead of silently never sending.
-    assert "missing repository secret" in workflow
     assert "secrets.META_IG_USER_ID" in workflow
     assert "secrets.META_ACCESS_TOKEN" in workflow
 
     state = json.loads((root / "data/lead_magnet/private_replies.json").read_text(encoding="utf-8"))
     assert state["version"] == "1.0"
     assert isinstance(state["comments"], dict)
+
+
+def test_missing_meta_secrets_fail_loudly(tmp_path, monkeypatch):
+    from content_platform.lead_magnet.comment_poller import build_from_env
+    monkeypatch.delenv("META_IG_USER_ID", raising=False)
+    monkeypatch.delenv("META_ACCESS_TOKEN", raising=False)
+    try:
+        build_from_env(tmp_path / "s.json", send=True)
+        raise AssertionError("expected SystemExit")
+    except SystemExit as exc:
+        assert "META_IG_USER_ID" in str(exc) and "META_ACCESS_TOKEN" in str(exc)

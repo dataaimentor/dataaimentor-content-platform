@@ -213,8 +213,14 @@ class CommentKeywordPoller:
 def build_from_env(state_path: Path, send: bool) -> CommentKeywordPoller:
     token = os.environ.get("META_ACCESS_TOKEN", "").strip()
     ig_user_id = os.environ.get("META_IG_USER_ID", "").strip()
-    if not token or not ig_user_id:
-        raise SystemExit("META_ACCESS_TOKEN and META_IG_USER_ID must be set.")
+    missing = [name for name, value in (("META_IG_USER_ID", ig_user_id), ("META_ACCESS_TOKEN", token)) if not value]
+    if missing:
+        # Fail loudly: a silent no-op here looks exactly like "DMs just don't arrive".
+        raise SystemExit(
+            "Comment-to-DM cannot run: missing environment variable(s): " + ", ".join(missing) +
+            ". In GitHub Actions add them as repository secrets under "
+            "Settings -> Secrets and variables -> Actions (see PUBLISHING.md section 5)."
+        )
     flow = os.environ.get("META_LOGIN_FLOW", "unified_login").strip().lower()
     version = os.environ.get("META_API_VERSION", "v27.0").strip()
     host = "https://graph.instagram.com" if flow == "instagram_login" else "https://graph.facebook.com"
