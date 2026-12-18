@@ -31,3 +31,11 @@ Publish-by-default: warn, auto-fix, regenerate; block only the catastrophic.
 - Exactly 20 agents: 8 departments x maker+critic + 4 monitors, MCP blackboard, pair consensus, monitor arbitrates.
 - Publish-by-default: score/promise/clutter/uniqueness = warnings with auto-fix; NO stale score gates in publish path (run #88 lesson).
 - Frame QA: caption band, hero width, bottom emptiness, rail overlap, clipping, sticker cap, holds.
+
+## Guides structure/dimensions (19 Dec 2026, CHECKS rejection)
+Structure/dimensions only, never guides exact style/format: 1080x1920,
+safe x56-880, header pills auto-fit inside safe width, one filled
+content-sized focal panel y336-1152, captions y1208-1372 clear,
+2-4 labels in narration order, no duplicate text, contrast >=4.5,
+no empty gradient hero, diagrams inside reserved rows. Poster 1s +
+outro 2s same dimensions, unique palette/format, heavy animation.

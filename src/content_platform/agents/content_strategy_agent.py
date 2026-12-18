@@ -18,6 +18,9 @@ class ContentStrategyAgent(BaseAgent):
         qa_feedback = payload.get("qa_feedback", [])
         content_format = payload.get("format", "reel")
         system_prompt = (
+            "Guides structure/dimensions only (not style): one focal idea per scene, "
+            "2-4 labelled elements in narration order, screen labels not transcript, "
+            "no duplicate headline/body/card text, filled hero, contrast-safe. "
             "You are content_strategy_agent for Data AI Mentor. Convert the research brief into a "
             "structured content plan with format, archetype, hook, learning_objective, and companion_formats. When QA feedback is supplied, revise the content strategy to directly resolve each blocker; do not ignore critical feedback."
         )

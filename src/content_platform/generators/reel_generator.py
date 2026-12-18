@@ -140,13 +140,13 @@ class ReelGenerator:
             title = _clip(str(card["title"]), 44)
             body = _body(str(card["body"]), 84)  # one claim, minimalist word budget
             scenes.append(
-                {"scene_type": "unlock", "headline": "Unlocked",
-                 "body": title,
+                {"scene_type": "unlock", "headline": f"Fix {i} unlocked",
+                 "body": "",
                  "narration": f"Fix {i}: {title}.",
                  "duration_sec": 2.2, "card_index": i,
                  "emphasis_words": [str(i)], "sfx": "ding",
                  "checklist": checklist, "unlocked": i, "active_index": i,
-                 "ghost": ghost, "kicker": "Unlocked"})
+                 "ghost": ghost, "kicker": "Now open"})
             term = card.get("terminal_lines") or _terminal_lines(
                 example.get("code", "") if card.get("kind") == "code" else "",
                 f"check {title.lower()}")

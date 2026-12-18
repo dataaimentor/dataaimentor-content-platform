@@ -681,82 +681,93 @@ const ManualScene: React.FC<{scene: Scene; progress: number; handle: string;
   if (scene.type === "cta")
     return <Frame justify="center"><Cta scene={scene} progress={progress} /></Frame>;
   const rise = spring({frame, fps: FPS, config: {damping: 15, stiffness: 110, mass: 0.9}});
-  const bob = Math.sin(frame * 0.05) * 12;
+  const bob = Math.sin(frame * 0.05) * 8;
   const cards = scene.checklist.slice(0, 3);
-  const showCards = (scene.type === "promise" || scene.type === "mechanism") && cards.length > 0;
-  /* HUGE hero book centred in the SAFE column (x=56..880): 720px wide
-     (~67% of frame), y=370..1090. Stage ellipse behind its base,
-     sub-head strip / curriculum cards overlapping the stage front at
-     y~1000..1150 — everything above captions, nothing in the bottom
-     danger zone or under the rail. */
-  const bookW = 720, bookH = showCards ? 596 : 716;
-  const bookLeft = SAFE.left + (SAFE.contentWidth - bookW) / 2;
+  /* Guides structure/dimensions transfer ONLY (not guides style/format):
+     1080x1920, safe column x56..880, header row, ONE focal panel in
+     y336..1152, captions reserved below, 2-4 labelled elements the
+     narration introduces in order, screen = labels not transcript.
+     CHECKS defects fixed: no fixed-height empty gradient book (panel
+     is content-sized and FILLED: kicker/headline/rows-or-diagram/
+     keyword), no duplicate headline in body strip, ink-on-base text
+     (contrast >=4.5 by palette construction) instead of white on a
+     bright gradient, cards inside the panel so nothing can overlap
+     the caption band. Heavy motion: rise+bob+tilt, staggered rows,
+     animated diagram bars, cubes, camera/background from SceneView. */
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
+  const body = scene.body && !norm(scene.headline).includes(norm(words(scene.body, 6)))
+    && !norm(words(scene.body, 9)).includes(norm(words(scene.headline, 5)))
+    ? words(scene.body, 12) : "";
   return (
     <AbsoluteFill style={{zIndex: 20}}>
       <StageCubes P={P} seed={seed} />
       <PillBadges P={P} handle={handle} category={category} />
-      <div style={{position: "absolute", top: 990, left: SAFE.left,
-        width: SAFE.contentWidth, height: 200,
-        borderRadius: "50%", background: P.stage || "#ddd7cb",
-        boxShadow: "inset 0 18px 44px rgba(26,26,26,0.12)"}} />
-      <div style={{position: "absolute", top: 370, left: bookLeft, zIndex: 10,
-        transform: `translateY(${(1 - rise) * 160 + bob}px) ` +
-          `perspective(1400px) rotateY(${-14 + Math.sin(frame * 0.035) * 6}deg)`,
-        width: bookW, height: bookH, borderRadius: "22px 44px 44px 22px",
-        background: `linear-gradient(155deg, ${P.primary}, ${P.secondary})`,
-        boxShadow: "40px 64px 100px rgba(26,26,26,0.32)",
-        padding: "72px 64px", display: "flex", flexDirection: "column", gap: 36}}>
-        <div style={{position: "absolute", left: 0, top: 0, bottom: 0, width: 40,
-          borderRadius: "22px 0 0 22px", background: "rgba(0,0,0,0.22)"}} />
-        <div style={{fontFamily: F.mono, fontSize: 36, letterSpacing: 6,
-          color: "rgba(255,255,255,0.88)", textTransform: "uppercase"}}>
+      <div style={{position: "absolute", top: SAFE.contentTop, left: SAFE.left,
+        width: SAFE.contentWidth, maxHeight: SAFE.contentBottom - SAFE.contentTop,
+        zIndex: 10, overflow: "hidden",
+        transform: `translateY(${(1 - rise) * 120 + bob}px) ` +
+          `perspective(1400px) rotateY(${-6 + Math.sin(frame * 0.035) * 3}deg)`,
+        borderRadius: 44, border: `5px solid ${P.primary}`,
+        background: `linear-gradient(160deg, ${P.base2}, ${P.base} 72%)`,
+        boxShadow: "36px 54px 90px rgba(0,0,0,0.38)",
+        padding: "40px 48px", display: "flex", flexDirection: "column", gap: 24}}>
+        <div style={{height: 16, borderRadius: 8, flexShrink: 0,
+          background: `linear-gradient(90deg, ${P.primary}, ${P.secondary}, ${P.tertiary})`,
+          transform: `scaleX(${0.35 + ease(progress * 1.4) * 0.65})`,
+          transformOrigin: "left"}} />
+        <div style={{fontFamily: F.mono, fontSize: 34, letterSpacing: 6,
+          color: P.tertiary, textTransform: "uppercase", fontWeight: 700}}>
           {words(scene.kicker || category || "Data & AI", 4)}</div>
-        <div style={{fontFamily: F.headline, fontWeight: 900,
-          fontSize: showCards ? 80 : 90,
-          lineHeight: 1.06, color: "#ffffff"}}>
+        <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 68,
+          lineHeight: 1.06, color: P.ink, overflowWrap: "break-word"}}>
           {words(scene.headline, 7)}</div>
-        {scene.keyword ? (
-          <div style={{marginTop: "auto", alignSelf: "flex-start",
-            fontFamily: F.mono, fontWeight: 700, fontSize: 44, color: "#14532d",
-            background: "#dff2e3", borderRadius: 999, padding: "20px 40px"}}>
+        {cards.length ? (
+          <div style={{display: "flex", flexDirection: "column", gap: 20}}>
+            {cards.map((card, i) => {
+              const enter = spring({frame: frame - 8 - i * 7, fps: FPS,
+                config: {damping: 14, stiffness: 160}});
+              const active = scene.activeIndex === i + 1 || i < scene.unlocked;
+              return (
+                <div key={i} style={{display: "flex", alignItems: "center", gap: 26,
+                  borderRadius: 28, padding: "20px 28px",
+                  background: P.panel || "rgba(255,255,255,0.10)",
+                  border: `4px solid ${active ? P.primary : `${P.primary}44`}`,
+                  opacity: clamp01(enter * 1.5),
+                  transform: `translateX(${(1 - enter) * 90 + Math.sin(frame * 0.06 + i * 1.4) * 5}px)`}}>
+                  <div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 42,
+                    color: P.primary, flexShrink: 0}}>
+                    {String(i + 1).padStart(2, "0")}</div>
+                  <div style={{fontFamily: F.headline, fontWeight: 800, fontSize: 38,
+                    color: P.ink, lineHeight: 1.14}}>{words(card, 5)}</div>
+                  <div style={{marginLeft: "auto", fontSize: 44, flexShrink: 0,
+                    color: active ? P.success : P.dim}}>{active ? "✓" : "🔒"}</div>
+                </div>);
+            })}
+          </div>
+        ) : (
+          <>
+            {body ? <div style={{fontFamily: F.headline, fontWeight: 700,
+              fontSize: 42, lineHeight: 1.25, color: P.ink}}>{body}</div> : null}
+            {/* Animated diagram actor INSIDE the panel (reserved row):
+                bars grow in narration order, never overlay cards/captions. */}
+            <div style={{display: "flex", alignItems: "flex-end", gap: 26,
+              height: 150, paddingTop: 6}}>
+              {[0.35, 0.6, 0.45, 0.85, 1].map((h, i) => (
+                <div key={i} style={{flex: 1, borderRadius: "18px 18px 6px 6px",
+                  height: `${Math.max(12, h * ease(progress * 1.5 - i * 0.1) * 100)}%`,
+                  background: `linear-gradient(180deg, ${P.secondary}, ${P.primary})`,
+                  transform: `translateY(${Math.sin(frame * 0.09 + i * 1.2) * 5}px)`}} />
+              ))}
+            </div>
+          </>
+        )}
+        {scene.keyword && cards.length < 3 ? (
+          <div style={{alignSelf: "flex-start", fontFamily: F.mono, fontWeight: 700,
+            fontSize: 42, color: "#14532d", background: "#dff2e3",
+            borderRadius: 999, padding: "18px 38px",
+            transform: `scale(${1 + Math.sin(frame * 0.14) * 0.03})`}}>
             Comment {scene.keyword}</div>) : null}
       </div>
-      {showCards ? (
-        <div style={{position: "absolute", top: 992, left: SAFE.left,
-          width: SAFE.contentWidth, zIndex: 15,
-          display: "flex", gap: 24}}>
-          {cards.map((card, i) => {
-            const enter = spring({frame: frame - 8 - i * 7, fps: FPS,
-              config: {damping: 14, stiffness: 160}});
-            const active = scene.activeIndex === i + 1 || i < scene.unlocked;
-            return (
-              <div key={i} style={{flex: 1, minHeight: 188, borderRadius: 30,
-                padding: "26px 28px",
-                background: P.panel || "rgba(255,255,255,0.92)",
-                border: `4px solid ${active ? P.primary : "rgba(26,26,26,0.12)"}`,
-                boxShadow: "0 26px 54px rgba(26,26,26,0.20)",
-                opacity: clamp01(enter * 1.5),
-                transform: `translateY(${(1 - enter) * 80}px)`}}>
-                <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 38,
-                  color: P.primary}}>{String(i + 1).padStart(2, "0")}</div>
-                <div style={{fontFamily: F.headline, fontWeight: 800, fontSize: 37,
-                  color: P.ink, marginTop: 10, lineHeight: 1.14}}>
-                  {words(card, 3)}</div>
-              </div>);
-          })}
-        </div>
-      ) : scene.body ? (
-        <div style={{position: "absolute", top: 1046, left: SAFE.left,
-          width: SAFE.contentWidth, zIndex: 15, display: "flex",
-          justifyContent: "center"}}>
-          <div style={{display: "inline-block", textAlign: "center",
-            background: `linear-gradient(transparent 52%, ${P.highlight || "#d8c690"} 52%)`,
-            padding: "0 18px", fontFamily: F.headline, fontWeight: 700,
-            fontSize: 54, lineHeight: 1.25, color: P.ink}}>
-            {words(scene.body, 9)}
-          </div>
-        </div>
-      ) : null}
     </AbsoluteFill>
   );
 };
@@ -946,18 +957,25 @@ const Poster: React.FC<{scene: Scene; handle: string}> = ({scene, handle}) => {
   return (
     <AbsoluteFill style={{zIndex: 60, opacity: 1 - out,
       background: `linear-gradient(170deg, ${P.base2}, ${P.base} 65%)`}}>
+      <Background accent={P.primary} />
       {/* Centred in the safe band (y=240..1440, x=56..880), not the
           raw frame centre, so IG UI never covers logo/headline/CTA. */}
       <div style={{position: "absolute", top: SAFE.topUi + 20, left: SAFE.left,
         width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 20,
         display: "flex", flexDirection: "column", alignItems: "center",
-        justifyContent: "center", gap: 46}}>
-        <div style={{display: "flex", alignItems: "flex-end", gap: 36}}>
-          <Presenter size={330} />
-          <img src={logo} style={{width: 190, height: 190, borderRadius: 46,
+        justifyContent: "center", gap: 34, overflow: "hidden"}}>
+        <div style={{display: "flex", alignItems: "flex-end", gap: 32,
+          transform: `translateY(${Math.sin(frame * 0.12) * 8}px) scale(${0.9 + spring({frame, fps: FPS, config: {damping: 12, stiffness: 160}}) * 0.1})`}}>
+          <Presenter size={260} />
+          <img src={logo} style={{width: 150, height: 150, borderRadius: 46,
             objectFit: "cover", boxShadow: `0 30px 100px ${P.primary}55`}} />
         </div>
-        <Headline scene={scene} size={148} align="center" maxLines={4} />
+        <div style={{fontFamily: F.headline, fontWeight: 900, textAlign: "center",
+          fontSize: Math.min(104, fitFontSize(words(scene.headline, 7), SAFE.contentWidth, 104, 0.34)),
+          lineHeight: 1.08, color: P.ink, textTransform: "uppercase",
+          maxWidth: SAFE.contentWidth,
+          transform: `scale(${0.94 + spring({frame, fps: FPS, config: {damping: 13, stiffness: 170}}) * 0.06})`}}>
+          {words(scene.headline, 7)}</div>
         {scene.keyword ? (
           <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 44,
             color: P.onPrimary, background: P.secondary, borderRadius: 999,
@@ -981,10 +999,13 @@ const Outro: React.FC<{handle: string; keyword?: string}> = ({handle, keyword}) 
   return (
     <AbsoluteFill style={{zIndex: 60, opacity: enter,
       background: `linear-gradient(170deg, ${P.base2}, ${P.base} 65%)`}}>
+      <Background accent={P.secondary} />
       <div style={{position: "absolute", top: SAFE.topUi + 28, left: SAFE.left,
         width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 56,
         display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", gap: 40, overflow: "hidden"}}>
+        <div style={{position: "relative", width: 360, height: 360, flexShrink: 0,
+          display: "flex", alignItems: "center", justifyContent: "center"}}>
         <img src={logo} style={{width: 320, height: 320, borderRadius: 72,
           objectFit: "cover", flexShrink: 0,
           boxShadow: `0 24px 80px ${P.primary}55`,
@@ -992,8 +1013,9 @@ const Outro: React.FC<{handle: string; keyword?: string}> = ({handle, keyword}) 
         <div style={{position: "absolute", width: 360 + Math.sin(frame * 0.2) * 24,
           height: 360 + Math.sin(frame * 0.2) * 24, borderRadius: "50%",
           border: `5px solid ${P.primary}66`, opacity: 0.55 + Math.sin(frame * 0.2) * 0.3,
-          transform: `translateY(-285px) rotate(${frame * 1.6}deg)`, zIndex: -1,
+          transform: `rotate(${frame * 1.6}deg)`, zIndex: -1,
           borderTopColor: P.secondary, pointerEvents: "none"}} />
+        </div>
         <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 72,
           color: P.ink, textAlign: "center", lineHeight: 1.15,
           maxWidth: SAFE.contentWidth}}>
@@ -1039,7 +1061,7 @@ const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
      frame; entrance whip + exit slide/blur transition (no static
      >0.5s, no slideshow cuts). Seed varies direction per reel. */
   const dir = stickerSeed % 2 ? 1 : -1;
-  const cam = `translate(${dir * (progress - 0.5) * 34 + Math.sin(frame * 0.045) * 10}px, ${Math.cos(frame * 0.04) * 12 - progress * 18}px) rotate(${Math.sin(frame * 0.03) * 0.55}deg) scale(${1.015 + progress * 0.045 + Math.sin(frame * 0.06) * 0.006})`;
+  const cam = `translate(${dir * (progress - 0.5) * 34 + Math.sin(frame * 0.045) * 10}px, ${Math.cos(frame * 0.04) * 12 - progress * 18}px) rotate(${Math.sin(frame * 0.03) * 0.55}deg) scale(${1.0 + progress * 0.022 + Math.sin(frame * 0.06) * 0.004})`;
   const transIn = ease(frame / 10), transOut = ease((duration - frame) / 10);
   const trans = `translateX(${dir * ((1 - transIn) * 90 - (1 - transOut) * 90)}px)`;
   const blur = (1 - Math.min(transIn, transOut)) * 7;

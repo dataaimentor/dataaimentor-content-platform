@@ -47,3 +47,11 @@ recipes.json are original implementations for data/AI reels.
 
 ## Heavy motion QA (19 Dec 2026)
 - Motion density >=6 simultaneous motions/scene, any 0.5s window moving; frame QA samples multiple timestamps, not one still.
+
+## Guides structure/dimensions (19 Dec 2026, CHECKS rejection)
+Structure/dimensions only, never guides exact style/format: 1080x1920,
+safe x56-880, header pills auto-fit inside safe width, one filled
+content-sized focal panel y336-1152, captions y1208-1372 clear,
+2-4 labels in narration order, no duplicate text, contrast >=4.5,
+no empty gradient hero, diagrams inside reserved rows. Poster 1s +
+outro 2s same dimensions, unique palette/format, heavy animation.

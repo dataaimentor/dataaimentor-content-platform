@@ -396,3 +396,16 @@ Metrics are as observed at analysis time (Dec 2026).
 
 ### Heavy animation amendment (19 Dec 2026)
 Slideshow/minimal animation is a rejection. Every scene: continuous particle/grid/scan background, camera push/pan/roll, kinetic type, hero 3D float/morph, staggered animated cards/diagrams/code, whip/blur transitions, animated logo outro; no static >0.5s; >=6 simultaneous motions. Open-source patterns only (Remotion/GSAP/Motion/ShotCraft/Lottie/Manim); VidIQ proprietary = patterns only. Clean safe zones/no overlap unchanged.
+
+### Guides structure/dimensions amendment (19 Dec 2026, CHECKS rejection)
+Borrow guides STRUCTURE/DIMENSIONS only — never its exact styles/formats:
+1080x1920, safe column x56-880, header row inside safe width (pills
+auto-fit, never clipped/rail), ONE focal panel y336-1152, captions
+reserved y1208-1372, 2-4 labelled elements introduced in narration
+order, screen labels not transcript, contrast >=4.5, min readable type.
+No fixed-height empty gradient hero/book: panel is content-sized and
+FILLED (kicker/headline/rows-or-diagram/keyword); cards inside panel;
+no duplicate headline/body/card text; bars/diagrams inside reserved
+rows, never overlays over cards/captions. Cover poster (1s) and outro
+(last 2s logo/follow/comment) follow same dimensions, unique
+palette/format/font/animation per reel, heavy motion, no clipping/empty.

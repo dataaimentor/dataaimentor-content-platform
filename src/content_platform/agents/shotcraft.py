@@ -24,6 +24,10 @@ BEAT_CATEGORIES: dict[str, list[str]] = {
     "cta": ["outro"],
 }
 
+COLLIDING_OVERLAYS = {"chart-live-grow", "gauge-readout",
+                      "cursor-click-proof", "countdown-scatter",
+                      "timeline-travel", "chip-select-blackout"}
+
 def load_recipes(path: Path | None = None) -> list[dict[str, Any]]:
     data = json.loads((path or RECIPES_PATH).read_text(encoding="utf-8"))
     return list(data.get("recipes", []))
@@ -41,7 +45,7 @@ def storyboard(spec: dict[str, Any]) -> list[dict[str, Any]]:
     Recipe choice is seeded by the reel's uniqueness combination (anim
     dimension) so the animation sequence differs per reel and never
     repeats a recipe inside one reel when the pool allows it."""
-    recipes = load_recipes()
+    recipes = [r for r in load_recipes() if r["id"] not in COLLIDING_OVERLAYS]
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for r in recipes:
         by_cat.setdefault(r["category"], []).append(r)
@@ -118,10 +122,6 @@ LAYOUT = {
     "caption_top": 1208, "caption_height": 164,
     "content_width": 824, "right_rail_x": 880,
 }
-COLLIDING_OVERLAYS = {"chart-live-grow", "gauge-readout",
-                      "cursor-click-proof", "countdown-scatter",
-                      "timeline-travel", "chip-select-blackout"}
-
 def _est_headline_height(headline: str, size: int = 112) -> int:
     words = headline.split()[:9]
     if not words:
@@ -164,6 +164,14 @@ def layout_overlap_blockers(spec: dict[str, Any]) -> list[str]:
                     f"layout overlap: {beat} headline+{cards} cards "
                     f"est {est}px exceeds content band {band}px "
                     f"(would hit caption band)")
+        # CHECKS class: empty hero / duplicate text / clipped pills.
+        headline = str(scene.get("headline") or "")
+        body = str(scene.get("body") or "")
+        if body and headline and (headline.lower()[:24] in body.lower() or body.lower()[:24] in headline.lower()):
+            blockers.append(f"layout overlap: {beat} body duplicates headline")
+        if str(scene.get("format") or spec.get("format") or "") == "manual" \
+                and not cards and not body and not scene.get("keyword"):
+            blockers.append(f"layout overlap: {beat} manual hero panel would be empty")
         narration = str(scene.get("narration") or "")
         if beat == "cta":
             low = narration.lower()

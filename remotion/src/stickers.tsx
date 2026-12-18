@@ -2,7 +2,7 @@ import React from "react";
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from "remotion";
 import {FPS, Palette, Scene} from "./types";
 import {MONO, POPPINS} from "./fonts";
-import {SAFE} from "./safe";
+import {SAFE, fitFontSize} from "./safe";
 
 /* Sticker/animation packs (18 Dec 2026, @surya_kethepalli scrapbook +
    @elevatedecodes pill badges). Everything procedural/open: torn paper
@@ -193,23 +193,30 @@ const DoodleArrows: React.FC<{P: Palette; progress: number}> =
 };
 
 export const PillBadges: React.FC<{P: Palette; handle: string;
-  category: string}> = ({P, handle, category}) => (
-  <>
-    <Pop delay={2} rotate={-2} style={{top: SAFE.headerTop, left: SAFE.left}}>
-      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 38,
-        color: P.ink, background: P.panel || "rgba(8,4,24,0.72)",
-        border: `2px solid ${P.primary}66`, borderRadius: 999,
-        padding: "20px 36px"}}>{handle}</div>
-    </Pop>
-    <Pop delay={9} rotate={2} style={{top: SAFE.headerTop, right: 52}}>
-      <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 38,
+  category: string}> = ({P, handle, category}) => {
+  /* Guides structure transfer (dimensions only, not style): header row
+     lives INSIDE the safe column (x56..880) as one flex row — pills
+     shrink/auto-fit, never clip at frame edges or sit on the rail
+     (CHECKS defect: both pills overflowed both edges). */
+  const cat = (category || "Data & AI").split(/\s+/).slice(0, 3).join(" ");
+  const catSize = fitFontSize(cat, 330, 38, 0.58);
+  const handleSize = fitFontSize(handle, 300, 38, 0.62);
+  return (
+    <div style={{position: "absolute", top: SAFE.headerTop, left: SAFE.left,
+      width: SAFE.contentWidth, height: SAFE.headerHeight, zIndex: 42,
+      display: "flex", alignItems: "center", justifyContent: "space-between",
+      gap: 20, overflow: "hidden"}}>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: handleSize,
+        color: P.ink, background: P.panel || "rgba(8,4,24,0.85)",
+        border: `2px solid ${P.primary}88`, borderRadius: 999,
+        padding: "16px 30px", whiteSpace: "nowrap", flexShrink: 1}}>{handle}</div>
+      <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: catSize,
         color: "#14532d", background: "#dff2e3", borderRadius: 999,
-        padding: "20px 38px", textTransform: "capitalize"}}>
-        {category || "Data & AI"}
-      </div>
-    </Pop>
-  </>
-);
+        padding: "16px 30px", textTransform: "capitalize",
+        whiteSpace: "nowrap", flexShrink: 1}}>{cat}</div>
+    </div>
+  );
+};
 
 /* Procedural burst (lottie-burst without vendored Lottie assets). */
 const LottieBurst: React.FC<{P: Palette; seed: number; progress: number}> =
