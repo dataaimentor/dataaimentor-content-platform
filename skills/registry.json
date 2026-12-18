@@ -55,6 +55,52 @@
       "title": "Analytics Feedback",
       "path": "skills/analytics-feedback/SKILL.md",
       "description": "Double down on winners, kill weak formats."
+    },
+    {
+      "id": "shotcraft",
+      "title": "ShotCraft Shot Recipes",
+      "path": "skills/shotcraft/SKILL.md",
+      "description": "Shot recipe cards + storyboard + frame QA for Remotion reels."
+    },
+    {
+      "id": "lemo-opuscar-style",
+      "title": "lemo-opuscar-style",
+      "path": "skills/optional/lemo-opuscar-style/SKILL.md",
+      "description": "Optional, disabled by default.",
+      "optional": true,
+      "enabled": false
+    },
+    {
+      "id": "manim",
+      "title": "manim",
+      "path": "skills/optional/manim/SKILL.md",
+      "description": "Optional, disabled by default.",
+      "optional": true,
+      "enabled": false
+    },
+    {
+      "id": "librosa-beat-sync",
+      "title": "librosa-beat-sync",
+      "path": "skills/optional/librosa-beat-sync/SKILL.md",
+      "description": "Optional, disabled by default.",
+      "optional": true,
+      "enabled": false
+    },
+    {
+      "id": "blender-mcp",
+      "title": "blender-mcp",
+      "path": "skills/optional/blender-mcp/SKILL.md",
+      "description": "Optional, disabled by default.",
+      "optional": true,
+      "enabled": false
+    },
+    {
+      "id": "pixelfx",
+      "title": "pixelfx",
+      "path": "skills/optional/pixelfx/SKILL.md",
+      "description": "Optional, disabled by default.",
+      "optional": true,
+      "enabled": false
     }
   ],
   "archetype_skills": {
@@ -66,7 +112,8 @@
       "caption-cta",
       "pdf-generation",
       "qa-critique",
-      "analytics-feedback"
+      "analytics-feedback",
+      "shotcraft"
     ],
     "system_vs": [
       "hook-writing",
@@ -75,7 +122,8 @@
       "motion-animation",
       "caption-cta",
       "pdf-generation",
-      "qa-critique"
+      "qa-critique",
+      "shotcraft"
     ],
     "opportunity_alert": [
       "hook-writing",
@@ -84,21 +132,24 @@
       "motion-animation",
       "caption-cta",
       "opportunity-verification",
-      "qa-critique"
+      "qa-critique",
+      "shotcraft"
     ],
     "handbook_carousel": [
       "hook-writing",
       "caption-cta",
       "pdf-generation",
       "qa-critique",
-      "analytics-feedback"
+      "analytics-feedback",
+      "shotcraft"
     ],
     "default": [
       "hook-writing",
       "script-structure",
       "motion-animation",
       "caption-cta",
-      "qa-critique"
+      "qa-critique",
+      "shotcraft"
     ]
   }
 }

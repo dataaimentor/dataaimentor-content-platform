@@ -1,0 +1,752 @@
+{
+  "source": "Original recipe cards for @dataaimentor, inspired by Video ShotCraft (Vincentwei1021/video-shotcraft, Apache-2.0) shot-card taxonomy; no upstream code/assets copied.",
+  "categories": [
+    "opening",
+    "typography",
+    "ui-entrance",
+    "transition",
+    "camera",
+    "data",
+    "effects",
+    "interaction",
+    "rhythm",
+    "outro"
+  ],
+  "recipes": [
+    {
+      "id": "crash-zoom-hook",
+      "category": "opening",
+      "description": "Crash zoom punch into hero object, claim stamps on beat 1",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "letterspace-materialize",
+      "category": "opening",
+      "description": "Tracking collapses as title materialises",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "orbit-title-open",
+      "category": "opening",
+      "description": "Title orbits hero then locks centre",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "blur-slide-words",
+      "category": "typography",
+      "description": "Words enter blurred, sharpen on landing",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "gradient-word-sweep",
+      "category": "typography",
+      "description": "Gradient sweep across keyword only",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "flying-words-assemble",
+      "category": "typography",
+      "description": "Scattered words assemble into claim",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "countdown-scatter",
+      "category": "typography",
+      "description": "Numbers count then scatter to reveal",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "deck-deal-flyin",
+      "category": "ui-entrance",
+      "description": "Cards dealt one by one from deck",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "card-stack-fan",
+      "category": "ui-entrance",
+      "description": "Stack fans, active card lifts",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "row-embed-slide",
+      "category": "ui-entrance",
+      "description": "New row embeds, others make room",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "draw-svg-trace",
+      "category": "ui-entrance",
+      "description": "Diagram strokes draw themselves",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "card-flip-reveal",
+      "category": "transition",
+      "description": "Card flips to reveal proof",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "bottom-push-wipe",
+      "category": "transition",
+      "description": "Next scene pushes previous up",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "circle-iris-match",
+      "category": "transition",
+      "description": "Circle match-cut into next object",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "gradient-wipe",
+      "category": "transition",
+      "description": "Palette gradient wipes between beats",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "crash-zoom-punch",
+      "category": "camera",
+      "description": "Fast push-in on spoken keyword",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "depth-layer-drift",
+      "category": "camera",
+      "description": "Parallax layers drift at different speeds",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "tilt-glide",
+      "category": "camera",
+      "description": "Steep tilt glide across panel",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "overhead-tour",
+      "category": "camera",
+      "description": "Overhead move across table/diagram",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "chart-live-grow",
+      "category": "data",
+      "description": "Bars/line grow with real values",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "gauge-readout",
+      "category": "data",
+      "description": "Gauge sweeps to real metric",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "before-after-scrub",
+      "category": "data",
+      "description": "Slider scrubs before/after states",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "timeline-travel",
+      "category": "data",
+      "description": "Playhead travels timeline, events pop",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "glow-flyline",
+      "category": "effects",
+      "description": "Glow line connects cause to effect",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "impact-feedback",
+      "category": "effects",
+      "description": "Hit-stop + shake on impact beat",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "aurora-bg-flip",
+      "category": "effects",
+      "description": "Background hue flips on twist",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "cursor-click-proof",
+      "category": "interaction",
+      "description": "Cursor clicks real UI, state changes",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "chip-select-blackout",
+      "category": "interaction",
+      "description": "One chip selected, rest dim",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "typing-materialize",
+      "category": "interaction",
+      "description": "Typed text materialises as UI",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "beat-cut",
+      "category": "rhythm",
+      "description": "Cuts land on voice beats",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "speed-ramp-freeze",
+      "category": "rhythm",
+      "description": "Ramp then freeze on payoff frame",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "list-theme-cycle",
+      "category": "rhythm",
+      "description": "List items cycle palette per beat",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "logo-lockup",
+      "category": "outro",
+      "description": "Mark shrinks into wordmark lockup",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "comment-thread-cta",
+      "category": "outro",
+      "description": "Comment types keyword, DM arrives",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    },
+    {
+      "id": "grain-dissolve-out",
+      "category": "outro",
+      "description": "Grain dissolve to end card",
+      "duration_sec": [
+        1.5,
+        4.0
+      ],
+      "focal": "one object",
+      "motion": [
+        "entrance",
+        "continuous",
+        "exit"
+      ],
+      "remotion": "spring/interpolate, 30fps",
+      "qa": [
+        "one focal element",
+        "<=12 words besides captions",
+        "motion in every 0.8s"
+      ]
+    }
+  ]
+}

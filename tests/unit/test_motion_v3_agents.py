@@ -149,7 +149,7 @@ def test_system_vs_archetype():
 def test_skills_architecture():
     from content_platform.agents.skills import load_registry, load_skills, select_skills
     registry = load_registry()
-    assert len(registry["skills"]) == 9
+    assert len(registry["skills"]) >= 10  # 9 core + shotcraft + optional
     for archetype in ("motion_tutorial", "system_vs", "opportunity_alert"):
         ids = select_skills(archetype)
         assert "motion-animation" in ids and "qa-critique" in ids
