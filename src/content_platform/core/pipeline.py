@@ -15,6 +15,11 @@ from content_platform.core.orchestrator import Orchestrator
 from content_platform.core.state_manager import StateManager
 from content_platform.core.task_manager import TaskManager
 from content_platform.generators.caption_generator import CaptionGenerator
+from content_platform.lead_magnet.per_reel import (
+    create_per_reel_lead_magnet,
+    derive_keyword,
+    suggested_keyword_from,
+)
 from content_platform.intelligence.growth_playbook import apply_curated_hook
 from content_platform.reel_studio import ReelStudio
 from content_platform.reel_studio.studio import studio_enabled
@@ -178,6 +183,12 @@ class ContentPipeline:
             )
             cid = reg_item["content_id"]
 
+            # Per-Reel keyword decided up front so the CTA scene, caption and PDF agree.
+            reel_keyword = (
+                derive_keyword(topic, str(strategy.get("hook") or ""),
+                               suggested_keyword_from(strategy, brief))
+                if fmt == "reel" else None
+            )
             qa_history: list[dict[str, Any]] = []
             max_qa_attempts = 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3))
             gate = None
@@ -187,7 +198,7 @@ class ContentPipeline:
             for qa_attempt in range(1, max_qa_attempts + 1):
                 attempt_dir = output_root / fmt / cid / f"attempt_{qa_attempt}"
                 if fmt == "reel":
-                    spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel)
+                    spec = self.reel_gen.generate(cid, brief, strategy, deep_mode=deep_reel, keyword=reel_keyword)
                     spec = self._edit_reel(spec, brief, strategy)
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
@@ -287,7 +298,26 @@ class ContentPipeline:
             for idx, mpath in enumerate(media_paths):
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
-            caption_info = self.caption_gen.generate(spec, category=category, pillar=pillar)
+            per_reel_offer = None
+            if fmt == "reel":
+                # Build this Reel's own PDF + registry entry now (post-QA). Both live
+                # under data/lead_magnet/, so the workflow's git add -A persist step
+                # commits them before publishing and the DM link is live in time.
+                try:
+                    per_reel_offer = create_per_reel_lead_magnet(
+                        spec, brief, content_id=cid, keyword=reel_keyword,
+                        root=self.config.root_dir,
+                    )
+                    if per_reel_offer["keyword"] != reel_keyword:
+                        logger.warning(
+                            "Per-Reel keyword %s was taken; caption offers %s instead.",
+                            reel_keyword, per_reel_offer["keyword"],
+                        )
+                except Exception as exc:  # noqa: BLE001 - fall back to catalog guide, never block the Reel
+                    logger.warning("Per-Reel PDF failed (%s); caption falls back to catalog guide.", exc)
+            caption_info = self.caption_gen.generate(
+                spec, category=category, pillar=pillar, per_reel=per_reel_offer
+            )
             queue_entry = None
             if fmt in ("reel", "carousel"):
                 queue_entry = self.pub_queue.enqueue(
@@ -355,6 +385,7 @@ class ContentPipeline:
                     "queue_status": queue_entry["approval_status"] if queue_entry else "not_applicable",
                     "media_paths": [r["path"] for r in stored_records],
                     "archive_dir": str(archive_dir),
+                    "lead_magnet": caption_info.get("lead_magnet"),
                 }
             )
 

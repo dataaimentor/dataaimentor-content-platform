@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from content_platform.core.state_manager import StateManager
-from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+from content_platform.lead_magnet.per_reel import derive_keyword, suggested_keyword_from
 
 
 class ReelGenerator:
@@ -22,6 +22,7 @@ class ReelGenerator:
         brief: dict[str, Any],
         strategy: dict[str, Any] | None = None,
         deep_mode: bool = False,
+        keyword: str | None = None,
     ) -> dict[str, Any]:
         """Build and validate a ReelSpec. Set deep_mode=True for >30s deep explainer Reels."""
         strategy = strategy or {}
@@ -32,8 +33,10 @@ class ReelGenerator:
         mistakes = brief.get("common_mistakes", [])
         concepts = brief.get("key_concepts", [])
         refs = [r["url"] for r in brief.get("official_references", []) if r.get("url")]
-        guide = LeadMagnetCatalog.load().for_topic(topic, brief.get("category", ""))
-        kw = guide.keyword
+        # Per-Reel keyword (18 Dec 2026): specific to this Reel, matching the caption
+        # CTA and the PDF built for it in the pipeline. Page count is not known until
+        # the PDF is built after QA, so the scene does not promise one.
+        kw = keyword or derive_keyword(topic, hook, suggested_keyword_from(strategy, brief))
 
         if deep_mode:
             scenes: list[dict[str, Any]] = [
@@ -100,8 +103,8 @@ class ReelGenerator:
                 {
                     "scene_type": "cta",
                     "headline": f"Comment {kw} for the PDF",
-                    "body": f"Comment {kw} and get the free 20-page {guide.title} PDF in your DMs.",
-                    "narration": f"Comment {kw} and I'll send you the free twenty-page {guide.title} guide. Follow Data AI Mentor for more.",
+                    "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
+                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow Data AI Mentor for more.",
                     "duration_sec": 4.5,
                 },
             ]
@@ -141,8 +144,8 @@ class ReelGenerator:
                 {
                     "scene_type": "cta",
                     "headline": f"Comment {kw} for the PDF",
-                    "body": f"Comment {kw} and get the free 20-page {guide.title} PDF in your DMs.",
-                    "narration": f"Comment {kw} and I'll send you the free twenty-page {guide.title} guide. Follow Data AI Mentor for more.",
+                    "body": f"Comment {kw} and get the free {topic} PDF in your DMs.",
+                    "narration": f"Comment {kw} and I'll send you the free {topic} guide. Follow Data AI Mentor for more.",
                     "duration_sec": 3.5,
                 },
             ]
