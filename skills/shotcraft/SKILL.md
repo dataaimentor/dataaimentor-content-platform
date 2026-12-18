@@ -44,3 +44,6 @@ recipes.json are original implementations for data/AI reels.
   overlay recipes, outro missing spoken comment+follow) are
   catastrophic and block in QualityGate; taste issues still warn.
 - Render stills and eyeball them before claiming a layout fix.
+
+## Heavy motion QA (19 Dec 2026)
+- Motion density >=6 simultaneous motions/scene, any 0.5s window moving; frame QA samples multiple timestamps, not one still.

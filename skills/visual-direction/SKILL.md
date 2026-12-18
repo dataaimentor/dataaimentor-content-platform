@@ -62,3 +62,6 @@ real code executing, real tables transforming, cinematic single subject.
 - No colliding overlays (charts/gauges/cursors/chips over focal).
 - Outro last 2s: repo logo prominent + Follow @dataaimentor +
   Comment KEYWORD for the free PDF, spoken and on screen.
+
+## Heavy motion direction (19 Dec 2026)
+- Design for movement: hero morphs/floats in 3D, background particles/grid/scan, camera never locked. Unique palette/format/font/animation seed per reel. Slideshow = rejection.
