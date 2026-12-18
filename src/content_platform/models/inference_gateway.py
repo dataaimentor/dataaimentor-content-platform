@@ -1,15 +1,27 @@
-"""Provider-independent inference gateway with retries, JSON parsing, and telemetry."""
+"""Provider-independent inference gateway with retries, JSON parsing, and telemetry.
+
+Failure policy (18 Dec 2026): a real-model failure must never silently become
+mock content. The gateway retries the real model (backoff, larger
+``max_tokens`` after truncation/empty/parse failures, and one retry without
+``response_format`` when the provider rejects JSON mode), and any fallback to
+another model -- especially mock -- is recorded in ``events``/``describe()``,
+annotated on the returned ``ProviderResponse``, and emitted as a loud
+``::warning::`` in GitHub Actions. Publishing still proceeds (warn-not-block);
+what changed is that nobody has to guess which model actually wrote a Reel.
+"""
 
 from __future__ import annotations
 
 import json
 import os
 import time
+from dataclasses import replace
 from typing import Any
 
 from content_platform.models.model_health import ModelHealthTracker
 from content_platform.models.model_router import ModelRouter, ResolvedModel
 from content_platform.models.provider_adapters import (
+    AuthenticationError,
     BaseProviderAdapter,
     MockProviderAdapter,
     OllamaAdapter,
@@ -18,7 +30,7 @@ from content_platform.models.provider_adapters import (
     ProviderResponse,
     RateLimitError,
 )
-from content_platform.utils.logging import get_logger
+from content_platform.utils.logging import get_logger, loud_model_warning
 
 logger = get_logger(__name__)
 
@@ -34,6 +46,9 @@ class InferenceGateway:
     max_rate_limit_waits = 6
     max_rate_limit_wait_seconds = 65.0
     rate_limit_backoff_seconds = 20.0
+    # Backoff between real-model retries (transient 5xx/timeouts on OpenRouter).
+    retry_backoff_seconds = (1.0, 3.0, 6.0)
+    max_tokens_cap = 16384
     _sleep = staticmethod(time.sleep)
 
     def __init__(
@@ -45,6 +60,11 @@ class InferenceGateway:
         self.router = router
         self.health = health_tracker or ModelHealthTracker()
         self.adapters = adapters or self._build_default_adapters()
+        # Audit trail: every fallback/mock use, with the reason. Pipeline
+        # copies this into the result file and archive metadata.
+        self.events: list[dict[str, Any]] = []
+        self.actual: dict[str, dict[str, Any]] = {}
+        self._warned_mock_aliases: set[str] = set()
 
     def _build_default_adapters(self) -> dict[str, BaseProviderAdapter]:
         providers = self.router.providers
@@ -69,6 +89,22 @@ class InferenceGateway:
 
         return result
 
+    def describe(self) -> dict[str, Any]:
+        """Resolved models + what actually answered + every fallback event."""
+        info = self.router.describe()
+        info["actual"] = dict(self.actual)
+        info["events"] = list(self.events)
+        info["used_mock"] = any(
+            a.get("provider") == "mock" for a in self.actual.values()
+        )
+        info["used_fallback"] = any(e.get("type") == "fallback" for e in self.events)
+        return info
+
+    def _record_event(self, event: dict[str, Any], *, loud: bool = True) -> None:
+        self.events.append(event)
+        if loud:
+            loud_model_warning(str(event.get("message") or event))
+
     def generate_json(
         self,
         model_alias: str,
@@ -77,22 +113,64 @@ class InferenceGateway:
         timeout_seconds: int = 30,
         max_retries: int = 1,
     ) -> tuple[dict[str, Any], ProviderResponse]:
-        """Generate and parse a JSON object with explicit fallback on failure."""
+        """Generate and parse a JSON object; fallback is explicit and loud."""
         resolved = self.router.resolve(model_alias)
         candidates: list[ResolvedModel] = [resolved]
         fallback = self.router.get_fallback(resolved)
         if fallback is not None:
             candidates.append(fallback)
 
+        if resolved.provider == "mock" and model_alias not in self._warned_mock_aliases:
+            self._warned_mock_aliases.add(model_alias)
+            self._record_event({
+                "type": "mock_primary",
+                "alias": model_alias,
+                "requested_provider": resolved.provider,
+                "requested_model_id": resolved.model_id,
+                "message": (
+                    f"{model_alias} resolves directly to MOCK model "
+                    f"{resolved.model_id} (CONTENT_MODEL="
+                    f"{self.router.model_override_raw or 'unset'}); this content "
+                    "is NOT from a real model"),
+            })
+
         last_exc: Exception | None = None
-        for candidate in candidates:
+        for index, candidate in enumerate(candidates):
+            is_fallback = index > 0
+            if is_fallback:
+                self._record_event({
+                    "type": "fallback",
+                    "alias": model_alias,
+                    "requested_provider": resolved.provider,
+                    "requested_model_id": resolved.model_id,
+                    "actual_provider": candidate.provider,
+                    "actual_model_id": candidate.model_id,
+                    "reason": str(last_exc),
+                    "message": (
+                        f"FALLBACK for {model_alias}: requested "
+                        f"{resolved.provider}/{resolved.model_id} failed "
+                        f"({last_exc}); using {candidate.provider}/"
+                        f"{candidate.model_id} instead"
+                        + (" -- MOCK CONTENT, not a real model"
+                           if candidate.provider == "mock" else "")),
+                })
             adapter = self.adapters.get(candidate.provider)
             if adapter is None:
+                last_exc = ProviderError(
+                    f"no adapter registered for provider {candidate.provider!r}")
+                self._record_event({
+                    "type": "missing_adapter",
+                    "alias": model_alias,
+                    "actual_provider": candidate.provider,
+                    "actual_model_id": candidate.model_id,
+                    "reason": str(last_exc),
+                    "message": f"No adapter for provider {candidate.provider} "
+                               f"({candidate.model_id}); cannot call it",
+                })
                 continue
 
-            extra: dict[str, Any] = {}
-            if candidate.max_tokens:
-                extra["max_tokens"] = candidate.max_tokens
+            max_tokens = candidate.max_tokens
+            expect_json = candidate.supports_json
             attempt = 0
             rate_limit_waits = 0
             while attempt <= max_retries:
@@ -102,10 +180,12 @@ class InferenceGateway:
                         system_prompt=system_prompt,
                         user_prompt=user_prompt,
                         timeout_seconds=timeout_seconds,
-                        # Free OpenRouter endpoints often reject response_format with a 404,
-                        # so only request JSON mode where the registry says it is supported.
-                        expect_json=candidate.supports_json,
-                        **extra,
+                        # Only request JSON mode where supported; if the
+                        # provider rejects it we retry without (below) --
+                        # prompts already demand a bare JSON object and the
+                        # parser extracts it from prose/reasoning wrappers.
+                        expect_json=expect_json,
+                        max_tokens=max_tokens,
                     )
                     parsed = self._parse_json_object(resp.content)
                     self.health.record(
@@ -116,10 +196,31 @@ class InferenceGateway:
                         prompt_tokens=resp.prompt_tokens,
                         completion_tokens=resp.completion_tokens,
                     )
+                    resp = replace(
+                        resp,
+                        used_fallback=is_fallback,
+                        fallback_reason=str(last_exc) if is_fallback else None,
+                        requested_provider=resolved.provider,
+                        requested_model_id=resolved.model_id,
+                    )
+                    self.actual[model_alias] = {
+                        "provider": resp.provider,
+                        "model_id": resp.model_id,
+                        "requested_provider": resolved.provider,
+                        "requested_model_id": resolved.model_id,
+                        "used_fallback": is_fallback,
+                        "fallback_reason": resp.fallback_reason,
+                    }
+                    logger.info(
+                        "Inference %s: %s/%s answered (requested %s/%s%s)",
+                        model_alias, resp.provider, resp.model_id,
+                        resolved.provider, resolved.model_id,
+                        ", FALLBACK" if is_fallback else "",
+                    )
                     return parsed, resp
                 except RateLimitError as exc:
-                    # Free tiers (Groq: 8K tokens a minute) answer 429 for a few seconds at a time.
-                    # Wait as the provider asks instead of spending a retry or failing the run.
+                    # Free tiers answer 429 for a few seconds at a time.
+                    # Wait as the provider asks instead of spending a retry.
                     last_exc = exc
                     self.health.record(
                         model_key=candidate.model_key,
@@ -128,20 +229,34 @@ class InferenceGateway:
                         error_type=type(exc).__name__,
                     )
                     if rate_limit_waits >= self.max_rate_limit_waits:
-                        logger.warning("Rate limit persisted for %s: %s", candidate.model_key, exc)
+                        logger.warning("Rate limit persisted for %s: %s",
+                                       candidate.model_key, exc)
                         break
                     rate_limit_waits += 1
-                    delay = exc.retry_after if exc.retry_after is not None else self.rate_limit_backoff_seconds
+                    delay = exc.retry_after if exc.retry_after is not None \
+                        else self.rate_limit_backoff_seconds
                     delay = min(max(delay, 1.0), self.max_rate_limit_wait_seconds)
                     logger.info(
                         "Rate limited by %s; waiting %.0f s (wait %d of %d)",
-                        candidate.provider,
-                        delay,
-                        rate_limit_waits,
+                        candidate.provider, delay, rate_limit_waits,
                         self.max_rate_limit_waits,
                     )
                     self._sleep(delay)
                     continue
+                except AuthenticationError as exc:
+                    # Missing/rejected key will not fix itself on retry;
+                    # go straight to fallback, loudly (event above/below).
+                    last_exc = exc
+                    self.health.record(
+                        model_key=candidate.model_key,
+                        provider=candidate.provider,
+                        success=False,
+                        error_type=type(exc).__name__,
+                    )
+                    logger.warning(
+                        "Authentication failed for %s (%s): %s -- not retrying",
+                        candidate.model_key, candidate.provider, exc)
+                    break
                 except (ProviderError, json.JSONDecodeError, ValueError) as exc:
                     last_exc = exc
                     self.health.record(
@@ -151,15 +266,44 @@ class InferenceGateway:
                         error_type=type(exc).__name__,
                     )
                     logger.warning(
-                        "Inference attempt %d failed for %s (%s): %s",
-                        attempt + 1,
-                        candidate.model_key,
-                        candidate.provider,
-                        exc,
+                        "Inference attempt %d/%d failed for %s (%s/%s): %s",
+                        attempt + 1, max_retries + 1, candidate.model_key,
+                        candidate.provider, candidate.model_id, exc,
                     )
+                    message = str(exc).lower()
+                    if expect_json and any(marker in message for marker in (
+                            "response_format", "structured output",
+                            "json mode", "no endpoints found",
+                            "http error 400", "http error 404")):
+                        # Some OpenRouter endpoints reject
+                        # response_format={"type":"json_object"} outright.
+                        # Retry the SAME real model without JSON mode
+                        # instead of dropping to mock.
+                        expect_json = False
+                        logger.warning(
+                            "Retrying %s/%s without response_format JSON mode",
+                            candidate.provider, candidate.model_id)
+                    if any(marker in message for marker in (
+                            "truncated", "finish_reason=length",
+                            "empty message")) or isinstance(
+                            exc, (json.JSONDecodeError, ValueError)):
+                        # Reasoning consumed the budget / JSON was cut off:
+                        # retry with more room rather than identical failure.
+                        if max_tokens and max_tokens < self.max_tokens_cap:
+                            max_tokens = min(max_tokens * 2, self.max_tokens_cap)
+                            logger.warning(
+                                "Retrying %s/%s with max_tokens=%d",
+                                candidate.provider, candidate.model_id, max_tokens)
                     attempt += 1
+                    if attempt <= max_retries and candidate.provider != "mock":
+                        delay = self.retry_backoff_seconds[
+                            min(attempt - 1, len(self.retry_backoff_seconds) - 1)]
+                        if delay:
+                            self._sleep(delay)
 
-        raise InferenceError(f"All inference attempts failed for '{model_alias}': {last_exc}")
+        raise InferenceError(
+            f"All inference attempts failed for '{model_alias}' "
+            f"(requested {resolved.provider}/{resolved.model_id}): {last_exc}")
 
     @staticmethod
     def _parse_json_object(raw: str) -> dict[str, Any]:

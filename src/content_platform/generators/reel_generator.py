@@ -8,6 +8,12 @@ from typing import Any
 from content_platform.core.state_manager import StateManager
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
 from content_platform.lead_magnet.per_reel import derive_keyword, suggested_keyword_from
+from content_platform.quality.topic_specific import (
+    sanitize_brief,
+    sanitize_strategy,
+    sentence_trim,
+    word_trim,
+)
 
 
 def _emphasis(text: str) -> list[str]:
@@ -35,8 +41,13 @@ def _terminal_lines(code: str, fallback: str) -> list[str]:
 
 
 def _clip(text: str, limit: int) -> str:
-    text = " ".join((text or "").split())
-    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    """Word-boundary trim; NEVER ellipsis-truncate on-screen text."""
+    return word_trim(text, limit)
+
+
+def _body(text: str, limit: int) -> str:
+    """Sentence-boundary trim for body/narration; never trails off with …"""
+    return sentence_trim(text, limit)
 
 
 class ReelGenerator:
@@ -93,7 +104,7 @@ class ReelGenerator:
         ]
         for i, card in enumerate(cards, start=1):
             title = _clip(str(card["title"]), 44)
-            body = _clip(str(card["body"]), 84)  # one claim, minimalist word budget
+            body = _body(str(card["body"]), 84)  # one claim, minimalist word budget
             scenes.append(
                 {"scene_type": "unlock", "headline": "Unlocked",
                  "body": title,
@@ -119,7 +130,7 @@ class ReelGenerator:
                  "ghost": ghost, "kicker": "Proof, not promises"})
         scenes.append(
             {"scene_type": "payoff", "headline": "All unlocked",
-             "body": _clip(objective, 84),
+             "body": _body(objective, 84),
              "narration": "That is all of them. Save this before your next interview or on-call.",
              "duration_sec": 4.0, "emphasis_words": [str(n)], "sfx": "ding",
              "counter": {"from": 0, "to": n, "label": "fixes unlocked", "suffix": f"/{n}"},
@@ -154,19 +165,19 @@ class ReelGenerator:
              "emphasis_words": _emphasis(hook), "kicker": "Before / after",
              "terminal_lines": [f"L:{left}", f"R:{right}"]},
             {**base, "scene_type": "split", "headline": "Same model. Same topic.",
-             "body": _clip(brief.get("technical_explanation", ""), 130),
+             "body": _body(brief.get("technical_explanation", ""), 130),
              "narration": "Same model, same topic. Only the system around it changes.",
              "duration_sec": 5.0, "unlocked": 1, "active_index": 1,
              "kicker": "The mechanism",
              "terminal_lines": [f"L:{left}", f"R:{right}",
                                 "R:scout → hook → script → render → QA"]},
             {**base, "scene_type": "mechanism", "headline": "Receipts, not promises",
-             "body": _clip(example.get("explanation", "Real run, on screen."), 130),
+             "body": _body(example.get("explanation", "Real run, on screen."), 130),
              "narration": "Here are the receipts from the actual run.",
              "duration_sec": 6.0, "unlocked": 2, "active_index": 3,
              "kicker": "Proof", "terminal_lines": receipts or ["✓ verified in prod"]},
             {**base, "scene_type": "payoff", "headline": "The system wins",
-             "body": _clip(brief.get("learning_objective", topic), 120),
+             "body": _body(brief.get("learning_objective", topic), 120),
              "narration": "That is the difference a system makes. Save this.",
              "duration_sec": 4.0, "unlocked": 3, "kicker": "Payoff"},
             {**base, "scene_type": "cta", "headline": f"Comment {kw}",
@@ -193,6 +204,11 @@ class ReelGenerator:
         terminal panels and a comment-keyword end card.
         """
         strategy = strategy or {}
+        # Kill generic filler at the script boundary: a mock/fallback brief
+        # or strategy gets topic-specific deterministic content instead of
+        # stock sentences / the Python-generator example.
+        brief, _brief_changed = sanitize_brief(brief)
+        strategy, _strategy_changed = sanitize_strategy(strategy, brief)
         topic = brief["topic"]
         archetype = strategy.get("archetype", "concept_explanation")
         hook = strategy.get("hook") or f"Why {topic} matters in production."
@@ -225,7 +241,7 @@ class ReelGenerator:
                 {
                     "scene_type": "concept",
                     "headline": "Why Naive Pipelines Break",
-                    "body": brief["technical_explanation"][:220],
+                    "body": _body(brief["technical_explanation"], 220),
                     "narration": f"Here is the core problem. {brief['technical_explanation']}",
                     "duration_sec": 6.5,
                 },
@@ -249,7 +265,7 @@ class ReelGenerator:
                     "language": example.get("language", "python"),
                     "narration": (
                         f"Look at this implementation pattern. {example.get('explanation', '')} "
-                        f"When executed, it produces {example.get('expected_output', 'clean validated output')}."
+                        f"When executed, it produces {str(example.get('expected_output', 'clean validated output')).rstrip('.')}."
                     ),
                     "duration_sec": 7.5,
                 },
@@ -295,7 +311,7 @@ class ReelGenerator:
                 {
                     "scene_type": "concept",
                     "headline": "Core Mechanics",
-                    "body": brief["technical_explanation"][:200],
+                    "body": _body(brief["technical_explanation"], 200),
                     "pillars": concepts[:2],
                     "narration": brief["technical_explanation"],
                     "duration_sec": 6.0,
@@ -325,6 +341,10 @@ class ReelGenerator:
                 },
             ]
 
+        for scene in scenes:
+            scene["narration"] = sentence_trim(scene.get("narration", ""), 600)
+            scene["body"] = sentence_trim(scene.get("body", ""), 400)
+            scene["headline"] = word_trim(scene.get("headline", ""), 90)
         voiceover = " ".join(s["narration"] for s in scenes)
         spec: dict[str, Any] = {
             "content_id": content_id,

@@ -79,7 +79,24 @@ class QualityGate:
             except Exception:  # noqa: BLE001
                 pass
         qa_res = self.qa_agent.run({"format": content_format, "content_spec": spec})
-        qa_data = qa_res.data
+        qa_data = dict(qa_res.data)
+        # Record which model actually did QA; mock QA approving everything
+        # must be visible, not indistinguishable from a real review.
+        qa_data["model_provider"] = getattr(qa_res, 'model_provider', None)
+        qa_data["model_name"] = getattr(qa_res, 'model_name', None)
+        qa_data["used_mock"] = getattr(qa_res, 'used_mock', None)
+        qa_data["used_model_fallback"] = getattr(qa_res, 'used_model_fallback', None)
+        qa_data["used_deterministic_fallback"] = getattr(qa_res, 'used_fallback', False)
+        qa_data["fallback_reason"] = getattr(qa_res, 'fallback_reason', None)
+        if (getattr(qa_res, 'used_mock', False) or getattr(qa_res, 'used_fallback', False)
+                or getattr(qa_res, 'used_model_fallback', False)):
+            from content_platform.utils.logging import loud_model_warning
+            warning = (
+                f"QA review by {getattr(qa_res, 'model_provider', None)}/{getattr(qa_res, 'model_name', None)} "
+                f"(requested {getattr(qa_res, 'requested_provider', None)}/"
+                f"{getattr(qa_res, 'requested_model_name', None)}); deterministic checks still ran")
+            loud_model_warning(warning)
+            warnings.append(warning)
         warnings.extend(qa_data.get("critical_blockers", []))
         overall = float(qa_data.get("overall_score", 0.0))
         min_overall = float(self.rules.get("qa_thresholds", {}).get("min_overall_score", 7.5))

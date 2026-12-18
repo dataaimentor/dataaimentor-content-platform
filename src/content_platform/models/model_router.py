@@ -25,6 +25,8 @@ class ResolvedModel:
     fallback: str | None
     # Caps the reply length. Groq counts the requested maximum against its tokens-per-minute limit.
     max_tokens: int | None = None
+    explicit_override: bool = False
+    api_key_env: str | None = None
 
 
 MODEL_OVERRIDE_ENV = "CONTENT_MODEL"
@@ -39,8 +41,10 @@ class ModelRouter:
     ``/`` (for example ``google/gemini-3.8-flash``) to route every alias
     (``default_reasoning``, ``default_qa``, ``default_fast``) to that model
     for one run. A raw OpenRouter id is an explicit operator choice, so it
-    is allowed even when the model is paid; it falls back to the mock model
-    if inference fails, so a bad model id never blocks publishing. When the
+    is allowed even when the model is paid; if inference fails after retries
+    it falls back to the mock model *loudly* (gateway warning + recorded
+    reason), so a bad model id never silently publishes mock content and
+    never blocks publishing either. When the
     variable is unset or empty the registry's own aliases apply, which keeps
     CI and the scheduled workflows on their configured defaults.
     """
@@ -53,6 +57,7 @@ class ModelRouter:
         # Copy so a dynamic override entry never mutates the caller's registry.
         self.models = dict(model_registry.get("models", {}))
         override = (model_override if model_override is not None else os.environ.get(MODEL_OVERRIDE_ENV, "")).strip()
+        self.model_override_raw = override or None
         if override:
             override = self._register_override(override)
             self.aliases = {alias: override for alias in self.aliases}
@@ -77,7 +82,7 @@ class ModelRouter:
                 "license_name": "Explicit CONTENT_MODEL override via OpenRouter",
                 "is_paid": True,
                 "supports_json": True,
-                "max_tokens": 4096,
+                "max_tokens": 8192,
                 "fallback": "mock-reasoning" if "mock-reasoning" in self.models else None,
                 "explicit_override": True,
             }
@@ -120,6 +125,8 @@ class ModelRouter:
             supports_json=bool(cfg.get("supports_json", True)),
             fallback=cfg.get("fallback"),
             max_tokens=int(cfg["max_tokens"]) if cfg.get("max_tokens") else None,
+            explicit_override=bool(cfg.get("explicit_override")),
+            api_key_env=provider_cfg.get("api_key_env"),
         )
 
     def get_fallback(self, resolved: ResolvedModel) -> ResolvedModel | None:
@@ -127,3 +134,47 @@ class ModelRouter:
         if not resolved.fallback:
             return None
         return self.resolve(resolved.fallback)
+
+
+    def describe(self) -> dict[str, Any]:
+        """Resolved model per alias + loud warnings (mock / missing key).
+
+        Presence of an API key is reported as a boolean only, never the value.
+        """
+        aliases: dict[str, Any] = {}
+        warnings: list[str] = []
+        for alias in sorted(self.aliases):
+            try:
+                resolved = self.resolve(alias)
+            except Exception as exc:  # noqa: BLE001 - describe must not crash a run
+                aliases[alias] = {"error": str(exc)}
+                warnings.append(f"alias {alias} does not resolve: {exc}")
+                continue
+            key_env = resolved.api_key_env
+            key_present = bool(os.environ.get(key_env, "").strip()) if key_env else None
+            aliases[alias] = {
+                "provider": resolved.provider,
+                "model_id": resolved.model_id,
+                "model_key": resolved.model_key,
+                "fallback": resolved.fallback,
+                "max_tokens": resolved.max_tokens,
+                "supports_json": resolved.supports_json,
+                "explicit_override": resolved.explicit_override,
+                "api_key_env": key_env,
+                "api_key_present": key_present,
+            }
+            if resolved.provider == "mock":
+                warnings.append(
+                    f"alias {alias} resolves to MOCK model {resolved.model_id} "
+                    f"(CONTENT_MODEL={self.model_override_raw or 'unset'}); "
+                    "content will be deterministic/mock, not a real model")
+            elif key_env and not key_present:
+                warnings.append(
+                    f"alias {alias} resolves to {resolved.provider}/{resolved.model_id} "
+                    f"but {key_env} is missing/empty; inference will fail and fall back")
+        return {
+            "content_model_override": self.model_override_raw,
+            "content_model_override_key": self.model_override,
+            "aliases": aliases,
+            "warnings": warnings,
+        }

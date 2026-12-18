@@ -141,8 +141,9 @@ class ArchiveManager:
         self,
         brief: dict[str, Any],
         agent_execution_ids: list[str] | None = None,
-        model_provider: str = "mock",
-        model_name: str = "mock-reasoning-v1",
+        model_provider: str = "unknown",
+        model_name: str = "unknown",
+        model_info: dict[str, Any] | None = None,
         now: datetime | None = None,
     ) -> Path:
         """Archive a research brief into archive/research/YYYY/MM/<brief_id>/."""
@@ -179,6 +180,7 @@ class ArchiveManager:
             "updated_at": ts,
             "model_provider": model_provider,
             "model_name": model_name,
+            "model_info": model_info or {},
             "agent_execution_ids": agent_execution_ids or [],
             "file_manifest": [
                 {"filename": "research.md", "path": str(md_path), "size_bytes": md_path.stat().st_size, "sha256": hash_file(md_path)}
@@ -238,8 +240,9 @@ class ArchiveManager:
         quality_score: float | None = None,
         associated_guide_id: str | None = None,
         associated_pdf_url: str | None = None,
-        model_provider: str = "mock",
-        model_name: str = "mock-reasoning-v1",
+        model_provider: str = "unknown",
+        model_name: str = "unknown",
+        model_info: dict[str, Any] | None = None,
         agent_execution_ids: list[str] | None = None,
         now: datetime | None = None,
     ) -> Path:
@@ -286,6 +289,7 @@ class ArchiveManager:
             "file_manifest": manifest,
             "model_provider": model_provider,
             "model_name": model_name,
+            "model_info": model_info or {},
             "agent_execution_ids": agent_execution_ids or [],
         }
         self._atomic_write_json(target_dir / "metadata.json", meta)
@@ -317,8 +321,9 @@ class ArchiveManager:
         generation_status: str = "generated",
         approval_status: str = "awaiting_approval",
         quality_score: float | None = None,
-        model_provider: str = "mock",
-        model_name: str = "mock-reasoning-v1",
+        model_provider: str = "unknown",
+        model_name: str = "unknown",
+        model_info: dict[str, Any] | None = None,
         agent_execution_ids: list[str] | None = None,
         now: datetime | None = None,
     ) -> Path:
@@ -364,6 +369,7 @@ class ArchiveManager:
             "file_manifest": manifest,
             "model_provider": model_provider,
             "model_name": model_name,
+            "model_info": model_info or {},
             "agent_execution_ids": agent_execution_ids or [],
         }
         self._atomic_write_json(target_dir / "metadata.json", meta)
@@ -393,8 +399,9 @@ class ArchiveManager:
         approval_status: str = "awaiting_approval",
         quality_score: float | None = None,
         associated_reel_id: str | None = None,
-        model_provider: str = "mock",
-        model_name: str = "mock-reasoning-v1",
+        model_provider: str = "unknown",
+        model_name: str = "unknown",
+        model_info: dict[str, Any] | None = None,
         agent_execution_ids: list[str] | None = None,
         now: datetime | None = None,
     ) -> Path:
@@ -434,6 +441,7 @@ class ArchiveManager:
             "file_manifest": manifest,
             "model_provider": model_provider,
             "model_name": model_name,
+            "model_info": model_info or {},
             "agent_execution_ids": agent_execution_ids or [],
         }
         self._atomic_write_json(target_dir / "metadata.json", meta)

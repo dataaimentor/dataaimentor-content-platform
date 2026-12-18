@@ -36,6 +36,7 @@ def validate_sql_code(code: str) -> list[str]:
 _FALLBACK_REFERENCE_MARKERS = (
     "docs.python.org/3/glossary.html#term-generator",
     "docs.python.org/3/",
+    "example.com/official-documentation-placeholder",
 )
 
 
@@ -73,9 +74,19 @@ def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[
         scenes = spec.get("scenes", [])
         if len(scenes) < 3:
             blockers.append("Reel must have at least 3 scenes.")
+        from content_platform.quality.topic_specific import is_placeholder_text
+
         for idx, sc in enumerate(scenes, start=1):
             if not sc.get("narration", "").strip():
                 blockers.append(f"Reel scene {idx} has empty narration.")
+            for field in ("body", "narration", "headline"):
+                text = str(sc.get(field, ""))
+                if "…" in text or text.rstrip().endswith("..."):
+                    blockers.append(
+                        f"Reel scene {idx} {field} is ellipsis-truncated: {text!r}")
+                if is_placeholder_text(text, str(spec.get("topic", ""))):
+                    blockers.append(
+                        f"Reel scene {idx} {field} is stock/filler text: {text!r}")
             if sc.get("code"):
                 code_items.append((sc.get("language", "python"), sc["code"]))
     elif content_format == "carousel":

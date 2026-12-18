@@ -22,7 +22,17 @@ class AgentResult:
     status: str  # COMPLETED | FAILED | BLOCKED | NEEDS_REVIEW
     data: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
+    # Deterministic (non-model) fallback. Mock-model answers are separate:
+    # used_mock / model_provider below, so "the model answered" can never
+    # again hide that the answering model was mock.
     used_fallback: bool = False
+    model_provider: str | None = None
+    model_name: str | None = None
+    requested_provider: str | None = None
+    requested_model_name: str | None = None
+    used_mock: bool = False
+    used_model_fallback: bool = False
+    fallback_reason: str | None = None
 
 
 class BaseAgent(ABC):
@@ -51,7 +61,10 @@ class BaseAgent(ABC):
     def run(self, payload: dict[str, Any]) -> AgentResult:
         """Execute the agent with enablement check, schema validation, and fallback."""
         if not self.enabled:
-            self.logger.info("Agent %s is disabled; using deterministic fallback.", self.name)
+            from content_platform.utils.logging import loud_model_warning
+            loud_model_warning(
+                f"Agent {self.name} is disabled; using DETERMINISTIC fallback "
+                "(no model was called)")
             fallback_data = self.deterministic_fallback(payload)
             self._validate_output(fallback_data)
             return AgentResult(
@@ -60,18 +73,40 @@ class BaseAgent(ABC):
                 status="COMPLETED",
                 data=fallback_data,
                 used_fallback=True,
+                model_provider="deterministic",
+                model_name="deterministic-fallback",
+                fallback_reason="agent disabled",
             )
 
         try:
             system_prompt, user_prompt = self.build_prompts(payload)
-            processed = self._generate_with_content_retry(system_prompt, user_prompt, payload)
+            processed, resp = self._generate_with_content_retry(
+                system_prompt, user_prompt, payload)
+            if resp.provider == "mock" or resp.used_fallback:
+                self.logger.warning(
+                    "Agent %s answered by %s/%s (requested %s/%s)%s",
+                    self.name, resp.provider, resp.model_id,
+                    resp.requested_provider, resp.requested_model_id,
+                    f"; fallback reason: {resp.fallback_reason}"
+                    if resp.fallback_reason else " -- MOCK MODEL")
             return AgentResult(
                 agent_name=self.name,
                 success=True,
                 status=self.determine_status(processed),
                 data=processed,
+                model_provider=resp.provider,
+                model_name=resp.model_id,
+                requested_provider=resp.requested_provider,
+                requested_model_name=resp.requested_model_id,
+                used_mock=resp.provider == "mock",
+                used_model_fallback=resp.used_fallback,
+                fallback_reason=resp.fallback_reason,
             )
         except (InferenceError, jsonschema.ValidationError, ValueError) as exc:
+            from content_platform.utils.logging import loud_model_warning
+            loud_model_warning(
+                f"Agent {self.name} model path failed ({exc}); using "
+                "DETERMINISTIC fallback (no real model output)")
             self.logger.warning("Agent %s failed (%s); attempting deterministic fallback.", self.name, exc)
             try:
                 fallback_data = self.deterministic_fallback(payload)
@@ -83,6 +118,9 @@ class BaseAgent(ABC):
                     data=fallback_data,
                     error=str(exc),
                     used_fallback=True,
+                    model_provider="deterministic",
+                    model_name="deterministic-fallback",
+                    fallback_reason=str(exc),
                 )
             except Exception as fb_exc:
                 return AgentResult(
@@ -94,15 +132,18 @@ class BaseAgent(ABC):
 
     def _generate_with_content_retry(
         self, system_prompt: str, user_prompt: str, payload: dict[str, Any]
-    ) -> dict[str, Any]:
+    ) -> tuple[dict[str, Any], Any]:
         """Call the model, and when it answers but the answer is rejected, ask again with the reason.
+
+        Returns (processed_output, ProviderResponse) so callers can record
+        which provider/model actually answered.
 
         Transport failures (InferenceError) are not retried here; the gateway already retried them.
         """
         attempts = 1 + max(0, self.content_retries)
         prompt = user_prompt
         for attempt in range(attempts):
-            raw_output, _resp = self.gateway.generate_json(
+            raw_output, resp = self.gateway.generate_json(
                 model_alias=self.model_alias,
                 system_prompt=system_prompt,
                 user_prompt=prompt,
@@ -112,7 +153,7 @@ class BaseAgent(ABC):
             try:
                 processed = self.postprocess(raw_output, payload)
                 self._validate_output(processed)
-                return processed
+                return processed, resp
             except (jsonschema.ValidationError, ValueError) as exc:
                 if attempt == attempts - 1:
                     raise

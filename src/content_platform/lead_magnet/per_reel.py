@@ -33,6 +33,11 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+from content_platform.quality.topic_specific import (
+    is_placeholder_text,
+    sanitize_brief,
+    sentence_trim,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRY_PATH = REPO_ROOT / "data" / "lead_magnet" / "registry.json"
@@ -231,9 +236,16 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     """Structured sections from the Reel script + research brief. No padding:
     every line comes from the brief/spec or is a concrete prompt about them."""
     brief = brief or {}
+    if brief.get("topic"):
+        # Mock/fallback stock filler must not reach the DM'd PDF.
+        brief, _changed = sanitize_brief(brief)
     topic = str(spec.get("topic") or brief.get("topic") or "Data & AI Engineering")
     objective = str(spec.get("learning_objective") or brief.get("learning_objective") or "")
+    if is_placeholder_text(objective, topic):
+        objective = str(brief.get("learning_objective") or "")
     hook = str(spec.get("hook") or "")
+    if is_placeholder_text(hook, topic):
+        hook = ""
     explanation = str(brief.get("technical_explanation") or "")
     concepts = [str(c) for c in brief.get("key_concepts", []) if str(c).strip()]
     if not concepts:  # fall back to scene pillars/headlines from the script itself
@@ -247,7 +259,8 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     ]
 
     sections: list[tuple[str, list[str]]] = []
-    intro = [ln for ln in (hook, objective) if ln]
+    intro = [ln for ln in (hook, objective)
+             if ln and not is_placeholder_text(ln, topic)]
     if intro:
         sections.append(("Why this matters", intro))
     concept_lines: list[str] = []
@@ -267,9 +280,11 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
             lines.append(f"Expected output: {example['expected_output']}")
         sections.append(("Worked example", lines))
     scene_lines = [
-        f"- {s.get('headline', '')}: {s.get('body', '')}"
+        f"- {s.get('headline', '')}: {sentence_trim(s.get('body', ''), 220)}"
         for s in spec.get("scenes", [])
         if s.get("scene_type") not in ("hook", "cta") and s.get("headline")
+        and not is_placeholder_text(s.get("body"), topic)
+        and not is_placeholder_text(s.get("headline"), topic)
     ]
     if scene_lines:
         sections.append(("The Reel, step by step", scene_lines))
@@ -442,8 +457,11 @@ def create_fallback_lead_magnet(spec, content_id="", keyword=None, root=None):
     comment poller DMs a real, specific PDF link.
     """
     topic = str(spec.get("topic") or "Data & AI Engineering")
-    lines = [str(spec.get("hook") or topic)]
-    lines += [str(s.get("headline", "")) for s in spec.get("scenes", []) if s.get("headline")]
+    hook = str(spec.get("hook") or topic)
+    lines = [topic if is_placeholder_text(hook, topic) else sentence_trim(hook, 220)]
+    lines += [sentence_trim(s.get("headline", ""), 120)
+              for s in spec.get("scenes", [])
+              if s.get("headline") and not is_placeholder_text(s.get("headline"), topic)]
     lines += ["Save this checklist for your next interview or code review.",
               "Follow @dataaimentor for a new Data & AI lesson every day."]
     minimal = {**spec, "topic": topic}

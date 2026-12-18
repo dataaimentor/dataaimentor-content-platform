@@ -21,3 +21,12 @@
 
 - `allow_paid_fallback` is `false` by default; `ModelRouter.resolve()` raises `ModelPolicyError` if a paid model is requested while disabled.
 - Fallbacks are explicit per model in `config/model_registry.json` and never silently switch to paid APIs.
+
+## Live Instagram model (18 Dec 2026)
+`CONTENT_MODEL=google/gemini-3.8-flash` via OpenRouter is the explicit
+operator choice for Instagram workflows (paid; raw-id override in
+`ModelRouter`, `max_tokens=8192` because reasoning consumes budget before the
+JSON answer). Agent timeouts are sized for it (research 120s, strategy/QA
+90s). If it fails after retries the gateway falls back to mock only loudly
+(`::warning::` + recorded reason in result/archive metadata) and the brief is
+rebuilt topic-specifically; mock content must never pass as real-model output.

@@ -64,6 +64,11 @@ class Orchestrator:
                 "agent": agent_name,
                 "status": result.status,
                 "used_fallback": result.used_fallback,
+                "model_provider": result.model_provider,
+                "model_name": result.model_name,
+                "used_mock": result.used_mock,
+                "used_model_fallback": result.used_model_fallback,
+                "fallback_reason": result.fallback_reason,
             },
         )
         return final_task, result

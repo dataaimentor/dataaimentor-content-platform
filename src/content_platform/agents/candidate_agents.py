@@ -110,10 +110,18 @@ def card_candidates(brief: dict[str, Any], topic: str) -> list[dict[str, str]]:
     """Parallel-shaped card pool from every brief signal; caller picks top 3
     distinct, deliverable cards so promised count always equals delivered."""
     pool: list[dict[str, str]] = []
+    explanation = str(brief.get("technical_explanation", ""))
+    sentences = [x.strip() for x in explanation.replace("\n", " ").split(". ") if x.strip()]
     for c in brief.get("key_concepts", []) or []:
         if c:
-            pool.append({"title": str(c), "body": str(brief.get("technical_explanation", "")),
-                         "kind": "concept"})
+            # Body must be about THIS concept, not the same explanation
+            # paragraph clipped identically onto all three cards.
+            concept_terms = {t for t in _tokens(str(c)) if len(t) > 3}
+            matching = next(
+                (x for x in sentences if concept_terms & set(_tokens(x))), "")
+            body = (matching.rstrip(".") + ".") if matching else (
+                f"{c}. Test it on one real {topic} input and compare the output.")
+            pool.append({"title": str(c), "body": body, "kind": "concept"})
     for m in brief.get("common_mistakes", []) or []:
         if m:
             pool.append({"title": "The trap that bites in prod", "body": str(m), "kind": "trap"})

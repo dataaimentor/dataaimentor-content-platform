@@ -2,6 +2,7 @@ import React from "react";
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from "remotion";
 import {FPS, Palette, Scene} from "./types";
 import {MONO, POPPINS} from "./fonts";
+import {SAFE} from "./safe";
 
 /* Sticker/animation packs (18 Dec 2026, @surya_kethepalli scrapbook +
    @elevatedecodes pill badges). Everything procedural/open: torn paper
@@ -12,7 +13,10 @@ import {MONO, POPPINS} from "./fonts";
    paths with a white sticker outline. No GIF/Lottie assets are vendored
    (lottie-burst is a procedural ray/confetti burst), so no per-file
    licence risk. Clutter rule: MAX 2 stickers per scene, corner/side
-   placement only — never over headline or captions. */
+   placement only — never over headline or captions. All positions
+   obey ./safe.ts: header y>=248, lower stickers left of the right
+   rail (x<=880) and above the caption band (y<=1200). Only the
+   torn-paper frame edges bleed full-frame (decorative). */
 
 export const MAX_STICKERS_PER_SCENE = 2;
 export const STICKER_PACKS = [
@@ -92,9 +96,9 @@ const RansomTiles: React.FC<{P: Palette; seed: number; text: string}> =
     .slice(0, 14).split("");
   if (!letters.join("").trim()) return null;
   return (
-    <div style={{position: "absolute", top: 150, left: 0, right: 0, zIndex: 42,
-      display: "flex", justifyContent: "center", gap: 7, flexWrap: "wrap",
-      padding: "0 90px"}}>
+    <div style={{position: "absolute", top: SAFE.headerTop, left: SAFE.left,
+      width: SAFE.contentWidth, zIndex: 42,
+      display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap"}}>
       {letters.map((ch, i) => {
         const rot = (r() - 0.5) * 13;
         const font = TILE_FONTS[Math.floor(r() * TILE_FONTS.length)];
@@ -104,7 +108,7 @@ const RansomTiles: React.FC<{P: Palette; seed: number; text: string}> =
         if (ch === " ") return <div key={i} style={{width: 34}} />;
         return (
           <div key={i} style={{
-            fontFamily: font, fontWeight: 900, fontSize: 58, lineHeight: 1,
+            fontFamily: font, fontWeight: 900, fontSize: 64, lineHeight: 1,
             padding: "12px 15px 16px", color: dark ? "#fff8ea" : "#161616",
             background: dark ? "#161616" : (P.highlight || "#d8c690"),
             transform: `rotate(${rot}deg) scale(${0.5 + s * 0.58})`,
@@ -152,13 +156,13 @@ const EmojiPop: React.FC<{P: Palette; seed: number}> = ({P, seed}) => {
   const bob = Math.sin(frame * 0.11) * 10;
   return (
     <>
-      <Pop delay={4} rotate={-8} style={{top: 210, right: 66,
+      <Pop delay={4} rotate={-8} style={{top: SAFE.headerTop, right: 52,
         marginTop: bob}}>
-        <EmojiFace kind={seed} P={P} />
+        <EmojiFace kind={seed} P={P} size={150} />
       </Pop>
-      <Pop delay={14} rotate={9} style={{bottom: 470, left: 60,
+      <Pop delay={14} rotate={9} style={{top: 980, right: SAFE.width - SAFE.rightRailX,
         marginTop: -bob}}>
-        <EmojiFace kind={seed + 1} P={P} size={118} />
+        <EmojiFace kind={seed + 1} P={P} size={132} />
       </Pop>
     </>
   );
@@ -175,11 +179,11 @@ const DoodleArrows: React.FC<{P: Palette; progress: number}> =
     <svg style={{position: "absolute", inset: 0, zIndex: 42}}
       viewBox="0 0 1080 1920" fill="none" strokeLinecap="round"
       strokeLinejoin="round">
-      <path d="M120 420 C 260 300, 430 300, 540 410" stroke={P.primary}
+      <path d="M110 540 C 260 420, 430 420, 540 530" stroke={P.primary}
         strokeWidth={13} {...draw(560)} />
-      <path d="M478 372 L542 414 L486 462" stroke={P.primary}
+      <path d="M478 492 L542 534 L486 582" stroke={P.primary}
         strokeWidth={13} {...draw(180)} />
-      <path d="M150 1560 C 380 1610, 700 1610, 930 1548" stroke={P.secondary}
+      <path d="M120 1120 C 340 1170, 620 1170, 840 1110" stroke={P.secondary}
         strokeWidth={12} {...draw(820)} />
     </svg>
   );
@@ -188,16 +192,16 @@ const DoodleArrows: React.FC<{P: Palette; progress: number}> =
 export const PillBadges: React.FC<{P: Palette; handle: string;
   category: string}> = ({P, handle, category}) => (
   <>
-    <Pop delay={2} rotate={-2} style={{top: 96, left: 66}}>
-      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 34,
+    <Pop delay={2} rotate={-2} style={{top: SAFE.headerTop, left: SAFE.left}}>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 38,
         color: P.ink, background: P.panel || "rgba(8,4,24,0.72)",
         border: `2px solid ${P.primary}66`, borderRadius: 999,
-        padding: "16px 30px"}}>{handle}</div>
+        padding: "20px 36px"}}>{handle}</div>
     </Pop>
-    <Pop delay={9} rotate={2} style={{top: 96, right: 66}}>
-      <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 34,
+    <Pop delay={9} rotate={2} style={{top: SAFE.headerTop, right: 52}}>
+      <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 38,
         color: "#14532d", background: "#dff2e3", borderRadius: 999,
-        padding: "16px 32px", textTransform: "capitalize"}}>
+        padding: "20px 38px", textTransform: "capitalize"}}>
         {category || "Data & AI"}
       </div>
     </Pop>
@@ -215,8 +219,8 @@ const LottieBurst: React.FC<{P: Palette; seed: number; progress: number}> =
   }));
   const e = ease(progress * 1.7);
   return (
-    <svg style={{position: "absolute", top: 150, right: 40, zIndex: 42}}
-      width={380} height={380} viewBox="0 0 380 380">
+    <svg style={{position: "absolute", top: SAFE.headerTop, right: 40, zIndex: 42}}
+      width={360} height={360} viewBox="0 0 380 380">
       {rays.map((ray, i) => (
         <line key={i} x1={190 + Math.cos(ray.angle) * 44 * e}
           y1={190 + Math.sin(ray.angle) * 44 * e}
@@ -256,12 +260,12 @@ const DieCutIcons: React.FC<{P: Palette; seed: number}> = ({P, seed}) => {
   const bob = Math.sin(frame * 0.1) * 9;
   return (
     <>
-      <Pop delay={5} rotate={7} style={{top: 230, left: 62, marginTop: bob}}>
-        <DieCutIcon kind={seed} P={P} />
+      <Pop delay={5} rotate={7} style={{top: SAFE.headerTop, right: 52, marginTop: bob}}>
+        <DieCutIcon kind={seed} P={P} size={168} />
       </Pop>
-      <Pop delay={15} rotate={-7} style={{bottom: 500, right: 62,
+      <Pop delay={15} rotate={-7} style={{top: 960, right: SAFE.width - SAFE.rightRailX,
         marginTop: -bob}}>
-        <DieCutIcon kind={seed + 1} P={P} size={126} />
+        <DieCutIcon kind={seed + 1} P={P} size={140} />
       </Pop>
     </>
   );
@@ -309,7 +313,7 @@ export const StageCubes: React.FC<{P: Palette; seed: number}> =
   const pastels = ["#a8bfa5", "#d9a7a0", "#93a7c4", "#d8c690", P.tertiary];
   const r = rng(seed || 7);
   const cubes = Array.from({length: 5}, (_, i) => ({
-    left: 90 + r() * 820, top: 300 + r() * 900, size: 44 + r() * 62,
+    left: SAFE.left + r() * 620, top: 380 + r() * 620, size: 64 + r() * 84,
     color: pastels[i % pastels.length], phase: r() * 6.28,
   }));
   return (

@@ -29,6 +29,7 @@ from typing import Any, Iterable, Sequence
 
 from content_platform.core.state_manager import StateManager
 from content_platform.intelligence.growth_playbook import hashtags_for, playbook_entry
+from content_platform.quality.topic_specific import sanitize_brief, sentence_trim
 from content_platform.lead_magnet.per_reel import (
     caption_cta as per_reel_caption_cta,
     derive_keyword,
@@ -58,10 +59,8 @@ def _clean_line(raw: Any) -> str:
 
 
 def _shorten(text: str, limit: int = _MAX_BULLET_CHARS) -> str:
-    if len(text) <= limit:
-        return text
-    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
-    return f"{cut}…"
+    # Sentence-boundary trim; never an ellipsis trailing off mid-thought.
+    return sentence_trim(text, limit)
 
 
 def _reference_bullet(text: str) -> str:
@@ -206,6 +205,7 @@ class CarouselGenerator:
             raise ValueError(f"Unknown carousel archetype: {archetype!r}")
         if handbook_kwargs:
             raise TypeError(f"Unexpected kwargs for standard carousel: {sorted(handbook_kwargs)}")
+        brief, _changed = sanitize_brief(brief)
         topic = brief["topic"]
         concepts = brief.get("key_concepts", [])
         example = brief.get("practical_example", {})
@@ -223,7 +223,7 @@ class CarouselGenerator:
                 "slide_type": "concept",
                 "title": "Core Mechanics",
                 "bullets": [
-                    brief["technical_explanation"][:180],
+                    sentence_trim(brief["technical_explanation"], 180),
                     *[c for c in concepts[:3]],
                 ],
             },
