@@ -35,3 +35,23 @@ def test_unknown_content_model_fails_fast(monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.setenv("CONTENT_MODEL", "not-a-model")
     with pytest.raises(KeyError, match="CONTENT_MODEL"):
         ModelRouter(load_platform_config().models)
+
+
+def test_raw_openrouter_model_id_override_does_not_crash(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Regression: INSTAGRAM_CONTENT_MODEL=google/gemini-2.5-flash killed the
+    # Daily Standard Reels run instantly with KeyError (run 50235217766).
+    monkeypatch.setenv("CONTENT_MODEL", "google/gemini-2.5-flash")
+    router = ModelRouter(load_platform_config().models)
+    for alias in ("default_reasoning", "default_qa", "default_fast"):
+        resolved = router.resolve(alias)
+        assert resolved.provider == "openrouter"
+        assert resolved.model_id == "google/gemini-2.5-flash"
+    # Inference failure falls back to mock instead of blocking publishing.
+    fallback = router.get_fallback(router.resolve("default_reasoning"))
+    assert fallback is not None and fallback.provider == "mock"
+
+
+def test_registered_model_id_override_resolves_to_its_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CONTENT_MODEL", "openrouter/free")
+    router = ModelRouter(load_platform_config().models)
+    assert router.resolve("default_reasoning").model_key == "openrouter-qwen-2.5-free"
