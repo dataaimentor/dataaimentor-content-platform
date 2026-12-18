@@ -67,9 +67,13 @@ interview questions) at `data/lead_magnet/pdfs/reel-<keyword>.pdf` and appends
 `data/lead_magnet/registry.json`; the daily workflows' `git add -A` persist step
 commits both before publishing, and the DM link is the raw.githubusercontent URL
 of the committed PDF (same hosting as Reel media; this repo has no Pages site).
-Carousels offer the generic catalog guide (keyword CTA first caption line,
-same as Reels); the poller and the webhook both resolve that catalog guide
-for carousel comments, behind the same follow gate.
+Carousels (standard and handbook) get the same treatment: a dynamic
+per-post keyword decided before rendering, so the final CTA slide, caption
+line 1 and the registered PDF (`data/lead_magnet/registry.json`) all carry
+the identical keyword; the poller and webhook deliver that PDF behind the
+same follow gate. Guides lesson Reels likewise use dynamic per-lesson
+keywords with a specific PDF per lesson (guides PR #72), resolved via the
+guides pattern below — no standard/catalog keyword on new posts.
 
 How delivery works:
 
@@ -123,9 +127,10 @@ Follow-gate coverage — every publishing path (verified 19 Dec 2026):
 |---|---|---|---|
 | `daily_reels.yml` (standard/motion Reel) | per-Reel keyword, pipeline auto-fix | per-Reel registry | poller + webhook |
 | `daily_deep_reels.yml` (deep Reel + guide) | per-Reel keyword, pipeline auto-fix | per-Reel registry / associated guide | poller + webhook |
-| `daily_carousels.yml` (midday Reel or carousel) | Reel: per-Reel; carousel: catalog keyword | registry / catalog | poller + webhook |
+| `daily_carousels.yml` (midday Reel or carousel) | per-post dynamic keyword (slide CTA == caption) | per-post registry PDF | poller + webhook |
 | `content_generation.yml` (preview only, no publish) | same pipeline captions | same | n/a until published via queue |
-| guides lesson Reels (other repo) | catalog keyword, produce + publish `ensure_caption_cta` | guides pattern → catalog | this repo's poller (+ webhook if hosted) |
+| guides lesson Reels (other repo) | dynamic per-lesson keyword, caption line 1 + spoken CTA | guides pattern (specific per-lesson PDF) → catalog fallback for old posts | this repo's poller (+ webhook if hosted) |
+| `youtube_publish.yml` (YouTube) | keyword/PDF line prepended to description from pipeline result | per-Reel registry PDF URL; DM via Instagram | n/a on YouTube; follow gate on Instagram |
 | `comment_to_pdf.yml` (delivery) | — | registry → guides pattern → catalog | `FOLLOW_GATE` default true |
 
 Required configuration (Settings → Secrets and variables → Actions):

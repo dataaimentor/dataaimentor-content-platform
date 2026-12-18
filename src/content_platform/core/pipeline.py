@@ -282,11 +282,11 @@ class ContentPipeline:
             )
             cid = reg_item["content_id"]
 
-            # Per-Reel keyword decided up front so the CTA scene, caption and PDF agree.
+            # Per-post keyword decided up front so CTA scene/slide, caption and PDF agree.
             reel_keyword = (
                 derive_keyword(topic, str(strategy.get("hook") or ""),
                                suggested_keyword_from(strategy, brief))
-                if fmt == "reel" else None
+                if fmt in ("reel", "carousel") else None
             )
             qa_history: list[dict[str, Any]] = []
             max_qa_attempts = 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3))
@@ -306,7 +306,7 @@ class ContentPipeline:
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
                 elif fmt == "carousel":
-                    slide_paths = self.carousel_renderer.render(spec := self.carousel_gen.generate(cid, brief), attempt_dir)
+                    slide_paths = self.carousel_renderer.render(spec := self.carousel_gen.generate(cid, brief, keyword=reel_keyword), attempt_dir)
                     media_assets = {"slides": [str(p) for p in slide_paths]}
                     media_paths = [str(p) for p in slide_paths]
                 elif fmt == "guide":
@@ -414,7 +414,7 @@ class ContentPipeline:
                 stored_records.append(self.storage.store_asset(cid, f"{fmt}_{idx}", Path(mpath)))
 
             per_reel_offer = None
-            if fmt == "reel":
+            if fmt in ("reel", "carousel"):
                 # Build this Reel's own PDF + registry entry now (post-QA). Both live
                 # under data/lead_magnet/, so the workflow's git add -A persist step
                 # commits them before publishing and the DM link is live in time.
@@ -441,7 +441,7 @@ class ContentPipeline:
             caption_info = self.caption_gen.generate(
                 spec, category=category, pillar=pillar, per_reel=per_reel_offer
             )
-            # Every reel: specific keyword must be caption line 1 (auto-fix).
+            # Every post: specific keyword must be caption line 1 (auto-fix).
             kw = (per_reel_offer or {}).get("keyword") or reel_keyword
             if kw and kw.upper() not in caption_info["caption"].splitlines()[0].upper():
                 caption_info["caption"] = (

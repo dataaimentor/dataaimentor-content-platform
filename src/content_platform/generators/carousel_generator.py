@@ -203,10 +203,13 @@ class CarouselGenerator:
             return self.generate_handbook(content_id, brief, **handbook_kwargs)
         if archetype not in (None, "carousel", "standard"):
             raise ValueError(f"Unknown carousel archetype: {archetype!r}")
-        if handbook_kwargs:
+        if set(handbook_kwargs) - {"keyword"}:
             raise TypeError(f"Unexpected kwargs for standard carousel: {sorted(handbook_kwargs)}")
         brief, _changed = sanitize_brief(brief)
         topic = brief["topic"]
+        # Dynamic per-post keyword: slide CTA, caption and DM'd PDF must agree.
+        kw = sanitise_keyword(handbook_kwargs.pop("keyword", None)) or derive_keyword(
+            topic, str(brief.get("hook") or ""), suggested_keyword_from(brief))
         concepts = brief.get("key_concepts", [])
         example = brief.get("practical_example", {})
         mistakes = brief.get("common_mistakes", [])
@@ -259,11 +262,12 @@ class CarouselGenerator:
         slides.append(
             {
                 "slide_type": "cta",
-                "title": "Save & Share With Your Team",
+                "title": f"Comment {kw}",
                 "subtitle": "@dataaimentor",
+                "keyword": kw,
                 "bullets": [
-                    "Bookmark this carousel for architecture & interview prep.",
-                    f"Source: {refs[0]}" if refs else "Check official documentation.",
+                    f"Comment {kw} below and I'll DM you the free {topic} PDF.",
+                    "Save & share with your team for architecture & interview prep.",
                 ],
             }
         )
@@ -274,7 +278,8 @@ class CarouselGenerator:
             "difficulty": brief.get("difficulty", "intermediate"),
             "learning_objective": brief["learning_objective"],
             "slides": slides,
-            "cta": "Save this carousel and follow @dataaimentor for daily Data & AI guides.",
+            "keyword": kw,
+            "cta": f"Comment {kw} for the free PDF. Save this carousel and follow @dataaimentor for daily Data & AI guides.",
             "references": refs,
         }
         self.state.validate(spec, self.SCHEMA_FILE)
