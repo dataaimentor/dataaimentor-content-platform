@@ -16,6 +16,7 @@ from content_platform.lead_magnet.dm_template import (
     InvalidPDFURLError,
     validate_direct_pdf_url,
 )
+from content_platform.lead_magnet.follow_gate import extract_message_events
 from content_platform.lead_magnet.meta_messaging_client import MetaMessagingClient, MetaMessagingError
 from content_platform.utils.logging import get_logger, redact_secrets
 
@@ -99,7 +100,12 @@ class CommentToDMHandler:
         template_renderer: DMTemplateRenderer | None = None,
         comment_automation_enabled: bool | None = None,
         lead_magnet_enabled: bool | None = None,
+        gate_poller: Any | None = None,
     ) -> None:
+        # Optional CommentKeywordPoller sharing the follow-gate state file;
+        # when set, messages/messaging_postbacks webhooks advance the gate
+        # instantly instead of waiting for the 15-minute conversation poll.
+        self.gate_poller = gate_poller
         self.registry = registry
         self.history = delivery_history
         self.client = messaging_client
@@ -267,6 +273,25 @@ class CommentToDMHandler:
                 )
                 return {"status": "failed", "reason": "meta_api_error", "error": err, "delivery_id": rec["delivery_id"]}
 
+    def process_message_webhook(self, payload: dict[str, Any]) -> list[dict[str, Any]]:
+        """Advance follow-gate offers from messages/postbacks webhook events.
+
+        Requires the app subscribed to the `messages` field (quick-reply taps
+        arrive as messages) and `messaging_postbacks` (button taps), with
+        instagram_business_manage_messages / pages_messaging permission.
+        Without a hosted webhook the poller covers the same flow by reading
+        conversations every run.
+        """
+        if self.gate_poller is None:
+            return [{"status": "ignored", "reason": "no_gate_poller"}]
+        results = [self.gate_poller.handle_message_event(ev)
+                   for ev in extract_message_events(payload)]
+        self.gate_poller.state.save()
+        return results
+
     def process_webhook(self, payload: dict[str, Any]) -> list[dict[str, Any]]:
-        """Extract and process all comment events from a webhook payload."""
-        return [self.handle_comment(ev) for ev in extract_comment_events(payload)]
+        """Extract and process all comment + message events from a webhook payload."""
+        results = [self.handle_comment(ev) for ev in extract_comment_events(payload)]
+        if extract_message_events(payload):
+            results.extend(self.process_message_webhook(payload))
+        return results

@@ -37,7 +37,7 @@ def default_messaging_transport(
     """Send JSON request using stdlib urllib.request."""
     req = urllib.request.Request(
         url,
-        data=json.dumps(body).encode("utf-8"),
+        data=json.dumps(body).encode("utf-8") if body else None,
         headers=headers,
         method=method,
     )
@@ -95,27 +95,24 @@ class MetaMessagingClient:
             return f"https://graph.facebook.com/{self.api_version}/{self.page_id}/messages"
         return f"https://graph.instagram.com/{self.api_version}/me/messages"
 
-    def send_private_reply(self, comment_id: str, message_text: str, timeout: int = 20) -> dict[str, Any]:
-        """Send a Private Reply DM to the author of comment_id with transient retry handling."""
+    def _send(self, recipient: dict[str, Any], message_text: str,
+              quick_replies: list[dict[str, str]] | None, timeout: int) -> dict[str, Any]:
         if not self._access_token:
             raise MetaMessagingError("META_ACCESS_TOKEN is not configured.")
-        if not comment_id:
-            raise MetaMessagingError("comment_id is required for private reply.")
-
-        url = self._endpoint_url()
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {self._access_token}",
-        }
-        payload = {
-            "recipient": {"comment_id": comment_id},
-            "message": {"text": message_text},
-        }
-
+        message: dict[str, Any] = {"text": message_text}
+        if quick_replies:
+            # Meta caps quick replies at 13 entries, titles at 20 characters.
+            message["quick_replies"] = [
+                {"content_type": "text", "title": str(q["title"])[:20], "payload": str(q["payload"])}
+                for q in quick_replies[:13]
+            ]
+        payload = {"recipient": recipient, "message": message}
+        headers = {"Content-Type": "application/json",
+                   "Authorization": f"Bearer {self._access_token}"}
         last_exc: MetaMessagingError | None = None
         for attempt in range(self.max_retries + 1):
             try:
-                status, body = self.transport("POST", url, headers, payload, timeout)
+                status, body = self.transport("POST", self._endpoint_url(), headers, payload, timeout)
                 if status >= 400 or "error" in body:
                     err = body.get("error", {})
                     code = err.get("code")
@@ -123,14 +120,60 @@ class MetaMessagingClient:
                     transient = status == 429 or status >= 500 or code in RATE_LIMIT_CODES
                     raise MetaMessagingError(
                         f"Meta Messaging error (HTTP {status}, code={code}): {msg}",
-                        transient=transient,
-                        error_code=code,
-                    )
-                return {"message_id": body.get("message_id"), "recipient_id": body.get("recipient_id"), "attempts": attempt + 1}
+                        transient=transient, error_code=code)
+                return {"message_id": body.get("message_id"),
+                        "recipient_id": body.get("recipient_id"), "attempts": attempt + 1}
             except MetaMessagingError as exc:
                 last_exc = exc
                 if not exc.transient or attempt >= self.max_retries:
                     raise
                 self.sleep_fn(0.5 * (attempt + 1))
-
         raise last_exc or MetaMessagingError("Unknown Meta Messaging failure")
+
+    def send_message(self, recipient_id: str, message_text: str,
+                     quick_replies: list[dict[str, str]] | None = None,
+                     timeout: int = 20) -> dict[str, Any]:
+        """Follow-up DM to an Instagram-scoped id. Only legal inside the 24-hour
+        window opened by that user's last message/quick-reply tap."""
+        if not recipient_id:
+            raise MetaMessagingError("recipient_id is required for a follow-up message.")
+        return self._send({"id": recipient_id}, message_text, quick_replies, timeout)
+
+    def get_user_profile(self, igsid: str, timeout: int = 20) -> dict[str, Any]:
+        """User Profile API. Consent-gated: only works after the user has
+        messaged the account (a comment alone does not grant it)."""
+        if not self._access_token:
+            raise MetaMessagingError("META_ACCESS_TOKEN is not configured.")
+        host = ("https://graph.instagram.com" if self.login_flow == "instagram_login"
+                else "https://graph.facebook.com")
+        fields = "name,username,profile_pic,follower_count,is_user_follow_business,is_business_follow_user,is_verified_user"
+        url = f"{host}/{self.api_version}/{igsid}?fields={fields}"
+        headers = {"Authorization": f"Bearer {self._access_token}"}
+        status, body = self.transport("GET", url, headers, {}, timeout)
+        if status >= 400 or "error" in body:
+            err = body.get("error", {})
+            raise MetaMessagingError(
+                f"Meta profile error (HTTP {status}, code={err.get('code')}): "
+                f"{redact_secrets(str(err.get('message', '')))}",
+                transient=status == 429 or status >= 500, error_code=err.get("code"))
+        return body
+
+    def is_following(self, igsid: str) -> bool | None:
+        """True/False from is_user_follow_business; None when unavailable
+        (field missing or API/permission error) so callers can fall back."""
+        try:
+            profile = self.get_user_profile(igsid)
+        except MetaMessagingError:
+            return None
+        value = profile.get("is_user_follow_business")
+        return value if isinstance(value, bool) else None
+
+    def send_private_reply(self, comment_id: str, message_text: str, timeout: int = 20,
+                           quick_replies: list[dict[str, str]] | None = None) -> dict[str, Any]:
+        """Send a Private Reply DM to the author of comment_id with transient retry handling."""
+        if not self._access_token:
+            raise MetaMessagingError("META_ACCESS_TOKEN is not configured.")
+        if not comment_id:
+            raise MetaMessagingError("comment_id is required for private reply.")
+
+        return self._send({"comment_id": comment_id}, message_text, quick_replies, timeout)

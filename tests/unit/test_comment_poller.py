@@ -34,7 +34,8 @@ def graph(media, comments):
 
 def make(tmp_path, media, comments, sender):
     return CommentKeywordPoller(LeadMagnetCatalog.load(), StateFile(tmp_path / "s.json"), IG, graph(media, comments),
-                                sender, url_check=lambda u: True, now=NOW, sleep_fn=lambda s: None, log=lambda m: None)
+                                sender, url_check=lambda u: True, now=NOW, sleep_fn=lambda s: None, log=lambda m: None,
+                                follow_gate=False)  # legacy direct-PDF path; gate covered in test_follow_gate.py
 
 
 SQL_POST = {"id": "p1", "timestamp": ts(5), "comments_count": 4,

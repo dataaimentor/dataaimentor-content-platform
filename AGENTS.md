@@ -112,8 +112,12 @@ Use all permutations and combinations — never hand-pick "the usual" look.
   near the end (comment box types the keyword, "Sent ✓", DM proof).
 - **Respective PDF per reel:** topic-specific, generated post-QA,
   committed to `data/lead_magnet/pdfs/reel-<keyword>.pdf` +
-  `data/lead_magnet/registry.json` before publish; poller DMs the raw
-  URL on keyword comment (~15 min cycle). PDF failure auto-generates a
+  `data/lead_magnet/registry.json` before publish; poller runs the
+  follow gate on keyword comment (~15 min cycle): private reply with
+  "Send me the access" quick reply (no link) → tap opens 24h window +
+  profile consent → `is_user_follow_business` check → follow-prompt loop
+  until following → PDF URL delivered (`FOLLOW_GATE=false` = direct PDF).
+  Never check follow status before the tap — Meta forbids it. PDF failure auto-generates a
   guaranteed topic-specific fallback PDF — never catalog-only, never
   blocks the slot.
 - Poster/outro (§1.6) carry the keyword too; the funnel is the product.

@@ -75,17 +75,38 @@ How delivery works:
   `scripts/poll_comment_keywords.py --send`.
 - The poller (`src/content_platform/lead_magnet/comment_poller.py`) lists recent
   posts, keeps those whose caption says “Comment KEYWORD”, reads their comments, and
-  sends each matching commenter **one Instagram private reply** containing that
-  post's PDF link. Resolution order: (1) the per-Reel registry
+  sends each matching commenter **one Instagram private reply**. With
+  `FOLLOW_GATE=true` (default, `config/settings.json` → `lead_magnet.follow_gate`)
+  that reply contains **no PDF link** — only a "Send me the access" quick
+  reply. The tap is an inbound message, which opens Meta's 24-hour messaging
+  window and grants the consent the User Profile API requires before it will
+  return `is_user_follow_business` (a comment alone grants neither). The
+  poller then checks the follow: following → PDF link delivered; not
+  following → "Hey! It seems you're not following me yet…" with Visit
+  Profile / I'm following ✅ quick replies, re-checking on every tap until
+  they follow. If the profile field is unavailable (permission/app-review
+  gap), it asks once, then delivers on the tap and records `fallback_used`.
+  Taps are picked up by polling conversations each run (state machine:
+  `pending_access` → `awaiting_follow` → `delivered` in
+  `data/lead_magnet/private_replies.json`); a hosted webhook subscribed to
+  `messages` + `messaging_postbacks` can advance the same state machine
+  instantly via `CommentToDMHandler.process_message_webhook`.
+  `FOLLOW_GATE=false` restores the direct-PDF private reply. Note the gate
+  costs one extra tap and up to ~15 min per step on the polling path, and
+  the private reply lands in Requests for non-followers — that is exactly
+  the audience the gate converts. Resolution order: (1) the per-Reel registry
   (`data/lead_magnet/registry.json`), (2) the guides-repo pattern
   `https://dataaimentor.github.io/guides/reel-<keyword>.pdf` if a HEAD check finds
   it (guides lesson Reels), (3) the generic catalog guide
   (`config/lead_magnets.json`, GitHub Pages first, raw fallback) so older posts
   offering SQL/SPARK/ROADMAP keep working. `GUIDE`/`PDF` also count as asking.
 - Instagram rules honoured: one private reply per comment, only within 7 days of
-  the comment, never to the account itself. Outcomes are recorded by comment ID only
-  (no usernames) in `data/lead_magnet/private_replies.json`, which the workflow
-  commits back to `main` — so nobody is DM'd twice.
+  the comment, never to the account itself; follow-ups only after the user
+  responds and within 24 hours of that response (each tap restarts the
+  window); follow status is checked only after that messaging consent.
+  Outcomes are recorded by comment ID plus the app-scoped recipient id Meta
+  returns (no usernames) in `data/lead_magnet/private_replies.json`, which
+  the workflow commits back to `main` — so nobody is DM'd twice.
 - `config/settings.json` → `lead_magnet.comment_automation_enabled` and
   `lead_magnet_enabled` are `true`.
 
@@ -101,7 +122,11 @@ Required configuration (Settings → Secrets and variables → Actions):
   `instagram_content_publish`), the token needs comment read access
   (`instagram_manage_comments`, or `instagram_business_manage_comments` for
   Instagram Login) and Instagram messaging / private-reply permission for the
-  account. If Meta refuses private replies, the run stops and logs the error code
+  account (`instagram_manage_messages` / `pages_messaging`, or
+  `instagram_business_manage_messages` for Instagram Login — the same
+  permission covers conversation reads, follow-up sends and the
+  `is_user_follow_business` profile field; serving accounts beyond the
+  app's own testers needs Meta app review for these). If Meta refuses private replies, the run stops and logs the error code
   instead of retrying every comment.
 
 Manual test:
@@ -110,7 +135,9 @@ Manual test:
    latest Reel from this repo.
 2. Wait up to ~15 minutes for the next scheduled run (or run the workflow manually from
    Actions → “Comment keyword -> 20-page PDF by DM” with **send** enabled).
-3. Check that account's DMs for the PDF link, then check `main` for a
+3. Check that account's DMs: tap "Send me the access", follow @dataaimentor
+   if prompted, tap "I'm following ✅", and the PDF link arrives on a later
+   run. Then check `main` for a
    `chore: record comment keyword PDF replies` commit updating
    `data/lead_magnet/private_replies.json`.
 
