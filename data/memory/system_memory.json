@@ -5972,6 +5972,16 @@
         "status": "COMPLETED",
         "used_fallback": false
       }
+    },
+    {
+      "timestamp": "2026-12-18T11:15:13.914024+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-355e6ac915",
+        "provider": "meta",
+        "event_id": "pub-ev-31c021bbf34e"
+      }
     }
   ]
 }

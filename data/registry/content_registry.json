@@ -4300,7 +4300,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
       "concept_fingerprint": "19a66d432a55a1d0",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "Python Glossary - Generator",
@@ -4342,7 +4342,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-355e6ac915/reel_1_ce0ad51ae3.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "18321777862303621",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,
@@ -4350,8 +4350,8 @@
       "lead_magnet_enabled": false,
       "comment_trigger_enabled": false,
       "created_at": "2026-12-18T11:12:09.086649+00:00",
-      "updated_at": "2026-12-18T11:13:42.889227+00:00",
-      "published_at": null
+      "updated_at": "2026-12-18T11:15:13.901812+00:00",
+      "published_at": "2026-12-18T11:15:05+0000"
     }
   ]
 }
