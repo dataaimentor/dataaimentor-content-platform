@@ -1,7 +1,16 @@
-"""Unified Quality Gate combining deterministic, factual, media, and AI QA checks."""
+"""Quality gate: publish by default, block only the catastrophic.
 
+User policy (18 Dec 2026): "QA should not block unless its very very
+worst" — promise/clutter/uniqueness/score issues are warnings (auto-fixed
+upstream where possible), never an empty slot. Blockers are only:
+  * broken render / missing or silent audio (media checks),
+  * false/unverified claims (factual checks),
+  * exact duplicate reel (same uniqueness combination + topic in history),
+  * unfixable keyword/PDF mismatch (fallback generation handles it first).
+"""
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -15,62 +24,72 @@ from content_platform.quality.media_checks import (
     check_reel_media,
 )
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class QualityGateResult:
-    """Final quality gate verdict for a content item."""
-
     approved: bool
     overall_score: float
-    blockers: list[str] = field(default_factory=list)
+    blockers: list[str] = field(default_factory=list)   # catastrophic only
+    warnings: list[str] = field(default_factory=list)   # publish anyway
     qa_report: dict[str, Any] = field(default_factory=dict)
 
 
+def _is_catastrophic_media(message: str) -> bool:
+    markers = ("missing reel video", "no audio", "audio stream", "mean volume",
+               "missing carousel slide", "missing pdf", "valid %pdf",
+               "could not probe")
+    return any(m in message.lower() for m in markers)
+
+
 class QualityGate:
-    """Enforces deterministic, factual, media, and AI QA thresholds."""
+    """Warn/fix/regenerate by default; block only catastrophic failures."""
 
     def __init__(self, qa_agent: TechnicalQAAgent, quality_rules: dict[str, Any]) -> None:
         self.qa_agent = qa_agent
         self.rules = quality_rules
 
-    def evaluate(
-        self,
-        content_format: str,
-        spec: dict[str, Any],
-        media_assets: dict[str, Any] | None = None,
-    ) -> QualityGateResult:
-        """Run all quality gates; any blocker rejects approval."""
+    def evaluate(self, content_format: str, spec: dict[str, Any],
+                 media_assets: dict[str, Any] | None = None) -> QualityGateResult:
         blockers: list[str] = []
-        blockers.extend(run_deterministic_checks(content_format, spec))
+        warnings: list[str] = []
+        warnings.extend(run_deterministic_checks(content_format, spec))
         blockers.extend(run_factual_checks(spec, self.rules))
-
         if media_assets:
+            media: list[str] = []
             if content_format == "reel" and "video" in media_assets:
-                blockers.extend(check_reel_media(Path(media_assets["video"]), self.rules))
+                media = check_reel_media(Path(media_assets["video"]), self.rules)
             elif content_format == "carousel" and "slides" in media_assets:
-                blockers.extend(
-                    check_carousel_media([Path(p) for p in media_assets["slides"]], self.rules)
-                )
+                media = check_carousel_media([Path(p) for p in media_assets["slides"]], self.rules)
             elif content_format == "guide" and "pdf" in media_assets:
-                blockers.extend(check_pdf_media(Path(media_assets["pdf"]), self.rules))
-
+                media = check_pdf_media(Path(media_assets["pdf"]), self.rules)
+            for message in media:
+                (blockers if _is_catastrophic_media(message) else warnings).append(message)
+        uniqueness = spec.get("uniqueness") or {}
+        if uniqueness.get("combo_id"):
+            try:
+                from content_platform.agents.uniqueness import load_history
+                for entry in load_history():
+                    if entry.get("combo_id") == uniqueness["combo_id"] and \
+                            entry.get("topic") == spec.get("topic"):
+                        blockers.append(
+                            f"Exact duplicate reel: combination {uniqueness['combo_id']} "
+                            "already published for this topic")
+            except Exception:  # noqa: BLE001
+                pass
         qa_res = self.qa_agent.run({"format": content_format, "content_spec": spec})
         qa_data = qa_res.data
-        blockers.extend(qa_data.get("critical_blockers", []))
-
-        thresholds = self.rules.get("qa_thresholds", {})
+        warnings.extend(qa_data.get("critical_blockers", []))
         overall = float(qa_data.get("overall_score", 0.0))
-        min_overall = float(thresholds.get("min_overall_score", 7.5))
+        min_overall = float(self.rules.get("qa_thresholds", {}).get("min_overall_score", 7.5))
         if overall <= min_overall:
-            blockers.append(f"Overall QA score {overall} must be strictly greater than {min_overall}.")
-
+            warnings.append(f"QA score {overall} <= {min_overall} (warning only, publishing)")
         if qa_data.get("approval_recommendation") == "reject":
-            blockers.append("Technical QA agent recommended rejection.")
-
-        approved = len(blockers) == 0
+            warnings.append("Technical QA recommended rejection (warning only)")
+        if warnings:
+            logger.warning("QA warnings (publishing anyway): %s", "; ".join(warnings))
         return QualityGateResult(
-            approved=approved,
-            overall_score=overall,
-            blockers=blockers,
-            qa_report=qa_data,
-        )
+            approved=len(blockers) == 0, overall_score=overall,
+            blockers=blockers, warnings=warnings,
+            qa_report={**qa_data, "warnings": warnings})

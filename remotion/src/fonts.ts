@@ -1,10 +1,18 @@
 import {cancelRender, continueRender, delayRender} from "remotion";
-// Open-source fonts already shipped in the repo (fonts/, OFL licences).
-// Bundled by webpack — no network fetch at render time (Actions + local).
+// Open-source fonts shipped in the repo (fonts/, OFL licences), bundled by
+// webpack — no network fetch at render time. Font pairing rotates per reel
+// (uniqueness engine): Poppins / Space Grotesk / Archivo / Sora / Manrope
+// headlines with JetBrains Mono / IBM Plex Mono.
 import poppinsRegular from "../../fonts/Poppins-Regular.ttf";
 import poppinsMedium from "../../fonts/Poppins-Medium.ttf";
 import poppinsBold from "../../fonts/Poppins-Bold.ttf";
 import jetbrainsMono from "../../fonts/JetBrainsMono-Regular.ttf";
+import spaceGrotesk from "../../fonts/SpaceGrotesk.ttf";
+import archivo from "../../fonts/Archivo.ttf";
+import sora from "../../fonts/Sora.ttf";
+import manrope from "../../fonts/Manrope.ttf";
+import plexMono from "../../fonts/IBMPlexMono-Regular.ttf";
+import plexMonoBold from "../../fonts/IBMPlexMono-Bold.ttf";
 
 export const POPPINS = "Poppins";
 export const MONO = "JetBrains Mono";
@@ -19,6 +27,12 @@ Promise.all(
     [POPPINS, poppinsBold, "900"],
     [MONO, jetbrainsMono, "400"],
     [MONO, jetbrainsMono, "700"],
+    ["Space Grotesk", spaceGrotesk, "400 700"],
+    ["Archivo", archivo, "400 900"],
+    ["Sora", sora, "400 800"],
+    ["Manrope", manrope, "400 800"],
+    ["IBM Plex Mono", plexMono, "400"],
+    ["IBM Plex Mono", plexMonoBold, "700"],
   ].map(([family, url, weight]) => {
     const face = new FontFace(family as string, `url(${url})`, {
       weight: weight as string,

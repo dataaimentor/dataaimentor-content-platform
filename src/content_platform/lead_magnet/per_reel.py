@@ -432,3 +432,38 @@ def dm_text(offer: dict[str, Any]) -> str:
         f"{offer['url']}\n\n"
         "Save it for later, and follow @dataaimentor for a new Data & AI lesson every day."
     )
+
+
+def create_fallback_lead_magnet(spec, content_id="", keyword=None, root=None):
+    """Minimal guaranteed per-Reel PDF (QA policy: auto-generate, never block).
+
+    Used when the full PDF build fails: one-page checklist from the hook and
+    scene headlines, registered exactly like a normal per-Reel offer so the
+    comment poller DMs a real, specific PDF link.
+    """
+    topic = str(spec.get("topic") or "Data & AI Engineering")
+    lines = [str(spec.get("hook") or topic)]
+    lines += [str(s.get("headline", "")) for s in spec.get("scenes", []) if s.get("headline")]
+    lines += ["Save this checklist for your next interview or code review.",
+              "Follow @dataaimentor for a new Data & AI lesson every day."]
+    minimal = {**spec, "topic": topic}
+    root = Path(root or REPO_ROOT)
+    registry_path = root / "data" / "lead_magnet" / "registry.json"
+    taken = reserved_keywords(registry_path)
+    own = {e["keyword"] for e in load_registry(registry_path)
+           if e.get("content_id") == content_id}
+    if keyword and sanitise_keyword(keyword) == keyword.upper() \
+            and keyword.upper() not in (taken - own):
+        kw = keyword.upper()
+    else:
+        kw = derive_keyword(topic, str(spec.get("hook") or ""), reserved=taken - own)
+    title = topic if "guide" in topic.lower() else f"{topic} Guide"
+    pdf_bytes = build_pdf(title, kw, [("Checklist", lines)])
+    pdf_path = root / "data" / "lead_magnet" / "pdfs" / f"reel-{kw.lower()}.pdf"
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    pdf_path.write_bytes(pdf_bytes)
+    entry = {"keyword": kw, "url": pdf_url_for(kw), "title": title,
+             "pages": pdf_page_count(pdf_bytes), "content_id": content_id,
+             "date": date.today().isoformat(), "fallback": True}
+    append_registry(entry, registry_path)
+    return {**entry, "path": str(pdf_path)}

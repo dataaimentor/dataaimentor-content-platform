@@ -107,23 +107,12 @@ class ContentPipeline:
         self.pdf_renderer = PDFRenderer(templates_dir / "guides" / "guide_template.html")
 
     def _motion_mode(self, strategy: dict[str, Any], deep_reel: bool) -> bool:
-        """Growth sprint (58 -> 5,000 by 1 Jan 2027): motion_tutorial is the
-        majority format. Deterministic by day so the experiment stays readable;
-        MOTION_TUTORIAL=1/0 overrides. Deep reels keep the explainer format."""
+        """ALL reels (standard, deep, every archetype) use the motion
+        pipeline by default (18 Dec 2026: ShotCraft recipes + uniqueness
+        for every reel from this repo). MOTION_TUTORIAL=0 is the only
+        opt-out, for emergencies."""
         import os
-        from datetime import date
-
-        env = os.environ.get("MOTION_TUTORIAL", "").strip()
-        if env in ("0", "1"):
-            return env == "1" and not deep_reel
-        if deep_reel:
-            return False
-        if strategy.get("archetype") in ("motion_tutorial", "system_vs"):
-            return True
-        sprint = (self.config.strategy.get("growth_sprint") or {})
-        share = float(sprint.get("motion_share", 0.75))
-        # e.g. share 0.75 -> motion on 3 of every 4 days
-        return (date.today().toordinal() % 4) < round(share * 4)
+        return os.environ.get("MOTION_TUTORIAL", "").strip() != "0"
 
     def _edit_reel(self, spec: dict[str, Any], brief: dict[str, Any], strategy: dict[str, Any]) -> dict[str, Any]:
         """Let the studio agents tighten the spec; keep the original if anything goes wrong.
@@ -132,14 +121,13 @@ class ContentPipeline:
         visual director, voice/caption/PDF agents, QA critics) which attaches
         an audit report and a per-scene motion plan for the Remotion renderer.
         """
-        if spec.get("archetype") in ("motion_tutorial", "system_vs"):
-            try:
-                spec = self.motion_studio.run(spec, brief)
-                blockers = spec.get("motion_studio", {}).get("blockers", [])
-                if blockers:
-                    logger.warning("MotionStudio critics: %s", "; ".join(blockers))
-            except Exception as exc:  # noqa: BLE001 - never block the daily reel
-                logger.warning("MotionStudio skipped (%s).", exc)
+        try:
+            spec = self.motion_studio.run(spec, brief)
+            blockers = spec.get("motion_studio", {}).get("blockers", [])
+            if blockers:  # warn/fix only — QA never empties a slot
+                logger.warning("MotionStudio critic warnings: %s", "; ".join(blockers))
+        except Exception as exc:  # noqa: BLE001 - never block the daily reel
+            logger.warning("MotionStudio skipped (%s).", exc)
         if not studio_enabled(self.config.settings):
             return spec
         try:
@@ -350,11 +338,36 @@ class ContentPipeline:
                             "Per-Reel keyword %s was taken; caption offers %s instead.",
                             reel_keyword, per_reel_offer["keyword"],
                         )
-                except Exception as exc:  # noqa: BLE001 - fall back to catalog guide, never block the Reel
-                    logger.warning("Per-Reel PDF failed (%s); caption falls back to catalog guide.", exc)
+                except Exception as exc:  # noqa: BLE001 - auto-generate fallback, never block
+                    logger.warning("Per-Reel PDF failed (%s); generating fallback PDF.", exc)
+                    try:
+                        from content_platform.lead_magnet.per_reel import (
+                            create_fallback_lead_magnet)
+                        per_reel_offer = create_fallback_lead_magnet(
+                            spec, content_id=cid, keyword=reel_keyword,
+                            root=self.config.root_dir)
+                    except Exception as exc2:  # noqa: BLE001
+                        logger.warning("Fallback PDF failed (%s); catalog guide.", exc2)
             caption_info = self.caption_gen.generate(
                 spec, category=category, pillar=pillar, per_reel=per_reel_offer
             )
+            # Every reel: specific keyword must be caption line 1 (auto-fix).
+            kw = (per_reel_offer or {}).get("keyword") or reel_keyword
+            if kw and kw.upper() not in caption_info["caption"].splitlines()[0].upper():
+                caption_info["caption"] = (
+                    f"📘 Comment {kw} and I'll DM you the free PDF.\n\n"
+                    + caption_info["caption"])
+                logger.warning("Caption keyword line auto-fixed for %s", kw)
+            if fmt == "reel" and spec.get("uniqueness"):
+                try:
+                    from content_platform.agents.uniqueness import (
+                        fingerprint, record_history)
+                    record_history({**fingerprint(spec["uniqueness"]),
+                                    "combo_id": spec["uniqueness"]["combo_id"],
+                                    "position": spec["uniqueness"]["position"],
+                                    "content_id": cid})
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Uniqueness history record failed (%s).", exc)
             queue_entry = None
             if fmt in ("reel", "carousel"):
                 queue_entry = self.pub_queue.enqueue(
