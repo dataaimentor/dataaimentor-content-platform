@@ -106,7 +106,51 @@
       "motion_tutorial is the majority format: kinetic hook, before/after, 3 numbered fixes, counter, comment-keyword CTA.",
       "Hooks lead with mistake/myth/interview trap/career stakes; tool-list and numbered-fix framing preferred.",
       "Per-reel specific keyword + PDF; CTA is caption line 1 and the end card.",
-      "Review daily against comments/1k views; kill archetypes underperforming motion_tutorial for 3 straight posts."
+      "Review daily against comments/1k views; kill archetypes underperforming motion_tutorial for 3 straight posts.",
+      "Keyword-gated asset on every post (competitor deep-dive 18 Dec 2026: #1 comment driver).",
+      "Caption: keyword line 1, hook line 2, <=5 hashtags.",
+      "Carousels/handbooks for comments, motion reels for reach; cadence without an asset dilutes."
+    ],
+    "competitor_archetypes": [
+      {
+        "id": "handbook_carousel",
+        "format": "carousel",
+        "slides": "8-20",
+        "note": "preview actual PDF, final CTA slide; comments engine"
+      },
+      {
+        "id": "oss_tool_showcase",
+        "format": "reel",
+        "note": "N free open-source tools, keyword gates links"
+      },
+      {
+        "id": "free_list",
+        "format": "reel",
+        "cadence": "weekly"
+      },
+      {
+        "id": "curiosity_reel",
+        "format": "reel"
+      },
+      {
+        "id": "contrarian_benchmark",
+        "format": "reel",
+        "note": "real runs only"
+      },
+      {
+        "id": "roadmap_series",
+        "format": "carousel"
+      },
+      {
+        "id": "result_first",
+        "format": "reel",
+        "note": "outcome + constraint hook"
+      },
+      {
+        "id": "community_prompt",
+        "format": "post",
+        "cadence": "weekly"
+      }
     ]
   }
 }

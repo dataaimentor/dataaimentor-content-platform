@@ -41,3 +41,7 @@ archive/**/*.pdf
 *.log
 *.tmp
 .tmp/
+
+# Remotion render agent
+remotion/node_modules/
+remotion/.remotion/

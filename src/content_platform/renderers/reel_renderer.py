@@ -19,6 +19,7 @@ import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 from content_platform.renderers.audio_mixer import SfxCue, concat_voice_segments, mix_audio
+from content_platform.renderers.remotion_renderer import render_remotion
 from content_platform.utils.logging import get_logger
 
 MOTION_SCENE_TYPES = {"before_after", "tool_card", "counter", "promise", "unlock", "mechanism", "payoff"}
@@ -322,6 +323,13 @@ class ReelRenderer:
     CAPTURE_FPS = 15  # v2: smoother than v1 10fps; 540x960 capture duplicated to 24fps
 
     def _render_motion(self, spec: dict[str, Any], output_dir: Path) -> dict[str, Path]:
+        """Motion v3: Remotion render agent first, v2 HTML frames as fallback.
+
+        Per-scene TTS (Piper open-source preferred via TTS_BACKEND=piper,
+        edge-tts fallback) sets scene durations; captions sync to them.
+        Audio is voice-only by default (TRANSLATION_SAFE) for Meta AI
+        voice-translation eligibility.
+        """
         scenes = spec.get("scenes", [])
         total = len(scenes)
         # 1) Per-scene TTS first: scene duration follows the voice, not vice versa.
@@ -341,7 +349,53 @@ class ReelRenderer:
             durations.append(round(max(spec_dur, spoken + 0.35) if spoken else spec_dur, 2))
         total_duration = sum(durations)
 
-        # 2) Deterministic frame capture at 540x960, scrubbing CSS animations.
+        # 2) Voice track first (shared by Remotion and the v2 fallback).
+        voice_path = concat_voice_segments(
+            self.ffmpeg_exe, voice_segments, durations, output_dir / "voiceover.mp3"
+        )
+        translation_safe = os.environ.get("TRANSLATION_SAFE", "true").strip().lower() not in ("0", "false", "no")
+        cues: list[SfxCue] = []
+        cursor = 0.0
+        for scene, dur in zip(scenes, durations):
+            sfx = str(scene.get("sfx") or "none")
+            if sfx != "none" and not translation_safe:
+                cues.append(SfxCue(time_sec=round(cursor + 0.05, 2), name=sfx))
+            if scene.get("scene_type") == "tool_card" and not translation_safe:
+                cues.append(SfxCue(time_sec=round(cursor + 0.6, 2), name="click", gain_db=-18.0))
+            cursor += dur
+        sfx_dir = self.template_path.parents[2] / "assets" / "sfx"
+        mixed = mix_audio(
+            self.ffmpeg_exe, voice_path, cues, sfx_dir,
+            output_dir / "mixed_audio.m4a", total_duration,
+        )
+
+        # 3) Remotion render agent (real per-frame motion, 1080x1920 30fps).
+        try:
+            silent = render_remotion(
+                spec, durations, output_dir, self.template_path.parents[2])
+            video_path = output_dir / "reel.mp4"
+            subprocess.run(
+                [self.ffmpeg_exe, "-y", "-i", str(silent), "-i", str(mixed),
+                 "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                 "-c:a", "aac", "-b:a", "128k", "-t", f"{total_duration:.2f}",
+                 str(video_path)],
+                check=True, capture_output=True)
+            cover_path = output_dir / "cover.jpg"
+            subprocess.run(
+                [self.ffmpeg_exe, "-y", "-ss", "1.2", "-i", str(video_path),
+                 "-frames:v", "1", "-q:v", "3", str(cover_path)],
+                check=True, capture_output=True)
+            logger.info("Remotion motion reel: %d scenes, %.1fs, 30fps", total, total_duration)
+            return {"video": video_path, "cover": cover_path, "audio": mixed}
+        except Exception as exc:  # never block publishing on the render agent
+            logger.warning("Remotion render failed (%s); falling back to v2 frames.", exc)
+
+        return self._render_motion_v2(spec, output_dir, durations, mixed, total_duration)
+
+    def _render_motion_v2(self, spec, output_dir, durations, mixed, total_duration):
+        scenes = spec.get("scenes", [])
+        total = len(scenes)
+        # Deterministic frame capture at 540x960, scrubbing CSS animations.
         frames_dir = output_dir / "frames"
         frames_dir.mkdir(exist_ok=True)
         frame_paths: list[Path] = []
@@ -374,29 +428,8 @@ class ReelRenderer:
                 cover_path, format="JPEG", quality=92
             )
 
-        # 3) Voice track (segments padded to scene durations) + SFX cues.
-        voice_path = concat_voice_segments(
-            self.ffmpeg_exe, voice_segments, durations, output_dir / "voiceover.mp3"
-        )
-        # Meta AI voice translation requires voice-only audio (no music/SFX).
-        # translation_safe defaults ON; set TRANSLATION_SAFE=false to re-enable SFX.
-        translation_safe = os.environ.get("TRANSLATION_SAFE", "true").strip().lower() not in ("0", "false", "no")
-        cues: list[SfxCue] = []
-        cursor = 0.0
-        for scene, dur in zip(scenes, durations):
-            sfx = str(scene.get("sfx") or "none")
-            if sfx != "none" and not translation_safe:
-                cues.append(SfxCue(time_sec=round(cursor + 0.05, 2), name=sfx))
-            if scene.get("scene_type") == "tool_card" and not translation_safe:
-                cues.append(SfxCue(time_sec=round(cursor + 0.6, 2), name="click", gain_db=-18.0))
-            cursor += dur
-        sfx_dir = self.template_path.parents[2] / "assets" / "sfx"
-        mixed = mix_audio(
-            self.ffmpeg_exe, voice_path, cues, sfx_dir,
-            output_dir / "mixed_audio.m4a", total_duration,
-        )
-
-        # 4) Encode: frames -> upscale 1080x1920, 24fps.
+        cues = []
+        # Encode: frames -> upscale 1080x1920, 24fps.
         video_path = output_dir / "reel.mp4"
         cmd = [
             self.ffmpeg_exe, "-y",

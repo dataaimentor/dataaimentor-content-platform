@@ -141,4 +141,5 @@ def hashtags_for(category: str, pillar: str = "") -> list[str]:
         "Agentic Workflows", "AI Automation", "AI Engineering Careers",
     } else "#dataengineering"
     tags = [*CATEGORY_HASHTAGS.get(category, []), pillar_tag, "#dataaimentor"]
-    return list(dict.fromkeys(tags))[:6]
+    # Competitor deep-dive: short captions, <=5 hashtags.
+    return list(dict.fromkeys(tags))[:5]
