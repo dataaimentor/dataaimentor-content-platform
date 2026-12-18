@@ -3,9 +3,9 @@ captions hidden behind IG bottom UI, mascot over the share rail,
 handle under top UI, empty bottom half, clipped ghost word.
 
 Contract (remotion/src/safe.ts): nothing important in the bottom 25%
-(y>1440), right rail (x>880, lower 2/3) or top UI (y<220); captions
-in the middle-lower band (bottom=580, lower edge y=1340, left of
-rail); content distributed y=336..1200 x=56..880 (~76% frame width).
+(y>1440) or top UI (y<220); content CENTRED x=64..1016 (balanced
+64px margins, centre 540 — x56..880 read left-shifted, owner
+rejection), glyphs/caption pill clear of rail icons (x>950).
 """
 from __future__ import annotations
 
@@ -19,16 +19,16 @@ SAFE = (ROOT / "remotion/src/safe.ts").read_text(encoding="utf-8")
 
 def test_safe_zone_constants():
     for token in ("topUi: 220", "headerTop: 248", "contentTop: 336",
-                  "contentBottom: 1200", "left: 56", "contentWidth: 824",
-                  "rightRailX: 880", "bottomDangerY: 1440",
-                  "captionBottom: 580"):
+                  "contentBottom: 1152", "left: 64", "contentWidth: 952",
+                  "centerX: 540", "rightRailX: 950", "bottomDangerY: 1440",
+                  "captionTop: 1208", "captionMaxWidth: 800"):
         assert token in SAFE, token
-    # Content column ends exactly at the rail; captions end above the
-    # bottom danger zone (1920 - 580 = 1340 < 1440).
-    assert 56 + 824 == 880
-    assert 1920 - 580 < 1440
+    # Balanced margins: column centre == frame centre.
+    assert 64 + 952 + 64 == 1080 and 64 + 952 // 2 == 540
+    # Caption pill centred on 540 stays clear of rail icons (x>950).
+    assert 540 + 800 // 2 < 950
     # Hero content width is 70-90% of the 1080 frame.
-    assert 0.70 <= 824 / 1080 <= 0.90
+    assert 0.70 <= 952 / 1080 <= 0.90
 
 
 def test_legacy_unsafe_positions_gone():
@@ -42,7 +42,7 @@ def test_legacy_unsafe_positions_gone():
 
 
 def test_captions_and_mascot_use_safe_band():
-    assert "bottom: SAFE.captionBottom" in REEL
+    assert "top: SAFE.captionTop" in REEL and "SAFE.captionMaxWidth" in REEL
     assert "width: SAFE.contentWidth" in REEL
     # Mascot in the top-right safe corner, not over the share rail.
     assert "top: SAFE.headerTop, right: 52" in REEL

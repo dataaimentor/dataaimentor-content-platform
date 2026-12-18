@@ -120,7 +120,7 @@ LAYOUT = {
     "header_top": 248, "header_height": 76,
     "content_top": 336, "content_bottom": 1152,
     "caption_top": 1208, "caption_height": 164,
-    "content_width": 824, "right_rail_x": 880,
+    "content_width": 952, "left": 64, "center_x": 540, "right_rail_x": 950,
 }
 def _est_headline_height(headline: str, size: int = 112) -> int:
     words = headline.split()[:9]

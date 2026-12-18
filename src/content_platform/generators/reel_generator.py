@@ -125,9 +125,9 @@ class ReelGenerator:
             rows.append([str(i + 1), trap, _clip(str(card["title"]), 22)])
         scenes: list[dict[str, Any]] = [
             {"scene_type": "hook", "headline": _clip(hook, 52),
-             "body": f"{n} fixes. One free PDF.",
+             "body": f"{n} fixes. Comment {kw} — free PDF.",
              "narration": f"{hook} Comment {kw} for the free PDF.",
-             "duration_sec": _speak_duration(hook, 3.0),
+             "duration_sec": _speak_duration(f"{hook} Comment {kw} for the free PDF.", 3.2),
              "emphasis_words": _emphasis(hook), "sfx": "riser", "keyword": kw,
              "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "Watch this"},
             {"scene_type": "promise", "headline": f"{n} fixes. Locked.",
@@ -200,8 +200,9 @@ class ReelGenerator:
         base = {"checklist": checklist, "ghost": ghost, "keyword": kw}
         return [
             {**base, "scene_type": "split", "headline": _clip(hook, 52),
-             "body": f"{left} vs {right}. Same task.",
-             "narration": hook, "duration_sec": 3.2, "unlocked": 0,
+             "body": f"{left} vs {right}. Comment {kw}.",
+             "narration": f"{hook} Comment {kw} for the free PDF.",
+             "duration_sec": _speak_duration(f"{hook} Comment {kw} for the free PDF.", 3.2), "unlocked": 0,
              "emphasis_words": _emphasis(hook), "kicker": "Before after",
              "terminal_lines": [f"L:{left}", f"R:{right}"]},
             {**base, "scene_type": "split", "headline": "Same model. Same topic.",
@@ -252,7 +253,9 @@ class ReelGenerator:
         strategy, _strategy_changed = sanitize_strategy(strategy, brief)
         topic = brief["topic"]
         archetype = strategy.get("archetype", "concept_explanation")
-        hook = strategy.get("hook") or f"Why {topic} matters in production."
+        # Strong first scene (owner): curiosity/contrarian/pain hook,
+        # never a generic topic title; keyword spoken+shown in first 3s.
+        hook, _scored = pick_best_hook(topic, brief, strategy.get("hook") or "")
         example = brief.get("practical_example", {})
         mistakes = brief.get("common_mistakes", [])
         concepts = brief.get("key_concepts", [])
@@ -274,10 +277,13 @@ class ReelGenerator:
             scenes: list[dict[str, Any]] = [
                 {
                     "scene_type": "hook",
-                    "headline": topic,
-                    "body": hook,
-                    "narration": f"{hook} Let's do a deep engineering breakdown of {topic} and why it matters in production.",
-                    "duration_sec": 4.5,
+                    "headline": _clip(hook, 52),
+                    "body": f"Comment {kw} for the free PDF.",
+                    "narration": f"{hook} Comment {kw} for the free PDF.",
+                    "duration_sec": _speak_duration(
+                        f"{hook} Comment {kw} for the free PDF.", 3.2),
+                    "keyword": kw, "kicker": "Watch this",
+                    "emphasis_words": _emphasis(hook),
                 },
                 {
                     "scene_type": "concept",
@@ -344,10 +350,13 @@ class ReelGenerator:
             scenes = [
                 {
                     "scene_type": "hook",
-                    "headline": topic,
-                    "body": hook,
-                    "narration": f"{hook} Let's break down {topic} in under thirty seconds.",
-                    "duration_sec": 4.0,
+                    "headline": _clip(hook, 52),
+                    "body": f"Comment {kw} for the free PDF.",
+                    "narration": f"{hook} Comment {kw} for the free PDF.",
+                    "duration_sec": _speak_duration(
+                        f"{hook} Comment {kw} for the free PDF.", 3.2),
+                    "keyword": kw, "kicker": "Watch this",
+                    "emphasis_words": _emphasis(hook),
                 },
                 {
                     "scene_type": "concept",

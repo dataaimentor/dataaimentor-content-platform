@@ -15,7 +15,7 @@ import {SAFE, fitFontSize} from "./safe";
    licence risk. Clutter rule: MAX 2 stickers per scene, corner/side
    placement only — never over headline or captions. All positions
    obey ./safe.ts: header y>=248, lower stickers left of the right
-   rail (x<=880) and above the caption band (y<=1200). Only the
+   rail icons (x>950) and above the caption band. Only the
    torn-paper frame edges bleed full-frame (decorative). */
 
 export const MAX_STICKERS_PER_SCENE = 2;
@@ -195,7 +195,7 @@ const DoodleArrows: React.FC<{P: Palette; progress: number}> =
 export const PillBadges: React.FC<{P: Palette; handle: string;
   category: string}> = ({P, handle, category}) => {
   /* Guides structure transfer (dimensions only, not style): header row
-     lives INSIDE the safe column (x56..880) as one flex row — pills
+     lives INSIDE the centred column (x64..1016, balanced margins) as one flex row — pills
      shrink/auto-fit, never clip at frame edges or sit on the rail
      (CHECKS defect: both pills overflowed both edges). */
   const cat = (category || "Data & AI").split(/\s+/).slice(0, 3).join(" ");
