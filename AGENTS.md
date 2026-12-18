@@ -393,3 +393,6 @@ Metrics are as observed at analysis time (Dec 2026).
   that lives only in chat does not exist for the next agent.
 - Escalate only when very critical: spending money, account/security
   risk, irreversible damage. Everything else: decide, do, report.
+
+### Heavy animation amendment (19 Dec 2026)
+Slideshow/minimal animation is a rejection. Every scene: continuous particle/grid/scan background, camera push/pan/roll, kinetic type, hero 3D float/morph, staggered animated cards/diagrams/code, whip/blur transitions, animated logo outro; no static >0.5s; >=6 simultaneous motions. Open-source patterns only (Remotion/GSAP/Motion/ShotCraft/Lottie/Manim); VidIQ proprietary = patterns only. Clean safe zones/no overlap unchanged.

@@ -36,3 +36,8 @@ Nothing static >0.8s; clean frames.
   no overlap, no clipping, no duplicate labels (ShotCraft frame QA).
 - Outro last 2s is a clean lockup: logo, follow ask, comment-keyword
   PDF pill, like/comment/share — nothing else moves over it.
+
+## Heavy animation (19 Dec 2026, slideshow rejection)
+- Every scene CONTINUOUS motion, no static >0.5s: particle field, moving grid parallax, scan sweep, camera push/pan/micro-roll, kinetic headline word bob/rotate/glow, hero 3D float/morph glow, staggered cards float, code typing/table scan, whip+blur transitions, outro logo spring+ring pulse.
+- Patterns from open-source practice: Remotion spring/interpolate frame-driven, GSAP stagger/timeline, Motion/Framer variants+parallax, ShotCraft storyboard/frame QA, Lottie/Manim optional. VidIQ is proprietary: patterns only, never a dependency.
+- Clean zones still hard: captions/header fixed, motion inside content band, no overlap/clipping when paused.

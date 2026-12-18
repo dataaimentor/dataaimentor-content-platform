@@ -100,6 +100,26 @@ const Background: React.FC<{accent: string}> = ({accent}) => {
       <div style={{position: "absolute", width: 1100, height: 1100,
         left: 180 + Math.cos(t * 0.45) * 220 - 550, top: 1500 + Math.sin(t * 0.55) * 260 - 550,
         borderRadius: "50%", background: `radial-gradient(circle, ${P.tertiary}${light ? "14" : "26"}, transparent 62%)`}} />
+      {/* Heavy-motion layer (19 Dec): deterministic particle field +
+          moving grid + scan sweep — background never sits static.
+          Patterns: Remotion spring/interpolate, GSAP stagger/parallax,
+          Motion variants; VidIQ proprietary = patterns only. */}
+      {Array.from({length: 42}).map((_, i) => {
+        const seed = (i * 2654435761) % 1000 / 1000;
+        const x = (seed * 1080 + Math.sin(t * (0.5 + seed) + i) * 46 + 1080) % 1080;
+        const y = ((seed * 1920 - t * (70 + seed * 130)) % 1920 + 1920) % 1920;
+        const sz = 4 + seed * 10;
+        return <div key={i} style={{position: "absolute", left: x, top: y, width: sz, height: sz,
+          borderRadius: "50%", background: i % 3 ? accent : P.tertiary,
+          opacity: 0.16 + 0.3 * Math.abs(Math.sin(t * 1.7 + i * 1.3))}} />;
+      })}
+      <div style={{position: "absolute", inset: -200,
+        backgroundImage: `linear-gradient(${accent}14 2px, transparent 2px), linear-gradient(90deg, ${accent}14 2px, transparent 2px)`,
+        backgroundSize: "120px 120px",
+        transform: `translate(${(t * 26) % 120}px, ${(t * 18) % 120}px) rotate(-4deg)`}} />
+      <div style={{position: "absolute", left: 0, right: 0, height: 180,
+        top: ((t * 340) % 2200) - 200,
+        background: `linear-gradient(180deg, transparent, ${accent}20, transparent)`}} />
       <div style={{position: "absolute", width: 980, height: 980,
         left: 468 - 490 + Math.sin(t * 0.35) * 60, top: 740 - 490 + Math.cos(t * 0.3) * 60,
         borderRadius: "50%", border: `3px solid ${accent}${light ? "22" : "2e"}`}} />
@@ -113,7 +133,7 @@ const Eyebrow: React.FC<{text: string}> = ({text}) => {
   const frame = useCurrentFrame();
   if (!text || suppress) return null;
   return <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 34, letterSpacing: 8,
-    color: P.tertiary, textTransform: "uppercase", opacity: ease(frame / 12),
+    color: P.tertiary, textTransform: "uppercase", opacity: ease(frame / 12), transform: `translateX(${(1-ease(frame/12))*-60 + Math.sin(frame*0.08)*4}px)`,
     maxWidth: SAFE.contentWidth}}>{words(text, 6)}</div>;
 };
 
@@ -149,7 +169,8 @@ const Headline: React.FC<{scene: Scene; size?: number; align?: "left" | "center"
         const hot = emphasis.has(word.replace(/[^A-Za-z0-9]/g, "").toLowerCase()) || /\d/.test(word);
         return <span key={i} style={{display: "inline-block", marginRight: "0.24em",
           color: hot ? P.primary : P.ink, opacity: clamp01(s * 1.4),
-          transform: `translateY(${(1 - s) * 70}px)`}}>{word}</span>;
+          transform: `translateY(${(1 - s) * 70 + Math.sin(frame * 0.11 + i * 0.9) * 5}px) rotate(${Math.sin(frame * 0.07 + i) * 1.4}deg) scale(${1 + Math.sin(frame * 0.13 + i * 1.7) * 0.018})`,
+          textShadow: hot ? `0 0 ${18 + Math.sin(frame * 0.2) * 10}px ${P.primary}88` : undefined}}>{word}</span>;
       })}
     </div>
   );
@@ -162,7 +183,7 @@ const Sub: React.FC<{text: string; align?: "left" | "center"}> = ({text, align =
   const e = ease(frame / 16 - 0.3);
   return <div style={{fontFamily: F.headline, fontWeight: 600, fontSize: 44, lineHeight: 1.25,
     color: P.dim, marginTop: 20, textAlign: align, opacity: e, maxWidth: SAFE.contentWidth,
-    transform: `translateY(${(1 - e) * 24}px)`}}>{words(text, 10)}</div>;
+    transform: `translateY(${(1 - e) * 24 + Math.sin(frame * 0.09) * 4}px)`}}>{words(text, 10)}</div>;
 };
 
 const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}) => {
@@ -171,8 +192,8 @@ const TableActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress
   const rows = scene.tableRows;
   return (
     <div style={{width: "100%", borderRadius: 36, overflow: "hidden", border: `3px solid ${P.primary}55`,
-      background: P.panel || "rgba(8,4,24,0.72)", transform: `scale(${0.97 + progress * 0.05})`,
-      boxShadow: `0 40px 100px rgba(0,0,0,0.45)`}}>
+      background: P.panel || "rgba(8,4,24,0.72)", transform: `perspective(1200px) rotateX(${Math.sin(frame*0.06)*2.2}deg) rotateY(${Math.cos(frame*0.05)*2.6}deg) translateY(${Math.sin(frame*0.1)*9}px) scale(${0.97 + progress * 0.05})`,
+      boxShadow: `0 40px 100px rgba(0,0,0,0.45), 0 0 ${40+Math.sin(frame*0.18)*22}px ${P.primary}44`}}>
       {rows.map((row, r) => {
         const drop = ease(frame / 14 - r * 0.22);
         const last = r === rows.length - 1;
@@ -206,8 +227,8 @@ const CodeActor: React.FC<{scene: Scene; progress: number}> = ({scene, progress}
     <div style={{width: "100%", minHeight: 380, display: "flex", flexDirection: "column",
       justifyContent: "center", borderRadius: 36, border: `3px solid ${P.tertiary}55`,
       background: P.panel || "rgba(8,4,24,0.78)", padding: "48px 52px",
-      boxShadow: "0 40px 100px rgba(0,0,0,0.45)",
-      transform: `scale(${0.97 + progress * 0.05})`}}>
+      transform: `perspective(1200px) rotateX(${Math.cos(frame*0.055)*2}deg) rotateY(${Math.sin(frame*0.06)*2.4}deg) translateY(${Math.cos(frame*0.09)*9}px) scale(${0.97 + progress * 0.05})`,
+      boxShadow: `0 40px 100px rgba(0,0,0,0.45), 0 0 ${40+Math.cos(frame*0.17)*22}px ${P.tertiary}44`}}>
       {lines.map((line, i) => {
         const shown = line.slice(0, Math.max(0, budget));
         budget -= line.length;
@@ -243,7 +264,7 @@ const LockedList: React.FC<{scene: Scene}> = ({scene}) => {
             border: `3px solid ${active ? P.primary : done ? P.success : "rgba(255,250,240,0.16)"}`,
             background: active ? `${P.primary}1f` : (P.panel || "rgba(8,4,24,0.55)"),
             opacity: done || active ? 1 : 0.45,
-            transform: `translateX(${(1 - enter) * 90}px) scale(${active ? 1 + Math.sin(frame * 0.16) * 0.012 : 1})`}}>
+            transform: `translateX(${(1 - enter) * 90 + Math.sin(frame * 0.1 + i * 1.4) * 7}px) translateY(${Math.cos(frame * 0.12 + i) * 5}px) rotate(${Math.sin(frame*0.08+i)*0.7}deg) scale(${active ? 1.03 + Math.sin(frame * 0.16) * 0.018 : 1})`}}>
             <div style={{fontSize: 48, color: done ? P.success : P.dim}}>{done ? "✓" : active ? "›" : "🔒"}</div>
             <div style={{fontFamily: POPPINS, fontWeight: 800, fontSize: 47, lineHeight: 1.15, color: P.ink}}>
               {words(item, 4)}
@@ -967,7 +988,12 @@ const Outro: React.FC<{handle: string; keyword?: string}> = ({handle, keyword}) 
         <img src={logo} style={{width: 320, height: 320, borderRadius: 72,
           objectFit: "cover", flexShrink: 0,
           boxShadow: `0 24px 80px ${P.primary}55`,
-          transform: `scale(${0.92 + enter * 0.08})`}} />
+          transform: `translateY(${Math.sin(frame * 0.14) * 10}px) rotate(${Math.sin(frame * 0.07) * 3}deg) scale(${0.82 + spring({frame, fps: FPS, config: {damping: 10, stiffness: 170, mass: 0.8}}) * 0.2 + Math.sin(frame * 0.18) * 0.015})`}} />
+        <div style={{position: "absolute", width: 360 + Math.sin(frame * 0.2) * 24,
+          height: 360 + Math.sin(frame * 0.2) * 24, borderRadius: "50%",
+          border: `5px solid ${P.primary}66`, opacity: 0.55 + Math.sin(frame * 0.2) * 0.3,
+          transform: `translateY(-285px) rotate(${frame * 1.6}deg)`, zIndex: -1,
+          borderTopColor: P.secondary, pointerEvents: "none"}} />
         <div style={{fontFamily: F.headline, fontWeight: 900, fontSize: 72,
           color: P.ink, textAlign: "center", lineHeight: 1.15,
           maxWidth: SAFE.contentWidth}}>
@@ -1009,13 +1035,21 @@ const SceneView: React.FC<{scene: Scene; format: Format; handle: string;
   const duration = Math.round(scene.durationSec * FPS);
   const progress = clamp01(frame / Math.max(1, duration - 1));
   const visibility = Math.min(ease(frame / 8), ease((duration - frame) / 8));
+  /* Continuous camera: slow push + parallax pan + micro roll every
+     frame; entrance whip + exit slide/blur transition (no static
+     >0.5s, no slideshow cuts). Seed varies direction per reel. */
+  const dir = stickerSeed % 2 ? 1 : -1;
+  const cam = `translate(${dir * (progress - 0.5) * 34 + Math.sin(frame * 0.045) * 10}px, ${Math.cos(frame * 0.04) * 12 - progress * 18}px) rotate(${Math.sin(frame * 0.03) * 0.55}deg) scale(${1.015 + progress * 0.045 + Math.sin(frame * 0.06) * 0.006})`;
+  const transIn = ease(frame / 10), transOut = ease((duration - frame) / 10);
+  const trans = `translateX(${dir * ((1 - transIn) * 90 - (1 - transOut) * 90)}px)`;
+  const blur = (1 - Math.min(transIn, transOut)) * 7;
   return (
     <SuppressEyebrowCtx.Provider value={stickerPack === "ransom-tiles" || stickerPack === "pill-badges"}>
     <AbsoluteFill style={{opacity: visibility}}>
       <Background accent={scene.type === "cta" ? P.secondary : P.primary} />
       <div style={{position: "absolute", inset: 0,
-        transform: recipeTransform(scene.recipe || "", frame, progress),
-        filter: recipeFilter(scene.recipe || "", progress),
+        transform: `${cam} ${trans} ${recipeTransform(scene.recipe || "", frame, progress)}`,
+        filter: `${recipeFilter(scene.recipe || "", progress)} blur(${blur}px)`,
         transformOrigin: layout === "offset-right" ? "55% 42%"
           : layout === "bottom-third" ? "43% 55%"
           : layout === "top-heavy" ? "43% 32%" : "43% 42%"}}>

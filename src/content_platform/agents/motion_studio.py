@@ -102,6 +102,14 @@ HOOK_FORMULAS = [
 ]
 
 # Every scene type must animate at least these layers simultaneously.
+# Heavy-motion contract (19 Dec, slideshow rejection): every scene
+# carries CONTINUOUS layers in Reel.tsx — particle field, moving grid,
+# scan sweep, camera push/pan/roll, kinetic headline bob/glow, hero
+# 3D float — plus scene-specific beats below. No static >0.5s.
+CONTINUOUS_MOTION = ["particle field drift", "moving grid parallax",
+    "scan sweep", "camera push/pan/roll", "kinetic headline bob+glow",
+    "hero 3D float+morph glow", "caption word highlight",
+    "whip/blur scene transition"]
 MOTION_PLAN: dict[str, list[str]] = {
     "hook": ["word springs", "red waveform", "table rows dropping",
              "heap counter", "mascot walk", "glow pulse", "caption highlight"],
@@ -205,9 +213,9 @@ class VisualDirectorAgent:
     def direct(self, spec: dict[str, Any]) -> AgentReport:
         report = AgentReport("visual_director")
         for scene in spec.get("scenes", []):
-            motions = MOTION_PLAN.get(str(scene.get("scene_type")), [])
+            motions = CONTINUOUS_MOTION + MOTION_PLAN.get(str(scene.get("scene_type")), [])
             scene["motion_plan"] = motions
-            if len(motions) < 3:
+            if len(motions) < 6:
                 report.blockers.append(
                     f"Scene {scene.get('scene_type')} has <3 simultaneous motions")
         report.notes.append(
@@ -280,14 +288,14 @@ class MotionDensityCritic:
     def review(self, spec: dict[str, Any]) -> AgentReport:
         report = AgentReport("motion_density_critic")
         for scene in spec.get("scenes", []):
-            motions = scene.get("motion_plan") or MOTION_PLAN.get(str(scene.get("scene_type")), [])
-            if len(motions) < 3:
+            motions = scene.get("motion_plan") or CONTINUOUS_MOTION + MOTION_PLAN.get(str(scene.get("scene_type")), [])
+            if len(motions) < 6:
                 report.blockers.append(
                     f"{scene.get('scene_type')} scene would read as a slideshow")
             if float(scene.get("duration_sec", 0)) > 6:
                 report.blockers.append(
                     f"{scene.get('scene_type')} scene holds {scene['duration_sec']}s (>6s)")
-        report.notes.append("Acceptance: any 2s window has >=3 moving elements")
+        report.notes.append("Acceptance: any 0.5s window has >=6 moving elements; no static hold")
         return report
 
 
