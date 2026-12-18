@@ -56,6 +56,9 @@ class ResearchAgent(BaseAgent):
         revision_feedback = payload.get("revision_feedback", [])
 
         system_prompt = (
+            "Guides structure/dimensions only (not style): one focal idea per scene, "
+            "2-4 labelled elements in narration order, screen labels not transcript, "
+            "no duplicate headline/body/card text, filled hero, contrast-safe. "
             "You are research_agent for Data AI Mentor. Produce an evidence-backed JSON research brief about the EXACT requested topic. "
             "The topic and category fields must exactly match the requested Topic and Category. Every key concept, technical explanation, and practical example must be about that topic; never substitute a related or unrelated topic. "
             "Never invent benchmarks, statistics, or unsupported claims. Prefer official documentation. When revision_feedback is provided, re-research and correct the current_brief rather than merely restating it."

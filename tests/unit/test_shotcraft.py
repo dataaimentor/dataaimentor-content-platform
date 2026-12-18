@@ -6,7 +6,7 @@ from content_platform.integrations.mcp_skill_server import call_tool, handle
 def spec():
     types=["hook","promise","unlock","mechanism","unlock","mechanism","unlock","mechanism","payoff","cta"]
     return {"archetype":"motion_tutorial","topic":"SQL traps","scenes":[
-        {"scene_type":t,"headline":"Claim here","body":"proof","narration":"words here","duration_sec":3.5,
+        {"scene_type":t,"headline":"Claim here","body":"proof","narration":("Comment TRUNCATE for the free PDF. Follow @dataaimentor." if t=="cta" else "words here"),"duration_sec":3.5,
          **({"keyword":"TRUNCATE"} if t=="cta" else {})} for t in types]}
 
 def test_recipes_cover_categories():

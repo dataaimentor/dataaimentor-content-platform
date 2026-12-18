@@ -18,6 +18,9 @@ class ContentStrategyAgent(BaseAgent):
         qa_feedback = payload.get("qa_feedback", [])
         content_format = payload.get("format", "reel")
         system_prompt = (
+            "Guides structure/dimensions only (not style): one focal idea per scene, "
+            "2-4 labelled elements in narration order, screen labels not transcript, "
+            "no duplicate headline/body/card text, filled hero, contrast-safe. "
             "You are content_strategy_agent for Data AI Mentor. Convert the research brief into a "
             "structured content plan with format, archetype, hook, learning_objective, and companion_formats. When QA feedback is supplied, revise the content strategy to directly resolve each blocker; do not ignore critical feedback."
         )
@@ -29,7 +32,7 @@ class ContentStrategyAgent(BaseAgent):
             f"Content format: {content_format}\n"
             f"QA feedback requiring rework: {qa_feedback}\n"
             "Return JSON with recommended_format, archetype, hook, target_audience, learning_objective, companion_formats, and a concise rework_rationale. When feedback is supplied, materially revise the hook/approach to address it. "
-            "Also return motion_cards: exactly 3 objects {title (<=6 words, a fix/tool/trap), body (<=25 words), terminal_lines (1-3 short code/CLI lines, <=54 chars each)} for a numbered-fix tutorial reel, plus lead_magnet_keyword (one specific uppercase word for this topic). Hooks must lead with a mistake, myth, interview trap or career stakes, never a lesson title."
+            "Also return motion_cards: exactly 3 objects {title (<=6 words, a fix/tool/trap), body (<=25 words), terminal_lines (1-3 short code/CLI lines, <=54 chars each)} for a numbered-fix tutorial reel, plus lead_magnet_keyword (one specific uppercase word for this topic). Hook = first scene/poster headline: curiosity, contrarian or pain claim, <=8 words, big on screen, never a generic topic/lesson title (no 'X Explained/Overview/matters in production'); keyword is spoken and shown within the first 3 seconds, so the hook must land before it."
         )
         return system_prompt, user_prompt
 

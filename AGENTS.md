@@ -30,11 +30,17 @@ invisible (TIMEZONE/SCHEMA reels failed exactly here).
 - **Top 12%** (y < 220): IG top bar. Nothing important.
 - **Bottom 25%** (y > 1440): handle, caption, audio ticker. Nothing
   important — only full-bleed decorative background may bleed in.
-- **Right rail** (x > 880, lower two-thirds): like/comment/share/save.
-  Logo, mascot, stickers, and text never sit on the rail.
+- **Right rail** (icons x > ~950, lower two-thirds): like/comment/
+  share/save. Glyphs and the caption pill never sit under rail icons;
+  panel/background may extend beneath them.
 - Header row (handle / mascot / pill badges) at y ≈ 248.
-- Content band: x = 56–880, y = 336–1200 (`remotion/src/safe.ts` is the
-  contract; every format, sticker, poster, and outro obeys it).
+- Content band: x = 64–1016, y = 336–1152 — BALANCED 64px margins,
+  column centre = frame centre 540, everything centred horizontally
+  (owner rejection: x56–880 read left-shifted). `remotion/src/safe.ts`
+  is the contract; every format, sticker, poster, and outro obeys it.
+- **First scene = strong hook**: poster + hook headline is a big
+  centred curiosity/contrarian/pain claim (≤8 words), never a generic
+  topic/lesson title; keyword spoken AND on-screen within first 3s.
 - **Captions at 62–72% of frame height** (lower edge ≈ y 1340), ≤5 words
   per window, pill/stroke backing, left of the rail. Captions at the
   bottom edge are a defect, not a style.
@@ -396,3 +402,16 @@ Metrics are as observed at analysis time (Dec 2026).
 
 ### Heavy animation amendment (19 Dec 2026)
 Slideshow/minimal animation is a rejection. Every scene: continuous particle/grid/scan background, camera push/pan/roll, kinetic type, hero 3D float/morph, staggered animated cards/diagrams/code, whip/blur transitions, animated logo outro; no static >0.5s; >=6 simultaneous motions. Open-source patterns only (Remotion/GSAP/Motion/ShotCraft/Lottie/Manim); VidIQ proprietary = patterns only. Clean safe zones/no overlap unchanged.
+
+### Guides structure/dimensions amendment (19 Dec 2026, CHECKS rejection)
+Borrow guides STRUCTURE/DIMENSIONS only — never its exact styles/formats:
+1080x1920, centred column x64-1016 (balanced 64px margins, centre 540; caption pill capped rail-clear), header row inside safe width (pills
+auto-fit, never clipped/rail), ONE focal panel y336-1152, captions
+reserved y1208-1372, 2-4 labelled elements introduced in narration
+order, screen labels not transcript, contrast >=4.5, min readable type.
+No fixed-height empty gradient hero/book: panel is content-sized and
+FILLED (kicker/headline/rows-or-diagram/keyword); cards inside panel;
+no duplicate headline/body/card text; bars/diagrams inside reserved
+rows, never overlays over cards/captions. Cover poster (1s) and outro
+(last 2s logo/follow/comment) follow same dimensions, unique
+palette/format/font/animation per reel, heavy motion, no clipping/empty.

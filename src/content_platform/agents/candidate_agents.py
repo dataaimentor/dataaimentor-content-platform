@@ -17,7 +17,10 @@ from pathlib import Path
 from typing import Any
 
 _WORD = re.compile(r"[a-z0-9]+")
-_NEG = {"stop", "never", "wrong", "skip", "breaks", "fails", "slow", "trap", "mistake", "free"}
+_NEG = {"stop", "never", "wrong", "skip", "breaks", "fails", "slow", "trap", "mistake", "free",
+        "nobody", "secret", "hidden", "myth", "lie", "kills", "silent", "why", "vs"}
+_GENERIC = ("matters in production", "explained", "overview", "introduction",
+            "guide to", "deep dive", "everything you need", "mastering")
 
 
 def _tokens(text: str) -> list[str]:
@@ -87,6 +90,11 @@ def score_hook(hook: str, retriever: PastContentRetriever | None = None) -> floa
     score += 1.2 if any(w.isdigit() for w in words) else 0.0
     score += 0.8 if hook.strip().endswith(("?", "!")) else 0.0
     score -= 0.15 * max(0, len(hook) - 52)
+    # Keyword must be spoken inside first 3s: hook <=8 words before it.
+    score -= 0.6 * max(0, len(words) - 8)
+    # Generic lesson-title hooks are a rejection, not a hook.
+    if any(g in hook.lower() for g in _GENERIC):
+        score -= 3.0
     if retriever:
         score += min(1.5, retriever.relevance(hook))
     return round(score, 3)
