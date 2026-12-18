@@ -1,0 +1,52 @@
+{
+  "plan_id": "plan_dw-star-vs-snowflake-001_05b576",
+  "topic": "Star Schema vs Snowflake Schema",
+  "brief_id": "dw-star-vs-snowflake-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Architectural Trap & Fix",
+    "hook": "Star or snowflake schema? Most pick wrong.",
+    "target_audience": "Data Engineers and Analytics Engineers designing warehouse models on modern columnar engines.",
+    "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+    "companion_formats": [
+      "carousel",
+      "newsletter",
+      "linkedin-post"
+    ],
+    "rework_rationale": "Initial content strategy tailored for a fast-paced tutorial reel exposing the common anti-pattern of over-normalizing analytical warehouses.",
+    "motion_cards": [
+      {
+        "title": "Trap: Over-Normalizing Dimension Hierarchies",
+        "body": "Splitting products into categories and subcategories creates multi-level joins that degrade columnar scan efficiency and inflate query runtime.",
+        "terminal_lines": [
+          "-- Snowflake Schema Join Overhead",
+          "JOIN dim_subcategory USING (subcategory_id)",
+          "JOIN dim_category USING (category_id)"
+        ]
+      },
+      {
+        "title": "Fix: Denormalize Dimensions for Columnar Scans",
+        "body": "Star schemas flatten hierarchies into single tables. Columnar storage compresses repeated strings natively with virtually zero storage penalty.",
+        "terminal_lines": [
+          "-- Star Schema Fast Lookup",
+          "SELECT sum(f.revenue)",
+          "FROM fact_sales f JOIN dim_product USING (prod_id)"
+        ]
+      },
+      {
+        "title": "Rule: Choose Snowflaking for High Churn",
+        "body": "Only snowflake when low-cardinality bridge tables prevent massive dimensional updates across millions of historical rows.",
+        "terminal_lines": [
+          "-- Isolated dimension update",
+          "UPDATE dim_geography SET tax_tier = 'A'",
+          "WHERE region_code = 'EMEA';"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SCHEMA",
+    "comment_question": "Star or snowflake: which does your team use?"
+  },
+  "formats": [
+    "reel"
+  ]
+}

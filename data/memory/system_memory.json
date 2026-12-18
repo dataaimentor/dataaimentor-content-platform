@@ -2440,6 +2440,96 @@
       "error_type": null,
       "prompt_tokens": 240,
       "completion_tokens": 520
+    },
+    {
+      "timestamp": "2026-12-18T10:20:21.864825+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 13784.91,
+      "error_type": null,
+      "prompt_tokens": 482,
+      "completion_tokens": 2527
+    },
+    {
+      "timestamp": "2026-12-18T10:20:36.840640+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 14920.98,
+      "error_type": null,
+      "prompt_tokens": 256,
+      "completion_tokens": 1592
+    },
+    {
+      "timestamp": "2026-12-18T10:22:06.364053+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T10:22:06.803023+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T10:22:06.995077+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T10:22:06.999199+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.06,
+      "error_type": null,
+      "prompt_tokens": 1775,
+      "completion_tokens": 78
+    },
+    {
+      "timestamp": "2026-12-18T10:22:07.196566+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T10:22:07.347631+00:00",
+      "model_key": "openrouter:google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-18T10:22:07.351865+00:00",
+      "model_key": "mock-reasoning",
+      "provider": "mock",
+      "success": true,
+      "latency_ms": 0.03,
+      "error_type": null,
+      "prompt_tokens": 124,
+      "completion_tokens": 35
     }
   ],
   "events": [
@@ -5598,6 +5688,66 @@
       "source": "orchestrator",
       "details": {
         "task_id": "task-5056cfb0c059",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:20:08.063822+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-86d14a8f0170",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:20:21.888036+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-86d14a8f0170",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:20:21.903631+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-4f834005b576",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:20:36.857108+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-4f834005b576",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:22:07.056703+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-8a04b46edc03",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T10:22:07.367125+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-8a04b46edc03",
         "agent": "reliability_agent",
         "status": "COMPLETED",
         "used_fallback": false

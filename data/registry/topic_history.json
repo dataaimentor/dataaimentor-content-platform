@@ -584,6 +584,14 @@
       "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
       "concept_fingerprint": "2d7965bb60298e02",
       "recorded_at": "2026-12-18T07:32:07.320129+00:00"
+    },
+    {
+      "content_id": "cnt-1383a43990",
+      "topic": "Star Schema vs Snowflake Schema",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+      "concept_fingerprint": "c5c98a23caf478c1",
+      "recorded_at": "2026-12-18T10:20:36.865170+00:00"
     }
   ]
 }

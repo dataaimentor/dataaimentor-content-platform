@@ -9268,6 +9268,208 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-86d14a8f0170",
+      "idempotency_key": "research_agent:research_topic:fb2c1fad",
+      "created_at": "2026-12-18T10:20:08.050952+00:00",
+      "updated_at": "2026-12-18T10:20:21.876470+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Star Schema vs Snowflake Schema",
+        "category": "Data Warehousing"
+      },
+      "output_ref": {
+        "brief_id": "dw-star-vs-snowflake-001",
+        "topic": "Star Schema vs Snowflake Schema",
+        "category": "Data Warehousing",
+        "target_audience": "Data engineers, analytics engineers, and data warehouse architects deciding on dimensional modeling designs.",
+        "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Star schema denormalization: Fact tables connect directly to single-level, denormalized dimension tables, optimizing for read simplicity and fast join performance.",
+          "Snowflake schema normalization: Dimension tables are decomposed into normalized hierarchies (3NF), minimizing data redundancy and update anomalies at the expense of query complexity.",
+          "Columnar architecture impact: Cloud data warehouses leverage compression and columnar projection, which significantly reduces the storage advantage historically offered by a snowflake schema."
+        ],
+        "technical_explanation": "In dimensional modeling, both the star schema and the snowflake schema organize analytical data into centralized fact tables containing numerical metrics, surrounded by descriptive dimension tables. In a star schema, each dimension table is completely denormalized, meaning attributes at all hierarchical levels (such as item, category, and department) reside in a single table with foreign keys directly linking to the fact table. In contrast, a snowflake schema normalizes dimensions by breaking hierarchical relationships into separate lookup tables, creating a multi-tiered structure that branches out like a snowflake. While a snowflake schema reduces data duplication and simplifies maintenance for slowly changing attributes across shared dimensions, it requires database engines to execute multi-hop joins across normalized tables. Conversely, the star schema remains the default industry recommendation for business intelligence workloads because it simplifies SQL queries, minimizes join complexity, and performs exceptionally well on modern columnar warehouses where compression mitigates disk bloat.",
+        "practical_example": {
+          "language": "python",
+          "code": "import duckdb\n\ncon = duckdb.connect()\n\n# Star schema query: Single join between fact and denormalized dimension\nstar_query = \"\"\"\nSELECT d.category_name, SUM(f.revenue) AS total_revenue\nFROM fact_sales f\nJOIN dim_product d ON f.product_key = d.product_key\nGROUP BY d.category_name;\n\"\"\"\n\n# Snowflake schema query: Multi-table join across normalized hierarchy\nsnowflake_query = \"\"\"\nSELECT c.category_name, SUM(f.revenue) AS total_revenue\nFROM fact_sales f\nJOIN dim_product p ON f.product_key = p.product_key\nJOIN dim_subcategory s ON p.subcategory_key = s.subcategory_key\nJOIN dim_category c ON s.category_key = c.category_key\nGROUP BY c.category_name;\n\"\"\"\n\n# Both queries produce equivalent results, but the star schema requires fewer joins.",
+          "explanation": "Illustrates how aggregating metrics at an attribute hierarchy level requires only one join in a star schema, whereas a snowflake schema demands traversal through multiple intermediate normalized tables."
+        },
+        "common_mistakes": [
+          "Over-normalizing into a snowflake schema solely to eliminate data redundancy, ignoring the cognitive overhead and join cost imposed on BI users and query engines.",
+          "Assuming snowflake schema always degrades performance on modern cloud data warehouses without testing how engines optimize metadata pruning and join pushdowns."
+        ],
+        "official_references": [
+          {
+            "title": "Kimball Group - Fundamental Dimensional Modeling Techniques",
+            "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+            "checked_at": "2025-02-18"
+          },
+          {
+            "title": "AWS Redshift Best Practices for Designing Tables",
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-star-snowflakes.html",
+            "checked_at": "2025-02-18"
+          }
+        ],
+        "recommended_formats": [
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on modern analytical trade-offs where columnar compression, optimizer improvements, and BI tool requirements influence the decision between star and snowflake designs.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-02-18"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-4f834005b576",
+      "idempotency_key": "content_strategy_agent:plan_content:6f435ca1",
+      "created_at": "2026-12-18T10:20:21.892884+00:00",
+      "updated_at": "2026-12-18T10:20:36.845941+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dw-star-vs-snowflake-001",
+          "topic": "Star Schema vs Snowflake Schema",
+          "category": "Data Warehousing",
+          "target_audience": "Data engineers, analytics engineers, and data warehouse architects deciding on dimensional modeling designs.",
+          "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Star schema denormalization: Fact tables connect directly to single-level, denormalized dimension tables, optimizing for read simplicity and fast join performance.",
+            "Snowflake schema normalization: Dimension tables are decomposed into normalized hierarchies (3NF), minimizing data redundancy and update anomalies at the expense of query complexity.",
+            "Columnar architecture impact: Cloud data warehouses leverage compression and columnar projection, which significantly reduces the storage advantage historically offered by a snowflake schema."
+          ],
+          "technical_explanation": "In dimensional modeling, both the star schema and the snowflake schema organize analytical data into centralized fact tables containing numerical metrics, surrounded by descriptive dimension tables. In a star schema, each dimension table is completely denormalized, meaning attributes at all hierarchical levels (such as item, category, and department) reside in a single table with foreign keys directly linking to the fact table. In contrast, a snowflake schema normalizes dimensions by breaking hierarchical relationships into separate lookup tables, creating a multi-tiered structure that branches out like a snowflake. While a snowflake schema reduces data duplication and simplifies maintenance for slowly changing attributes across shared dimensions, it requires database engines to execute multi-hop joins across normalized tables. Conversely, the star schema remains the default industry recommendation for business intelligence workloads because it simplifies SQL queries, minimizes join complexity, and performs exceptionally well on modern columnar warehouses where compression mitigates disk bloat.",
+          "practical_example": {
+            "language": "python",
+            "code": "import duckdb\n\ncon = duckdb.connect()\n\n# Star schema query: Single join between fact and denormalized dimension\nstar_query = \"\"\"\nSELECT d.category_name, SUM(f.revenue) AS total_revenue\nFROM fact_sales f\nJOIN dim_product d ON f.product_key = d.product_key\nGROUP BY d.category_name;\n\"\"\"\n\n# Snowflake schema query: Multi-table join across normalized hierarchy\nsnowflake_query = \"\"\"\nSELECT c.category_name, SUM(f.revenue) AS total_revenue\nFROM fact_sales f\nJOIN dim_product p ON f.product_key = p.product_key\nJOIN dim_subcategory s ON p.subcategory_key = s.subcategory_key\nJOIN dim_category c ON s.category_key = c.category_key\nGROUP BY c.category_name;\n\"\"\"\n\n# Both queries produce equivalent results, but the star schema requires fewer joins.",
+            "explanation": "Illustrates how aggregating metrics at an attribute hierarchy level requires only one join in a star schema, whereas a snowflake schema demands traversal through multiple intermediate normalized tables."
+          },
+          "common_mistakes": [
+            "Over-normalizing into a snowflake schema solely to eliminate data redundancy, ignoring the cognitive overhead and join cost imposed on BI users and query engines.",
+            "Assuming snowflake schema always degrades performance on modern cloud data warehouses without testing how engines optimize metadata pruning and join pushdowns."
+          ],
+          "official_references": [
+            {
+              "title": "Kimball Group - Fundamental Dimensional Modeling Techniques",
+              "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+              "checked_at": "2025-02-18"
+            },
+            {
+              "title": "AWS Redshift Best Practices for Designing Tables",
+              "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-star-snowflakes.html",
+              "checked_at": "2025-02-18"
+            }
+          ],
+          "recommended_formats": [
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on modern analytical trade-offs where columnar compression, optimizer improvements, and BI tool requirements influence the decision between star and snowflake designs.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-02-18"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Architectural Trap & Fix",
+        "hook": "Normalizing dimension tables in BigQuery or Snowflake isn't clean engineering—it's burning your compute budget on redundant joins.",
+        "target_audience": "Data Engineers and Analytics Engineers designing warehouse models on modern columnar engines.",
+        "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+        "companion_formats": [
+          "carousel",
+          "newsletter",
+          "linkedin-post"
+        ],
+        "rework_rationale": "Initial content strategy tailored for a fast-paced tutorial reel exposing the common anti-pattern of over-normalizing analytical warehouses.",
+        "motion_cards": [
+          {
+            "title": "Trap: Over-Normalizing Dimension Hierarchies",
+            "body": "Splitting products into categories and subcategories creates multi-level joins that degrade columnar scan efficiency and inflate query runtime.",
+            "terminal_lines": [
+              "-- Snowflake Schema Join Overhead",
+              "JOIN dim_subcategory USING (subcategory_id)",
+              "JOIN dim_category USING (category_id)"
+            ]
+          },
+          {
+            "title": "Fix: Denormalize Dimensions for Columnar Scans",
+            "body": "Star schemas flatten hierarchies into single tables. Columnar storage compresses repeated strings natively with virtually zero storage penalty.",
+            "terminal_lines": [
+              "-- Star Schema Fast Lookup",
+              "SELECT sum(f.revenue)",
+              "FROM fact_sales f JOIN dim_product USING (prod_id)"
+            ]
+          },
+          {
+            "title": "Rule: Choose Snowflaking for High Churn",
+            "body": "Only snowflake when low-cardinality bridge tables prevent massive dimensional updates across millions of historical rows.",
+            "terminal_lines": [
+              "-- Isolated dimension update",
+              "UPDATE dim_geography SET tax_tier = 'A'",
+              "WHERE region_code = 'EMEA';"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SCHEMA"
+      },
+      "attempt_count": 1,
+      "max_retries": 2,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-8a04b46edc03",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:df8c40ca",
+      "created_at": "2026-12-18T10:22:07.045685+00:00",
+      "updated_at": "2026-12-18T10:22:07.356674+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter:google/gemini-3.8-flash": {
+            "provider": "openrouter",
+            "calls": 5,
+            "successes": 2,
+            "failures": 3,
+            "rate_limits": 0,
+            "total_latency_ms": 28705.89,
+            "last_error": "ProviderError",
+            "success_rate": 0.4,
+            "avg_latency_ms": 5741.18
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.06,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.06
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "All configured free-tier and mock providers are operating within thresholds."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

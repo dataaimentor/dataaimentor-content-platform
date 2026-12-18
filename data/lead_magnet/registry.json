@@ -1,4 +1,13 @@
 {
   "version": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "keyword": "SCHEMA",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-schema.pdf",
+      "title": "Star Schema vs Snowflake Schema Guide",
+      "pages": 11,
+      "content_id": "cnt-1383a43990",
+      "date": "2026-12-18"
+    }
+  ]
 }

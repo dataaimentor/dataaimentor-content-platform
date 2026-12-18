@@ -49,6 +49,13 @@
       "hook": "Used RANK? Your top 3 may have 4 rows.",
       "hook_pattern": "statement",
       "at": "2026-12-18T06:32:08+00:00"
+    },
+    {
+      "content_id": "cnt-1383a43990",
+      "topic": "Star Schema vs Snowflake Schema",
+      "hook": "Star or snowflake schema? Most pick wrong.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-18T10:22:07+00:00"
     }
   ]
 }
