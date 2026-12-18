@@ -52,7 +52,9 @@ def _make_webhook(comment_id: str, media_id: str, username: str = "learner1", te
     }
 
 
-def _setup_lead_magnet(tmp_path: Path, fail_comment_ids: set[str] | None = None, comment_enabled: bool = True, lm_enabled: bool = True):
+def _setup_lead_magnet(tmp_path: Path, fail_comment_ids: set[str] | None = None, comment_enabled: bool = True, lm_enabled: bool = True, follow_gate: bool = False, gate_poller=None, gate_state=None):
+    # Direct-PDF assertions below pin FOLLOW_GATE=false explicitly; the
+    # default (gate on) is covered by the follow-gate tests at the bottom.
     cfg = load_platform_config()
     sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
     registry = ContentRegistry(sm)
@@ -66,7 +68,8 @@ def _setup_lead_magnet(tmp_path: Path, fail_comment_ids: set[str] | None = None,
         if cid in fail_set:
             return 500, {"error": {"message": "Temporary Meta error", "code": 1}}
         with lock:
-            sent_dms.append({"comment_id": cid, "text": body["message"]["text"]})
+            sent_dms.append({"comment_id": cid, "text": body["message"]["text"],
+                             "quick_replies": body["message"].get("quick_replies")})
             msg_id = f"mid_{len(sent_dms)}"
         return 200, {"message_id": msg_id, "recipient_id": "ig_user_99"}
 
@@ -83,6 +86,9 @@ def _setup_lead_magnet(tmp_path: Path, fail_comment_ids: set[str] | None = None,
         template_renderer=DMTemplateRenderer(),
         comment_automation_enabled=comment_enabled,
         lead_magnet_enabled=lm_enabled,
+        follow_gate=follow_gate,
+        gate_poller=gate_poller,
+        gate_state=gate_state,
     )
     return sm, registry, delivery_history, handler, sent_dms
 
@@ -150,11 +156,13 @@ def test_4_reel_without_pdf_does_not_send_generic_link(tmp_path: Path) -> None:
     assert sent_dms == []
 
 
-def test_5_unrelated_carousel_or_image_does_not_receive_reel_pdf(tmp_path: Path) -> None:
+def test_5_carousel_covered_guide_rejected(tmp_path: Path) -> None:
+    # Carousel captions offer the catalog guide, so a carousel comment is
+    # covered (gated by default; direct here only because FOLLOW_GATE=false
+    # is pinned in _setup_lead_magnet). Non-reel/carousel formats get nothing.
     _sm, registry, _dh, handler, sent_dms = _setup_lead_magnet(tmp_path)
-    _register_reel_with_pdf(registry, "REEL_A", "Python Reel", "ig_reel_1", "G1", "python.pdf")
     registry.register_item(
-        topic="SQL Carousel",
+        topic="SQL Window Functions Carousel",
         category="SQL",
         pillar="Data Engineering",
         content_format="carousel",
@@ -163,11 +171,18 @@ def test_5_unrelated_carousel_or_image_does_not_receive_reel_pdf(tmp_path: Path)
         content_id="CAR_1",
     )
     registry.set_instagram_media_id("CAR_1", "ig_car_1")
-
     res = handler.process_webhook(_make_webhook("c_car", "ig_car_1"))[0]
-    assert res["status"] == "rejected"
-    assert res["reason"] == "not_a_reel"
-    assert sent_dms == []
+    assert res["status"] == "sent" and res["pdf_url"].endswith(".pdf")
+    assert ".pdf" in sent_dms[0]["text"]
+
+    registry.register_item(
+        topic="SQL Image", category="SQL", pillar="Data Engineering",
+        content_format="guide", difficulty="beginner",
+        learning_objective="Explain SQL joins visually.", content_id="IMG_1")
+    registry.set_instagram_media_id("IMG_1", "ig_img_1")
+    res = handler.process_webhook(_make_webhook("c_img", "ig_img_1"))[0]
+    assert res["status"] == "rejected" and res["reason"] == "unsupported_format"
+    assert len(sent_dms) == 1
 
 
 def test_6_duplicate_webhook_events_do_not_send_duplicate_dms(tmp_path: Path) -> None:
@@ -340,3 +355,121 @@ def test_15_delivery_history_separate_from_pub_history_and_webhook_security_and_
     assert rows[0]["reel_title"] == "Python Decorators"
     assert rows[0]["associated_pdf_filename"] == "python-decorators.pdf"
     assert rows[0]["successful_deliveries"] == 1
+
+
+def _gate_setup(tmp_path: Path, following: list):
+    """Webhook handler + poller sharing one gate state; sender records all DMs."""
+    from content_platform.lead_magnet.catalog import LeadMagnetCatalog
+    from content_platform.lead_magnet.comment_poller import CommentKeywordPoller, StateFile
+
+    sent: list[dict[str, Any]] = []
+
+    def transport(_m: str, _u: str, _h: dict, body: dict[str, Any], _t: int) -> tuple[int, dict]:
+        sent.append(body)
+        return 200, {"message_id": f"mid_{len(sent)}", "recipient_id": "ig_user_99"}
+
+    cfg = load_platform_config()
+    sm = StateManager(data_dir=tmp_path, schemas_dir=cfg.resolve_path("schemas_dir"))
+    registry = ContentRegistry(sm)
+    client = MetaMessagingClient(access_token="tok", transport=transport,
+                                 max_retries=1, sleep_fn=lambda _s: None)
+    client.is_following = lambda _igsid: following.pop(0) if following else None  # type: ignore[method-assign]
+    poller = CommentKeywordPoller(
+        LeadMagnetCatalog.load(), StateFile(tmp_path / "private_replies.json"),
+        "1784", lambda url: {"data": []}, client,
+        url_check=lambda u: True, sleep_fn=lambda s: None, log=lambda m: None)
+    handler = CommentToDMHandler(
+        registry=registry, delivery_history=LeadMagnetDeliveryHistory(sm),
+        messaging_client=client, template_renderer=DMTemplateRenderer(),
+        comment_automation_enabled=True, lead_magnet_enabled=True,
+        gate_poller=poller)  # follow_gate unset: default ON
+    return registry, handler, poller, sent
+
+
+def _tap(comment_id: str, action: str, title: str) -> dict[str, Any]:
+    return {"object": "instagram", "entry": [{"id": "1784", "messaging": [{
+        "sender": {"id": "ig_user_99"}, "timestamp": 1_800_000_000_000,
+        "message": {"mid": f"tap-{action}-{comment_id}", "text": title,
+                    "quick_reply": {"payload": f"FOLLOW_GATE:{action}:{comment_id}"}}}]}]}
+
+
+def test_webhook_gate_default_no_pdf_until_follow(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("FOLLOW_GATE", raising=False)
+    registry, handler, poller, sent = _gate_setup(tmp_path, [False, True])
+    _register_reel_with_pdf(registry, "REEL_A", "SQL Window Functions", "ig_101",
+                            "GUIDE_A", "sql-window-functions.pdf")
+
+    res = handler.process_webhook(_make_webhook("c_gate", "ig_101"))[0]
+    assert res["status"] == "pending_access" and res["follow_gate"] is True
+    assert ".pdf" not in sent[0]["message"]["text"]  # no bypass
+    assert sent[0]["message"]["quick_replies"] == [{
+        "content_type": "text", "title": "Send me the access",
+        "payload": "FOLLOW_GATE:ACCESS:c_gate"}]
+    rec = poller.state.get("c_gate")
+    assert rec["status"] == "pending_access" and rec["recipient_id"] == "ig_user_99"
+    assert rec["pdf_url"].endswith("sql-window-functions.pdf")
+    # Duplicate webhook: never a second private reply.
+    assert handler.process_webhook(_make_webhook("c_gate", "ig_101"))[0]["status"] == "skipped_duplicate"
+    assert len(sent) == 1
+
+    # Access tap, not following -> follow prompt loop, still no PDF.
+    out = handler.process_message_webhook(_tap("c_gate", "ACCESS", "Send me the access"))[0]
+    assert out["status"] == "awaiting_follow"
+    assert "not following me yet" in sent[-1]["message"]["text"]
+    assert ".pdf" not in sent[-1]["message"]["text"]
+    assert [q["title"] for q in sent[-1]["message"]["quick_replies"]] == [
+        "Visit Profile", "I'm following ✅"]
+
+    # Following tap -> PDF delivered through the same state machine.
+    out = handler.process_message_webhook(_tap("c_gate", "FOLLOWING", "I'm following ✅"))[0]
+    assert out["status"] == "delivered" and out["fallback_used"] is False
+    assert "sql-window-functions.pdf" in sent[-1]["message"]["text"]
+    assert poller.state.get("c_gate")["status"] == "delivered"
+
+
+def test_webhook_gate_fallback_delivers_when_profile_unavailable(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("FOLLOW_GATE", raising=False)
+    registry, handler, poller, sent = _gate_setup(tmp_path, [None, None])
+    _register_reel_with_pdf(registry, "REEL_A", "Airflow DAGs", "ig_101",
+                            "GUIDE_A", "airflow.pdf")
+    assert handler.process_webhook(_make_webhook("c_fb", "ig_101"))[0]["status"] == "pending_access"
+    out = handler.process_message_webhook(_tap("c_fb", "ACCESS", "Send me the access"))[0]
+    assert out["status"] == "awaiting_follow"  # asked once, no PDF yet
+    assert ".pdf" not in sent[-1]["message"]["text"]
+    out = handler.process_message_webhook(_tap("c_fb", "FOLLOWING", "I'm following ✅"))[0]
+    assert out["status"] == "delivered" and out["fallback_used"] is True
+    assert "airflow.pdf" in sent[-1]["message"]["text"]
+
+
+def test_webhook_carousel_gated_by_default(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("FOLLOW_GATE", raising=False)
+    registry, handler, poller, sent = _gate_setup(tmp_path, [True])
+    registry.register_item(topic="SQL Window Functions Carousel", category="SQL",
+                           pillar="Data Engineering", content_format="carousel",
+                           difficulty="beginner",
+                           learning_objective="Explain SQL joins visually.",
+                           content_id="CAR_1")
+    registry.set_instagram_media_id("CAR_1", "ig_car_1")
+    res = handler.process_webhook(_make_webhook("c_car", "ig_car_1"))[0]
+    assert res["status"] == "pending_access"
+    assert ".pdf" not in sent[0]["message"]["text"]
+    assert poller.state.get("c_car")["pdf_url"].endswith(".pdf")
+    out = handler.process_message_webhook(_tap("c_car", "ACCESS", "Send me the access"))[0]
+    assert out["status"] == "delivered" and ".pdf" in sent[-1]["message"]["text"]
+
+
+def test_caption_keyword_first_line_reel_and_carousel() -> None:
+    from content_platform.generators.caption_generator import CaptionGenerator
+
+    gen = CaptionGenerator()
+    carousel = gen.generate({"topic": "SQL Window Functions", "slides": [{}]},
+                            category="SQL")
+    assert carousel["caption"].splitlines()[0].startswith("📘 Comment ")
+    assert " and I'll DM you the free " in carousel["caption"].splitlines()[0]
+    assert carousel["lead_magnet"]["keyword"] in carousel["caption"].splitlines()[0]
+    reel = gen.generate(
+        {"topic": "SQL Window Functions"},
+        per_reel={"keyword": "RANK", "title": "Rank Guide", "pages": 6,
+                  "url": "https://example.com/reel-rank.pdf"})
+    assert reel["caption"].splitlines()[0] == (
+        "📘 Comment RANK and I'll DM you the free 6-page Rank Guide PDF.")

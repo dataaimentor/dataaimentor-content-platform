@@ -67,7 +67,9 @@ interview questions) at `data/lead_magnet/pdfs/reel-<keyword>.pdf` and appends
 `data/lead_magnet/registry.json`; the daily workflows' `git add -A` persist step
 commits both before publishing, and the DM link is the raw.githubusercontent URL
 of the committed PDF (same hosting as Reel media; this repo has no Pages site).
-Carousels still offer the generic catalog guide.
+Carousels offer the generic catalog guide (keyword CTA first caption line,
+same as Reels); the poller and the webhook both resolve that catalog guide
+for carousel comments, behind the same follow gate.
 
 How delivery works:
 
@@ -91,7 +93,12 @@ How delivery works:
   `data/lead_magnet/private_replies.json`); a hosted webhook subscribed to
   `messages` + `messaging_postbacks` can advance the same state machine
   instantly via `CommentToDMHandler.process_message_webhook`.
-  `FOLLOW_GATE=false` restores the direct-PDF private reply. Note the gate
+  `FOLLOW_GATE=false` restores the direct-PDF private reply — it is the
+  **only** direct path: the hosted webhook (`scripts/lead_magnet_webhook.py`,
+  `CommentToDMHandler.handle_comment`) routes through the identical gate
+  state machine and shared `private_replies.json` (access prompt →
+  `pending_access` → tap → follow check/loop/fallback → PDF), for Reels
+  and carousels alike. Note the gate
   costs one extra tap and up to ~15 min per step on the polling path, and
   the private reply lands in Requests for non-followers — that is exactly
   the audience the gate converts. Resolution order: (1) the per-Reel registry
@@ -109,6 +116,17 @@ How delivery works:
   the workflow commits back to `main` — so nobody is DM'd twice.
 - `config/settings.json` → `lead_magnet.comment_automation_enabled` and
   `lead_magnet_enabled` are `true`.
+
+Follow-gate coverage — every publishing path (verified 19 Dec 2026):
+
+| Path | Caption keyword (line 1) | PDF resolution | Gate |
+|---|---|---|---|
+| `daily_reels.yml` (standard/motion Reel) | per-Reel keyword, pipeline auto-fix | per-Reel registry | poller + webhook |
+| `daily_deep_reels.yml` (deep Reel + guide) | per-Reel keyword, pipeline auto-fix | per-Reel registry / associated guide | poller + webhook |
+| `daily_carousels.yml` (midday Reel or carousel) | Reel: per-Reel; carousel: catalog keyword | registry / catalog | poller + webhook |
+| `content_generation.yml` (preview only, no publish) | same pipeline captions | same | n/a until published via queue |
+| guides lesson Reels (other repo) | catalog keyword, produce + publish `ensure_caption_cta` | guides pattern → catalog | this repo's poller (+ webhook if hosted) |
+| `comment_to_pdf.yml` (delivery) | — | registry → guides pattern → catalog | `FOLLOW_GATE` default true |
 
 Required configuration (Settings → Secrets and variables → Actions):
 
