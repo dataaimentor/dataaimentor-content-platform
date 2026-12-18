@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "rule": "Reusable agent skills (original, from our competitor analysis of 4,629 posts). Agents load selected skills per archetype; skills are instructions, not copied content.",
+  "skills": [
+    {
+      "id": "hook-writing",
+      "title": "Hook Writing",
+      "path": "skills/hook-writing/SKILL.md",
+      "description": "First 2 seconds decide the reel."
+    },
+    {
+      "id": "script-structure",
+      "title": "Script Structure",
+      "path": "skills/script-structure/SKILL.md",
+      "description": "28-38s, one idea, scene change every 2-5s."
+    },
+    {
+      "id": "visual-direction",
+      "title": "Visual Direction",
+      "path": "skills/visual-direction/SKILL.md",
+      "description": "Real mechanism on screen, not cards."
+    },
+    {
+      "id": "motion-animation",
+      "title": "Motion Animation",
+      "path": "skills/motion-animation/SKILL.md",
+      "description": "Nothing static >0.8s; clean frames."
+    },
+    {
+      "id": "caption-cta",
+      "title": "Caption & CTA",
+      "path": "skills/caption-cta/SKILL.md",
+      "description": "One keyword gates a real asset."
+    },
+    {
+      "id": "pdf-generation",
+      "title": "PDF Generation",
+      "path": "skills/pdf-generation/SKILL.md",
+      "description": "The gated asset must be genuinely useful."
+    },
+    {
+      "id": "qa-critique",
+      "title": "QA Critique",
+      "path": "skills/qa-critique/SKILL.md",
+      "description": "Block bad reels, regenerate instead of empty slots."
+    },
+    {
+      "id": "opportunity-verification",
+      "title": "Opportunity Verification",
+      "path": "skills/opportunity-verification/SKILL.md",
+      "description": "Verified opportunities only."
+    },
+    {
+      "id": "analytics-feedback",
+      "title": "Analytics Feedback",
+      "path": "skills/analytics-feedback/SKILL.md",
+      "description": "Double down on winners, kill weak formats."
+    }
+  ],
+  "archetype_skills": {
+    "motion_tutorial": [
+      "hook-writing",
+      "script-structure",
+      "visual-direction",
+      "motion-animation",
+      "caption-cta",
+      "pdf-generation",
+      "qa-critique",
+      "analytics-feedback"
+    ],
+    "system_vs": [
+      "hook-writing",
+      "script-structure",
+      "visual-direction",
+      "motion-animation",
+      "caption-cta",
+      "pdf-generation",
+      "qa-critique"
+    ],
+    "opportunity_alert": [
+      "hook-writing",
+      "script-structure",
+      "visual-direction",
+      "motion-animation",
+      "caption-cta",
+      "opportunity-verification",
+      "qa-critique"
+    ],
+    "handbook_carousel": [
+      "hook-writing",
+      "caption-cta",
+      "pdf-generation",
+      "qa-critique",
+      "analytics-feedback"
+    ],
+    "default": [
+      "hook-writing",
+      "script-structure",
+      "motion-animation",
+      "caption-cta",
+      "qa-critique"
+    ]
+  }
+}

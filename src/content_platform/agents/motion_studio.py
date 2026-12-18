@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.agents.candidate_agents import card_candidates, pick_best_hook
+from content_platform.agents.skills import load_skills
 from content_platform.quality.deterministic_checks import validate_motion_consistency
 
 # Competitor deep-dive (18 Dec 2026, 4,469 posts): archetypes ranked by
@@ -45,6 +46,15 @@ ARCHETYPES: list[dict[str, Any]] = [
     {"id": "handbook_carousel", "format": "carousel", "slides": "8-20",
      "why": "Preview the actual PDF, final slide is the keyword CTA. "
             "@thepromptshub carousel median 2,295 comments."},
+    {"id": "system_vs", "format": "reel", "duration": "30-38s",
+     "why": "Split-screen before/after from frame 1: same model, same topic, "
+            "alone vs with our open-source agent system (@getkeyframes "
+            "Dgk_TxyuXDT, 276k plays — paid proprietary product, we do NOT "
+            "depend on it; Remotion/agents equivalent). Muted left, vibrant "
+            "right, receipts on screen (real runs only), clean frames, "
+            "English voice, acted keyword CTA (theirs had none — leaky). "
+            "Topics: ChatGPT vs +MCP, Pandas vs DuckDB, v1 slideshow vs "
+            "v3 motion (build-in-public, keyword SYSTEM)."},
     {"id": "oss_tool_showcase", "format": "reel",
      "why": "N free open-source tools/sites; keyword gates the link list."},
     {"id": "free_list", "format": "reel", "cadence": "weekly",
@@ -88,15 +98,18 @@ HOOK_FORMULAS = [
 MOTION_PLAN: dict[str, list[str]] = {
     "hook": ["word springs", "red waveform", "table rows dropping",
              "heap counter", "mascot walk", "glow pulse", "caption highlight"],
-    "promise": ["locked rows slide in", "padlock shake", "progress segments",
+    "promise": ["locked rows slide in", "padlock shake", "locked glow pulse",
                 "checklist slide", "mascot walk", "caption highlight"],
     "unlock": ["check spring pop", "confetti burst", "checklist tick",
-               "counter", "mascot walk", "caption highlight"],
+               "checklist tick glow", "mascot walk", "caption highlight"],
     "mechanism": ["terminal typing + cursor", "scanline sweep", "waveform",
                   "stat counters", "table rows dropping", "3D panel tilt",
                   "mascot walk", "caption highlight"],
-    "payoff": ["counter counting", "bar chart growing", "checklist complete",
+    "payoff": ["check pop", "bar chart growing", "checklist complete",
                "mascot walk", "caption highlight"],
+    "split": ["muted/vibrant split wipe", "receipt rows dropping",
+              "divider glow sweep", "right panel push-in", "mascot walk",
+              "caption highlight"],
     "cta": ["comment typing keyword", "send button pulse", "DM card arrival",
             "floating hearts", "typing dots", "mascot walk", "caption highlight"],
 }
@@ -318,7 +331,11 @@ class MotionStudio:
         ]
         reports.extend(critic.review(spec) for critic in self.critics)
         blockers = [b for r in reports for b in r.blockers]
+        # Skills layer: reusable SKILL.md instructions per archetype,
+        # applied by every agent in the chain (audit-attached).
+        skills = load_skills(str(spec.get("archetype", "")))
         spec["motion_studio"] = {
+            "skills_applied": [sk["id"] for sk in skills],
             "agents": [r.agent for r in reports] + [
                 "topic_scout", "hook_agent", "voice_agent", "caption_cta",
                 "pdf_agent", "analytics_feedback", "render_agent(remotion)"],

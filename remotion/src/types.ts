@@ -18,6 +18,7 @@ export type Scene = {
 
 export type ReelProps = {
   topic: string;
+  archetype?: string;
   handle: string;
   scenes: Scene[];
 };

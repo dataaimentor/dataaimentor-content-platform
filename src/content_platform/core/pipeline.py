@@ -118,7 +118,7 @@ class ContentPipeline:
             return env == "1" and not deep_reel
         if deep_reel:
             return False
-        if strategy.get("archetype") == "motion_tutorial":
+        if strategy.get("archetype") in ("motion_tutorial", "system_vs"):
             return True
         sprint = (self.config.strategy.get("growth_sprint") or {})
         share = float(sprint.get("motion_share", 0.75))
@@ -132,7 +132,7 @@ class ContentPipeline:
         visual director, voice/caption/PDF agents, QA critics) which attaches
         an audit report and a per-scene motion plan for the Remotion renderer.
         """
-        if spec.get("archetype") == "motion_tutorial":
+        if spec.get("archetype") in ("motion_tutorial", "system_vs"):
             try:
                 spec = self.motion_studio.run(spec, brief)
                 blockers = spec.get("motion_studio", {}).get("blockers", [])
