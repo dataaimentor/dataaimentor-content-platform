@@ -1,0 +1,112 @@
+{
+  "source": "Patterns mined 2026-12-18 from 4,469 competitor posts (skills/MCP/extensions/integrations subset: 836 matched, MCP 11, skills 59, extensions/plugins 52, agents 112). Topics below are original to @dataaimentor; no competitor content copied.",
+  "rule": "Every topic gates a real asset (PDF/repo/list) behind one specific keyword. English. Open-source tools only.",
+  "topics": [
+    {
+      "topic": "MCP Servers for Data Engineers",
+      "archetype": "oss_tool_showcase",
+      "hook_formula": "N free X",
+      "keyword_hint": "MCPDATA",
+      "asset": "PDF: 10 open MCP servers wired to Postgres, GitHub, Drive"
+    },
+    {
+      "topic": "Connect Your AI Agent to Google Drive and Sheets with MCP",
+      "archetype": "motion_tutorial",
+      "hook_formula": "outcome + constraint",
+      "keyword_hint": "DRIVEMCP",
+      "asset": "PDF: step-by-step MCP config, credentials via env"
+    },
+    {
+      "topic": "Agent Skills: Teach Your Coding Agent Once",
+      "archetype": "curiosity_reel",
+      "hook_formula": "curiosity question",
+      "keyword_hint": "SKILLS",
+      "asset": "PDF: skill file template + 5 data-engineering skills"
+    },
+    {
+      "topic": "GitHub MCP: Let Your Agent Open Pull Requests",
+      "archetype": "motion_tutorial",
+      "hook_formula": "result_first",
+      "keyword_hint": "GHMCP",
+      "asset": "PDF: GitHub MCP setup + guardrails"
+    },
+    {
+      "topic": "Postgres MCP vs Writing SQL by Hand",
+      "archetype": "contrarian_benchmark",
+      "hook_formula": "contrarian benchmark",
+      "keyword_hint": "PGMCP",
+      "asset": "PDF: benchmark numbers + queries"
+    },
+    {
+      "topic": "5 Open-Source Extensions That Make VS Code a Data IDE",
+      "archetype": "free_list",
+      "hook_formula": "N free X",
+      "keyword_hint": "VSCODE",
+      "asset": "PDF: extension list + settings.json"
+    },
+    {
+      "topic": "Browser Agents with Playwright MCP",
+      "archetype": "oss_tool_showcase",
+      "hook_formula": "outcome + constraint",
+      "keyword_hint": "BROWSER",
+      "asset": "PDF: Playwright MCP recipes"
+    },
+    {
+      "topic": "One Agent, Every App: MCP Connection Hub",
+      "archetype": "motion_tutorial",
+      "hook_formula": "outcome + constraint",
+      "keyword_hint": "HUB",
+      "asset": "PDF: multi-server config for Google, GitHub, Slack, Notion"
+    },
+    {
+      "topic": "Memory for AI Agents with Open-Source RAG",
+      "archetype": "curiosity_reel",
+      "hook_formula": "curiosity question",
+      "keyword_hint": "MEMORY",
+      "asset": "PDF: local RAG memory blueprint"
+    },
+    {
+      "topic": "Publish Your First Agent Skill",
+      "archetype": "roadmap_series",
+      "hook_formula": "complete notes, N pages",
+      "keyword_hint": "PUBLISH",
+      "asset": "Handbook carousel + PDF"
+    },
+    {
+      "topic": "Chrome Extensions for Data Work",
+      "archetype": "free_list",
+      "hook_formula": "N free X",
+      "keyword_hint": "CHROME",
+      "asset": "PDF: extension shortlist"
+    },
+    {
+      "topic": "Slack and Notion MCP for Pipeline Alerts",
+      "archetype": "motion_tutorial",
+      "hook_formula": "result_first",
+      "keyword_hint": "ALERTS",
+      "asset": "PDF: alerting agent config"
+    },
+    {
+      "topic": "Opportunity Alert slot (verified hiring/internship/bootcamp only)",
+      "archetype": "opportunity_alert",
+      "hook_formula": "brand + stipend amount",
+      "keyword_hint": "company name",
+      "asset": "DM: official link + prep PDF",
+      "guardrails": "official source only, expiry check, one keyword everywhere"
+    },
+    {
+      "topic": "Daily opportunity card (image)",
+      "archetype": "opportunity_card",
+      "hook_formula": "benefit-stack + barrier-removal",
+      "keyword_hint": "company name",
+      "asset": "DM: official link"
+    },
+    {
+      "topic": "Day-N SQL / Data Engineering series",
+      "archetype": "day_series",
+      "hook_formula": "Day N of ...",
+      "keyword_hint": "SQLDAY",
+      "asset": "PDF: series notes"
+    }
+  ]
+}

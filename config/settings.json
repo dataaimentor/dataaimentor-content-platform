@@ -24,7 +24,7 @@
       "width": 1080,
       "height": 1350,
       "min_slides": 4,
-      "max_slides": 10
+      "max_slides": 20
     },
     "guide": {
       "page_size": "A4",

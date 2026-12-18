@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from content_platform.agents.content_strategy_agent import ContentStrategyAgent
+from content_platform.agents.motion_studio import MotionStudio
 from content_platform.agents.reliability_agent import ReliabilityAgent
 from content_platform.agents.research_agent import ResearchAgent
 from content_platform.agents.technical_qa_agent import TechnicalQAAgent
@@ -83,6 +84,7 @@ class ContentPipeline:
         self.pub_queue = PublishingQueue(self.state)
 
         self.reel_gen = ReelGenerator(self.state)
+        self.motion_studio = MotionStudio(data_dir=self.state.data_dir)
         self.carousel_gen = CarouselGenerator(self.state)
         self.guide_gen = GuideGenerator(self.state)
         self.caption_gen = CaptionGenerator()
@@ -124,7 +126,20 @@ class ContentPipeline:
         return (date.today().toordinal() % 4) < round(share * 4)
 
     def _edit_reel(self, spec: dict[str, Any], brief: dict[str, Any], strategy: dict[str, Any]) -> dict[str, Any]:
-        """Let the reel studio's agents tighten the spec; keep the original if anything goes wrong."""
+        """Let the studio agents tighten the spec; keep the original if anything goes wrong.
+
+        Motion specs also run the MotionStudio chain (topic scout, scriptwriter,
+        visual director, voice/caption/PDF agents, QA critics) which attaches
+        an audit report and a per-scene motion plan for the Remotion renderer.
+        """
+        if spec.get("archetype") == "motion_tutorial":
+            try:
+                spec = self.motion_studio.run(spec, brief)
+                blockers = spec.get("motion_studio", {}).get("blockers", [])
+                if blockers:
+                    logger.warning("MotionStudio critics: %s", "; ".join(blockers))
+            except Exception as exc:  # noqa: BLE001 - never block the daily reel
+                logger.warning("MotionStudio skipped (%s).", exc)
         if not studio_enabled(self.config.settings):
             return spec
         try:

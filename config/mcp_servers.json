@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "note": "Open-source MCP servers for external connections. Disabled by default; enable per-server. Credentials ONLY via environment/secrets named in env_keys — never commit values. See MCP.md.",
+  "servers": {
+    "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "${MCP_FS_ROOT}"], "env_keys": ["MCP_FS_ROOT"], "enabled": false, "purpose": "local files / archive"},
+    "github": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"], "env_keys": ["GITHUB_PERSONAL_ACCESS_TOKEN"], "enabled": false, "purpose": "repos, PRs, issues"},
+    "postgres": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"], "env_keys": ["DATABASE_URL"], "enabled": false, "purpose": "read-only analytics queries"},
+    "google-drive": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-gdrive"], "env_keys": ["GDRIVE_CREDENTIALS_PATH"], "enabled": false, "purpose": "Drive assets/PDFs"},
+    "playwright": {"command": "npx", "args": ["-y", "@playwright/mcp"], "env_keys": [], "enabled": false, "purpose": "browser checks"},
+    "memory": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"], "env_keys": [], "enabled": false, "purpose": "agent memory graph"}
+  }
+}
