@@ -1,4 +1,13 @@
 {
-  "comments": {},
+  "comments": {
+    "18350026816258475": {
+      "attempts": 1,
+      "guide": "apache-spark",
+      "media_id": "18089432231550644",
+      "message_id": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3Njk1NjE4MTMxMDozNDAyODIzNjY4NDE3MTAzMDEyNDQyNjA1NjAwNzk0ODkzOTU3ODg6MzMxNTkzODMzMjU4MjAyNjI1NzU4NjM0NDg0MTkxNzIzNTIZD",
+      "status": "sent",
+      "updated_at": "2026-12-18T06:02:52Z"
+    }
+  },
   "version": "1.0"
 }
