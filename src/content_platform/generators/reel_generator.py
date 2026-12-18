@@ -72,7 +72,7 @@ class ReelGenerator:
         if len(cards) < 3:
             cards = card_candidates(brief, topic)
         cards = cards[:3]
-        checklist = [_clip(str(c["title"]), 34) for c in cards]
+        checklist = [_clip(str(c["title"]), 26) for c in cards]
         n = len(cards)
         ghost = (topic.split()[0] if topic.split() else "DATA").upper()
         rows = [["check", "before", "after"],
@@ -93,7 +93,7 @@ class ReelGenerator:
         ]
         for i, card in enumerate(cards, start=1):
             title = _clip(str(card["title"]), 44)
-            body = _clip(str(card["body"]), 150)
+            body = _clip(str(card["body"]), 84)  # one claim, minimalist word budget
             scenes.append(
                 {"scene_type": "unlock", "headline": "Unlocked",
                  "body": title,
@@ -110,7 +110,8 @@ class ReelGenerator:
             scenes.append(
                 {"scene_type": "mechanism", "headline": title, "body": body,
                  "narration": body, "duration_sec": 4.6, "card_index": i,
-                 "terminal_lines": [_clip(str(x), 46) for x in list(term)[:5]],
+                 # one focal element: table scene carries no terminal
+                 "terminal_lines": [] if i == 1 else [_clip(str(x), 46) for x in list(term)[:5]],
                  "table_rows": rows if i == 1 else [],
                  "panel_kind": "table" if i == 1 else "terminal",
                  "emphasis_words": _emphasis(title), "sfx": "whoosh",
@@ -118,7 +119,7 @@ class ReelGenerator:
                  "ghost": ghost, "kicker": "Proof, not promises"})
         scenes.append(
             {"scene_type": "payoff", "headline": "All unlocked",
-             "body": _clip(objective, 120),
+             "body": _clip(objective, 84),
              "narration": "That is all of them. Save this before your next interview or on-call.",
              "duration_sec": 4.0, "emphasis_words": [str(n)], "sfx": "ding",
              "counter": {"from": 0, "to": n, "label": "fixes unlocked", "suffix": f"/{n}"},
@@ -207,7 +208,10 @@ class ReelGenerator:
         if archetype == "system_vs":
             scenes = self._system_vs_scenes(brief, strategy, topic, hook, kw)
         elif motion_mode:
-            archetype = "motion_tutorial"
+            # Preserve the scouted archetype so the renderer picks its
+            # minimalist format (trap/list/screen/...); default tutorial.
+            if archetype == "concept_explanation":
+                archetype = "motion_tutorial"
             scenes = self._motion_scenes(brief, strategy, topic, hook, kw)
         elif deep_mode:
             scenes: list[dict[str, Any]] = [

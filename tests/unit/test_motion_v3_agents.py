@@ -158,3 +158,29 @@ def test_skills_architecture():
     assert all(sk["instructions"].startswith("---") for sk in loaded)
     motion = [sk for sk in loaded if sk["id"] == "motion-animation"][0]
     assert "NO progress bar" in motion["instructions"]
+
+
+def test_minimalist_format_per_archetype():
+    from content_platform.agents.motion_studio import format_for_archetype
+    assert format_for_archetype("interview_trap") == "trap"
+    assert format_for_archetype("oss_tool_showcase") == "list"
+    assert format_for_archetype("system_vs") == "split"
+    assert format_for_archetype("opportunity_alert") == "kinetic"
+    assert format_for_archetype("day_series") == "screen"
+    assert format_for_archetype("unknown") == "cinematic"
+    tsx = (ROOT / "remotion/src/Reel.tsx").read_text()
+    for fmt in ("trap", "list", "split", "kinetic", "screen", "cinematic"):
+        assert f'"{fmt}"' in tsx
+    # Clutter removed: no chrome checklist / waveform / particles / LIVE badge
+    for scrap in ("Waveform", "Chrome", "LIVE ", "particles"):
+        assert scrap not in tsx
+
+
+def test_clutter_critic_blocks_wordy_scene():
+    from content_platform.agents.motion_studio import ClutterCritic
+    spec = {"scenes": [{"scene_type": "mechanism", "headline": "Big claim",
+                        "body": " ".join(["word"] * 30)}]}
+    assert ClutterCritic().review(spec).blockers
+    clean = {"scenes": [{"scene_type": "mechanism", "headline": "Big claim",
+                         "body": "One proof line."}]}
+    assert not ClutterCritic().review(clean).blockers
