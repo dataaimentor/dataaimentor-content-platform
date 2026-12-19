@@ -28,7 +28,9 @@ def test_402_adaptive_retry_same_model(monkeypatch):
     assert parsed["topic"]=="SQL" and resp.provider=="openrouter"
     assert a.calls[1][1]==2700
 def test_402_then_free_fallback_not_mock(monkeypatch):
-    a=A([ProviderError("402 more credits can only afford 100")]*2+['{"topic":"SQL"}'])
+    # afford 100 is below the usable floor: fail over immediately, no
+    # same-model adaptive retry (19 Dec run #93 budget fix).
+    a=A([ProviderError("402 more credits can only afford 100")]+['{"topic":"SQL"}'])
     parsed,resp=gw(monkeypatch,a).generate_json("default_reasoning","s","Topic: SQL",max_retries=1)
     assert resp.model_id=="openrouter/free" and resp.used_fallback
 def test_missing_references_not_blocker():

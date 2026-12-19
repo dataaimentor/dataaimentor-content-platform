@@ -56,8 +56,29 @@ class InferenceGateway:
     # After it, remaining real candidates are skipped and mock (last in
     # every chain) answers immediately -- loud, never a silent hang.
     call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "150"))
-    max_tokens_cap = 16384
+    # Never escalate a reply ceiling past 8192: beyond that a truncating
+    # (especially free) model is failing, not nearly succeeding -- fail
+    # over to the next provider instead of paying for a longer truncation
+    # (19 Dec run #93 escalated 4096 -> 8192 -> 16384 in one inference).
+    max_tokens_cap = 8192
     _sleep = staticmethod(time.sleep)
+    _clock = staticmethod(time.monotonic)
+    # At most ONE truncation retry per candidate per inference, then the
+    # next provider in the chain gets its turn (loud truncation_failover).
+    max_truncation_retries = 1
+    # A 402 whose affordable ceiling is below this cannot hold a usable
+    # JSON brief; do not retry the same model, fail over immediately.
+    # A larger 402 gets one adaptive shrink retry; a second 402 fails over.
+    min_afford_tokens = 2048
+
+    @property
+    def inference_budget_seconds(self) -> float:
+        """Alias for call_budget_seconds (pre-#68 name, kept in sync)."""
+        return self.call_budget_seconds
+
+    @inference_budget_seconds.setter
+    def inference_budget_seconds(self, value: float) -> None:
+        self.call_budget_seconds = float(value)
 
     def __init__(
         self,
@@ -205,7 +226,29 @@ class InferenceGateway:
             expect_json = candidate.supports_json
             attempt = 0
             rate_limit_waits = 0
+            truncation_retries = 0
+            adaptive_retries = 0
             while attempt <= max_retries:
+                if candidate.provider != "mock" and deadline - self._clock() <= 0:
+                    # Budget spent mid-candidate (e.g. after retries/waits):
+                    # fail over loudly; remaining real candidates are then
+                    # skipped above and mock still answers last.
+                    last_exc = ProviderError(
+                        f"inference budget {self.call_budget_seconds:.0f}s "
+                        f"exhausted before {candidate.provider}/"
+                        f"{candidate.model_id} could answer")
+                    first_exc = first_exc or last_exc
+                    self._record_event({
+                        "type": "inference_budget_exceeded",
+                        "alias": model_alias,
+                        "agent": agent_name,
+                        "chain": chain_keys,
+                        "actual_provider": candidate.provider,
+                        "actual_model_id": candidate.model_id,
+                        "reason": str(last_exc),
+                        "message": (f"BUDGET: {last_exc}; failing over "
+                                    "instead of consuming the job")})
+                    break
                 try:
                     resp = adapter.generate(
                         model_id=candidate.model_id,
@@ -273,6 +316,11 @@ class InferenceGateway:
                     delay = exc.retry_after if exc.retry_after is not None \
                         else self.rate_limit_backoff_seconds
                     delay = min(max(delay, 1.0), self.max_rate_limit_wait_seconds)
+                    if self._clock() + delay > deadline:
+                        logger.warning(
+                            "Rate-limit wait for %s would exceed the "
+                            "inference budget; failing over", candidate.model_key)
+                        break
                     logger.info(
                         "Rate limited by %s; waiting %.0f s (wait %d of %d)",
                         candidate.provider, delay, rate_limit_waits,
@@ -318,9 +366,28 @@ class InferenceGateway:
                         # both 19 Dec runs; 4096 fits.
                         afford = re.search(r"can only afford (\d+)", message)
                         budget = int(afford.group(1)) if afford else None
+                        if budget is not None and budget < self.min_afford_tokens:
+                            # Credits can only afford a stub reply; retrying
+                            # this model just truncates. Next provider now.
+                            self._record_event({
+                                "type": "credits_too_low_failover",
+                                "alias": model_alias,
+                                "agent": agent_name,
+                                "chain": chain_keys,
+                                "actual_provider": candidate.provider,
+                                "actual_model_id": candidate.model_id,
+                                "reason": str(exc),
+                                "message": (f"402 credits: "
+                                            f"{candidate.provider}/{candidate.model_id} "
+                                            f"can only afford {budget} tokens "
+                                            f"(< {self.min_afford_tokens}); not "
+                                            "retrying it, failing over")})
+                            break
                         new_max = (max(1024, int(budget * 0.9)) if budget
                                    else max(1024, (max_tokens or 4096) // 2))
-                        if max_tokens is None or new_max < max_tokens:
+                        if adaptive_retries < 1 and (
+                                max_tokens is None or new_max < max_tokens):
+                            adaptive_retries += 1
                             max_tokens = new_max
                             self._record_event({
                                 "type": "adaptive_max_tokens",
@@ -335,6 +402,13 @@ class InferenceGateway:
                                             f"with max_tokens={max_tokens}")})
                             attempt += 1
                             continue
+                        # Second 402 after the adaptive shrink: credits are
+                        # simply gone for this model -- fail over, do not
+                        # spend generic retries re-asking it.
+                        logger.warning(
+                            "402 persisted for %s after adaptive max_tokens; "
+                            "failing over", candidate.model_key)
+                        break
                     if expect_json and any(marker in message for marker in (
                             "response_format", "structured output",
                             "json mode", "no endpoints found",
@@ -351,8 +425,29 @@ class InferenceGateway:
                             "truncated", "finish_reason=length",
                             "empty message")) or isinstance(
                             exc, (json.JSONDecodeError, ValueError)):
-                        # Reasoning consumed the budget / JSON was cut off:
-                        # retry with more room rather than identical failure.
+                        # Reasoning consumed the budget / JSON was cut off.
+                        # ONE retry with more room (capped at 8192); a second
+                        # truncation means this candidate is failing, so fail
+                        # over to the next provider instead of escalating
+                        # 4096 -> 8192 -> 16384 inside one agent (run #93).
+                        if truncation_retries >= self.max_truncation_retries or (
+                                max_tokens and max_tokens >= self.max_tokens_cap):
+                            self._record_event({
+                                "type": "truncation_failover",
+                                "alias": model_alias,
+                                "agent": agent_name,
+                                "chain": chain_keys,
+                                "actual_provider": candidate.provider,
+                                "actual_model_id": candidate.model_id,
+                                "reason": str(exc),
+                                "message": (f"TRUNCATION: {candidate.provider}/"
+                                            f"{candidate.model_id} truncated at "
+                                            f"max_tokens={max_tokens} after "
+                                            f"{truncation_retries} truncation "
+                                            "retry(ies); failing over to the "
+                                            "next provider instead of escalating")})
+                            break
+                        truncation_retries += 1
                         if max_tokens and max_tokens < self.max_tokens_cap:
                             max_tokens = min(max_tokens * 2, self.max_tokens_cap)
                             logger.warning(

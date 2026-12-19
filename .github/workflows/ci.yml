@@ -21,6 +21,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      # Python 3.11 compile check: nested same-quote f-strings (legal only
+      # from 3.12) killed the comment poller in production while passing on
+      # a 3.12 dev box. Compile everything before any test can skip it.
+      - name: Compile-check all Python sources (3.11 syntax)
+        run: python -m compileall -q src scripts tests
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip

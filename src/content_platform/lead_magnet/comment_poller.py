@@ -419,7 +419,7 @@ class CommentKeywordPoller:
                     continue
                 if not send or self.sender is None:
                     res.would_send += 1
-                    self.log(f"[dry-run] would send '{offer["title"]}' for comment {cid} on media {post['id']}")
+                    self.log(f"[dry-run] would send '{offer['title']}' for comment {cid} on media {post['id']}")
                     continue
                 if res.sent + res.gate_sends >= self.max_sends:
                     res.stopped_reason = f"reached {self.max_sends} replies this run; the rest go next run"
