@@ -54,7 +54,14 @@ DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
     "groq-gpt-oss-120b",
     "groq-gpt-oss-20b",
     "github-gpt-4o-mini",
+    "hf-gpt-oss-120b",            # Hugging Face Inference Providers (HF_TOKEN)
+    "hf-deepseek-v3",             # Hugging Face Inference Providers (HF_TOKEN)
 )
+
+# Extra open models without a code change: HF_MODELS="org/model,org/model2"
+# (comma-separated Hub ids served by an Inference Provider, capped).
+HF_MODELS_ENV = "HF_MODELS"
+HF_MODELS_CAP = 8
 
 
 def agent_rotation_offset(agent_name: str, pool_size: int) -> int:
@@ -104,6 +111,8 @@ class ModelRouter:
         self.providers = model_registry.get("providers", {})
         # Copy so a dynamic override entry never mutates the caller's registry.
         self.models = dict(model_registry.get("models", {}))
+        self.last_skipped_missing_key: list[dict[str, str]] = []
+        self.hf_env_model_keys: list[str] = self._register_hf_env_models()
         override = (model_override if model_override is not None else os.environ.get(MODEL_OVERRIDE_ENV, "")).strip()
         self.model_override_raw = override or None
         if override:
@@ -111,8 +120,38 @@ class ModelRouter:
             self.aliases = {alias: override for alias in self.aliases}
         self.model_override = override or None
 
+    def _register_hf_model(self, model_id: str) -> str:
+        """Register any Hub open model served by Inference Providers."""
+        key = f"hf:{model_id}"
+        if key not in self.models:
+            self.models[key] = {
+                "provider": "huggingface",
+                "model_id": model_id,
+                "license_category": "open_weight",
+                "license_name": "Hub model licence (verify on model card)",
+                "is_paid": True,
+                "billing": "huggingface_inference_credits",
+                "supports_json": True,
+                "max_tokens": 4096,
+                "fallback": "mock-reasoning",
+            }
+        return key
+
+    def _register_hf_env_models(self) -> list[str]:
+        keys: list[str] = []
+        for raw in os.environ.get(HF_MODELS_ENV, "").split(","):
+            model_id = raw.strip().removeprefix("hf:")
+            if "/" in model_id and len(keys) < HF_MODELS_CAP:
+                key = self._register_hf_model(model_id)
+                if key not in keys:
+                    keys.append(key)
+        return keys
+
     def _register_override(self, override: str) -> str:
         """Return the registry key for a CONTENT_MODEL override, registering raw ids."""
+        if override.startswith("hf:") and "/" in override:
+            # CONTENT_MODEL=hf:org/model -> Hugging Face Inference Providers.
+            return self._register_hf_model(override[3:])
         if override in self.models:
             return override
         for key, cfg in self.models.items():
@@ -157,9 +196,12 @@ class ModelRouter:
         is_paid = bool(cfg.get("is_paid", False))
         # An explicit CONTENT_MODEL override is the operator opting in to that
         # model (and its cost); the paid block guards automatic fallbacks.
+        # Hugging Face is credits-billed, but the operator explicitly asked
+        # for it (19 Dec 2026) and adding the HF_TOKEN secret is the opt-in;
+        # without the token the candidate is skipped loudly, never called.
         allow_paid = bool(self.cost_control.get("allow_paid_fallback", False)) or bool(
             cfg.get("explicit_override")
-        )
+        ) or provider_name == "huggingface"
         if is_paid and not allow_paid:
             raise ModelPolicyError(
                 f"Model '{model_key}' is marked paid and allow_paid_fallback is false"
@@ -216,6 +258,7 @@ class ModelRouter:
             if cfg.get("provider") == "mock":
                 continue  # mock is appended last, never rotated in
             pool.append(key)
+        pool.extend(self.hf_env_model_keys)  # HF_MODELS extras, rotated too
         return pool
 
     def get_agent_chain(self, resolved: ResolvedModel,
@@ -233,6 +276,11 @@ class ModelRouter:
         """
         chain: list[ResolvedModel] = []
         seen: set[str] = set()
+        # Recorded so the gateway can emit a loud event per skip: a chain
+        # that merely omits Groq/GitHub/HF looks identical to one that tried
+        # them (19 Dec proof run: workflow env lacked their keys, chain
+        # silently collapsed to OpenRouter-only, then mock).
+        self.last_skipped_missing_key = []
         for key in rotated_keys(agent_name, self.agent_fallback_pool(resolved)):
             try:
                 candidate = self.resolve(key)
@@ -242,6 +290,11 @@ class ModelRouter:
                 continue
             if candidate.api_key_env and not os.environ.get(
                     candidate.api_key_env, "").strip():
+                self.last_skipped_missing_key.append({
+                    "model_key": candidate.model_key,
+                    "provider": candidate.provider,
+                    "api_key_env": candidate.api_key_env,
+                })
                 continue  # no credential: cannot answer, do not stall on it
             chain.append(candidate)
             seen.add(candidate.model_key)
@@ -304,7 +357,22 @@ class ModelRouter:
                 warnings.append(
                     f"alias {alias} resolves to {resolved.provider}/{resolved.model_id} "
                     f"but {key_env} is missing/empty; inference will fail and fall back")
+        hf_present = bool(os.environ.get("HF_TOKEN", "").strip())
+        if not hf_present:
+            warnings.append(
+                "HF_TOKEN is missing/empty; Hugging Face open models "
+                "(hf-gpt-oss-120b, hf-deepseek-v3, HF_MODELS extras) will be "
+                "skipped loudly, not tried. Add the HF_TOKEN repo secret and "
+                "pass it in workflow env (see HUGGINGFACE.md)")
         return {
+            "huggingface": {
+                "api_key_env": "HF_TOKEN",
+                "api_key_present": hf_present,
+                "pool_models": [k for k in (self.registry.get("agent_fallback_pool") or [])
+                                if self.models.get(k, {}).get("provider") == "huggingface"],
+                "env_models": list(self.hf_env_model_keys),
+                "media_models": self.registry.get("media_models", {}),
+            },
             "agent_fallback_chains": {
                 agent: self.agent_chain_keys(agent) for agent in AGENT_ROSTER},
             "content_model_override": self.model_override_raw,

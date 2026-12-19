@@ -51,7 +51,7 @@ class ReelRenderer:
         self.tts_retry_delays: tuple[float, ...] = (2.0, 5.0)  # was (5,15,30): 50s/scene worst case
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
-        self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
+        self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "auto")).strip().lower()
         self.piper_model_path = (piper_model_path or os.environ.get("PIPER_VOICE_MODEL", "")).strip()
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -276,14 +276,32 @@ class ReelRenderer:
             logger.warning("Piper TTS failed (%s); falling back.", exc)
             return False
 
+    def _synthesize_huggingface(self, script: str, audio_path: Path) -> bool:
+        """Kokoro-82M (Apache-2.0) via HF Inference Providers; loud on failure."""
+        try:
+            from content_platform.models.huggingface_media import synthesize_speech
+            synthesize_speech(script, audio_path)
+            return audio_path.exists() and audio_path.stat().st_size > 1000
+        except Exception as exc:  # noqa: BLE001 - warn-not-block, edge-tts next
+            logger.warning("Hugging Face TTS failed (%s); falling back to edge-tts.", exc)
+            return False
+
     def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
-        """Synthesize voiceover with Piper (open-source) or edge-tts, with WAV fallback."""
+        """Voiceover: Piper / Hugging Face Kokoro (open) -> edge-tts -> WAV.
+
+        TTS_BACKEND: auto (default: Piper if configured, else HF Kokoro when
+        HF_TOKEN is set, else edge-tts), piper, huggingface/hf, edge, off.
+        """
         wav_path = audio_path.with_suffix(".wav")
         if self.tts_backend in ("off", "none", "silent"):
             self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
             return wav_path
-        if self.tts_backend == "piper" and self._synthesize_piper_wav(script, wav_path):
+        if self.tts_backend in ("piper", "auto") and self._synthesize_piper_wav(script, wav_path):
             return wav_path
+        if self.tts_backend in ("huggingface", "hf") or (
+                self.tts_backend == "auto" and os.environ.get("HF_TOKEN", "").strip()):
+            if self._synthesize_huggingface(script, audio_path):
+                return audio_path
 
         # The edge-tts service sometimes drops the connection (close code 1006) for a
         # moment; on 12 Dec that alone left a reel without narration. Try a few times,

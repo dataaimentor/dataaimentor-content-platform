@@ -24,6 +24,7 @@ from content_platform.models.model_router import ModelRouter, ResolvedModel
 from content_platform.models.provider_adapters import (
     AuthenticationError,
     BaseProviderAdapter,
+    HuggingFaceAdapter,
     MockProviderAdapter,
     OllamaAdapter,
     OpenAICompatibleAdapter,
@@ -99,10 +100,12 @@ class InferenceGateway:
         providers = self.router.providers
         result: dict[str, BaseProviderAdapter] = {"mock": MockProviderAdapter()}
 
-        for name in ("github_models", "groq", "openrouter"):
+        for name in ("github_models", "groq", "openrouter", "huggingface"):
             cfg = providers.get(name, {})
             if cfg.get("enabled"):
-                result[name] = OpenAICompatibleAdapter(
+                adapter_cls = (HuggingFaceAdapter if name == "huggingface"
+                               else OpenAICompatibleAdapter)
+                result[name] = adapter_cls(
                     provider_name=name,
                     base_url=cfg["base_url"],
                     api_key_env=cfg["api_key_env"],
@@ -156,6 +159,21 @@ class InferenceGateway:
             candidates = [resolved]
             candidates.extend(self.router.get_fallback_chain(resolved))
         chain_keys = [c.model_key for c in candidates]
+        for skipped in getattr(self.router, "last_skipped_missing_key", []):
+            self._record_event({
+                "type": "missing_api_key_skip",
+                "alias": model_alias,
+                "agent": agent_name,
+                "chain": chain_keys,
+                "actual_provider": skipped["provider"],
+                "actual_model_id": skipped["model_key"],
+                "reason": f"{skipped['api_key_env']} not set in environment",
+                "message": (
+                    f"SKIPPED {skipped['model_key']}: {skipped['api_key_env']} "
+                    "is absent/empty in the workflow env, so this fallback "
+                    "candidate was never tried. Add it to the workflow env "
+                    "(and repo secrets) or the chain collapses to mock."),
+            })
 
         if candidates and candidates[0].provider == "mock" and model_alias not in self._warned_mock_aliases:
             self._warned_mock_aliases.add(model_alias)
@@ -222,14 +240,30 @@ class InferenceGateway:
                 })
                 continue
 
-            max_tokens = candidate.max_tokens
+            # Cap every real candidate (github-gpt-4o-mini had none, so its
+            # request was unbounded and truncation retries were identical).
+            max_tokens = candidate.max_tokens or 4096
+            # Fair time slice: early candidates (e.g. two OpenRouter models
+            # sharing one exhausted-credit key) must not burn the whole
+            # 150s budget and starve later Groq/GitHub/HF candidates into a
+            # budget-skip straight to mock. Last real candidate gets all
+            # remaining time.
+            remaining_real = sum(
+                1 for c in candidates[index:] if c.provider != "mock")
+            if candidate.provider == "mock" or remaining_real <= 1:
+                candidate_deadline = deadline
+            else:
+                slice_seconds = max(
+                    10.0, (deadline - time.monotonic()) / remaining_real)
+                candidate_deadline = min(
+                    deadline, time.monotonic() + slice_seconds)
             expect_json = candidate.supports_json
             attempt = 0
             rate_limit_waits = 0
             truncation_retries = 0
             adaptive_retries = 0
             while attempt <= max_retries:
-                if candidate.provider != "mock" and deadline - self._clock() <= 0:
+                if candidate.provider != "mock" and candidate_deadline - self._clock() <= 0:
                     # Budget spent mid-candidate (e.g. after retries/waits):
                     # fail over loudly; remaining real candidates are then
                     # skipped above and mock still answers last.
@@ -256,7 +290,7 @@ class InferenceGateway:
                         user_prompt=user_prompt,
                         timeout_seconds=max(5, min(
                             timeout_seconds,
-                            int(deadline - time.monotonic()) or 5)),
+                            int(candidate_deadline - time.monotonic()) or 5)),
                         # Only request JSON mode where supported; if the
                         # provider rejects it we retry without (below) --
                         # prompts already demand a bare JSON object and the
@@ -316,7 +350,7 @@ class InferenceGateway:
                     delay = exc.retry_after if exc.retry_after is not None \
                         else self.rate_limit_backoff_seconds
                     delay = min(max(delay, 1.0), self.max_rate_limit_wait_seconds)
-                    if self._clock() + delay > deadline:
+                    if self._clock() + delay > candidate_deadline:
                         logger.warning(
                             "Rate-limit wait for %s would exceed the "
                             "inference budget; failing over", candidate.model_key)

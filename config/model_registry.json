@@ -2,7 +2,8 @@
   "cost_control": {
     "allow_paid_fallback": false,
     "pause_nonurgent_on_quota_exhaustion": true,
-    "prefer_free_tier_and_open_source": true
+    "prefer_free_tier_and_open_source": true,
+    "huggingface_credits_opt_in": "HF_TOKEN presence is the operator opt-in for Hugging Face Inference Providers credits (pay-as-you-go / included credits); open models only, fair per-candidate budget slice caps spend per call"
   },
   "aliases": {
     "default_reasoning": "mock-reasoning",
@@ -43,6 +44,14 @@
       "base_url_env": "OLLAMA_BASE_URL",
       "default_base_url": "http://localhost:11434",
       "is_free_tier": true
+    },
+    "huggingface": {
+      "enabled": true,
+      "requires_api_key": true,
+      "api_key_env": "HF_TOKEN",
+      "is_free_tier": false,
+      "base_url": "https://router.huggingface.co/v1",
+      "notes": "Inference Providers OpenAI-compatible router; open-weight models; credits, not unlimited free"
     }
   },
   "models": {
@@ -80,7 +89,8 @@
       "license_name": "Proprietary (GitHub Models Free Tier)",
       "is_paid": false,
       "supports_json": true,
-      "fallback": "groq-gpt-oss-120b"
+      "fallback": "groq-gpt-oss-120b",
+      "max_tokens": 4096
     },
     "groq-gpt-oss-120b": {
       "provider": "groq",
@@ -100,7 +110,7 @@
       "is_paid": false,
       "supports_json": true,
       "max_tokens": 4096,
-      "fallback": "mock-reasoning"
+      "fallback": "hf-gpt-oss-120b"
     },
     "openrouter-qwen-2.5-free": {
       "provider": "openrouter",
@@ -120,12 +130,84 @@
       "is_paid": false,
       "supports_json": true,
       "fallback": null
+    },
+    "hf-gpt-oss-120b": {
+      "provider": "huggingface",
+      "model_id": "openai/gpt-oss-120b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": true,
+      "billing": "huggingface_inference_credits",
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": "hf-deepseek-v3",
+      "roles": [
+        "script",
+        "qa",
+        "reasoning"
+      ]
+    },
+    "hf-deepseek-v3": {
+      "provider": "huggingface",
+      "model_id": "deepseek-ai/DeepSeek-V3-0324",
+      "license_category": "osi_approved",
+      "license_name": "MIT",
+      "is_paid": true,
+      "billing": "huggingface_inference_credits",
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": "hf-gpt-oss-20b",
+      "roles": [
+        "script",
+        "qa",
+        "reasoning"
+      ]
+    },
+    "hf-gpt-oss-20b": {
+      "provider": "huggingface",
+      "model_id": "openai/gpt-oss-20b",
+      "license_category": "osi_approved",
+      "license_name": "Apache-2.0",
+      "is_paid": true,
+      "billing": "huggingface_inference_credits",
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": "mock-reasoning",
+      "roles": [
+        "fast",
+        "script",
+        "qa"
+      ]
     }
   },
   "agent_fallback_pool": [
     "openrouter-qwen-2.5-free",
     "groq-gpt-oss-120b",
     "groq-gpt-oss-20b",
-    "github-gpt-4o-mini"
-  ]
+    "github-gpt-4o-mini",
+    "hf-gpt-oss-120b",
+    "hf-deepseek-v3"
+  ],
+  "media_models": {
+    "voice": {
+      "provider": "huggingface",
+      "model_id": "hexgrad/Kokoro-82M",
+      "license_name": "Apache-2.0",
+      "api_key_env": "HF_TOKEN",
+      "model_env": "HF_TTS_MODEL",
+      "voice_env": "HF_TTS_VOICE",
+      "default_voice": "af_heart",
+      "endpoint": "https://router.huggingface.co/v1/audio/speech"
+    },
+    "image": {
+      "provider": "huggingface",
+      "model_id": "black-forest-labs/FLUX.1-schnell",
+      "license_name": "Apache-2.0",
+      "api_key_env": "HF_TOKEN",
+      "model_env": "HF_IMAGE_MODEL",
+      "opt_in_only": true,
+      "endpoint": "https://router.huggingface.co/hf-inference/models/<model_id>",
+      "notes": "Opt-in only: reel heroes stay real visuals/receipts (AGENTS.md 1.3)"
+    }
+  }
 }

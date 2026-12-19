@@ -18,7 +18,7 @@ from content_platform.models.provider_adapters import (
     BaseProviderAdapter, MockProviderAdapter, ProviderError, ProviderResponse)
 from content_platform.utils.config_loader import load_platform_config
 
-KEYS = {"OPENROUTER_API_KEY": "k", "GROQ_API_KEY": "k", "GITHUB_TOKEN": "k"}
+KEYS = {"OPENROUTER_API_KEY": "k", "GROQ_API_KEY": "k", "GITHUB_TOKEN": "k", "HF_TOKEN": "k"}
 
 
 def _router(monkeypatch, model="google/gemini-3.8-flash"):
@@ -43,10 +43,11 @@ def test_every_agent_chain_rotated_mock_last(monkeypatch):
         # Full real pool present for every agent (Gemini + free + Groqs + GH)
         assert set(chain[:-1]) == {
             "openrouter:google/gemini-3.8-flash", "openrouter-qwen-2.5-free",
-            "groq-gpt-oss-120b", "groq-gpt-oss-20b", "github-gpt-4o-mini"}, agent
-    # Not the same order for all: 5 distinct rotations across 20 agents,
+            "groq-gpt-oss-120b", "groq-gpt-oss-20b", "github-gpt-4o-mini",
+            "hf-gpt-oss-120b", "hf-deepseek-v3"}, agent
+    # Not the same order for all: 7 distinct rotations across 20 agents,
     # neighbouring agents never share an order.
-    assert len({tuple(c) for c in chains.values()}) == 5
+    assert len({tuple(c) for c in chains.values()}) == 7
     ordered = [chains[a] for a in AGENT_ROSTER]
     assert all(ordered[i] != ordered[i + 1] for i in range(19))
     # Deterministic: same agent, same chain, every call.
@@ -56,7 +57,7 @@ def test_every_agent_chain_rotated_mock_last(monkeypatch):
 def test_registry_exposes_chain_per_agent():
     chains = [a.model_fallback_chain for a in AGENTS]
     assert all(c[-1] == "mock-reasoning" for c in chains)
-    assert len(set(chains)) == 4  # pool of 4 without a run primary
+    assert len(set(chains)) == 6  # pool of 6 without a run primary
     assert AGENTS[0].as_dict()["model_fallback_chain"] == list(chains[0])
 
 
@@ -152,6 +153,7 @@ def test_all_real_fail_mock_last_loud(monkeypatch, capsys):
         "openrouter": _Adapter(list(fail), "openrouter"),
         "groq": _Adapter(list(fail), "groq"),
         "github_models": _Adapter(list(fail), "github_models"),
+        "huggingface": _Adapter(list(fail), "huggingface"),
         "mock": MockProviderAdapter()})
     gw._sleep = lambda _s: None
     _parsed, resp = gw.generate_json(

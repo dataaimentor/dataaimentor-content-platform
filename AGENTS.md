@@ -445,3 +445,18 @@ no duplicate headline/body/card text; bars/diagrams inside reserved
 rows, never overlays over cards/captions. Cover poster (1s) and outro
 (last 2s logo/follow/comment) follow same dimensions, unique
 palette/format/font/animation per reel, heavy motion, no clipping/empty.
+
+### Hugging Face open models amendment (19 Dec 2026)
+Owner: integrate Hugging Face so we can use as many open-source models as
+possible. `huggingface` provider (Inference Providers router, `HF_TOKEN`
+secret name only) joins the per-agent rotated fallback pool:
+hf-gpt-oss-120b + hf-deepseek-v3 (script/QA), hf-gpt-oss-20b in the legacy
+chain; `HF_MODELS=org/model,...` adds more Hub open models with no code
+change (cap 8), `CONTENT_MODEL=hf:org/model` runs one directly. HF billing
+is credits (pay-as-you-go/included), not unlimited free: the HF_TOKEN secret
+is the opt-in, fair per-candidate budget slice caps each call, missing keys
+are loud `missing_api_key_skip` events (never silent chain collapse).
+Voice: Kokoro-82M via HF when HF_TOKEN set (TTS_BACKEND=auto), edge-tts
+fallback, translation-safe English unchanged. Image FLUX.1-schnell client is
+opt-in only; heroes remain real visuals/receipts (1.3). Workflow env must
+pass HF_TOKEN (App cannot edit workflows; snippet in HUGGINGFACE.md).

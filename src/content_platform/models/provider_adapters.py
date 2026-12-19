@@ -1,4 +1,4 @@
-"""Provider adapters for mock, OpenAI-compatible free tiers, and local Ollama."""
+"""Provider adapters: mock, OpenAI-compatible tiers (incl. Hugging Face), Ollama."""
 
 from __future__ import annotations
 
@@ -50,6 +50,8 @@ def _http_error_detail(exc: urllib.error.HTTPError) -> str:
         data = json.loads(raw)
         if isinstance(data, dict) and isinstance(data.get("error"), dict):
             message = str(data["error"].get("message", raw))
+        elif isinstance(data, dict) and isinstance(data.get("error"), str):
+            message = data["error"]  # Hugging Face router error shape
     except ValueError:
         pass
     message = " ".join(message.split())[:300]
@@ -311,6 +313,24 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
             prompt_tokens=int(usage.get("prompt_tokens", 0)),
             completion_tokens=int(usage.get("completion_tokens", 0)),
         )
+
+
+class HuggingFaceAdapter(OpenAICompatibleAdapter):
+    """Hugging Face Inference Providers via the OpenAI-compatible router.
+
+    POST https://router.huggingface.co/v1/chat/completions with
+    ``Authorization: Bearer $HF_TOKEN`` and a Hub model id (``org/model``,
+    optionally ``org/model:provider`` to pin a serving provider). Open
+    models only in our registry; billing is HF credits (pay-as-you-go /
+    included), so the fair budget slice in the gateway caps each call.
+    Some serving providers reject ``response_format`` JSON mode -- the
+    gateway already retries the same model without it on HTTP 400/404.
+    """
+
+    def __init__(self, provider_name: str = "huggingface",
+                 base_url: str = "https://router.huggingface.co/v1",
+                 api_key_env: str = "HF_TOKEN") -> None:
+        super().__init__(provider_name, base_url, api_key_env)
 
 
 class OllamaAdapter(BaseProviderAdapter):
