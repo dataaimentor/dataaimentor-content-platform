@@ -28,3 +28,11 @@ def test_agent_timeouts_and_retries_bounded():
 def test_qa_rework_at_most_one_retry():
     settings = json.loads((ROOT / "config/settings.json").read_text())
     assert settings["qa_rework"]["max_retries"] <= 1
+
+
+def test_fast_fallback_renderer_chain_wired():
+    src = (ROOT / "src/content_platform/renderers/reel_renderer.py").read_text()
+    assert "render_fast" in src
+    assert "RENDER_TIME_BUDGET_SECONDS" in src
+    fast = (ROOT / "src/content_platform/renderers/fast_renderer.py").read_text()
+    assert "zoompan" in fast and "Comment {keyword}" in fast
