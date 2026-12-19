@@ -12800,6 +12800,155 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-682c7b30372a",
+      "idempotency_key": "research_agent:research_topic:3d930df0",
+      "created_at": "2026-12-19T08:00:15.955227+00:00",
+      "updated_at": "2026-12-19T08:01:08.450949+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "PySpark repartition vs coalesce",
+        "category": "PySpark"
+      },
+      "output_ref": {
+        "brief_id": "brief-52435",
+        "topic": "PySpark repartition vs coalesce",
+        "category": "PySpark",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "PySpark repartition: what it returns",
+          "coalesce: what it returns",
+          "PySpark repartition vs coalesce on the same input"
+        ],
+        "technical_explanation": "PySpark repartition vs coalesce is a comparison, so the only honest test is the same input through each side: PySpark repartition, coalesce. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# PySpark repartition vs coalesce: run these checks on one real input\ncheck: PySpark repartition: what it returns\ncheck: coalesce: what it returns\ncheck: PySpark repartition vs coalesce on the same input",
+          "explanation": "Run each PySpark repartition check on one real input and compare the result before shipping.",
+          "expected_output": "Each PySpark repartition check passes."
+        },
+        "common_mistakes": [
+          "Assuming PySpark repartition and coalesce behave the same on the same input.",
+          "Testing PySpark repartition vs coalesce only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for PySpark repartition vs coalesce (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide PySpark repartition on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the PySpark repartition version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-a214e7bbb292",
+      "idempotency_key": "content_strategy_agent:plan_content:053ad3c2",
+      "created_at": "2026-12-19T08:01:08.479171+00:00",
+      "updated_at": "2026-12-19T08:01:26.183447+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-52435",
+          "topic": "PySpark repartition vs coalesce",
+          "category": "PySpark",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "PySpark repartition: what it returns",
+            "coalesce: what it returns",
+            "PySpark repartition vs coalesce on the same input"
+          ],
+          "technical_explanation": "PySpark repartition vs coalesce is a comparison, so the only honest test is the same input through each side: PySpark repartition, coalesce. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# PySpark repartition vs coalesce: run these checks on one real input\ncheck: PySpark repartition: what it returns\ncheck: coalesce: what it returns\ncheck: PySpark repartition vs coalesce on the same input",
+            "explanation": "Run each PySpark repartition check on one real input and compare the result before shipping.",
+            "expected_output": "Each PySpark repartition check passes."
+          },
+          "common_mistakes": [
+            "Assuming PySpark repartition and coalesce behave the same on the same input.",
+            "Testing PySpark repartition vs coalesce only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide PySpark repartition on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the PySpark repartition version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Data Science Reel",
+        "hook": "Coalesce is a trap for most workloads",
+        "target_audience": "Intermediate PySpark users",
+        "learning_objective": "Predict what repartition and coalesce do on the same input, including edge cases, before execution.",
+        "companion_formats": [
+          "shorts",
+          "blog_post",
+          "cheat_sheet"
+        ],
+        "rework_rationale": "No feedback supplied; content aligns with requirements.",
+        "motion_cards": [
+          {
+            "title": "Repartition Basics",
+            "body": "Splits data evenly across partitions, safe for skewed inputs.",
+            "terminal_lines": [
+              "df = df.repartition(4)",
+              "df = df.repartitionByRange(4)"
+            ]
+          },
+          {
+            "title": "Coalesce Limits",
+            "body": "Merges partitions, reduces count, can cause skew.",
+            "terminal_lines": [
+              "df = df.coalesce(2)",
+              "df = df.coalesce(1)"
+            ]
+          },
+          {
+            "title": "When to Choose",
+            "body": "Use repartition for even distribution; coalesce only to reduce partitions safely.",
+            "terminal_lines": [
+              "df = df.repartition(8)",
+              "df = df.coalesce(4)"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "REPARTITION",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

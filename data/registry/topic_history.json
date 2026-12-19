@@ -656,6 +656,14 @@
       "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
       "concept_fingerprint": "97230e25cf16c9a1",
       "recorded_at": "2026-12-19T07:49:24.082879+00:00"
+    },
+    {
+      "content_id": "cnt-847c327138",
+      "topic": "PySpark repartition vs coalesce",
+      "category": "PySpark",
+      "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "c65a76ffb4b8ba83",
+      "recorded_at": "2026-12-19T08:01:26.213496+00:00"
     }
   ]
 }

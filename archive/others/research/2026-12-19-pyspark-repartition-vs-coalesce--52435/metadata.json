@@ -1,0 +1,32 @@
+{
+  "content_id": "brief-52435",
+  "title": "PySpark repartition vs coalesce",
+  "content_format": "research",
+  "topic": "PySpark repartition vs coalesce",
+  "category": "PySpark",
+  "created_at": "2026-12-19T08:01:26.206985+00:00",
+  "updated_at": "2026-12-19T08:01:26.206985+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "model_info": {
+    "provider": "mock",
+    "model_id": "mock-reasoning-v1",
+    "requested_provider": "openrouter",
+    "requested_model_id": "google/gemini-3.8-flash",
+    "used_mock": true,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+  },
+  "agent_execution_ids": [
+    "task-682c7b30372a"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-pyspark-repartition-vs-coalesce--52435/research.md",
+      "size_bytes": 667,
+      "sha256": "896ecb63842a52fa3226bcd05df134a2d8370fa388f1ca33ad630dfd69552fc6"
+    }
+  ]
+}

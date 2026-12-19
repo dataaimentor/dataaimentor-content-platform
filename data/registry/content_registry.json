@@ -5159,6 +5159,33 @@
       "created_at": "2026-12-19T07:49:24.082879+00:00",
       "updated_at": "2026-12-19T07:49:24.082879+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-847c327138",
+      "content_title": "PySpark repartition vs coalesce",
+      "topic": "PySpark repartition vs coalesce",
+      "category": "PySpark",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "c65a76ffb4b8ba83",
+      "status": "researched",
+      "sources": [],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T08:01:26.213496+00:00",
+      "updated_at": "2026-12-19T08:01:26.213496+00:00",
+      "published_at": null
     }
   ]
 }

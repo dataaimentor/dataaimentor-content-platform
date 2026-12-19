@@ -1,0 +1,77 @@
+{
+  "plan_id": "plan_brief-52435_bbb292",
+  "topic": "PySpark repartition vs coalesce",
+  "brief_id": "brief-52435",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Data Science Reel",
+    "hook": "repartition or coalesce? One shuffles everything.",
+    "target_audience": "Intermediate PySpark users",
+    "learning_objective": "Predict what repartition and coalesce do on the same input, including edge cases, before execution.",
+    "companion_formats": [
+      "shorts",
+      "blog_post",
+      "cheat_sheet"
+    ],
+    "rework_rationale": "No feedback supplied; content aligns with requirements.",
+    "motion_cards": [
+      {
+        "title": "Repartition Basics",
+        "body": "Splits data evenly across partitions, safe for skewed inputs.",
+        "terminal_lines": [
+          "df = df.repartition(4)",
+          "df = df.repartitionByRange(4)"
+        ]
+      },
+      {
+        "title": "Coalesce Limits",
+        "body": "Merges partitions, reduces count, can cause skew.",
+        "terminal_lines": [
+          "df = df.coalesce(2)",
+          "df = df.coalesce(1)"
+        ]
+      },
+      {
+        "title": "When to Choose",
+        "body": "Use repartition for even distribution; coalesce only to reduce partitions safely.",
+        "terminal_lines": [
+          "df = df.repartition(8)",
+          "df = df.coalesce(4)"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "REPARTITION",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "Which one do you reach for first?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "huggingface HTTP error 402: Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits."
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=openrouter/google/gemini-3.8-flash reason=openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'PySpark repartition vs coalesce'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=huggingface HTTP error 402: Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits."
+  ]
+}
