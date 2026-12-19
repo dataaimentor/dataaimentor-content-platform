@@ -9,12 +9,12 @@
       "updated_at": "2026-12-18T06:02:52Z"
     },
     "18456789985135999": {
-      "attempts": 2,
+      "attempts": 3,
       "error": "Meta Messaging error (HTTP 400, code=-1): (#-1) The comment that you are trying to reply to already has a reply.",
       "guide": "data-engineering",
       "media_id": "17959434909036261",
       "status": "failed",
-      "updated_at": "2026-12-19T08:09:04Z"
+      "updated_at": "2026-12-19T08:45:41Z"
     }
   },
   "version": "1.0"
