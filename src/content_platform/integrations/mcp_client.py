@@ -75,6 +75,22 @@ class McpClient:
     def call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> Any:
         return self._request("tools/call", {"name": name, "arguments": arguments or {}})
 
+    def list_resources(self) -> list[dict[str, Any]]:
+        result = self._request("resources/list", {}) or {}
+        return list(result.get("resources", []))
+
+    def read_resource(self, uri: str) -> Any:
+        return self._request("resources/read", {"uri": uri})
+
+    def list_prompts(self) -> list[dict[str, Any]]:
+        result = self._request("prompts/list", {}) or {}
+        return list(result.get("prompts", []))
+
+    def get_prompt(self, name: str,
+                   arguments: dict[str, Any] | None = None) -> Any:
+        return self._request("prompts/get",
+                             {"name": name, "arguments": arguments or {}})
+
     def close(self) -> None:
         if self.proc.poll() is None:
             self.proc.terminate()

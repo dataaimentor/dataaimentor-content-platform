@@ -40,6 +40,7 @@ from content_platform.agents.candidate_agents import card_candidates, pick_best_
 from content_platform.agents.departments import (
     DEPARTMENTS, MONITORS, Blackboard, departments_as_dicts)
 from content_platform.agents.registry import AGENTS, AGENTS_BY_ID
+from content_platform.agents.scaling import AgentFleet
 from content_platform.agents.shotcraft import frame_qa, storyboard
 from content_platform.agents.skills import load_skills
 from content_platform.agents.uniqueness import (
@@ -649,11 +650,19 @@ class MotionStudio:
         # reports here (same protocol exposed over MCP); monitors
         # arbitrate pair consensus after the roster runs.
         blackboard = Blackboard()
+        # Department managers/groups + replica scaling (19 Dec 2026):
+        # every roster task is dispatched through its department
+        # manager; overhead (scenes) can spawn capped replicas for
+        # parallel side work. Roster execution stays sequential where
+        # agents depend on each other; fleet records the assignment.
+        fleet = AgentFleet(blackboard=blackboard)
 
         def run_agent(agent_id, fn, catastrophic=False):
             """Invoke one roster agent; never raise, never block (except
             fact-check blockers are recorded as catastrophic)."""
             spec_meta = AGENTS_BY_ID[agent_id]
+            fleet.dispatch(agent_id, {"scenes": spec.get("scenes", []),
+                                      "topic": topic})
             entry = {"agent": agent_id, "name": spec_meta.name,
                      "skill": spec_meta.skill, "skills": list(spec_meta.skills),
                      "stage": spec_meta.stage,
@@ -770,6 +779,7 @@ class MotionStudio:
             "agent_audit": audit,
             "departments": departments_as_dicts(),
             "department_consensus": blackboard.department_status(),
+            "fleet": fleet.status(),
             "monitors": MONITORS,
             "blackboard": blackboard.as_dict(),
             "agent_registry": [a.as_dict() for a in AGENTS],

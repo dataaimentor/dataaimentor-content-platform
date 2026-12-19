@@ -24,3 +24,17 @@ exposes the department blackboard: `list_departments`, `list_skills`,
 `blackboard_post`, `blackboard_read`, `department_status`,
 `pair_consensus` — maker/critic pairs collaborate and monitors arbitrate
 through the same protocol MotionStudio uses in-process.
+
+## Python agent MCP server (enabled, internal)
+`python-agent-mcp` (`integrations/mcp_agent_server.py`, stdlib
+JSON-RPC, MCP 2024-11-05) is the integration point for AI agents and
+external connectors: agent registry (20 core agents, department
+groups + managers, skills, fallback chains), task dispatch with
+dynamic replica scaling under overhead (caps 4/agent, 10/department,
+40 global; `agents/scaling.py`), shared blackboard + pair consensus,
+and an allowlisted proxy to the external connectors above
+(`list_connectors`, `connector_list_tools`, `connector_call` —
+external servers stay disabled until enabled with env secrets).
+Tools + resources (`agents://registry|departments|fleet|blackboard`,
+`connectors://external`, `skills://registry`) + prompts.
+Run: `PYTHONPATH=src python3 -m content_platform.integrations.mcp_agent_server`

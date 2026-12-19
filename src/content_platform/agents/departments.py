@@ -190,6 +190,11 @@ def consensus_for(department: str,
 
 
 def departments_as_dicts() -> list[dict[str, Any]]:
+    # Manager/group view (19 Dec 2026 scaling): the monitor is the
+    # department manager; maker+critic are its group. Replica scaling
+    # lives in agents/scaling.py (AgentFleet / DepartmentManager).
     return [{"department": dept, **seats,
+             "manager": seats["monitor"],
+             "group": [seats["maker"], seats["critic"]],
              "skills": list(DEPARTMENT_SKILLS[dept])}
             for dept, seats in DEPARTMENTS.items()]
