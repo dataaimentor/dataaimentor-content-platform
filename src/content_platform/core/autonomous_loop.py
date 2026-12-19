@@ -146,12 +146,12 @@ def route_failure(stage: str, message: str = "") -> dict[str, Any]:
 class LoopPolicy:
     """Bounded safety caps. Env overrides keep workflows untouched."""
 
-    max_attempts: int = 8            # total generate->publish cycles
-    max_per_class: int = 4           # same failure class before escalating out
-    deadline_seconds: float = 2100.0  # inside the 45m workflow timeout
+    max_attempts: int = 5            # total generate->publish cycles (shorter attempts)
+    max_per_class: int = 3           # same failure class before escalating out
+    deadline_seconds: float = 1200.0  # shorter attempts, well inside workflow timeout
     publish_retries: int = 5
     backoff_base_seconds: float = 5.0
-    backoff_cap_seconds: float = 120.0
+    backoff_cap_seconds: float = 30.0
     alternate_topic_after: int = 2   # failures on one topic before switching
 
     @classmethod
@@ -162,12 +162,12 @@ class LoopPolicy:
             except ValueError:
                 return default
         return cls(
-            max_attempts=max(1, int(_num("LOOP_MAX_ATTEMPTS", 8))),
-            max_per_class=max(1, int(_num("LOOP_MAX_PER_CLASS", 4))),
-            deadline_seconds=_num("LOOP_DEADLINE_SECONDS", 2100),
+            max_attempts=max(1, int(_num("LOOP_MAX_ATTEMPTS", 5))),
+            max_per_class=max(1, int(_num("LOOP_MAX_PER_CLASS", 3))),
+            deadline_seconds=_num("LOOP_DEADLINE_SECONDS", 1200),
             publish_retries=max(1, int(_num("LOOP_PUBLISH_RETRIES", 5))),
             backoff_base_seconds=_num("LOOP_BACKOFF_BASE_SECONDS", 5),
-            backoff_cap_seconds=_num("LOOP_BACKOFF_CAP_SECONDS", 120),
+            backoff_cap_seconds=_num("LOOP_BACKOFF_CAP_SECONDS", 30),
             alternate_topic_after=max(1, int(_num("LOOP_ALTERNATE_TOPIC_AFTER", 2))),
         )
 
@@ -275,6 +275,12 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
         if beat not in ("poster", "outro", "cta") and len(elements) < 1:
             blockers.append(f"visual fill: {beat} scene is empty (no hero "
                             "content) — panel must be filled")
+        if len(headline.split()) > 8 or len(headline) > 64:
+            blockers.append(f"visual overlap: {beat} headline too long ({len(headline)} chars) — shrink on retry")
+        if len(cards) > 3:
+            blockers.append(f"visual overlap: {beat} {len(cards)} cards (>3) — shrink cards on retry")
+        if any(len(str(c)) > 48 for c in cards):
+            blockers.append(f"visual overlap: {beat} card text too long — shrink cards on retry")
         if headline and body and (headline.lower()[:24] in body.lower()
                                   or body.lower()[:24] in headline.lower()):
             blockers.append(f"visual overlap: {beat} body duplicates headline")
@@ -326,6 +332,69 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
         if keyword and keyword not in outro_text.upper():
             blockers.append(f"visual outro: keyword {keyword} missing from outro")
     return blockers
+
+
+
+def _clip_words(text: str, max_words: int, max_chars: int) -> str:
+    words = str(text or "").split()
+    out = " ".join(words[:max_words])
+    if len(out) > max_chars:
+        out = out[:max_chars].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return out
+
+
+def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]:
+    """Deterministic QA-retry repair: shrink cards/headline, dedupe body.
+
+    Each retry gets tighter: headline <=8/6 words, cards <=3/2 capped at
+    48/36 chars, body sentences duplicating headline/cards/each other are
+    dropped. Mutates and returns spec; repairs recorded in spec.
+    """
+    repairs: list[str] = []
+    step = max(0, attempt - 2)
+    max_head_words, max_head_chars = max(5, 8 - step), max(40, 64 - 12 * step)
+    max_cards, max_card_chars = max(2, 3 - step), max(32, 48 - 12 * step)
+    for scene in [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]:
+        beat = str(scene.get("scene_type") or "scene")
+        headline = str(scene.get("headline") or "").strip()
+        shrunk = _clip_words(headline, max_head_words, max_head_chars)
+        if shrunk != headline:
+            scene["headline"] = shrunk; repairs.append(f"{beat}: headline shrunk")
+            headline = shrunk
+        for key in ("checklist", "cards"):
+            cards = scene.get(key)
+            if not isinstance(cards, list):
+                continue
+            seen: set[str] = set(); kept: list[Any] = []
+            for card in cards:
+                text = _clip_words(str(card), 7, max_card_chars)
+                norm = text.lower()
+                if not text or norm in seen or norm in headline.lower():
+                    continue
+                seen.add(norm); kept.append(text)
+                if len(kept) >= max_cards:
+                    break
+            if kept != cards:
+                scene[key] = kept; repairs.append(f"{beat}: cards shrunk/deduped to {len(kept)}")
+        body = str(scene.get("body") or "").strip()
+        if body:
+            cards_text = " ".join(str(c) for c in (scene.get("checklist") or scene.get("cards") or [])).lower()
+            seen_s: set[str] = set(); kept_s: list[str] = []
+            for sent in re.split(r"(?<=[.!?])\s+", body):
+                norm = sent.strip().lower().rstrip(".!?")
+                if not norm or norm in seen_s:
+                    continue
+                if headline and (headline.lower()[:24] in norm or norm[:24] in headline.lower()):
+                    continue
+                if norm[:32] and norm[:32] in cards_text:
+                    continue
+                seen_s.add(norm); kept_s.append(sent.strip())
+            new_body = _clip_words(" ".join(kept_s), 18, 140)
+            if new_body != body:
+                scene["body"] = new_body; repairs.append(f"{beat}: body deduped/shrunk")
+    if repairs:
+        spec.setdefault("qa_repairs", []).extend(repairs)
+    return spec
 
 
 # --------------------------------------------------------------------------
@@ -392,6 +461,8 @@ def run_until_published(
             "alternate_topic": (
                 attempt > policy.alternate_topic_after),
             "guaranteed_fallback": attempt == policy.max_attempts,
+            "attempt_deadline_seconds": policy.deadline_seconds / max(1, policy.max_attempts),
+            "deadline_remaining_seconds": max(0.0, policy.deadline_seconds - (clock() - started)),
             "ledger": ledger.entries,
         }
         try:
