@@ -4,8 +4,8 @@ from pathlib import Path
 
 from content_platform.renderers.song_audio import make_backing_track
 from content_platform.song_reel import (GENRES, apply_song_mode,
-                                        genre_for_date,
-                                        sanitize_scene_bodies,
+                                        battle_sides, genre_for_date,
+                                        sanitize_scene_bodies, song_format,
                                         validate_song_spec)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_genre_rotates_daily_folk_dj_energetic_first():
     ids = [genre_for_date(dt.date(2026, 12, 19) + dt.timedelta(days=i))["id"]
-           for i in range(7)]
-    assert len(set(ids)) == 7
-    assert {"folk", "dj", "energetic"} <= {g["id"] for g in GENRES}
+           for i in range(len(GENRES))]
+    assert len(set(ids)) == len(GENRES)
+    assert {"folk", "dj", "energetic", "qawwali_battle"} <= \
+        {g["id"] for g in GENRES}
 
 
 def test_lyrics_keyword_first_line_and_qa():
@@ -79,3 +80,37 @@ def test_song_workflow_pythonpath_and_script_bootstrap():
     for script in ("run_pipeline.py", "publish_scheduled.py"):
         text = (ROOT / "scripts" / script).read_text()
         assert "_sys.path.insert(0, _SRC)" in text, script
+
+
+def test_versus_battle_qawwali_pattern():
+    # Reference pattern: scenario hook, rival personas, escalating
+    # rounds, verdict + rule of thumb, team-pick comment ask.
+    assert battle_sides("Batch vs Streaming", {}) == ("Batch", "Streaming")
+    assert song_format("Batch vs Streaming", {}, GENRES[0]) == "versus_battle"
+    qawwali = [g for g in GENRES if g["id"] == "qawwali_battle"][0]
+    assert song_format("SQL Joins", {}, qawwali) == "versus_battle"
+    spec = {"scenes": [{"headline": f"Beat {i}", "body": "x body",
+                        "narration": "x"} for i in range(10)]}
+    brief = {"topic": "Batch vs Streaming",
+             "key_points": ["Batch is simple and cheap",
+                            "Streaming is live, second by second",
+                            "Late data breaks naive windows",
+                            "Backfills hurt at scale"],
+             "bonus_option": "micro-batch"}
+    spec = apply_song_mode(spec, brief, {"hook": "Live dashboard, pick one"},
+                           "BATTLE", dt.date(2026, 12, 19))
+    song = spec["song"]
+    assert song["format"] == "versus_battle"
+    assert song["lyrics"]["sides"] == ["Batch", "Streaming"]
+    assert len(song["lyrics"]["rounds"]) == 4
+    assert "BATTLE" in spec["scenes"][0]["narration"]  # keyword first 3s
+    assert any("Which team" in ln for ln in song["lyrics"]["lines"])
+    assert song["visuals"]["layout"].startswith("split-screen")
+    assert any(s.get("song_round") for s in spec["scenes"])
+    assert validate_song_spec(spec) == []
+    # qawwali backing pattern renders free/procedural
+    import tempfile
+    from pathlib import Path as _P
+    out = make_backing_track(qawwali, 2.0,
+                             _P(tempfile.mkdtemp()) / "q.wav")
+    assert out.stat().st_size > 10000

@@ -41,7 +41,7 @@ slots from this repo start within 120 minutes of each other (both enforced by te
 | Slot id | Time | Days | Format | Role | Gated asset | Keyword |
 | --- | --- | --- | --- | --- | --- | --- |
 | `motion_reel_morning` | 08:00 | daily | motion reel | reach | per-reel specific PDF, committed pre-publish | per-post, e.g. `SQLAGENT` |
-| `song_reel_evening` | 17:00 | daily | song reel (folk/DJ/energetic rotating) | reach/shares | per-reel PDF | per-post |
+| `song_reel_evening` | 17:00 | daily | song reel (folk/DJ/energetic/qawwali-battle rotating; versus topics = rival-persona battle rounds + verdict) | reach/shares | per-reel PDF | per-post |
 | `opportunity_card_midday` | 11:30 | daily | opportunity card (image) | comments, profile visits | opportunity pack: links, eligibility, deadline, starter checklist PDF | per-post, e.g. `FREECERT` |
 | `handbook_carousel_evening` | 21:30 | Mon/Wed/Fri | handbook carousel (8–20 slides) | comments, saves | handbook PDF, previewed with real pages | per-post, e.g. `SPARKBOOK` |
 | `free_list_saturday` | 21:30 | Sat | free list | shares, saves | full linked list of free/open-source tools | per-week, e.g. `FREETOOLS` |

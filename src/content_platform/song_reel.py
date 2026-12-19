@@ -3,6 +3,12 @@
 Pattern learned from @lj.techie MCP item song (663k plays, checked
 2026-12-19): persona hook in line 1, one concept per verse, repeating
 chorus naming the topic, caption carrying full notes + save/comment ask.
+Second reference, same creator, Polling vs WebSockets face-off
+(150k plays, checked 2026-12-19): interview-scenario hook, two rival
+personas trading verses in escalating rounds (polite -> spicy ->
+brutal), verdict + rule of thumb, bonus third option, caption as full
+round-by-round notes, "which team are you" comment ask. Added as the
+qawwali_battle genre + versus_battle format below.
 Pattern only — original English lyrics, no copied wording/style. Owner
 asked folk/DJ/energetic, rotating genres daily.
 
@@ -40,7 +46,52 @@ GENRES: list[dict[str, Any]] = [
     {"id": "classical_fusion", "label": "Classical fusion", "bpm": 104,
      "style": "Indian classical fusion, tabla, sitar, strings",
      "pattern": "folk"},
+    {"id": "qawwali_battle", "label": "Qawwali battle", "bpm": 112,
+     "style": "qawwali duel, harmonium, tabla, hand claps, "
+              "call and response, two rival singers trading verses",
+     "pattern": "qawwali"},
 ]
+
+# Song formats: standard explainer vs two-persona versus battle.
+SONG_FORMATS = ("standard", "versus_battle")
+# Escalating round labels for the battle (original wording).
+BATTLE_ROUNDS = ("Round 1, polite", "Round 2, reply",
+                 "Round 3, spicy", "Final round, brutal")
+# Visual language for battle scenes (renderer hints, safe-zone bound:
+# centred x64-1016 column, captions 62-72%, nothing in bottom 25%).
+BATTLE_VISUALS = {
+    "layout": "split-screen two persona cards, centred safe column",
+    "badges": ["round badge top-centre", "spice meter per round",
+               "running score tally", "verdict stamp",
+               "rule-of-thumb card", "team pick end card"],
+    "motion": "cards bounce on the beat, loser card shakes on a hit, "
+              "winner card glows at the verdict, clap bursts on chorus",
+}
+
+
+def battle_sides(topic: str, brief: dict[str, Any]) -> tuple[str, str] | None:
+    """(side_a, side_b) for a comparison topic, else None."""
+    for key in ("versus", "comparison", "sides"):
+        val = brief.get(key)
+        if isinstance(val, (list, tuple)) and len(val) >= 2:
+            a, b = _clean(val[0], 40), _clean(val[1], 40)
+            if a and b:
+                return a, b
+    m = re.split(r"\s+(?:vs\.?|versus)\s+", str(topic or ""),
+                 flags=re.IGNORECASE)
+    if len(m) == 2:
+        a, b = _clean(m[0], 40), _clean(m[1], 40)
+        if a and b:
+            return a, b
+    return None
+
+
+def song_format(topic: str, brief: dict[str, Any],
+                genre: dict[str, Any]) -> str:
+    """Versus battle for comparison topics and on qawwali day."""
+    if battle_sides(topic, brief) or genre.get("id") == "qawwali_battle":
+        return "versus_battle"
+    return "standard"
 
 SONG_SLOT_IST = "17:00"  # 2.5h clear of guides 14:30 and 19:30, 9h after 08:00
 
@@ -75,6 +126,8 @@ def build_lyrics(topic: str, brief: dict[str, Any], strategy: dict[str, Any],
                  keyword: str, genre: dict[str, Any]) -> dict[str, Any]:
     """Chorus hook (keyword in first 3s) -> verse per concept -> chorus -> CTA outro."""
     topic = _clean(topic, 60) or "Data and AI"
+    if song_format(topic, brief, genre) == "versus_battle":
+        return _build_battle_lyrics(topic, brief, strategy, keyword)
     hook = _clean(strategy.get("hook"), 70) or f"Stop getting {topic} wrong"
     chorus = [
         f"{hook}, comment {keyword} for the free PDF!",
@@ -94,6 +147,57 @@ def build_lyrics(topic: str, brief: dict[str, Any], strategy: dict[str, Any],
     return {"chorus": chorus, "verses": verses, "outro": outro, "lines": lines,
             "ace_step_lyrics": "[chorus]\n" + "\n".join(chorus) +
             "\n[verse]\n" + "\n".join(verses) + "\n[outro]\n" + "\n".join(outro)}
+
+
+def _build_battle_lyrics(topic: str, brief: dict[str, Any],
+                         strategy: dict[str, Any],
+                         keyword: str) -> dict[str, Any]:
+    """Two rival personas, escalating rounds, verdict + rule of thumb.
+
+    Structure only from the reference; every line original English.
+    Keyword stays in line 1 (first 3s), team-pick ask drives comments.
+    """
+    sides = battle_sides(topic, brief)
+    if sides is None:  # qawwali day, non-comparison topic: old way vs new way
+        sides = (f"Old-school {topic}", f"Modern {topic}")
+    a, b = sides
+    scenario = _clean(brief.get("scenario") or strategy.get("hook"), 70)         or f"Interview asks: {topic}, which side wins?"
+    concepts = _concepts(brief, strategy) or [
+        f"{a} keeps it simple", f"{b} handles the hard case",
+        "Watch the cost when traffic grows",
+        "Failure handling decides it at scale"]
+    chorus = [
+        f"{scenario} Comment {keyword} for the free PDF!",
+        f"Team {a} on the left, team {b} on the right,",
+        "Two singers, one question, let the battle ignite!",
+    ]
+    verses, rounds = [], []
+    for i, label in enumerate(BATTLE_ROUNDS):
+        side = a if i % 2 == 0 else b
+        point = concepts[min(i, len(concepts) - 1)]
+        line = f"{label}: Team {side} sings, {point}!"
+        verses.append(line)
+        rounds.append({"round": label, "team": side, "point": point,
+                       "spice": i + 1})
+    verdict = _clean(brief.get("verdict") or strategy.get("verdict"), 90)         or f"Verdict: it is a design choice, context picks the winner"
+    rule = _clean(brief.get("rule_of_thumb")
+                  or strategy.get("rule_of_thumb"), 90)         or f"Rule of thumb: simple and rare, pick {a}; live and heavy, pick {b}"
+    bonus = _clean(brief.get("bonus_option"), 70)
+    outro = [f"{verdict}.",
+             f"{rule}.",
+             *([f"Bonus option to check: {bonus}."] if bonus else []),
+             f"Which team are you? Comment {keyword} for the free PDF,",
+             "Follow @dataaimentor, tomorrow a brand new song for you!"]
+    lines = chorus + verses + outro
+    return {"chorus": chorus, "verses": verses, "outro": outro,
+            "lines": lines, "format": "versus_battle",
+            "sides": [a, b], "rounds": rounds,
+            "verdict": verdict, "rule_of_thumb": rule,
+            "caption_notes": [f"{r['round']}: Team {r['team']} - {r['point']}"
+                              for r in rounds] + [verdict, rule],
+            "ace_step_lyrics": "[chorus]\n" + "\n".join(chorus) +
+            "\n[verse]\n" + "\n".join(verses) +
+            "\n[outro]\n" + "\n".join(outro)}
 
 
 def sanitize_scene_bodies(spec: dict[str, Any],
@@ -135,19 +239,36 @@ def apply_song_mode(spec: dict[str, Any], brief: dict[str, Any],
                           brief, strategy, keyword, genre)
     scenes = spec.get("scenes") or []
     lines = lyrics["lines"]
+    fmt = lyrics.get("format") or "standard"
+    rounds = lyrics.get("rounds") or []
     for i, scene in enumerate(scenes):
         line = lines[min(i, len(lines) - 1)] if lines else scene.get("narration", "")
         scene["narration"] = line
         scene["caption"] = line
         scene["song_line"] = True
+        if fmt == "versus_battle":
+            scene["song_format"] = fmt
+            scene["song_visual"] = BATTLE_VISUALS["layout"]
+            # chorus scenes first, then one scene per round, then verdict
+            r = i - len(lyrics.get("chorus") or [])
+            if 0 <= r < len(rounds):
+                scene["song_round"] = rounds[r]["round"]
+                scene["song_team"] = rounds[r]["team"]
+                scene["song_spice"] = rounds[r]["spice"]
     spec["voiceover_script"] = " ".join(lines)
     spec["song"] = {
         "mode": "song_reel", "slot_ist": SONG_SLOT_IST, "genre": genre,
         "lyrics": lyrics, "keyword": keyword,
         "backend_chain": ["ace-step-local", "musicgen-audiocraft-local",
                           "procedural-backing+free-tts-chant"],
-        "paid_models": False,
-        "reference_pattern": "persona hook, verse-per-concept, chorus, notes caption",
+        "paid_models": False, "format": fmt,
+        "visuals": BATTLE_VISUALS if fmt == "versus_battle" else None,
+        "caption_notes": lyrics.get("caption_notes"),
+        "reference_pattern": ("scenario hook, rival personas, escalating "
+                              "rounds, verdict + rule of thumb, team-pick "
+                              "comment ask" if fmt == "versus_battle" else
+                              "persona hook, verse-per-concept, chorus, "
+                              "notes caption"),
     }
     spec["format"] = "song_reel"
     repairs = sanitize_scene_bodies(
@@ -171,6 +292,14 @@ def validate_song_spec(spec: dict[str, Any]) -> list[str]:
         problems.append("keyword not in first lyric line (first 3s)")
     if song.get("paid_models"):
         problems.append("paid music model forbidden")
+    if song.get("format") == "versus_battle":
+        lyr = song.get("lyrics") or {}
+        if len(lyr.get("sides") or []) != 2:
+            problems.append("battle needs two sides")
+        if not lyr.get("verdict") or not lyr.get("rule_of_thumb"):
+            problems.append("battle needs verdict + rule of thumb")
+        if not any("Which team" in ln for ln in lines):
+            problems.append("battle needs team-pick comment ask")
     if not spec.get("scenes"):
         problems.append("no scenes")
     for i, scene in enumerate(spec.get("scenes") or []):
