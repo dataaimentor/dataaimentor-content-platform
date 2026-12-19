@@ -1,0 +1,82 @@
+name: Daily Song Reel (17:00 IST)
+
+on:
+  schedule:
+    # 11:30 UTC = 17:00 IST daily
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic (leave blank for auto-topic)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-pipeline
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # AI providers (set whichever you use; pipeline auto-detects)
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      # Publishing
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-noto-core
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate + publish song Reel
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          mkdir -p output
+          if [ -n "$TOPIC" ]; then
+            python scripts/run_pipeline.py --topic "$TOPIC" --formats reel --song-reel --result-file output/result.json
+          else
+            python scripts/run_pipeline.py --auto-topic --formats reel --song-reel --result-file output/result.json
+          fi
+      - name: Upload artifacts (always, even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-song-reel-${{ github.run_id }}
+          path: output/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Commit run archive back to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to archive."
+          else
+            git commit -m "chore: archive daily song reel run ${{ github.run_id }}"
+            git push
+          fi
