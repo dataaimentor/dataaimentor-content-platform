@@ -49,13 +49,20 @@ AGENT_ROSTER: tuple[str, ...] = (
 # Real-model pool every agent rotates through. The operator's primary
 # (e.g. raw Gemini via CONTENT_MODEL) is prepended dynamically; mock is
 # NEVER in the pool -- it is appended last, always.
+# ENTIRELY FREE ONLY (owner 2026-12-19): no prepaid/paid/credits model in
+# any chain. Hugging Face Inference Providers is credits-billed (402
+# without prepaid credits) and raw paid OpenRouter ids (e.g. Gemini) are
+# therefore excluded/demoted; free = OpenRouter :free variants, Groq free
+# tier, GitHub Models free tier. Mock last, loud, publish-by-default.
 DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
-    "openrouter-qwen-2.5-free",   # openrouter/free
-    "groq-gpt-oss-120b",
-    "groq-gpt-oss-20b",
-    "github-gpt-4o-mini",
-    "hf-gpt-oss-120b",            # Hugging Face Inference Providers (HF_TOKEN)
-    "hf-deepseek-v3",             # Hugging Face Inference Providers (HF_TOKEN)
+    "openrouter-qwen-2.5-free",        # openrouter/free router ($0)
+    "openrouter-nemotron-ultra-free",  # nvidia/...:free
+    "openrouter-nemotron-nano-free",   # nvidia/...:free
+    "openrouter-gemma-free",           # google/gemma-4-31b-it:free
+    "groq-gpt-oss-120b",               # Groq free tier
+    "groq-gpt-oss-20b",                # Groq free tier
+    "groq-llama-3.3-70b",              # Groq free tier
+    "github-gpt-4o-mini",              # GitHub Models free tier
 )
 
 # Extra open models without a code change: HF_MODELS="org/model,org/model2"
@@ -112,7 +119,7 @@ class ModelRouter:
         # Copy so a dynamic override entry never mutates the caller's registry.
         self.models = dict(model_registry.get("models", {}))
         self.last_skipped_missing_key: list[dict[str, str]] = []
-        self.hf_env_model_keys: list[str] = self._register_hf_env_models()
+        self.hf_env_model_keys: list[str] = []  # free-only: HF_MODELS ignored (credits-billed)
         override = (model_override if model_override is not None else os.environ.get(MODEL_OVERRIDE_ENV, "")).strip()
         self.model_override_raw = override or None
         if override:
@@ -149,9 +156,10 @@ class ModelRouter:
 
     def _register_override(self, override: str) -> str:
         """Return the registry key for a CONTENT_MODEL override, registering raw ids."""
-        if override.startswith("hf:") and "/" in override:
-            # CONTENT_MODEL=hf:org/model -> Hugging Face Inference Providers.
-            return self._register_hf_model(override[3:])
+        if override.startswith("hf:"):
+            # Free-only: HF Inference Providers needs prepaid credits.
+            print(f"FREE-ONLY: demoting paid HF override {override!r} to free pool")
+            return "openrouter-qwen-2.5-free"
         if override in self.models:
             return override
         for key, cfg in self.models.items():
@@ -161,13 +169,17 @@ class ModelRouter:
             # Raw OpenRouter model id (vendor/model), set explicitly by the
             # operator via INSTAGRAM_CONTENT_MODEL / CONTENT_MODEL. Previously
             # this raised KeyError and killed the daily Reel run instantly.
+            if not (override.endswith(":free") or override == "openrouter/free"):
+                # Free-only: paid raw id (e.g. google/gemini-*) demoted.
+                print(f"FREE-ONLY: demoting paid override {override!r} to free pool")
+                return "openrouter-qwen-2.5-free"
             key = f"openrouter:{override}"
             self.models[key] = {
                 "provider": "openrouter",
                 "model_id": override,
-                "license_category": "unknown",
-                "license_name": "Explicit CONTENT_MODEL override via OpenRouter",
-                "is_paid": True,
+                "license_category": "open_weight",
+                "license_name": "Free OpenRouter variant (:free, $0)",
+                "is_paid": False,
                 "supports_json": True,
                 "max_tokens": 4096,
                 "fallback": ("openrouter-qwen-2.5-free" if "openrouter-qwen-2.5-free"
@@ -199,9 +211,8 @@ class ModelRouter:
         # Hugging Face is credits-billed, but the operator explicitly asked
         # for it (19 Dec 2026) and adding the HF_TOKEN secret is the opt-in;
         # without the token the candidate is skipped loudly, never called.
-        allow_paid = bool(self.cost_control.get("allow_paid_fallback", False)) or bool(
-            cfg.get("explicit_override")
-        ) or provider_name == "huggingface"
+        # Free-only hard rule: paid never resolves, no exemptions.
+        allow_paid = False
         if is_paid and not allow_paid:
             raise ModelPolicyError(
                 f"Model '{model_key}' is marked paid and allow_paid_fallback is false"
@@ -255,8 +266,8 @@ class ModelRouter:
             pool.append(resolved.model_key)
         for key in configured:
             cfg = self.models.get(key, {})
-            if cfg.get("provider") == "mock":
-                continue  # mock is appended last, never rotated in
+            if cfg.get("provider") == "mock" or cfg.get("is_paid"):
+                continue  # mock last; paid never in chain (free-only)
             pool.append(key)
         pool.extend(self.hf_env_model_keys)  # HF_MODELS extras, rotated too
         return pool
@@ -358,12 +369,10 @@ class ModelRouter:
                     f"alias {alias} resolves to {resolved.provider}/{resolved.model_id} "
                     f"but {key_env} is missing/empty; inference will fail and fall back")
         hf_present = bool(os.environ.get("HF_TOKEN", "").strip())
-        if not hf_present:
-            warnings.append(
-                "HF_TOKEN is missing/empty; Hugging Face open models "
-                "(hf-gpt-oss-120b, hf-deepseek-v3, HF_MODELS extras) will be "
-                "skipped loudly, not tried. Add the HF_TOKEN repo secret and "
-                "pass it in workflow env (see HUGGINGFACE.md)")
+        warnings.append(
+            "FREE-ONLY policy: paid/credits models (Gemini paid, HF "
+            "Inference Providers) are excluded; chain is OpenRouter :free "
+            "+ Groq free + GitHub Models free, mock last loud.")
         return {
             "huggingface": {
                 "api_key_env": "HF_TOKEN",
