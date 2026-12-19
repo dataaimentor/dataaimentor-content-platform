@@ -105,6 +105,16 @@
       "env_keys": [],
       "enabled": false,
       "purpose": "beat-sync analysis (optional)"
+    },
+    "python-agent-mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_agent_server"
+      ],
+      "env_keys": [],
+      "enabled": true,
+      "purpose": "Python MCP for AI agents + external connectors: agent registry, department managers/groups, task dispatch with replica scaling, blackboard, connector proxy"
     }
   }
 }

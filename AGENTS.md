@@ -188,10 +188,39 @@ workflows-scoped credential — never silently dropped.
 
 ---
 
-## 2. The 20 agents — departments, pairs, monitors, MCP
+## 2. The 20 core agents — department groups, managers, scaling, MCP
 
-**Exactly 20 agents, max deployed, never more.** 8 departments ×
-(maker + critic/partner) + 4 monitors = 20
+**Exactly 20 named core agents** (owner scaling amendment, 19 Dec
+2026 — this supersedes the earlier "max deployed, never more" cap
+on *instances*, not the roster): 8 departments ×
+(maker + critic/partner) + 4 monitors = 20 core seats. Under
+overhead, department managers spawn ephemeral **worker replicas**
+of core agents (`hook_agent#2` …) — instances of a seat with the
+same skill/fallback/warn-not-block contract, never new named
+agents. Hard caps: 4 replicas/agent, 10/department, 40 global
+(env `AGENT_MAX_REPLICAS_*`); at cap tasks queue by priority,
+never drop; idle replicas scale down to one warm per agent.
+`agents/scaling.py` (`AgentFleet`, `DepartmentManager`,
+`ScalingPolicy`) is the implementation; MotionStudio dispatches
+every roster task through its manager and records `fleet` status.
+
+**Managing team / groups:** each department is a group run by a
+manager — the monitor holds the manager role: FactCheck manages
+research+script, Palette design+editing, Community
+voice+caption_pdf, AnalyticsFeedback qa+ops. Managers own
+queueing, replica scaling, consensus arbitration, blackboard.
+
+**Python MCP (agents + external connectors):**
+`integrations/mcp_agent_server.py` (stdlib, MCP 2024-11-05,
+registered `python-agent-mcp` in `config/mcp_servers.json`)
+exposes tools/resources/prompts: `list_agents`,
+`list_departments`, `fleet_status`, `dispatch_task/batch`,
+`run_pending`, `task_status`, `scale_down_idle`,
+`blackboard_post/read`, `department_status`, `list_skills`,
+`list_connectors`, `connector_list_tools`, `connector_call`
+(allowlisted external MCP proxy; disabled by default, env-only
+credentials). Resources: `agents://registry|departments|fleet|
+blackboard`, `connectors://external`, `skills://registry`.
 (`src/content_platform/agents/registry.py` is the canonical roster;
 `agents/departments.py` holds seats). Every agent runs on every reel via
 `MotionStudio.run`, posts its report to the shared blackboard (the spec

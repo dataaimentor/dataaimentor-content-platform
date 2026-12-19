@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rule": "Reusable agent skills (original, from competitor/reference analysis). AGENTS.md is the source of truth for hard rules; skills carry per-agent know-how. Exactly 20 agents, departments x maker+critic + monitors, MCP blackboard.",
+  "rule": "Reusable agent skills (original, from competitor/reference analysis). AGENTS.md is the source of truth for hard rules; skills carry per-agent know-how. Exactly 20 core agents in department groups run by managers (monitors), capped worker replicas scale under overhead, Python MCP (agents + external connectors) + blackboard.",
   "skills": [
     {
       "id": "hook-writing",
