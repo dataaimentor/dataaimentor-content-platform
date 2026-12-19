@@ -48,6 +48,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           case "$CONTENT_MODEL" in
             groq-*) test -n "$GROQ_API_KEY" || { echo "Missing GROQ_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
@@ -60,6 +61,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           TOPIC: ${{ inputs.topic }}
           CATEGORY: ${{ inputs.category }}
           PILLAR: ${{ inputs.pillar }}
