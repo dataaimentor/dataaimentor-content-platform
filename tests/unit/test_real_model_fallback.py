@@ -337,8 +337,12 @@ def test_reel_workflows_default_to_real_model_with_key() -> None:
 
 
 def test_agent_timeouts_fit_reasoning_model() -> None:
+    # Bounded for the 15-min workflow timeout (19 Dec run cancelled at
+    # 14.4 min in generate): per-call timeouts stay generous for reasoning
+    # models, but retries/content-retries are capped and the gateway's
+    # 150s call budget bounds the whole fallback chain.
     agents = json.loads((ROOT / "config" / "agent_config.json").read_text())["agents"]
-    assert agents["research_agent"]["timeout_seconds"] >= 120
-    assert agents["content_strategy_agent"]["timeout_seconds"] >= 90
-    assert agents["technical_qa_agent"]["timeout_seconds"] >= 90
-    assert agents["research_agent"]["max_retries"] >= 2
+    assert 60 <= agents["research_agent"]["timeout_seconds"] <= 90
+    assert agents["content_strategy_agent"]["timeout_seconds"] <= 60
+    assert agents["technical_qa_agent"]["timeout_seconds"] <= 60
+    assert agents["research_agent"]["max_retries"] <= 1

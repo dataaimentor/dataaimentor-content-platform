@@ -43,12 +43,19 @@ class InferenceError(RuntimeError):
 class InferenceGateway:
     """Unified inference gateway decoupling agents from model providers."""
 
-    # A 429 waits instead of failing: up to 6 waits of at most 65 s each, per model.
-    max_rate_limit_waits = 6
-    max_rate_limit_wait_seconds = 65.0
-    rate_limit_backoff_seconds = 20.0
+    # A 429 gets ONE short wait, then the rotated chain moves to the next
+    # provider. The old policy (6 waits x up to 65s, per candidate, across
+    # a 5-candidate chain) could burn >30 min in sleeps alone and killed
+    # the 19 Dec 08:00 run at the workflow's 15-min timeout.
+    max_rate_limit_waits = 1
+    max_rate_limit_wait_seconds = 8.0
+    rate_limit_backoff_seconds = 5.0
     # Backoff between real-model retries (transient 5xx/timeouts on OpenRouter).
-    retry_backoff_seconds = (1.0, 3.0, 6.0)
+    retry_backoff_seconds = (0.5, 1.5, 3.0)
+    # Hard wall-clock budget for one agent call across the whole chain.
+    # After it, remaining real candidates are skipped and mock (last in
+    # every chain) answers immediately -- loud, never a silent hang.
+    call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "150"))
     max_tokens_cap = 16384
     _sleep = staticmethod(time.sleep)
 
@@ -147,7 +154,15 @@ class InferenceGateway:
 
         last_exc: Exception | None = None
         first_exc: Exception | None = None
+        deadline = time.monotonic() + max(10.0, self.call_budget_seconds)
         for index, candidate in enumerate(candidates):
+            if candidate.provider != "mock" and time.monotonic() >= deadline:
+                last_exc = last_exc or InferenceError(
+                    f"model call budget {self.call_budget_seconds:.0f}s exhausted")
+                logger.warning(
+                    "Model budget exhausted; skipping %s/%s, chain continues to mock",
+                    candidate.provider, candidate.model_id)
+                continue
             is_fallback = index > 0
             if is_fallback:
                 self._record_event({
@@ -196,7 +211,9 @@ class InferenceGateway:
                         model_id=candidate.model_id,
                         system_prompt=system_prompt,
                         user_prompt=user_prompt,
-                        timeout_seconds=timeout_seconds,
+                        timeout_seconds=max(5, min(
+                            timeout_seconds,
+                            int(deadline - time.monotonic()) or 5)),
                         # Only request JSON mode where supported; if the
                         # provider rejects it we retry without (below) --
                         # prompts already demand a bare JSON object and the
