@@ -43,33 +43,43 @@ class InferenceError(RuntimeError):
 class InferenceGateway:
     """Unified inference gateway decoupling agents from model providers."""
 
-    # A 429 waits instead of failing, but bounded: 19 Dec run #93 burned its
-    # whole 15-minute job budget inside one inference (truncation retries
-    # escalating 4096 -> 8192 -> 16384, then job timeout, nothing published).
-    # Every budget below exists so one slow/truncating agent fails over to
-    # the next provider in the chain instead of consuming the run.
-    max_rate_limit_waits = 2
-    max_rate_limit_wait_seconds = 30.0
-    rate_limit_backoff_seconds = 20.0
+    # A 429 gets ONE short wait, then the rotated chain moves to the next
+    # provider. The old policy (6 waits x up to 65s, per candidate, across
+    # a 5-candidate chain) could burn >30 min in sleeps alone and killed
+    # the 19 Dec 08:00 run at the workflow's 15-min timeout.
+    max_rate_limit_waits = 1
+    max_rate_limit_wait_seconds = 8.0
+    rate_limit_backoff_seconds = 5.0
     # Backoff between real-model retries (transient 5xx/timeouts on OpenRouter).
-    retry_backoff_seconds = (1.0, 3.0, 6.0)
-    # Never escalate a reply ceiling past 8192: beyond that a truncating
-    # (especially free) model is failing, not nearly succeeding -- fail
-    # over to the next provider instead of paying for a longer truncation.
+    retry_backoff_seconds = (0.5, 1.5, 3.0)
+    # Hard wall-clock budget for one agent call across the whole chain.
+    # After it, remaining real candidates are skipped and mock (last in
+    # every chain) answers immediately -- loud, never a silent hang.
+    call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "150"))
+    max_tokens_cap = 16384
+    _sleep = staticmethod(time.sleep)
+    _clock = staticmethod(time.monotonic)
+    # Cap tightened to 8192 (overrides the 16384 above): never escalate a
+    # reply ceiling past 8192 -- beyond that a truncating (especially
+    # free) model is failing, not nearly succeeding; fail over instead of
+    # paying for a longer truncation (run #93: 4096 -> 8192 -> 16384).
     max_tokens_cap = 8192
     # At most ONE truncation retry per candidate per inference, then the
-    # next provider in the chain gets its turn.
+    # next provider in the chain gets its turn (loud truncation_failover).
     max_truncation_retries = 1
     # A 402 whose affordable ceiling is below this cannot hold a usable
     # JSON brief; do not retry the same model, fail over immediately.
+    # A larger 402 gets one adaptive shrink retry; a second 402 fails over.
     min_afford_tokens = 2048
-    # Hard wall-clock budget for one generate_json call across all real
-    # candidates. Past it, remaining real candidates are skipped (loud
-    # event) and mock -- appended last, instant -- still answers, so a
-    # single agent can never eat the whole job.
-    inference_budget_seconds = 300.0
-    _sleep = staticmethod(time.sleep)
-    _clock = staticmethod(time.monotonic)
+
+    @property
+    def inference_budget_seconds(self) -> float:
+        """Alias for call_budget_seconds (pre-#68 name, kept in sync)."""
+        return self.call_budget_seconds
+
+    @inference_budget_seconds.setter
+    def inference_budget_seconds(self, value: float) -> None:
+        self.call_budget_seconds = float(value)
 
     def __init__(
         self,
@@ -166,8 +176,15 @@ class InferenceGateway:
 
         last_exc: Exception | None = None
         first_exc: Exception | None = None
-        deadline = self._clock() + self.inference_budget_seconds
+        deadline = time.monotonic() + max(10.0, self.call_budget_seconds)
         for index, candidate in enumerate(candidates):
+            if candidate.provider != "mock" and time.monotonic() >= deadline:
+                last_exc = last_exc or InferenceError(
+                    f"model call budget {self.call_budget_seconds:.0f}s exhausted")
+                logger.warning(
+                    "Model budget exhausted; skipping %s/%s, chain continues to mock",
+                    candidate.provider, candidate.model_id)
+                continue
             is_fallback = index > 0
             if is_fallback:
                 self._record_event({
@@ -213,34 +230,34 @@ class InferenceGateway:
             truncation_retries = 0
             adaptive_retries = 0
             while attempt <= max_retries:
-                if candidate.provider != "mock":
-                    remaining = deadline - self._clock()
-                    if remaining <= 0:
-                        last_exc = ProviderError(
-                            f"inference budget {self.inference_budget_seconds:.0f}s "
-                            f"exhausted before {candidate.provider}/"
-                            f"{candidate.model_id} could answer")
-                        first_exc = first_exc or last_exc
-                        self._record_event({
-                            "type": "inference_budget_exceeded",
-                            "alias": model_alias,
-                            "agent": agent_name,
-                            "chain": chain_keys,
-                            "actual_provider": candidate.provider,
-                            "actual_model_id": candidate.model_id,
-                            "reason": str(last_exc),
-                            "message": (f"BUDGET: {last_exc}; failing over "
-                                        "instead of consuming the job")})
-                        break
-                    attempt_timeout = max(5, min(timeout_seconds, int(remaining)))
-                else:
-                    attempt_timeout = timeout_seconds
+                if candidate.provider != "mock" and deadline - self._clock() <= 0:
+                    # Budget spent mid-candidate (e.g. after retries/waits):
+                    # fail over loudly; remaining real candidates are then
+                    # skipped above and mock still answers last.
+                    last_exc = ProviderError(
+                        f"inference budget {self.call_budget_seconds:.0f}s "
+                        f"exhausted before {candidate.provider}/"
+                        f"{candidate.model_id} could answer")
+                    first_exc = first_exc or last_exc
+                    self._record_event({
+                        "type": "inference_budget_exceeded",
+                        "alias": model_alias,
+                        "agent": agent_name,
+                        "chain": chain_keys,
+                        "actual_provider": candidate.provider,
+                        "actual_model_id": candidate.model_id,
+                        "reason": str(last_exc),
+                        "message": (f"BUDGET: {last_exc}; failing over "
+                                    "instead of consuming the job")})
+                    break
                 try:
                     resp = adapter.generate(
                         model_id=candidate.model_id,
                         system_prompt=system_prompt,
                         user_prompt=user_prompt,
-                        timeout_seconds=attempt_timeout,
+                        timeout_seconds=max(5, min(
+                            timeout_seconds,
+                            int(deadline - time.monotonic()) or 5)),
                         # Only request JSON mode where supported; if the
                         # provider rejects it we retry without (below) --
                         # prompts already demand a bare JSON object and the

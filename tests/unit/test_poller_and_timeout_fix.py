@@ -11,7 +11,11 @@
    truncated 4096 -> 8192 -> 16384 inside one inference. The gateway now
    caps max_tokens at 8192, allows one truncation retry per candidate,
    fails over immediately on a tiny-credit 402, and enforces a
-   per-inference wall-clock budget. The generation workflows also pass
+   per-inference wall-clock budget. Combined with PR #68's speed budgets
+   (150s call budget via MODEL_CALL_BUDGET_SECONDS, one 8s-max 429 wait,
+   5s rate-limit backoff): inference_budget_seconds is an alias for
+   call_budget_seconds, and the 8192 cap / one-truncation-retry / 402
+   failover rules above are kept. The generation workflows also pass
    GROQ_API_KEY/GITHUB_TOKEN (previously only OPENROUTER_API_KEY, so the
    rotated Groq/GitHub pool candidates were silently skipped) and get a
    45-minute timeout.
@@ -20,6 +24,7 @@
 from __future__ import annotations
 
 import io
+import time
 import tokenize
 from pathlib import Path
 
@@ -154,10 +159,25 @@ def test_second_402_after_adaptive_shrink_fails_over(monkeypatch) -> None:
     assert [c[1] for c in adapter.calls] == [4096, 2700, 4096]
 
 
+def test_combined_speed_and_failover_budgets() -> None:
+    # PR #68 speed budgets + PR #67 failover caps, together.
+    assert InferenceGateway.max_rate_limit_waits == 1
+    assert InferenceGateway.max_rate_limit_wait_seconds == 8.0
+    assert InferenceGateway.rate_limit_backoff_seconds == 5.0
+    assert InferenceGateway.call_budget_seconds <= 180  # 150s default
+    assert InferenceGateway.max_tokens_cap == 8192
+    assert InferenceGateway.max_truncation_retries == 1
+    assert InferenceGateway.min_afford_tokens == 2048
+
+
 def test_inference_budget_skips_real_candidates_mock_still_answers(monkeypatch) -> None:
     adapter = _Adapter(['{"ok": true}'])
     gw = _gateway(monkeypatch, adapter)
+    # Alias stays in sync with the #68 name; the deadline itself is
+    # floored at 10s, so simulate an already-spent budget via the clock.
     gw.inference_budget_seconds = 0.0
+    assert gw.call_budget_seconds == 0.0
+    gw._clock = lambda: time.monotonic() + 10000.0
     _parsed, resp = gw.generate_json(
         "default_reasoning", "You are research_agent",
         "Topic: SQL RANK\nCategory: SQL", max_retries=2)
