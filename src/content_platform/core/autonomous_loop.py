@@ -1,0 +1,473 @@
+"""Self-sustainable loop-until-publish orchestration (owner, 19 Dec 2026).
+
+Goal: the entire pipeline is autonomous end to end. If anything breaks at
+any agent/process, the failure loops back to the required agent /
+department manager, is auto-fixed or retried with an alternate free model,
+renderer, or topic, and loops again. The ONLY successful exit is a
+confirmed Instagram publish. A slot is never silently empty.
+
+Safety bounds (looping forever is not autonomy, it is a hang):
+  * hard cap on total attempts and on attempts per failure class,
+  * wall-clock deadline inside the workflow timeout,
+  * exponential backoff between publish retries,
+  * every loop is loud: ``::warning::`` annotations + a ledger that rides
+    in the result file / archive,
+  * on cap exhaustion the loop raises :class:`LoopExhausted` loudly so the
+    ops monitor playbooks rerun the workflow instead of a silent success.
+
+Repair ladder per failure class (escalating, cheapest first):
+  model/402/429/timeout -> alternate free model rotation -> deterministic
+    topic-specific fallback (loud) -> alternate topic
+  render/timeout        -> fast Pillow+FFmpeg renderer -> simplified spec
+    -> alternate topic
+  visual QA             -> loop to design/editing managers with the exact
+    blockers -> re-roll uniqueness -> alternate format/topic
+  publish (Meta)        -> backoff retry -> alternate provider -> re-queue
+  unknown               -> retry once -> alternate topic -> fallback
+
+Entirely free models only (owner amendment): repair strategies never
+select a paid/prepaid candidate; they rotate the free pool or fall back
+deterministically and loudly.
+"""
+from __future__ import annotations
+
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+# stage -> (department, manager/monitor, owning agent)
+STAGE_ROUTING: dict[str, dict[str, str]] = {
+    "research": {"department": "research", "manager": "fact_check",
+                 "agent": "topic_scout"},
+    "strategy": {"department": "script", "manager": "fact_check",
+                 "agent": "hook_agent"},
+    "script": {"department": "script", "manager": "fact_check",
+               "agent": "scriptwriter"},
+    "design": {"department": "design", "manager": "palette_agent",
+               "agent": "visual_director"},
+    "editing": {"department": "editing", "manager": "palette_agent",
+                "agent": "storyboard_agent"},
+    "render": {"department": "editing", "manager": "palette_agent",
+               "agent": "motion_agent"},
+    "voice": {"department": "voice", "manager": "community_agent",
+              "agent": "voice_agent"},
+    "caption_pdf": {"department": "caption_pdf", "manager": "community_agent",
+                    "agent": "caption_cta"},
+    "qa": {"department": "qa", "manager": "analytics_feedback",
+           "agent": "frame_qa_critic"},
+    "publish": {"department": "ops", "manager": "analytics_feedback",
+                "agent": "publisher_agent"},
+    "archive": {"department": "ops", "manager": "analytics_feedback",
+                "agent": "archivist_agent"},
+    "unknown": {"department": "ops", "manager": "analytics_feedback",
+                "agent": "publisher_agent"},
+}
+
+# failure class -> escalating repair strategies
+REPAIR_LADDERS: dict[str, tuple[str, ...]] = {
+    "model_credits": ("alternate_free_model", "alternate_free_model",
+                      "deterministic_fallback", "alternate_topic"),
+    "model_rate_limit": ("backoff_alternate_free_model",
+                         "alternate_free_model", "deterministic_fallback"),
+    "model_timeout": ("alternate_free_model", "shorter_prompt",
+                      "deterministic_fallback", "alternate_topic"),
+    "model_error": ("alternate_free_model", "deterministic_fallback",
+                    "alternate_topic"),
+    "render_timeout": ("fast_renderer", "simplified_spec", "alternate_topic"),
+    "render_error": ("fast_renderer", "simplified_spec", "alternate_topic"),
+    "visual_qa": ("design_rework", "reroll_uniqueness", "alternate_format",
+                  "alternate_topic"),
+    "qa_blocked": ("qa_rework", "reroll_uniqueness", "alternate_topic"),
+    "audio": ("alternate_voice", "fallback_wav", "alternate_topic"),
+    "publish_meta": ("backoff_retry_publish", "alternate_provider",
+                     "backoff_retry_publish"),
+    "publish_media": ("rehost_media", "backoff_retry_publish",
+                      "alternate_provider"),
+    "topic": ("alternate_topic", "alternate_topic"),
+    "unknown": ("retry", "alternate_topic", "deterministic_fallback"),
+}
+
+_CLASS_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("model_credits", r"402|credits|prepaid|pre-paid|insufficient.*balance"),
+    ("model_rate_limit", r"429|rate.?limit|too many requests"),
+    ("model_timeout", r"model.*timeout|inference.*timeout|budget exhausted"),
+    ("render_timeout", r"render.*timeout|remotion.*timeout|exceeded.*execution time"),
+    ("visual_qa", r"layout overlap|visual|hero|safe.?zone|clipped|empty.*panel|"
+                  r"caption band|rail overlap|hook|outro|poster"),
+    ("qa_blocked", r"qa_blocked|quality gate|catastrophic|blocker"),
+    ("audio", r"audio|tts|voice|silent|no sound"),
+    ("publish_media", r"media.*url|video.*url|container.*error|media.*fetch"),
+    ("publish_meta", r"meta|instagram|graph api|publish.*fail|oauth|token.*expired"),
+    ("render_error", r"render|ffmpeg|remotion|playwright|chromium"),
+    ("topic", r"topic.*match|topic bank|duplicate topic"),
+    ("model_error", r"model|inference|openrouter|groq|gateway|dns|gaierror"),
+)
+
+
+def classify_failure(message: str, stage: str = "unknown") -> str:
+    """Map an error/blocker text to a failure class for routing+repair."""
+    text = str(message or "").lower()
+    for cls, pattern in _CLASS_PATTERNS:
+        if re.search(pattern, text):
+            return cls
+    if stage == "publish":
+        return "publish_meta"
+    if stage in ("design", "editing", "qa"):
+        return "visual_qa"
+    if stage == "render":
+        return "render_error"
+    if stage in ("research", "strategy", "script"):
+        return "model_error"
+    return "unknown"
+
+
+def route_failure(stage: str, message: str = "") -> dict[str, Any]:
+    """Who owns this failure: department, manager, agent, repair ladder."""
+    cls = classify_failure(message, stage)
+    route = dict(STAGE_ROUTING.get(stage, STAGE_ROUTING["unknown"]))
+    # Visual/QA failures always loop to design+editing managers, whatever
+    # stage surfaced them; publish failures always loop to ops.
+    if cls in ("visual_qa", "qa_blocked"):
+        route = {"department": "design+editing+qa",
+                 "manager": "palette_agent+analytics_feedback",
+                 "agent": "visual_director+frame_qa_critic"}
+    elif cls.startswith("publish"):
+        route = dict(STAGE_ROUTING["publish"])
+    elif cls.startswith("model"):
+        route = {"department": "research+script", "manager": "fact_check",
+                 "agent": "topic_scout+hook_agent"}
+    return {**route, "stage": stage, "failure_class": cls,
+            "repair_ladder": list(REPAIR_LADDERS[cls])}
+
+
+@dataclass
+class LoopPolicy:
+    """Bounded safety caps. Env overrides keep workflows untouched."""
+
+    max_attempts: int = 8            # total generate->publish cycles
+    max_per_class: int = 4           # same failure class before escalating out
+    deadline_seconds: float = 2100.0  # inside the 45m workflow timeout
+    publish_retries: int = 5
+    backoff_base_seconds: float = 5.0
+    backoff_cap_seconds: float = 120.0
+    alternate_topic_after: int = 2   # failures on one topic before switching
+
+    @classmethod
+    def from_env(cls) -> "LoopPolicy":
+        def _num(name: str, default: float) -> float:
+            try:
+                return float(os.environ.get(name, "") or default)
+            except ValueError:
+                return default
+        return cls(
+            max_attempts=max(1, int(_num("LOOP_MAX_ATTEMPTS", 8))),
+            max_per_class=max(1, int(_num("LOOP_MAX_PER_CLASS", 4))),
+            deadline_seconds=_num("LOOP_DEADLINE_SECONDS", 2100),
+            publish_retries=max(1, int(_num("LOOP_PUBLISH_RETRIES", 5))),
+            backoff_base_seconds=_num("LOOP_BACKOFF_BASE_SECONDS", 5),
+            backoff_cap_seconds=_num("LOOP_BACKOFF_CAP_SECONDS", 120),
+            alternate_topic_after=max(1, int(_num("LOOP_ALTERNATE_TOPIC_AFTER", 2))),
+        )
+
+    def backoff(self, attempt: int) -> float:
+        return min(self.backoff_cap_seconds,
+                   self.backoff_base_seconds * (2 ** max(0, attempt - 1)))
+
+
+class LoopExhausted(RuntimeError):
+    """Caps/deadline hit without a confirmed publish. Loud, never silent."""
+
+    def __init__(self, message: str, ledger: list[dict[str, Any]]):
+        super().__init__(message)
+        self.ledger = ledger
+
+
+@dataclass
+class LoopLedger:
+    entries: list[dict[str, Any]] = field(default_factory=list)
+
+    def record(self, **entry: Any) -> dict[str, Any]:
+        entry.setdefault("at_seconds", round(time.monotonic() - _START, 1))
+        self.entries.append(entry)
+        print(f"::warning title=Autonomous loop::{entry.get('stage')} "
+              f"attempt {entry.get('attempt')} class={entry.get('failure_class')} "
+              f"route={entry.get('department')}/{entry.get('manager')} "
+              f"repair={entry.get('repair')} :: {entry.get('message', '')[:240]}",
+              flush=True)
+        return entry
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"attempts": len(self.entries), "entries": self.entries}
+
+
+_START = time.monotonic()
+
+
+# --------------------------------------------------------------------------
+# Strict visual QA: fill, overlap, safe zones, hook, outro, poster.
+# Pure spec inspection; tolerant of missing keys (absence of proof of a
+# defect is not a defect — renderer construction guarantees are checked
+# where the spec actually carries the data).
+# --------------------------------------------------------------------------
+
+_GENERIC_HOOK = re.compile(
+    r"\b(explained|overview|introduction|basics|fundamentals|"
+    r"matters in production|deep dive|complete guide)\b", re.I)
+_SAFE = {"x_min": 64, "x_max": 1016, "y_min": 220, "y_max": 1440,
+         "caption_y_min": 1208, "caption_y_max": 1372, "rail_x": 950}
+
+
+def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
+    """Strict visual defects that must loop back to design/editing.
+
+    Covers: empty/unfilled hero, duplicate text, overlap class, safe-zone
+    violations (when geometry is present), weak/generic/overlong hook,
+    keyword missing from the first 3s, missing poster, outro without
+    logo+follow+comment-keyword (spoken and on-screen).
+    """
+    blockers: list[str] = []
+    scenes = [s for s in (spec.get("scenes") or []) if isinstance(s, dict)]
+    keyword = str(spec.get("keyword") or "").strip().upper()
+
+    # --- hook: first scene, strong, short, keyword in first 3s ---
+    hook = str(spec.get("hook") or "").strip()
+    if scenes:
+        first = scenes[0]
+        hook = hook or str(first.get("headline") or "").strip()
+    if not hook:
+        blockers.append("visual hook: missing hook headline (first scene)")
+    else:
+        words = hook.split()
+        if len(words) > 10:
+            blockers.append(f"visual hook: {len(words)} words (>10) — not a "
+                            "2-second hook, loop to hook_agent")
+        if _GENERIC_HOOK.search(hook):
+            blockers.append(f"visual hook: generic title {hook!r} — needs "
+                            "curiosity/contrarian/pain claim")
+    if keyword and scenes:
+        opening = " ".join(
+            str(scenes[0].get(k) or "") for k in
+            ("headline", "body", "narration", "keyword", "pill")).upper()
+        poster = spec.get("poster") or {}
+        opening += " " + str(poster.get("keyword") or poster.get("pill") or "").upper()
+        if keyword not in opening:
+            blockers.append(f"visual hook: keyword {keyword} not on-screen/"
+                            "spoken in first scene (first 3s rule)")
+
+    # --- poster (cover, 1s) ---
+    poster = spec.get("poster")
+    if isinstance(poster, dict) and poster:
+        if not (poster.get("hook") or poster.get("headline")):
+            blockers.append("visual poster: cover has no hook headline")
+        if keyword and keyword not in str(
+                poster.get("keyword") or poster.get("pill") or "").upper():
+            blockers.append("visual poster: cover missing keyword pill")
+
+    # --- per-scene fill / duplicate / safe geometry ---
+    for scene in scenes:
+        beat = str(scene.get("scene_type") or "scene")
+        headline = str(scene.get("headline") or "").strip()
+        body = str(scene.get("body") or "").strip()
+        cards = scene.get("checklist") or scene.get("cards") or []
+        elements = [e for e in (headline, body) if e] + list(cards)
+        if beat not in ("poster", "outro", "cta") and len(elements) < 1:
+            blockers.append(f"visual fill: {beat} scene is empty (no hero "
+                            "content) — panel must be filled")
+        if headline and body and (headline.lower()[:24] in body.lower()
+                                  or body.lower()[:24] in headline.lower()):
+            blockers.append(f"visual overlap: {beat} body duplicates headline")
+        hero = scene.get("hero") if isinstance(scene.get("hero"), dict) else {}
+        width = hero.get("width_pct") or scene.get("hero_width_pct")
+        if isinstance(width, (int, float)) and not (55 <= width <= 95):
+            blockers.append(f"visual fill: {beat} hero width {width}% "
+                            "outside 70-90% target band (55-95 hard)")
+        for box_name in ("hero", "panel", "caption", "pill"):
+            box = scene.get(box_name)
+            if not isinstance(box, dict):
+                continue
+            x, y = box.get("x"), box.get("y")
+            w, h = box.get("w") or box.get("width"), box.get("h") or box.get("height")
+            if isinstance(x, (int, float)) and x < _SAFE["x_min"]:
+                blockers.append(f"visual safe: {beat} {box_name} x={x} left of "
+                                f"safe column {_SAFE['x_min']}")
+            if isinstance(x, (int, float)) and isinstance(w, (int, float)) \
+                    and x + w > _SAFE["x_max"]:
+                blockers.append(f"visual safe: {beat} {box_name} right edge "
+                                f"{x + w} past safe column {_SAFE['x_max']} (clipped/rail)")
+            if isinstance(y, (int, float)) and y < _SAFE["y_min"]:
+                blockers.append(f"visual safe: {beat} {box_name} y={y} under IG top bar")
+            if isinstance(y, (int, float)) and isinstance(h, (int, float)) \
+                    and y + h > _SAFE["y_max"]:
+                blockers.append(f"visual safe: {beat} {box_name} bottom "
+                                f"{y + h} in bottom-25% IG UI zone")
+            if box_name == "caption" and isinstance(y, (int, float)) \
+                    and not (_SAFE["caption_y_min"] - 80 <= y <= _SAFE["caption_y_max"]):
+                blockers.append(f"visual safe: {beat} caption y={y} outside "
+                                "reserved caption band 1208-1372")
+
+    # --- outro: logo + follow + comment keyword, spoken and on-screen ---
+    outro = spec.get("outro") if isinstance(spec.get("outro"), dict) else {}
+    cta_scenes = [s for s in scenes
+                  if str(s.get("scene_type") or "") in ("cta", "outro")]
+    outro_text = " ".join(str(outro.get(k) or "") for k in outro)
+    for s in cta_scenes:
+        outro_text += " " + " ".join(
+            str(s.get(k) or "") for k in ("headline", "body", "narration", "pill"))
+    if scenes and not outro and not cta_scenes:
+        blockers.append("visual outro: no outro/CTA scene (logo+follow+comment)")
+    elif outro_text:
+        low = outro_text.lower()
+        if "follow" not in low:
+            blockers.append("visual outro: missing follow ask")
+        if "comment" not in low:
+            blockers.append("visual outro: missing comment-keyword ask")
+        if keyword and keyword not in outro_text.upper():
+            blockers.append(f"visual outro: keyword {keyword} missing from outro")
+    return blockers
+
+
+# --------------------------------------------------------------------------
+# Loop-until-publish driver
+# --------------------------------------------------------------------------
+
+def _approved_items(result: dict[str, Any]) -> list[dict[str, Any]]:
+    return [i for i in (result or {}).get("items", [])
+            if isinstance(i, dict) and i.get("approved")
+            and i.get("format") in ("reel", "carousel")]
+
+
+def _publish_succeeded(publish_result: Any) -> bool:
+    """Only a confirmed publish counts: status ok (+ id/permalink if given)."""
+    if isinstance(publish_result, dict):
+        results = publish_result.get("results")
+        if isinstance(results, list):
+            return bool(results) and all(
+                isinstance(r, dict) and r.get("status") == "ok" for r in results)
+        return publish_result.get("status") == "ok"
+    if isinstance(publish_result, list):
+        return bool(publish_result) and all(
+            isinstance(r, dict) and r.get("status") == "ok"
+            for r in publish_result)
+    return False
+
+
+def run_until_published(
+    generate: Callable[[dict[str, Any]], dict[str, Any]],
+    publish: Callable[[dict[str, Any], dict[str, Any]], Any],
+    *,
+    policy: LoopPolicy | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.monotonic,
+) -> dict[str, Any]:
+    """Loop generate -> QA -> publish until Instagram confirms, or caps hit.
+
+    ``generate(ctx)`` returns a pipeline result dict; ``ctx`` carries the
+    attempt number, repair strategy, failure route, tried topics and a
+    ``guaranteed_fallback`` flag on the final attempt (never empty slot).
+    ``publish(result, ctx)`` returns a publish summary; success requires
+    status ok for every item. Any exception or non-approved result loops
+    back with the routed repair instead of exiting.
+    """
+    policy = policy or LoopPolicy.from_env()
+    ledger = LoopLedger()
+    started = clock()
+    class_counts: dict[str, int] = {}
+    tried_topics: list[str] = []
+    last_error = "no attempt ran"
+    ctx_repair, ctx_route = "initial", None
+
+    for attempt in range(1, policy.max_attempts + 1):
+        if clock() - started > policy.deadline_seconds:
+            raise LoopExhausted(
+                f"Autonomous loop deadline {policy.deadline_seconds:.0f}s hit "
+                f"after {attempt - 1} attempts without a confirmed publish; "
+                f"last error: {last_error}", ledger.entries)
+        ctx: dict[str, Any] = {
+            "attempt": attempt,
+            "repair": ctx_repair,
+            "route": ctx_route,
+            "tried_topics": list(tried_topics),
+            "alternate_topic": (
+                attempt > policy.alternate_topic_after),
+            "guaranteed_fallback": attempt == policy.max_attempts,
+            "ledger": ledger.entries,
+        }
+        try:
+            result = generate(ctx)
+        except Exception as exc:  # noqa: BLE001 - loop, never die on stage 1
+            last_error = f"generate: {exc}"
+            ctx_repair, ctx_route = _next_repair(
+                ledger, class_counts, policy, attempt, "research", str(exc))
+            continue
+        topic = str((result or {}).get("brief", {}).get("topic")
+                    or (result or {}).get("topic") or "")
+        if topic and topic not in tried_topics:
+            tried_topics.append(topic)
+        approved = _approved_items(result)
+        if not approved:
+            blockers = [str(b) for item in (result or {}).get("items", [])
+                        if isinstance(item, dict)
+                        for b in (item.get("blockers") or [])]
+            message = "; ".join(blockers) or "no QA-approved item (empty slot)"
+            last_error = f"qa: {message}"
+            ctx_repair, ctx_route = _next_repair(
+                ledger, class_counts, policy, attempt, "qa", message)
+            continue
+        # Publish loop: retry the same approved media with backoff before
+        # regenerating anything (cheapest repair first).
+        publish_error = ""
+        for pub_attempt in range(1, policy.publish_retries + 1):
+            try:
+                publish_result = publish(result, {**ctx,
+                                                  "publish_attempt": pub_attempt})
+            except Exception as exc:  # noqa: BLE001
+                publish_result, publish_error = None, str(exc)
+            if _publish_succeeded(publish_result):
+                print(f"::notice title=Autonomous loop::PUBLISHED on attempt "
+                      f"{attempt} (publish try {pub_attempt}) topic={topic!r}",
+                      flush=True)
+                return {"published": True, "attempt": attempt,
+                        "publish_attempt": pub_attempt, "topic": topic,
+                        "result": result, "publish": publish_result,
+                        "loop_ledger": ledger.as_dict()}
+            publish_error = publish_error or f"publish not ok: {publish_result!r:.240}"
+            route = route_failure("publish", publish_error)
+            ledger.record(attempt=attempt, stage="publish",
+                          publish_attempt=pub_attempt, message=publish_error,
+                          repair=route["repair_ladder"][
+                              min(pub_attempt - 1,
+                                  len(route["repair_ladder"]) - 1)],
+                          **{k: route[k] for k in
+                             ("department", "manager", "agent", "failure_class")})
+            if pub_attempt < policy.publish_retries:
+                sleep(policy.backoff(pub_attempt))
+        last_error = f"publish: {publish_error}"
+        ctx_repair, ctx_route = _next_repair(
+            ledger, class_counts, policy, attempt, "publish", publish_error,
+            already_recorded=True)
+    raise LoopExhausted(
+        f"Autonomous loop exhausted {policy.max_attempts} attempts without a "
+        f"confirmed Instagram publish; last error: {last_error}. Ops monitor "
+        "playbooks must rerun the workflow — slot must not stay empty.",
+        ledger.entries)
+
+
+def _next_repair(ledger: LoopLedger, class_counts: dict[str, int],
+                 policy: LoopPolicy, attempt: int, stage: str,
+                 message: str, already_recorded: bool = False,
+                 ) -> tuple[str, dict[str, Any]]:
+    route = route_failure(stage, message)
+    cls = route["failure_class"]
+    class_counts[cls] = class_counts.get(cls, 0) + 1
+    ladder = route["repair_ladder"]
+    repair = ladder[min(class_counts[cls] - 1, len(ladder) - 1)]
+    if class_counts[cls] > policy.max_per_class:
+        repair = "alternate_topic"  # escalate: stop banging the same wall
+    if not already_recorded:
+        ledger.record(attempt=attempt, stage=stage, message=message,
+                      repair=repair,
+                      **{k: route[k] for k in
+                         ("department", "manager", "agent", "failure_class")})
+    return repair, route

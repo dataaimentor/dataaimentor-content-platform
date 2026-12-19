@@ -11,6 +11,7 @@ Publish by default; block only catastrophic.
 - QA warnings never empty a slot
 - Caption keyword line 1, <=5 hashtags, English, voice-only audio
 - Executor/queue is authoritative; readiness manifest is advisory
+- Loop-until-publish: failures loop to ops/publisher_agent with backoff retry; only Instagram-confirmed publish exits success; never retry an already-published queue item (see autonomous-loop skill)
 
 ## Hard rules (AGENTS.md is source of truth)
 - Safe zones: nothing important in top 12%, bottom 25%, or centred column x64-1016 balanced margins, glyphs/captions clear of rail icons (x>950); captions 62-72% height, <=5 words.

@@ -13,6 +13,7 @@ from content_platform.agents.motion_studio import MotionStudio
 from content_platform.agents.reliability_agent import ReliabilityAgent
 from content_platform.agents.research_agent import ResearchAgent
 from content_platform.agents.technical_qa_agent import TechnicalQAAgent
+from content_platform.core.autonomous_loop import route_failure, strict_visual_blockers
 from content_platform.core.event_manager import EventManager
 from content_platform.core.orchestrator import Orchestrator
 from content_platform.core.state_manager import StateManager
@@ -301,7 +302,13 @@ class ContentPipeline:
                 if fmt in ("reel", "carousel") else None
             )
             qa_history: list[dict[str, Any]] = []
-            max_qa_attempts = 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3))
+            # Loop-until-QA-passes: minimum 3 rework cycles (visual/design
+            # loop-back needs room), bounded by LOOP_QA_MAX_ATTEMPTS.
+            max_qa_attempts = max(
+                3, 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3)))
+            max_qa_attempts = min(
+                max_qa_attempts,
+                max(1, int(os.environ.get("LOOP_QA_MAX_ATTEMPTS", "4"))))
             gate = None
             spec: dict[str, Any] = {}
             media_paths: list[str] = []
@@ -332,6 +339,28 @@ class ContentPipeline:
                     raise ValueError(f"Unsupported format: {fmt}")
 
                 gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
+                # Strict visual QA loop-back (owner 19 Dec: loop until QA
+                # passes): fill/overlap/safe/hook/outro defects loop to the
+                # design+editing managers with exact blockers. Only on the
+                # final attempt do non-catastrophic visual defects downgrade
+                # to loud warnings so the slot never empties.
+                if fmt == "reel":
+                    visual = strict_visual_blockers(
+                        {**spec, "keyword": reel_keyword or spec.get("keyword")})
+                    if visual and qa_attempt < max_qa_attempts:
+                        route = route_failure("qa", "; ".join(visual))
+                        print(f"::warning title=Visual QA loop-back::attempt "
+                              f"{qa_attempt} route={route['department']}/"
+                              f"{route['manager']} repair={route['repair_ladder'][0]}"
+                              f" :: {'; '.join(visual)[:300]}", flush=True)
+                        gate.blockers.extend(visual)
+                        gate.approved = False
+                    elif visual:
+                        warning = ("Strict visual QA defects on final attempt "
+                                   "(publishing, never empty slot): "
+                                   + "; ".join(visual))
+                        loud_model_warning(warning)
+                        gate.warnings.extend(visual)
                 qa_history.append({
                     "attempt": qa_attempt,
                     "approved": gate.approved,
@@ -343,7 +372,7 @@ class ContentPipeline:
                       f"{_elapsed():.0f}s approved={gate.approved}", flush=True)
                 if gate.approved:
                     break
-                if qa_attempt < max_qa_attempts and _elapsed() > budget:
+                if qa_attempt >= 2 and qa_attempt < max_qa_attempts and _elapsed() > budget:
                     logger.warning(
                         "Pipeline budget %.0fs exceeded (%.0fs); skipping QA "
                         "rework instead of timing out unpublished", budget, _elapsed())
