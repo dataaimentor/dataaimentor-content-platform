@@ -6239,7 +6239,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "0b2e87f90d89be3c",
-      "status": "approved",
+      "status": "published",
       "sources": [],
       "qa_score": 4.0,
       "qa_history": [
@@ -6282,7 +6282,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_1_a93af7b576.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "17923742433466751",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,

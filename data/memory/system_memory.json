@@ -1,15 +1,6 @@
 {
   "events": [
     {
-      "timestamp": "2026-12-02T10:52:19.557166+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-89c41373bdc1",
-        "agent": "research_agent"
-      }
-    },
-    {
       "timestamp": "2026-12-02T10:52:19.575832+00:00",
       "event_type": "task_finished",
       "source": "orchestrator",
