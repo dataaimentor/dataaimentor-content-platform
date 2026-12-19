@@ -1,0 +1,65 @@
+{
+  "plan_id": "plan_brief-13383_72c15b",
+  "topic": "Versioning Prompts Like Code",
+  "brief_id": "brief-13383",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Your prompt changed. Nobody noticed.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Versioning Prompts Like Code.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Versioning Prompts Like Code: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Versioning Prompts Like Code: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Versioning Prompts Like Code before",
+        "body": "Proving Versioning Prompts Like Code before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "Where do your prompts live today?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Versioning Prompts Like Code'",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

@@ -720,6 +720,46 @@
       "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "2eba36216fd28e96",
       "recorded_at": "2026-12-19T12:18:24.327142+00:00"
+    },
+    {
+      "content_id": "cnt-77b84291b6",
+      "topic": "Exactly-Once vs At-Least-Once Delivery",
+      "category": "System Design",
+      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "b11cffe729f29ed8",
+      "recorded_at": "2026-12-19T12:35:08.269156+00:00"
+    },
+    {
+      "content_id": "cnt-f9842a3caf",
+      "topic": "Exactly-Once vs At-Least-Once Delivery",
+      "category": "System Design",
+      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "b11cffe729f29ed8",
+      "recorded_at": "2026-12-19T12:37:09.452793+00:00"
+    },
+    {
+      "content_id": "cnt-da491435ba",
+      "topic": "Nested JSON Explode and Flatten in PySpark",
+      "category": "PySpark",
+      "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "8a4fcc3239313c0b",
+      "recorded_at": "2026-12-19T12:39:10.877675+00:00"
+    },
+    {
+      "content_id": "cnt-aa16d2ca69",
+      "topic": "Airflow Catchup Surprises on New DAGs",
+      "category": "Airflow",
+      "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "c8daf7a7af932c83",
+      "recorded_at": "2026-12-19T12:41:13.373764+00:00"
+    },
+    {
+      "content_id": "cnt-377a8a77cb",
+      "topic": "Versioning Prompts Like Code",
+      "category": "LLM Engineering",
+      "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "a4d0685ab409f456",
+      "recorded_at": "2026-12-19T12:43:16.796843+00:00"
     }
   ]
 }

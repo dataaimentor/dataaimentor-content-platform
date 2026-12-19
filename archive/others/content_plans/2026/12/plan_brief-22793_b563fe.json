@@ -1,0 +1,65 @@
+{
+  "plan_id": "plan_brief-22793_b563fe",
+  "topic": "Nested JSON Explode and Flatten in PySpark",
+  "brief_id": "brief-22793",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Nested JSON breaking your Spark job?",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Nested JSON Explode and Flatten in PySpark.",
+    "motion_cards": [
+      {
+        "title": "What it returns",
+        "body": "Nested JSON Explode: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "What it returns",
+        "body": "Flatten in PySpark: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Nested JSON Explode vs Flatten in PySpark",
+        "body": "Nested JSON Explode vs Flatten in PySpark on the same input. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "What's the deepest JSON you've had to flatten?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Nested JSON Explode and Flatten in PySpark'",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

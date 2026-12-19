@@ -16624,6 +16624,691 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-d1cd1c475f2f",
+      "idempotency_key": "research_agent:research_topic:bd14a408",
+      "created_at": "2026-12-19T12:33:06.926592+00:00",
+      "updated_at": "2026-12-19T12:34:07.579449+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Exactly-Once vs At-Least-Once Delivery",
+        "category": "System Design"
+      },
+      "output_ref": {
+        "brief_id": "brief-54119",
+        "topic": "Exactly-Once vs At-Least-Once Delivery",
+        "category": "System Design",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Exactly-Once: what it returns",
+          "At-Least-Once Delivery: what it returns",
+          "Exactly-Once vs At-Least-Once Delivery on the same input"
+        ],
+        "technical_explanation": "Exactly-Once vs At-Least-Once Delivery is a comparison, so the only honest test is the same input through each side: Exactly-Once, At-Least-Once Delivery. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Exactly-Once vs At-Least-Once Delivery: run these checks on one real input\ncheck: Exactly-Once: what it returns\ncheck: At-Least-Once Delivery: what it returns\ncheck: Exactly-Once vs At-Least-Once Delivery on the same input",
+          "explanation": "Run each Exactly-Once check on one real input and compare the result before shipping.",
+          "expected_output": "Each Exactly-Once check passes."
+        },
+        "common_mistakes": [
+          "Assuming Exactly-Once and At-Least-Once Delivery behave the same on the same input.",
+          "Testing Exactly-Once vs At-Least-Once Delivery only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Exactly-Once vs At-Least-Once Delivery (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Exactly-Once on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Exactly-Once version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-80e0c33dd3b2",
+      "idempotency_key": "content_strategy_agent:plan_content:1027ecdf",
+      "created_at": "2026-12-19T12:34:07.608380+00:00",
+      "updated_at": "2026-12-19T12:35:08.240450+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-54119",
+          "topic": "Exactly-Once vs At-Least-Once Delivery",
+          "category": "System Design",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Exactly-Once: what it returns",
+            "At-Least-Once Delivery: what it returns",
+            "Exactly-Once vs At-Least-Once Delivery on the same input"
+          ],
+          "technical_explanation": "Exactly-Once vs At-Least-Once Delivery is a comparison, so the only honest test is the same input through each side: Exactly-Once, At-Least-Once Delivery. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Exactly-Once vs At-Least-Once Delivery: run these checks on one real input\ncheck: Exactly-Once: what it returns\ncheck: At-Least-Once Delivery: what it returns\ncheck: Exactly-Once vs At-Least-Once Delivery on the same input",
+            "explanation": "Run each Exactly-Once check on one real input and compare the result before shipping.",
+            "expected_output": "Each Exactly-Once check passes."
+          },
+          "common_mistakes": [
+            "Assuming Exactly-Once and At-Least-Once Delivery behave the same on the same input.",
+            "Testing Exactly-Once vs At-Least-Once Delivery only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Exactly-Once on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Exactly-Once version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Exactly-Once vs At-Least-Once Delivery: same input, different result.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Exactly-Once vs At-Least-Once Delivery.",
+        "motion_cards": [
+          {
+            "title": "Exactly-Once",
+            "body": "Exactly-Once: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "What it returns",
+            "body": "At-Least-Once Delivery: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Exactly-Once vs At-Least-Once Delivery on",
+            "body": "Exactly-Once vs At-Least-Once Delivery on the same input. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e3c1678e7097",
+      "idempotency_key": "research_agent:research_topic:bd44d5d2",
+      "created_at": "2026-12-19T12:35:08.309913+00:00",
+      "updated_at": "2026-12-19T12:36:08.850502+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Exactly-Once vs At-Least-Once Delivery",
+        "category": "System Design"
+      },
+      "output_ref": {
+        "brief_id": "brief-54119",
+        "topic": "Exactly-Once vs At-Least-Once Delivery",
+        "category": "System Design",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Exactly-Once: what it returns",
+          "At-Least-Once Delivery: what it returns",
+          "Exactly-Once vs At-Least-Once Delivery on the same input"
+        ],
+        "technical_explanation": "Exactly-Once vs At-Least-Once Delivery is a comparison, so the only honest test is the same input through each side: Exactly-Once, At-Least-Once Delivery. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Exactly-Once vs At-Least-Once Delivery: run these checks on one real input\ncheck: Exactly-Once: what it returns\ncheck: At-Least-Once Delivery: what it returns\ncheck: Exactly-Once vs At-Least-Once Delivery on the same input",
+          "explanation": "Run each Exactly-Once check on one real input and compare the result before shipping.",
+          "expected_output": "Each Exactly-Once check passes."
+        },
+        "common_mistakes": [
+          "Assuming Exactly-Once and At-Least-Once Delivery behave the same on the same input.",
+          "Testing Exactly-Once vs At-Least-Once Delivery only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Exactly-Once vs At-Least-Once Delivery (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Exactly-Once on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Exactly-Once version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ad9383662046",
+      "idempotency_key": "content_strategy_agent:plan_content:80948897",
+      "created_at": "2026-12-19T12:36:08.878007+00:00",
+      "updated_at": "2026-12-19T12:37:09.426521+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-54119",
+          "topic": "Exactly-Once vs At-Least-Once Delivery",
+          "category": "System Design",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Exactly-Once: what it returns",
+            "At-Least-Once Delivery: what it returns",
+            "Exactly-Once vs At-Least-Once Delivery on the same input"
+          ],
+          "technical_explanation": "Exactly-Once vs At-Least-Once Delivery is a comparison, so the only honest test is the same input through each side: Exactly-Once, At-Least-Once Delivery. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Exactly-Once vs At-Least-Once Delivery: run these checks on one real input\ncheck: Exactly-Once: what it returns\ncheck: At-Least-Once Delivery: what it returns\ncheck: Exactly-Once vs At-Least-Once Delivery on the same input",
+            "explanation": "Run each Exactly-Once check on one real input and compare the result before shipping.",
+            "expected_output": "Each Exactly-Once check passes."
+          },
+          "common_mistakes": [
+            "Assuming Exactly-Once and At-Least-Once Delivery behave the same on the same input.",
+            "Testing Exactly-Once vs At-Least-Once Delivery only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Exactly-Once on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Exactly-Once version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Exactly-Once vs At-Least-Once Delivery: same input, different result.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Exactly-Once vs At-Least-Once Delivery.",
+        "motion_cards": [
+          {
+            "title": "Exactly-Once",
+            "body": "Exactly-Once: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "What it returns",
+            "body": "At-Least-Once Delivery: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Exactly-Once vs At-Least-Once Delivery on",
+            "body": "Exactly-Once vs At-Least-Once Delivery on the same input. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-261576b3e4d9",
+      "idempotency_key": "research_agent:research_topic:3d139563",
+      "created_at": "2026-12-19T12:37:09.589391+00:00",
+      "updated_at": "2026-12-19T12:38:10.181406+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Nested JSON Explode and Flatten in PySpark",
+        "category": "PySpark"
+      },
+      "output_ref": {
+        "brief_id": "brief-22793",
+        "topic": "Nested JSON Explode and Flatten in PySpark",
+        "category": "PySpark",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Nested JSON Explode: what it returns",
+          "Flatten in PySpark: what it returns",
+          "Nested JSON Explode vs Flatten in PySpark on the same input"
+        ],
+        "technical_explanation": "Nested JSON Explode and Flatten in PySpark is a comparison, so the only honest test is the same input through each side: Nested JSON Explode, Flatten in PySpark. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Nested JSON Explode and Flatten in PySpark: run these checks on one real input\ncheck: Nested JSON Explode: what it returns\ncheck: Flatten in PySpark: what it returns\ncheck: Nested JSON Explode vs Flatten in PySpark on the same input",
+          "explanation": "Run each Nested JSON Explode check on one real input and compare the result before shipping.",
+          "expected_output": "Each Nested JSON Explode check passes."
+        },
+        "common_mistakes": [
+          "Assuming Nested JSON Explode and Flatten in PySpark behave the same on the same input.",
+          "Testing Nested JSON Explode and Flatten in PySpark only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Nested JSON Explode and Flatten in PySpark (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Nested JSON Explode on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Nested JSON Explode version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-a7288fb563fe",
+      "idempotency_key": "content_strategy_agent:plan_content:e76286f1",
+      "created_at": "2026-12-19T12:38:10.209277+00:00",
+      "updated_at": "2026-12-19T12:39:10.849478+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-22793",
+          "topic": "Nested JSON Explode and Flatten in PySpark",
+          "category": "PySpark",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Nested JSON Explode: what it returns",
+            "Flatten in PySpark: what it returns",
+            "Nested JSON Explode vs Flatten in PySpark on the same input"
+          ],
+          "technical_explanation": "Nested JSON Explode and Flatten in PySpark is a comparison, so the only honest test is the same input through each side: Nested JSON Explode, Flatten in PySpark. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Nested JSON Explode and Flatten in PySpark: run these checks on one real input\ncheck: Nested JSON Explode: what it returns\ncheck: Flatten in PySpark: what it returns\ncheck: Nested JSON Explode vs Flatten in PySpark on the same input",
+            "explanation": "Run each Nested JSON Explode check on one real input and compare the result before shipping.",
+            "expected_output": "Each Nested JSON Explode check passes."
+          },
+          "common_mistakes": [
+            "Assuming Nested JSON Explode and Flatten in PySpark behave the same on the same input.",
+            "Testing Nested JSON Explode and Flatten in PySpark only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Nested JSON Explode on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Nested JSON Explode version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Nested JSON Explode vs Flatten in PySpark: same input, different result.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Nested JSON Explode and Flatten in PySpark.",
+        "motion_cards": [
+          {
+            "title": "What it returns",
+            "body": "Nested JSON Explode: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "What it returns",
+            "body": "Flatten in PySpark: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Nested JSON Explode vs Flatten in PySpark",
+            "body": "Nested JSON Explode vs Flatten in PySpark on the same input. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-f5efa650ede6",
+      "idempotency_key": "research_agent:research_topic:add541d3",
+      "created_at": "2026-12-19T12:39:11.017143+00:00",
+      "updated_at": "2026-12-19T12:40:11.554818+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Airflow Catchup Surprises on New DAGs",
+        "category": "Airflow"
+      },
+      "output_ref": {
+        "brief_id": "brief-74972",
+        "topic": "Airflow Catchup Surprises on New DAGs",
+        "category": "Airflow",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Airflow Catchup Surprises on: inputs, state and outputs",
+          "Airflow Catchup Surprises on: the edge case that breaks first",
+          "Proving Airflow Catchup Surprises on before you ship it"
+        ],
+        "technical_explanation": "Airflow Catchup Surprises on comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Airflow Catchup Surprises on New DAGs: run these checks on one real input\ncheck: Airflow Catchup Surprises on: inputs, state and outputs\ncheck: Airflow Catchup Surprises on: the edge case that breaks first\ncheck: Proving Airflow Catchup Surprises on before you ship it",
+          "explanation": "Run each Airflow Catchup Surprises on check on one real input and compare the result before shipping.",
+          "expected_output": "Each Airflow Catchup Surprises on check passes."
+        },
+        "common_mistakes": [
+          "Shipping Airflow Catchup Surprises on without testing its edge case on real input.",
+          "Copying a Airflow Catchup Surprises on snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Airflow Catchup Surprises on New DAGs (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Airflow Catchup Surprises on on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Airflow Catchup Surprises on version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-b3afb271710e",
+      "idempotency_key": "content_strategy_agent:plan_content:c744d7c8",
+      "created_at": "2026-12-19T12:40:11.581617+00:00",
+      "updated_at": "2026-12-19T12:41:13.344046+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-74972",
+          "topic": "Airflow Catchup Surprises on New DAGs",
+          "category": "Airflow",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Airflow Catchup Surprises on: inputs, state and outputs",
+            "Airflow Catchup Surprises on: the edge case that breaks first",
+            "Proving Airflow Catchup Surprises on before you ship it"
+          ],
+          "technical_explanation": "Airflow Catchup Surprises on comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Airflow Catchup Surprises on New DAGs: run these checks on one real input\ncheck: Airflow Catchup Surprises on: inputs, state and outputs\ncheck: Airflow Catchup Surprises on: the edge case that breaks first\ncheck: Proving Airflow Catchup Surprises on before you ship it",
+            "explanation": "Run each Airflow Catchup Surprises on check on one real input and compare the result before shipping.",
+            "expected_output": "Each Airflow Catchup Surprises on check passes."
+          },
+          "common_mistakes": [
+            "Shipping Airflow Catchup Surprises on without testing its edge case on real input.",
+            "Copying a Airflow Catchup Surprises on snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Airflow Catchup Surprises on on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Airflow Catchup Surprises on version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Airflow Catchup Surprises on New DAGs wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Airflow Catchup Surprises on New DAGs.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Airflow Catchup Surprises on: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Airflow Catchup Surprises on: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Airflow Catchup Surprises on before",
+            "body": "Proving Airflow Catchup Surprises on before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-b1bddd59604d",
+      "idempotency_key": "research_agent:research_topic:ac3aed70",
+      "created_at": "2026-12-19T12:41:13.518779+00:00",
+      "updated_at": "2026-12-19T12:42:14.243008+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Versioning Prompts Like Code",
+        "category": "LLM Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-13383",
+        "topic": "Versioning Prompts Like Code",
+        "category": "LLM Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Versioning Prompts Like Code: inputs, state and outputs",
+          "Versioning Prompts Like Code: the edge case that breaks first",
+          "Proving Versioning Prompts Like Code before you ship it"
+        ],
+        "technical_explanation": "Versioning Prompts Like Code comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Versioning Prompts Like Code: run these checks on one real input\ncheck: Versioning Prompts Like Code: inputs, state and outputs\ncheck: Versioning Prompts Like Code: the edge case that breaks first\ncheck: Proving Versioning Prompts Like Code before you ship it",
+          "explanation": "Run each Versioning Prompts Like Code check on one real input and compare the result before shipping.",
+          "expected_output": "Each Versioning Prompts Like Code check passes."
+        },
+        "common_mistakes": [
+          "Shipping Versioning Prompts Like Code without testing its edge case on real input.",
+          "Copying a Versioning Prompts Like Code snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Versioning Prompts Like Code (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Versioning Prompts Like Code on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Versioning Prompts Like Code version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-99e5b472c15b",
+      "idempotency_key": "content_strategy_agent:plan_content:3f3acabe",
+      "created_at": "2026-12-19T12:42:14.270222+00:00",
+      "updated_at": "2026-12-19T12:43:16.767513+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-13383",
+          "topic": "Versioning Prompts Like Code",
+          "category": "LLM Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Versioning Prompts Like Code: inputs, state and outputs",
+            "Versioning Prompts Like Code: the edge case that breaks first",
+            "Proving Versioning Prompts Like Code before you ship it"
+          ],
+          "technical_explanation": "Versioning Prompts Like Code comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Versioning Prompts Like Code: run these checks on one real input\ncheck: Versioning Prompts Like Code: inputs, state and outputs\ncheck: Versioning Prompts Like Code: the edge case that breaks first\ncheck: Proving Versioning Prompts Like Code before you ship it",
+            "explanation": "Run each Versioning Prompts Like Code check on one real input and compare the result before shipping.",
+            "expected_output": "Each Versioning Prompts Like Code check passes."
+          },
+          "common_mistakes": [
+            "Shipping Versioning Prompts Like Code without testing its edge case on real input.",
+            "Copying a Versioning Prompts Like Code snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Versioning Prompts Like Code on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Versioning Prompts Like Code version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Versioning Prompts Like Code wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Versioning Prompts Like Code.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Versioning Prompts Like Code: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Versioning Prompts Like Code: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Versioning Prompts Like Code before",
+            "body": "Proving Versioning Prompts Like Code before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

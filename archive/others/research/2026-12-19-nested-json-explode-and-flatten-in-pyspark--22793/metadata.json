@@ -1,0 +1,32 @@
+{
+  "content_id": "brief-22793",
+  "title": "Nested JSON Explode and Flatten in PySpark",
+  "content_format": "research",
+  "topic": "Nested JSON Explode and Flatten in PySpark",
+  "category": "PySpark",
+  "created_at": "2026-12-19T12:39:10.873081+00:00",
+  "updated_at": "2026-12-19T12:39:10.873081+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "model_info": {
+    "provider": "mock",
+    "model_id": "mock-reasoning-v1",
+    "requested_provider": "openrouter",
+    "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "used_mock": true,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-261576b3e4d9"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-nested-json-explode-and-flatten-in-pyspark--22793/research.md",
+      "size_bytes": 729,
+      "sha256": "1ddef6d5f01ce68146860dc178e26548c5b2387b7e518ae9117621529332a4f4"
+    }
+  ]
+}
