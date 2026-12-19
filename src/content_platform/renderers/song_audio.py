@@ -70,11 +70,13 @@ def make_backing_track(genre: dict[str, Any], duration: float, out: Path) -> Pat
         # kick on beats (DJ/energetic/rock every beat, folk 1&3, lofi sparse)
         kick_beats = {"dj": (0, 1, 2, 3), "energetic": (0, 1, 2, 3),
                       "rock": (0, 2), "folk": (0, 2), "hiphop": (0, 2),
+                      "qawwali": (0, 1, 2, 3),
                       "lofi": (0,)}.get(pattern, (0, 2))
         if int(t // beat) % 4 in kick_beats:
             s += 0.55 * math.sin(2 * math.pi * (55 + 40 * math.exp(-phase * 9)) * t) * math.exp(-phase * 7)
         # hat offbeat
-        if pattern in ("dj", "energetic", "hiphop") and 0.45 < phase < 0.6:
+        # qawwali hand claps land on the offbeat like the hat
+        if pattern in ("dj", "energetic", "hiphop", "qawwali") and 0.45 < phase < 0.6:
             s += 0.10 * math.sin(2 * math.pi * 7000 * t) * (1 - abs(phase - 0.5) * 8)
         # bass + chord stab
         s += 0.22 * math.sin(2 * math.pi * root * t)
