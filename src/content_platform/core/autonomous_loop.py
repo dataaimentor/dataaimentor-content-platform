@@ -446,7 +446,22 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
             headline = " ".join(headline.split()[:-1])
             scene["headline"] = headline
             repairs.append(f"{beat}: headline clipped for 816px band")
+        if len(str(scene.get("headline") or "").strip()) < 2:
+            scene["headline"] = "Key point"; headline = "Key point"
+            repairs.append(f"{beat}: headline filled")
+        if len(str(scene.get("narration") or "").strip()) < 5:
+            scene["narration"] = str(scene.get("body") or scene["headline"])
+            if len(scene["narration"]) < 5:
+                scene["narration"] = "Here is the key point."
+            repairs.append(f"{beat}: narration filled")
         body = str(scene.get("body") or "").strip()
+        if len(body) < 5:
+            topic = str(spec.get("topic") or "Data and AI").strip()
+            scene["body"] = f"{topic}, explained step by step."
+            if headline and headline.lower()[:24] in scene["body"].lower():
+                scene["body"] = "Watch the next step carefully."
+            repairs.append(f"{beat}: empty body filled")
+            body = scene["body"]
         if body:
             cards_text = " ".join(str(c) for c in (scene.get("checklist") or scene.get("cards") or [])).lower()
             seen_s: set[str] = set(); kept_s: list[str] = []
@@ -460,6 +475,17 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
                     continue
                 seen_s.add(norm); kept_s.append(sent.strip())
             new_body = _clip_words(" ".join(kept_s), 18, 140)
+            if len(new_body) < 5:
+                # Dedupe can empty body when every sentence duplicates
+                # headline/cards -> schema minLength 5 killed the loop.
+                # Guaranteed non-duplicate fill, never empty.
+                topic = str(spec.get("topic") or "Data and AI").strip()
+                kw = str(spec.get("keyword") or "").strip().upper()
+                new_body = (f"Free PDF in your DMs. Follow @dataaimentor."
+                            if beat in ("cta", "outro") else
+                            f"{topic}, explained step by step.")
+                if headline and headline.lower()[:24] in new_body.lower():
+                    new_body = "Watch the next step carefully."
             if new_body != body:
                 scene["body"] = new_body; repairs.append(f"{beat}: body deduped/shrunk")
     if repairs:
