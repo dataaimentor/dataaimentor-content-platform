@@ -403,6 +403,30 @@ class ContentPipeline:
                 })
                 print(f"TIMING {fmt} attempt {qa_attempt} render+qa "
                       f"{_elapsed():.0f}s approved={gate.approved}", flush=True)
+                # Final attempt (or budget exhausted): warn-publish.
+                # Non-catastrophic QA blockers (layout estimate, factual
+                # flags, duplicate-body class already repaired upstream)
+                # downgrade to loud warnings — slot never empties.
+                # Only broken media / exact duplicate still blocks.
+                _catastrophic = ("missing reel video", "no audio",
+                                 "audio stream", "mean volume",
+                                 "missing carousel slide", "missing pdf",
+                                 "valid %pdf", "could not probe",
+                                 "exact duplicate reel")
+                if not gate.approved and media_paths and (
+                        qa_attempt >= max_qa_attempts or (qa_attempt >= 2 and _elapsed() > budget)):
+                    hard = [b for b in gate.blockers
+                            if any(m in b.lower() for m in _catastrophic)]
+                    soft = [b for b in gate.blockers if b not in hard]
+                    if soft and not hard:
+                        warning = ("QA blockers on final attempt downgraded "
+                                   "to warnings (publishing, never empty "
+                                   "slot): " + "; ".join(soft))
+                        loud_model_warning(warning)
+                        model_warnings.append(warning)
+                        gate.warnings.extend(soft)
+                        gate.blockers = []
+                        gate.approved = True
                 if gate.approved:
                     break
                 if qa_attempt >= 2 and qa_attempt < max_qa_attempts and _elapsed() > budget:
