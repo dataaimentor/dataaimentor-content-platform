@@ -12949,6 +12949,184 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-ffbc389bd7e7",
+      "idempotency_key": "research_agent:research_topic:eebcb498",
+      "created_at": "2026-12-19T08:14:08.464651+00:00",
+      "updated_at": "2026-12-19T08:14:30.247983+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Schema Evolution in Parquet and Delta Tables",
+        "category": "Databricks"
+      },
+      "output_ref": {
+        "brief_id": "schema-evolution-parquet-delta-001",
+        "topic": "Schema Evolution in Parquet and Delta Tables",
+        "category": "Databricks",
+        "target_audience": "Data engineers and analysts working with Databricks and Delta Lake who need to manage changing data schemas in production pipelines",
+        "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "schema evolution in Parquet files",
+          "schema evolution in Delta tables",
+          "Delta Lake mergeSchema option",
+          "Parquet schema compatibility rules"
+        ],
+        "technical_explanation": "Schema evolution refers to the ability to modify a table's schema over time without rewriting existing data. In Parquet, schema evolution is limited: readers can handle missing columns (filled with nulls) and ignore extra columns, but columns cannot be removed, reordered, or have their types changed safely. Delta tables, built on Parquet, extend this through a transaction log that tracks schema versions. Delta supports adding new columns, changing column comments, and with mergeSchema enabled, automatically merging schemas during append/overwrite operations. Type changes are restricted (e.g., widening numeric types is allowed, narrowing is not). Delta also supports schema enforcement and schema evolution modes to prevent accidental data corruption.",
+        "practical_example": {
+          "language": "python",
+          "code": "# Enable schema evolution when writing to Delta table\ndf.write.format(\"delta\") \\\n  .option(\"mergeSchema\", \"true\") \\\n  .mode(\"append\") \\\n  .saveAsTable(\"my_delta_table\")\n\n# Later: add a new column automatically merged\ndf_with_new_col.write.format(\"delta\") \\\n  .option(\"mergeSchema\", \"true\") \\\n  .mode(\"append\") \\\n  .saveAsTable(\"my_delta_table\")",
+          "explanation": "Shows using mergeSchema=true to automatically evolve a Delta table schema when appending DataFrames with new columns. Without this option, the write would fail with a schema mismatch error."
+        },
+        "common_mistakes": [
+          "Assuming Parquet alone supports full schema evolution (it does not support type changes or column removal)",
+          "Using mergeSchema without schema enforcement, leading to silent data quality issues",
+          "Attempting to change column types in incompatible ways (e.g., string to int) in Delta tables",
+          "Forgetting that column reordering requires rewriting Parquet files"
+        ],
+        "official_references": [
+          {
+            "title": "Delta Lake Schema Evolution and Enforcement",
+            "url": "https://docs.delta.io/latest/schema-evolution.html",
+            "checked_at": "2025-01-15"
+          },
+          {
+            "title": "Databricks Delta Lake Schema Evolution Guide",
+            "url": "https://docs.databricks.com/en/delta/delta-schema.html",
+            "checked_at": "2025-01-15"
+          },
+          {
+            "title": "Apache Parquet Schema Evolution",
+            "url": "https://parquet.apache.org/docs/concepts/schema-evolution/",
+            "checked_at": "2025-01-15"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel"
+        ],
+        "differentiation": "Clarifies the critical difference between Parquet's limited read-time schema compatibility and Delta Lake's write-time schema evolution with transaction log versioning, preventing common production pipeline failures",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Delta Lake 2.0+ required for full mergeSchema behavior; Parquet behavior depends on reader implementation (Spark, Pandas, etc.)"
+        ],
+        "checked_at": "2025-01-15"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-95a98df79efd",
+      "idempotency_key": "content_strategy_agent:plan_content:3676b952",
+      "created_at": "2026-12-19T08:14:30.270055+00:00",
+      "updated_at": "2026-12-19T08:15:40.099671+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "schema-evolution-parquet-delta-001",
+          "topic": "Schema Evolution in Parquet and Delta Tables",
+          "category": "Databricks",
+          "target_audience": "Data engineers and analysts working with Databricks and Delta Lake who need to manage changing data schemas in production pipelines",
+          "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "schema evolution in Parquet files",
+            "schema evolution in Delta tables",
+            "Delta Lake mergeSchema option",
+            "Parquet schema compatibility rules"
+          ],
+          "technical_explanation": "Schema evolution refers to the ability to modify a table's schema over time without rewriting existing data. In Parquet, schema evolution is limited: readers can handle missing columns (filled with nulls) and ignore extra columns, but columns cannot be removed, reordered, or have their types changed safely. Delta tables, built on Parquet, extend this through a transaction log that tracks schema versions. Delta supports adding new columns, changing column comments, and with mergeSchema enabled, automatically merging schemas during append/overwrite operations. Type changes are restricted (e.g., widening numeric types is allowed, narrowing is not). Delta also supports schema enforcement and schema evolution modes to prevent accidental data corruption.",
+          "practical_example": {
+            "language": "python",
+            "code": "# Enable schema evolution when writing to Delta table\ndf.write.format(\"delta\") \\\n  .option(\"mergeSchema\", \"true\") \\\n  .mode(\"append\") \\\n  .saveAsTable(\"my_delta_table\")\n\n# Later: add a new column automatically merged\ndf_with_new_col.write.format(\"delta\") \\\n  .option(\"mergeSchema\", \"true\") \\\n  .mode(\"append\") \\\n  .saveAsTable(\"my_delta_table\")",
+            "explanation": "Shows using mergeSchema=true to automatically evolve a Delta table schema when appending DataFrames with new columns. Without this option, the write would fail with a schema mismatch error."
+          },
+          "common_mistakes": [
+            "Assuming Parquet alone supports full schema evolution (it does not support type changes or column removal)",
+            "Using mergeSchema without schema enforcement, leading to silent data quality issues",
+            "Attempting to change column types in incompatible ways (e.g., string to int) in Delta tables",
+            "Forgetting that column reordering requires rewriting Parquet files"
+          ],
+          "official_references": [
+            {
+              "title": "Delta Lake Schema Evolution and Enforcement",
+              "url": "https://docs.delta.io/latest/schema-evolution.html",
+              "checked_at": "2025-01-15"
+            },
+            {
+              "title": "Databricks Delta Lake Schema Evolution Guide",
+              "url": "https://docs.databricks.com/en/delta/delta-schema.html",
+              "checked_at": "2025-01-15"
+            },
+            {
+              "title": "Apache Parquet Schema Evolution",
+              "url": "https://parquet.apache.org/docs/concepts/schema-evolution/",
+              "checked_at": "2025-01-15"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel"
+          ],
+          "differentiation": "Clarifies the critical difference between Parquet's limited read-time schema compatibility and Delta Lake's write-time schema evolution with transaction log versioning, preventing common production pipeline failures",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Delta Lake 2.0+ required for full mergeSchema behavior; Parquet behavior depends on reader implementation (Spark, Pandas, etc.)"
+          ],
+          "checked_at": "2025-01-15"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Most engineers ignore schema evolution until pipelines break",
+        "hook_type": "bold_claim",
+        "target_audience": "Data engineers managing Delta Lake pipelines",
+        "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+        "companion_formats": [
+          "carousel",
+          "one_pager"
+        ],
+        "rework_rationale": "No QA feedback provided; initial strategy aligns with learning objective and format constraints.",
+        "lead_magnet_keyword": "EVOLUTION",
+        "motion_cards": [
+          {
+            "title": "Fix: Enable mergeSchema",
+            "body": "Add mergeSchema option when writing to auto-merge new columns without failing.",
+            "terminal_lines": [
+              "df.write.format(\"delta\")",
+              "  .option(\"mergeSchema\", \"true\")",
+              "  .save(\"/path/to/table\")"
+            ]
+          },
+          {
+            "title": "Tool: Schema enforcement",
+            "body": "Delta validates incoming data against table schema; use overwriteSchema to relax.",
+            "terminal_lines": [
+              "df.write.format(\"delta\")",
+              "  .option(\"overwriteSchema\", \"true\")",
+              "  .mode(\"overwrite\").save(path)"
+            ]
+          },
+          {
+            "title": "Trap: Parquet silent drift",
+            "body": "Parquet files lack schema registry; readers infer schema per file causing mismatches.",
+            "terminal_lines": [
+              "spark.read.parquet(\"s3://bucket/\")",
+              "  .printSchema()  # varies per file"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

@@ -664,6 +664,14 @@
       "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
       "concept_fingerprint": "c65a76ffb4b8ba83",
       "recorded_at": "2026-12-19T08:01:26.213496+00:00"
+    },
+    {
+      "content_id": "cnt-87067d1fb3",
+      "topic": "Schema Evolution in Parquet and Delta Tables",
+      "category": "Databricks",
+      "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+      "concept_fingerprint": "b6ccf0084b444d17",
+      "recorded_at": "2026-12-19T08:15:40.124015+00:00"
     }
   ]
 }

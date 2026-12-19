@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_schema-evolution-parquet-delta-001_f79efd",
+  "topic": "Schema Evolution in Parquet and Delta Tables",
+  "brief_id": "schema-evolution-parquet-delta-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "A new column just broke your pipeline.",
+    "hook_type": "bold_claim",
+    "target_audience": "Data engineers managing Delta Lake pipelines",
+    "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+    "companion_formats": [
+      "carousel",
+      "one_pager"
+    ],
+    "rework_rationale": "No QA feedback provided; initial strategy aligns with learning objective and format constraints.",
+    "lead_magnet_keyword": "EVOLUTION",
+    "motion_cards": [
+      {
+        "title": "Fix: Enable mergeSchema",
+        "body": "Add mergeSchema option when writing to auto-merge new columns without failing.",
+        "terminal_lines": [
+          "df.write.format(\"delta\")",
+          "  .option(\"mergeSchema\", \"true\")",
+          "  .save(\"/path/to/table\")"
+        ]
+      },
+      {
+        "title": "Tool: Schema enforcement",
+        "body": "Delta validates incoming data against table schema; use overwriteSchema to relax.",
+        "terminal_lines": [
+          "df.write.format(\"delta\")",
+          "  .option(\"overwriteSchema\", \"true\")",
+          "  .mode(\"overwrite\").save(path)"
+        ]
+      },
+      {
+        "title": "Trap: Parquet silent drift",
+        "body": "Parquet files lack schema registry; readers infer schema per file causing mismatches.",
+        "terminal_lines": [
+          "spark.read.parquet(\"s3://bucket/\")",
+          "  .printSchema()  # varies per file"
+        ]
+      }
+    ],
+    "comment_question": "How do you handle upstream schema changes?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    }
+  },
+  "model_warnings": [
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

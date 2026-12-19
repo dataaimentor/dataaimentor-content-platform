@@ -2,56 +2,6 @@
   "version": "1.0",
   "model_telemetry": [
     {
-      "timestamp": "2026-12-12T03:53:36.662174+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 125,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-12T03:53:47.145451+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 75,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-12T03:53:47.197709+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-12T08:59:35.176545+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.07,
-      "error_type": null,
-      "prompt_tokens": 82,
-      "completion_tokens": 421
-    },
-    {
-      "timestamp": "2026-12-12T08:59:35.236464+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.03,
-      "error_type": null,
-      "prompt_tokens": 127,
-      "completion_tokens": 102
-    },
-    {
       "timestamp": "2026-12-12T08:59:35.700534+00:00",
       "model_key": "mock-qa",
       "provider": "mock",
@@ -3000,6 +2950,56 @@
       "error_type": null,
       "prompt_tokens": 484,
       "completion_tokens": 2077
+    },
+    {
+      "timestamp": "2026-12-19T08:14:30.234160+00:00",
+      "model_key": "openrouter-nemotron-ultra-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 21730.23,
+      "error_type": null,
+      "prompt_tokens": 537,
+      "completion_tokens": 1138
+    },
+    {
+      "timestamp": "2026-12-19T08:14:30.348853+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:14:30.858693+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:15:16.154880+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:15:40.091875+00:00",
+      "model_key": "openrouter-nemotron-ultra-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 23430.76,
+      "error_type": null,
+      "prompt_tokens": 485,
+      "completion_tokens": 910
     }
   ],
   "events": [
@@ -7171,6 +7171,56 @@
         "used_mock": false,
         "used_model_fallback": true,
         "fallback_reason": "huggingface HTTP error 402: Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits."
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:14:08.480907+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-ffbc389bd7e7",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:14:30.262590+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-ffbc389bd7e7",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "used_mock": false,
+        "used_model_fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:14:30.284686+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-95a98df79efd",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:15:40.114631+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-95a98df79efd",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
       }
     }
   ]
