@@ -19,6 +19,7 @@ import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 from content_platform.renderers.audio_mixer import SfxCue, concat_voice_segments, mix_audio
+from content_platform.renderers.fast_renderer import render_fast
 from content_platform.renderers.remotion_renderer import render_remotion
 from content_platform.utils.logging import get_logger
 
@@ -47,7 +48,7 @@ class ReelRenderer:
         self.fps = fps
         self.tts_voice = tts_voice
         # Seconds to wait before each extra edge-tts attempt.
-        self.tts_retry_delays: tuple[float, ...] = (5.0, 15.0, 30.0)
+        self.tts_retry_delays: tuple[float, ...] = (2.0, 5.0)  # was (5,15,30): 50s/scene worst case
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
         self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
@@ -331,6 +332,7 @@ class ReelRenderer:
         Audio is voice-only by default (TRANSLATION_SAFE) for Meta AI
         voice-translation eligibility.
         """
+        render_started = time.monotonic()
         scenes = spec.get("scenes", [])
         total = len(scenes)
         pace = float(spec.get("voice_pace") or (spec.get("uniqueness") or {}).get("pace") or 1.0)
@@ -338,17 +340,19 @@ class ReelRenderer:
             base = int(str(self.tts_rate).replace("%", "").replace("+", "") or 18)
             self.tts_rate = f"{round((100 + base) * pace - 100):+d}%"
         # 1) Per-scene TTS first: scene duration follows the voice, not vice versa.
+        # Per-scene TTS in parallel (network-bound edge-tts): 8 scenes
+        # sequential was a top render cost. Order preserved.
+        from concurrent.futures import ThreadPoolExecutor
+        def _tts(job: tuple[int, dict[str, Any]]) -> Path:
+            idx, scene = job
+            return self._synthesize_audio(
+                str(scene.get("narration", "")),
+                output_dir / f"voice_{idx}.mp3",
+                float(scene.get("duration_sec", 4.0)))
+        with ThreadPoolExecutor(max_workers=min(4, max(1, len(scenes)))) as pool:
+            voice_segments = list(pool.map(_tts, enumerate(scenes, start=1)))
         durations: list[float] = []
-        voice_segments: list[Path] = []
-        for idx, scene in enumerate(scenes, start=1):
-            seg = output_dir / f"voice_{idx}.mp3"
-            audio = self._synthesize_audio(
-                str(scene.get("narration", "")), seg, float(scene.get("duration_sec", 4.0))
-            )
-            voice_segments.append(audio)
-            if audio.suffix == ".wav":
-                # TTS is down: don't pay the retry ladder again for every scene.
-                self.tts_retry_delays = ()
+        for scene, audio in zip(scenes, voice_segments):
             spoken = self._probe_duration(audio)
             spec_dur = float(scene.get("duration_sec", 4.0))
             durations.append(round(max(spec_dur, spoken + 0.35) if spoken else spec_dur, 2))
@@ -386,7 +390,27 @@ class ReelRenderer:
                 return {"video": video_path, "cover": cover_path, "audio": mixed}
             except Exception as exc:
                 logger.warning("Real-visuals failed (%s); falling back.", exc)
-        # 4) Remotion render agent (real per-frame motion, 1080x1920 30fps).
+        # 4) Renderer chain: Remotion -> fast Pillow/FFmpeg -> v2 frames.
+        # Time-budget switch: if TTS already ate the budget, or Remotion
+        # would need a cold npm ci with little time left, go straight to
+        # the fast open-source renderer (same scenes/captions/outro)
+        # instead of risking the workflow timeout unpublished.
+        budget = float(os.environ.get("RENDER_TIME_BUDGET_SECONDS", "420"))
+        elapsed = time.monotonic() - render_started
+        repo_root = self.template_path.parents[2]
+        cold_install = not (repo_root / "remotion" / "node_modules" / "remotion").exists()
+        if elapsed > budget or (cold_install and elapsed > budget * 0.45):
+            logger.warning(
+                "Render budget: %.0fs elapsed (budget %.0fs, cold_install=%s); "
+                "using fast fallback renderer", elapsed, budget, cold_install)
+            try:
+                return render_fast(spec, durations, mixed, output_dir,
+                                   repo_root, self.ffmpeg_exe)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Fast renderer failed (%s); v2 frames.", exc)
+                return self._render_motion_v2(spec, output_dir, durations, mixed, total_duration)
+        os.environ.setdefault(
+            "REMOTION_TIMEOUT_SEC", str(max(120, int(budget - elapsed))))
         try:
             silent = render_remotion(
                 spec, durations, output_dir, self.template_path.parents[2])
@@ -405,8 +429,12 @@ class ReelRenderer:
             logger.info("Remotion motion reel: %d scenes, %.1fs, 30fps", total, total_duration)
             return {"video": video_path, "cover": cover_path, "audio": mixed}
         except Exception as exc:  # never block publishing on the render agent
-            logger.warning("Remotion render failed (%s); falling back to v2 frames.", exc)
-
+            logger.warning("Remotion render failed (%s); fast fallback renderer.", exc)
+        try:
+            return render_fast(spec, durations, mixed, output_dir,
+                               self.template_path.parents[2], self.ffmpeg_exe)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Fast renderer failed (%s); falling back to v2 frames.", exc)
         return self._render_motion_v2(spec, output_dir, durations, mixed, total_duration)
 
     def _render_motion_v2(self, spec, output_dir, durations, mixed, total_duration):

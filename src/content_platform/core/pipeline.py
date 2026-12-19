@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -187,6 +189,14 @@ class ContentPipeline:
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         self._announce_model()
+        started = time.monotonic()
+        # Generate-step budget: workflow timeout is 15 min and publish +
+        # commits need ~2-3 min of it. Past the budget, QA rework (another
+        # research+strategy+render cycle) is skipped instead of letting
+        # the runner cancel mid-render with nothing archived/published.
+        budget = float(os.environ.get("PIPELINE_BUDGET_SECONDS", "540"))
+        def _elapsed() -> float:
+            return time.monotonic() - started
         formats = formats or ["reel"]
         t_res, research_res = self.orchestrator.execute_task(
             "research_agent",
@@ -208,6 +218,7 @@ class ContentPipeline:
                 f"reason={research_res.fallback_reason or research_res.error}")
             loud_model_warning(warning)
             model_warnings.append(warning)
+        print(f"TIMING research {_elapsed():.0f}s", flush=True)
         brief, brief_changed = sanitize_brief(research_res.data)
         if brief_changed:
             warning = (f"Sanitized stock/filler brief fields {brief_changed} "
@@ -241,6 +252,7 @@ class ContentPipeline:
         # Open the reel on the playbook's problem-first hook when the topic has one
         # (growth_playbook.py explains the Instagram numbers behind this).
         strategy = apply_curated_hook(topic, strategy)
+        print(f"TIMING strategy {_elapsed():.0f}s", flush=True)
         agent_exec_ids = [t_res["task_id"], t_strat["task_id"]]
 
         # Archive research brief and strategy plan
@@ -327,7 +339,14 @@ class ContentPipeline:
                     "blockers": gate.blockers,
                     "qa_report": gate.qa_report,
                 })
+                print(f"TIMING {fmt} attempt {qa_attempt} render+qa "
+                      f"{_elapsed():.0f}s approved={gate.approved}", flush=True)
                 if gate.approved:
+                    break
+                if qa_attempt < max_qa_attempts and _elapsed() > budget:
+                    logger.warning(
+                        "Pipeline budget %.0fs exceeded (%.0fs); skipping QA "
+                        "rework instead of timing out unpublished", budget, _elapsed())
                     break
                 if qa_attempt < max_qa_attempts:
                     feedback = {

@@ -76,7 +76,7 @@
     "stop_on_critical_failure": true
   },
   "qa_rework": {
-    "max_retries": 3,
+    "max_retries": 1,
     "auto_approve_min_score_exclusive": 7.5
   },
   "reel_studio": {

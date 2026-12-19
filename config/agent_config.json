@@ -3,32 +3,32 @@
     "research_agent": {
       "enabled": true,
       "model_alias": "default_reasoning",
-      "timeout_seconds": 120,
-      "max_retries": 2,
+      "timeout_seconds": 90,
+      "max_retries": 1,
       "description": "Discovers technical topics and produces evidence-backed research briefs.",
-      "content_retries": 1
+      "content_retries": 0
     },
     "content_strategy_agent": {
       "enabled": true,
       "model_alias": "default_reasoning",
-      "timeout_seconds": 90,
-      "max_retries": 2,
+      "timeout_seconds": 45,
+      "max_retries": 1,
       "description": "Converts research briefs into structured content plans and hooks.",
-      "content_retries": 1
+      "content_retries": 0
     },
     "technical_qa_agent": {
       "enabled": true,
       "model_alias": "default_qa",
-      "timeout_seconds": 90,
-      "max_retries": 2,
+      "timeout_seconds": 45,
+      "max_retries": 1,
       "description": "Independently evaluates technical accuracy, factual integrity, and educational clarity.",
-      "content_retries": 1
+      "content_retries": 0
     },
     "reliability_agent": {
       "enabled": true,
       "model_alias": "default_fast",
-      "timeout_seconds": 45,
-      "max_retries": 1,
+      "timeout_seconds": 30,
+      "max_retries": 0,
       "description": "Monitors model providers, evaluates health, and recommends safe fallbacks.",
       "content_retries": 0
     }

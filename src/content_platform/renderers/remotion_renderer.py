@@ -122,8 +122,27 @@ def ensure_fonts(repo_root: Path, retries: int | None = None) -> list[str]:
     fonts_dir = repo_root / "fonts"
     fonts_dir.mkdir(parents=True, exist_ok=True)
     attempts = retries if retries is not None else int(
-        os.environ.get("FONT_FETCH_RETRIES", "3"))
+        os.environ.get("FONT_FETCH_RETRIES", "2"))
     fell_back: list[str] = []
+    # Fetch missing fonts concurrently first (8 sequential downloads with
+    # retries was minutes on a cold runner); loop below then only handles
+    # fallbacks for whatever is still missing.
+    _missing = [(n, u) for n, u in _FONT_URLS.items()
+                if not ((fonts_dir / n).exists()
+                        and (fonts_dir / n).stat().st_size > 10_000)]
+    if _missing:
+        from concurrent.futures import ThreadPoolExecutor
+        def _fetch(item: tuple[str, str]) -> None:
+            n, u = item
+            for _try in range(attempts):
+                try:
+                    urllib.request.urlretrieve(u, fonts_dir / n)  # noqa: S310
+                    return
+                except Exception:  # noqa: BLE001 - fallback loop handles it
+                    if _try + 1 < attempts:
+                        time.sleep(2)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(_fetch, _missing))
     for name, url in _FONT_URLS.items():
         dest = fonts_dir / name
         if dest.exists() and dest.stat().st_size > 10_000:
@@ -137,7 +156,7 @@ def ensure_fonts(repo_root: Path, retries: int | None = None) -> list[str]:
                 logger.warning("Font fetch %s attempt %d/%d failed (%s)",
                                name, attempt, attempts, exc)
                 if attempt < attempts:
-                    time.sleep(min(2 ** attempt, 8))
+                    time.sleep(min(2 ** attempt, 4))
         else:
             fallback = fonts_dir / _FONT_FALLBACKS.get(name, "Poppins-Regular.ttf")
             if fallback.exists() and fallback.stat().st_size > 10_000:
@@ -169,18 +188,18 @@ def render_remotion(
     rdir = remotion_dir(repo_root)
     if not (rdir / "package.json").exists():
         raise RuntimeError(f"Remotion project missing at {rdir}")
-    timeout = int(os.environ.get("REMOTION_TIMEOUT_SEC", "900"))
+    timeout = int(os.environ.get("REMOTION_TIMEOUT_SEC", "420"))  # was 900: alone could eat the 15-min job
     if not (rdir / "node_modules" / "remotion").exists() and \
             os.environ.get("REMOTION_SKIP_INSTALL") != "1":
         install = ["ci"] if (rdir / "package-lock.json").exists() else ["install"]
-        _run([npm, *install, "--no-audit", "--no-fund"], rdir, timeout)
+        _run([npm, *install, "--no-audit", "--no-fund", "--prefer-offline"], rdir, min(timeout, 300))
     props_path = output_dir / "remotion-props.json"
     props_path.write_text(json.dumps(build_props(spec, durations)), encoding="utf-8")
     silent = output_dir / "remotion-silent.mp4"
     _run(
         [npx, "remotion", "render", "src/index.ts", "MotionReel",
          str(silent.resolve()), f"--props={props_path.resolve()}",
-         "--codec=h264", "--crf=18", "--concurrency=4"],
+         "--codec=h264", "--crf=21", f"--concurrency={min(8, (os.cpu_count() or 4))}"],
         rdir, timeout,
     )
     if not silent.exists() or silent.stat().st_size < 100_000:
