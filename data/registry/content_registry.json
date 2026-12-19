@@ -5121,6 +5121,44 @@
       "created_at": "2026-12-18T22:46:59.160435+00:00",
       "updated_at": "2026-12-18T22:47:09.207424+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-72d076443d",
+      "content_title": "7 Hook Formulas for Data and AI Reels",
+      "topic": "7 Hook Formulas for Data and AI Reels",
+      "category": "AI Engineering Careers",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+      "concept_fingerprint": "97230e25cf16c9a1",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Meta for Creators: Reels Best Practices",
+          "url": "https://creators.facebook.com/blog/reels-best-practices",
+          "checked_at": "2025-08-27"
+        },
+        {
+          "title": "Instagram Engineering: Building Engaging Reels",
+          "url": "https://engineering.fb.com/2022/08/09/video-engineering/instagram-reels-ranking/",
+          "checked_at": "2025-08-27"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T07:49:24.082879+00:00",
+      "updated_at": "2026-12-19T07:49:24.082879+00:00",
+      "published_at": null
     }
   ]
 }

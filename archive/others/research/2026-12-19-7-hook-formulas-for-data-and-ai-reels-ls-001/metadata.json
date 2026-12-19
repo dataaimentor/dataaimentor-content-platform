@@ -1,0 +1,32 @@
+{
+  "content_id": "hook-formulas-data-ai-reels-001",
+  "title": "7 Hook Formulas for Data and AI Reels",
+  "content_format": "research",
+  "topic": "7 Hook Formulas for Data and AI Reels",
+  "category": "AI Engineering Careers",
+  "created_at": "2026-12-19T07:49:24.074855+00:00",
+  "updated_at": "2026-12-19T07:49:24.074855+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "google/gemini-3.8-flash",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+  },
+  "agent_execution_ids": [
+    "task-10043cd57e9d"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-7-hook-formulas-for-data-and-ai-reels-ls-001/research.md",
+      "size_bytes": 1756,
+      "sha256": "ac46e42658a39d8a739e25fda36ca6b19e19a90012211ccef3a4c6bcc3bbee48"
+    }
+  ]
+}

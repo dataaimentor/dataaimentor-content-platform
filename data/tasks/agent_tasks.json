@@ -12643,6 +12643,163 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-10043cd57e9d",
+      "idempotency_key": "research_agent:research_topic:f79109c4",
+      "created_at": "2026-12-19T07:46:42.586709+00:00",
+      "updated_at": "2026-12-19T07:47:41.349719+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "7 Hook Formulas for Data and AI Reels",
+        "category": "AI Engineering Careers"
+      },
+      "output_ref": {
+        "brief_id": "hook-formulas-data-ai-reels-001",
+        "topic": "7 Hook Formulas for Data and AI Reels",
+        "category": "AI Engineering Careers",
+        "target_audience": "Data scientists, AI/ML engineers, and analytics professionals building a personal brand on short-form video platforms",
+        "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "7 hook formulas",
+          "data reels",
+          "ai reels",
+          "hook structure",
+          "retention tactics",
+          "niche-specific storytelling"
+        ],
+        "technical_explanation": "The 7 hook formulas for data and AI reels are structured opening frameworks designed to capture attention within the first 1–3 seconds. They include: (1) The Provocative Question Hook — pose a counter‑intuitive question about a model or dataset; (2) The Shocking Stat Hook — lead with a surprising metric or benchmark result; (3) The Mini‑Story Hook — open with a 2‑sentence narrative of a failed experiment or deployment surprise; (4) The Visual Proof Hook — show a striking before/after chart, confusion matrix, or generated output immediately; (5) The Contrarian Take Hook — state a strong opinion that challenges a common best practice in ML ops or feature engineering; (6) The Rapid Tutorial Hook — promise a 15‑second walkthrough of a specific technique (e.g., \"How to debug gradient explosion in 3 steps\"); (7) The Transformation Hook — reveal a career or project transformation (\"From messy notebooks to production pipeline in 30 days\"). Each formula maps to the algorithmic preference for high watch‑time signals and leverages the technical credibility of the creator.",
+        "practical_example": {
+          "language": "python",
+          "code": "def generate_hooks(topic: str) -> list[str]:\n    \"\"\"Return 7 hook variations for a data/AI reel topic.\"\"\"\n    templates = [\n        f\"Why does {topic} fail silently in production?\",\n        f\"{topic} improved accuracy by 47% — here's the one change.\",\n        f\"I spent 3 weeks debugging {topic}. The fix was two lines.\",\n        f\"Watch this confusion matrix turn green in 5 seconds — {topic}.\",\n        f\"Everyone says {topic} needs massive data. They're wrong.\",\n        f\"3 steps to implement {topic} without GPU clusters.\",\n        f\"How I went from zero to deployed {topic} model in 30 days.\"\n    ]\n    return templates\n\n# Example usage\nfor h in generate_hooks(\"LLM fine‑tuning\"):\n    print(h)",
+          "explanation": "This snippet demonstrates how to programmatically produce the seven hook formulas for any data or AI topic, enabling rapid scriptwriting for reels."
+        },
+        "common_mistakes": [
+          "Using generic hooks that don't reference a specific model, dataset, or metric",
+          "Overloading the hook with jargon without visual payoff",
+          "Neglecting to deliver on the hook's promise within the reel",
+          "Reusing the same formula for every topic, causing audience fatigue"
+        ],
+        "official_references": [
+          {
+            "title": "Meta for Creators: Reels Best Practices",
+            "url": "https://creators.facebook.com/blog/reels-best-practices",
+            "checked_at": "2025-08-27"
+          },
+          {
+            "title": "Instagram Engineering: Building Engaging Reels",
+            "url": "https://engineering.fb.com/2022/08/09/video-engineering/instagram-reels-ranking/",
+            "checked_at": "2025-08-27"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Tailors each hook formula to the vocabulary, pain points, and visual assets (charts, code snippets, model outputs) unique to data science and AI engineering, making the frameworks immediately actionable for technical creators.",
+        "confidence_level": "medium",
+        "version_caveats": [],
+        "checked_at": "2025-08-27"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-7da3c44b7ba5",
+      "idempotency_key": "content_strategy_agent:plan_content:2d2d16c2",
+      "created_at": "2026-12-19T07:47:41.381128+00:00",
+      "updated_at": "2026-12-19T07:49:24.046200+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "hook-formulas-data-ai-reels-001",
+          "topic": "7 Hook Formulas for Data and AI Reels",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data scientists, AI/ML engineers, and analytics professionals building a personal brand on short-form video platforms",
+          "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "7 hook formulas",
+            "data reels",
+            "ai reels",
+            "hook structure",
+            "retention tactics",
+            "niche-specific storytelling"
+          ],
+          "technical_explanation": "The 7 hook formulas for data and AI reels are structured opening frameworks designed to capture attention within the first 1–3 seconds. They include: (1) The Provocative Question Hook — pose a counter‑intuitive question about a model or dataset; (2) The Shocking Stat Hook — lead with a surprising metric or benchmark result; (3) The Mini‑Story Hook — open with a 2‑sentence narrative of a failed experiment or deployment surprise; (4) The Visual Proof Hook — show a striking before/after chart, confusion matrix, or generated output immediately; (5) The Contrarian Take Hook — state a strong opinion that challenges a common best practice in ML ops or feature engineering; (6) The Rapid Tutorial Hook — promise a 15‑second walkthrough of a specific technique (e.g., \"How to debug gradient explosion in 3 steps\"); (7) The Transformation Hook — reveal a career or project transformation (\"From messy notebooks to production pipeline in 30 days\"). Each formula maps to the algorithmic preference for high watch‑time signals and leverages the technical credibility of the creator.",
+          "practical_example": {
+            "language": "python",
+            "code": "def generate_hooks(topic: str) -> list[str]:\n    \"\"\"Return 7 hook variations for a data/AI reel topic.\"\"\"\n    templates = [\n        f\"Why does {topic} fail silently in production?\",\n        f\"{topic} improved accuracy by 47% — here's the one change.\",\n        f\"I spent 3 weeks debugging {topic}. The fix was two lines.\",\n        f\"Watch this confusion matrix turn green in 5 seconds — {topic}.\",\n        f\"Everyone says {topic} needs massive data. They're wrong.\",\n        f\"3 steps to implement {topic} without GPU clusters.\",\n        f\"How I went from zero to deployed {topic} model in 30 days.\"\n    ]\n    return templates\n\n# Example usage\nfor h in generate_hooks(\"LLM fine‑tuning\"):\n    print(h)",
+            "explanation": "This snippet demonstrates how to programmatically produce the seven hook formulas for any data or AI topic, enabling rapid scriptwriting for reels."
+          },
+          "common_mistakes": [
+            "Using generic hooks that don't reference a specific model, dataset, or metric",
+            "Overloading the hook with jargon without visual payoff",
+            "Neglecting to deliver on the hook's promise within the reel",
+            "Reusing the same formula for every topic, causing audience fatigue"
+          ],
+          "official_references": [
+            {
+              "title": "Meta for Creators: Reels Best Practices",
+              "url": "https://creators.facebook.com/blog/reels-best-practices",
+              "checked_at": "2025-08-27"
+            },
+            {
+              "title": "Instagram Engineering: Building Engaging Reels",
+              "url": "https://engineering.fb.com/2022/08/09/video-engineering/instagram-reels-ranking/",
+              "checked_at": "2025-08-27"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Tailors each hook formula to the vocabulary, pain points, and visual assets (charts, code snippets, model outputs) unique to data science and AI engineering, making the frameworks immediately actionable for technical creators.",
+          "confidence_level": "medium",
+          "version_caveats": [],
+          "checked_at": "2025-08-27"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "7 Hook Formulas for Data vs AI Reels: same input, different result.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for 7 Hook Formulas for Data and AI Reels.",
+        "motion_cards": [
+          {
+            "title": "What it returns",
+            "body": "7 Hook Formulas for Data: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "What it returns",
+            "body": "AI Reels: what it returns. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "7 Hook Formulas for Data vs AI Reels on the",
+            "body": "7 Hook Formulas for Data vs AI Reels on the same input. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

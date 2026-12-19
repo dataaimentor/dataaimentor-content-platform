@@ -1,0 +1,64 @@
+{
+  "plan_id": "plan_hook-formulas-data-ai-reels-001_4b7ba5",
+  "topic": "7 Hook Formulas for Data and AI Reels",
+  "brief_id": "hook-formulas-data-ai-reels-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Your first 3 seconds decide everything.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for 7 Hook Formulas for Data and AI Reels.",
+    "motion_cards": [
+      {
+        "title": "What it returns",
+        "body": "7 Hook Formulas for Data: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "What it returns",
+        "body": "AI Reels: what it returns. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "7 Hook Formulas for Data vs AI Reels on the",
+        "body": "7 Hook Formulas for Data vs AI Reels on the same input. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "Which hook type fits your next reel?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "google/gemini-3.8-flash",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "huggingface authentication failed (HTTP 403)"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=openrouter/google/gemini-3.8-flash reason=openrouter HTTP error 402: This request requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 2244. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=huggingface authentication failed (HTTP 403)"
+  ]
+}
