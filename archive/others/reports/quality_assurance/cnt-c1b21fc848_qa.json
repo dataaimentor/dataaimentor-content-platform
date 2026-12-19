@@ -1,0 +1,77 @@
+{
+  "content_id": "cnt-c1b21fc848",
+  "format": "reel",
+  "approved": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "layout overlap: mechanism body duplicates headline",
+        "visual overlap: mechanism body duplicates headline"
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+        "warnings": [
+          "Missing official references.",
+          "Missing official references (warning only, publishing)",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+          "Missing official references.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "approved": false,
+      "overall_score": 4.0,
+      "blockers": [
+        "layout overlap: mechanism body duplicates headline",
+        "visual overlap: mechanism body duplicates headline"
+      ],
+      "qa_report": {
+        "overall_score": 4.0,
+        "technical_correctness_score": 4.0,
+        "educational_clarity_score": 8.7,
+        "evidence_quality_score": 8.6,
+        "critical_blockers": [
+          "Missing official references."
+        ],
+        "suggested_corrections": [],
+        "approval_recommendation": "reject",
+        "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+        "model_provider": "mock",
+        "model_name": "mock-reasoning-v1",
+        "used_mock": true,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+        "warnings": [
+          "Missing official references.",
+          "Missing official references (warning only, publishing)",
+          "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+          "Missing official references.",
+          "QA score 4.0 <= 7.5 (warning only, publishing)",
+          "Technical QA recommended rejection (warning only)"
+        ]
+      }
+    }
+  ]
+}

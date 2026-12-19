@@ -17309,6 +17309,1056 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-1c596279e57b",
+      "idempotency_key": "research_agent:research_topic:7dadbf5a",
+      "created_at": "2026-12-19T15:36:35.600928+00:00",
+      "updated_at": "2026-12-19T15:37:37.420749+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL"
+      },
+      "output_ref": {
+        "brief_id": "brief-35896",
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Too Many Indexes Slowing: inputs, state and outputs",
+          "Too Many Indexes Slowing: the edge case that breaks first",
+          "Proving Too Many Indexes Slowing before you ship it"
+        ],
+        "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+          "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+          "expected_output": "Each Too Many Indexes Slowing check passes."
+        },
+        "common_mistakes": [
+          "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+          "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Too Many Indexes Slowing Down Writes (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-06fe853ea269",
+      "idempotency_key": "content_strategy_agent:plan_content:22d6f70c",
+      "created_at": "2026-12-19T15:37:37.458584+00:00",
+      "updated_at": "2026-12-19T15:38:39.908275+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Too Many Indexes Slowing Down Writes wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Too Many Indexes Slowing Down Writes.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Too Many Indexes Slowing: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Too Many Indexes Slowing: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Too Many Indexes Slowing before you",
+            "body": "Proving Too Many Indexes Slowing before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e83cad5d5226",
+      "idempotency_key": "research_agent:rework_research_after_qa:448dd050",
+      "created_at": "2026-12-19T15:42:25.145547+00:00",
+      "updated_at": "2026-12-19T15:43:26.305998+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "current_brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-35896",
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Too Many Indexes Slowing: inputs, state and outputs",
+          "Too Many Indexes Slowing: the edge case that breaks first",
+          "Proving Too Many Indexes Slowing before you ship it"
+        ],
+        "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+          "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+          "expected_output": "Each Too Many Indexes Slowing check passes."
+        },
+        "common_mistakes": [
+          "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+          "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Too Many Indexes Slowing Down Writes (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ec531d9a564a",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:acfa8b37",
+      "created_at": "2026-12-19T15:43:26.342202+00:00",
+      "updated_at": "2026-12-19T15:44:29.105417+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Too Many Indexes Slowing Down Writes wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Too Many Indexes Slowing Down Writes.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Too Many Indexes Slowing: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Too Many Indexes Slowing: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Too Many Indexes Slowing before you",
+            "body": "Proving Too Many Indexes Slowing before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-2c968936a3d8",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:f147abe9",
+      "created_at": "2026-12-19T15:47:56.440067+00:00",
+      "updated_at": "2026-12-19T15:48:50.035929+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 6,
+            "successes": 6,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 1.54,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.26
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "MOCK reliability check: no real model evaluated provider health."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-f3f91881574b",
+      "idempotency_key": "research_agent:research_topic:6da74c66",
+      "created_at": "2026-12-19T15:48:50.073964+00:00",
+      "updated_at": "2026-12-19T15:49:51.167534+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL"
+      },
+      "output_ref": {
+        "brief_id": "brief-35896",
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Too Many Indexes Slowing: inputs, state and outputs",
+          "Too Many Indexes Slowing: the edge case that breaks first",
+          "Proving Too Many Indexes Slowing before you ship it"
+        ],
+        "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+          "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+          "expected_output": "Each Too Many Indexes Slowing check passes."
+        },
+        "common_mistakes": [
+          "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+          "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Too Many Indexes Slowing Down Writes (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-11daa7d14d9f",
+      "idempotency_key": "content_strategy_agent:plan_content:44f747c9",
+      "created_at": "2026-12-19T15:49:51.206093+00:00",
+      "updated_at": "2026-12-19T15:50:52.730699+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Too Many Indexes Slowing Down Writes wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Too Many Indexes Slowing Down Writes.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Too Many Indexes Slowing: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Too Many Indexes Slowing: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Too Many Indexes Slowing before you",
+            "body": "Proving Too Many Indexes Slowing before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-37a3b6857c05",
+      "idempotency_key": "research_agent:rework_research_after_qa:e3308442",
+      "created_at": "2026-12-19T15:54:06.831099+00:00",
+      "updated_at": "2026-12-19T15:55:07.941453+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "current_brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-35896",
+        "topic": "Too Many Indexes Slowing Down Writes",
+        "category": "SQL",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Too Many Indexes Slowing: inputs, state and outputs",
+          "Too Many Indexes Slowing: the edge case that breaks first",
+          "Proving Too Many Indexes Slowing before you ship it"
+        ],
+        "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+          "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+          "expected_output": "Each Too Many Indexes Slowing check passes."
+        },
+        "common_mistakes": [
+          "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+          "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Too Many Indexes Slowing Down Writes (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ffac5379e4b7",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:f86d8908",
+      "created_at": "2026-12-19T15:55:07.980618+00:00",
+      "updated_at": "2026-12-19T15:56:09.285022+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-35896",
+          "topic": "Too Many Indexes Slowing Down Writes",
+          "category": "SQL",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Too Many Indexes Slowing: inputs, state and outputs",
+            "Too Many Indexes Slowing: the edge case that breaks first",
+            "Proving Too Many Indexes Slowing before you ship it"
+          ],
+          "technical_explanation": "Too Many Indexes Slowing comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Too Many Indexes Slowing Down Writes: run these checks on one real input\ncheck: Too Many Indexes Slowing: inputs, state and outputs\ncheck: Too Many Indexes Slowing: the edge case that breaks first\ncheck: Proving Too Many Indexes Slowing before you ship it",
+            "explanation": "Run each Too Many Indexes Slowing check on one real input and compare the result before shipping.",
+            "expected_output": "Each Too Many Indexes Slowing check passes."
+          },
+          "common_mistakes": [
+            "Shipping Too Many Indexes Slowing without testing its edge case on real input.",
+            "Copying a Too Many Indexes Slowing snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Too Many Indexes Slowing on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Too Many Indexes Slowing version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Too Many Indexes Slowing Down Writes wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Too Many Indexes Slowing Down Writes.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Too Many Indexes Slowing: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Too Many Indexes Slowing: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Too Many Indexes Slowing before you",
+            "body": "Proving Too Many Indexes Slowing before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-37a5f030880d",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:fc8439df",
+      "created_at": "2026-12-19T15:59:22.332879+00:00",
+      "updated_at": "2026-12-19T16:00:15.747171+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 6,
+            "successes": 6,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.98,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.16
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "MOCK reliability check: no real model evaluated provider health."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

@@ -760,6 +760,22 @@
       "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "a4d0685ab409f456",
       "recorded_at": "2026-12-19T12:43:16.796843+00:00"
+    },
+    {
+      "content_id": "cnt-c1b21fc848",
+      "topic": "Too Many Indexes Slowing Down Writes",
+      "category": "SQL",
+      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "be2bd443a5b4677a",
+      "recorded_at": "2026-12-19T15:38:39.950440+00:00"
+    },
+    {
+      "content_id": "cnt-1f0975d0a5",
+      "topic": "Too Many Indexes Slowing Down Writes",
+      "category": "SQL",
+      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "be2bd443a5b4677a",
+      "recorded_at": "2026-12-19T15:50:52.783164+00:00"
     }
   ]
 }

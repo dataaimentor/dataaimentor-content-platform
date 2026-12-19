@@ -6032,6 +6032,202 @@
       "created_at": "2026-12-19T12:43:16.796843+00:00",
       "updated_at": "2026-12-19T12:43:16.796843+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-c1b21fc848",
+      "content_title": "Too Many Indexes Slowing Down Writes",
+      "topic": "Too Many Indexes Slowing Down Writes",
+      "category": "SQL",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "be2bd443a5b4677a",
+      "status": "qa_blocked",
+      "sources": [],
+      "qa_score": 4.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": false,
+          "overall_score": 4.0,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "approved": false,
+          "overall_score": 4.0,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      ],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T15:38:39.950440+00:00",
+      "updated_at": "2026-12-19T15:47:56.417024+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-1f0975d0a5",
+      "content_title": "Too Many Indexes Slowing Down Writes",
+      "topic": "Too Many Indexes Slowing Down Writes",
+      "category": "SQL",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "be2bd443a5b4677a",
+      "status": "qa_blocked",
+      "sources": [],
+      "qa_score": 4.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": false,
+          "overall_score": 4.0,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "approved": false,
+          "overall_score": 4.0,
+          "blockers": [
+            "layout overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      ],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T15:50:52.783164+00:00",
+      "updated_at": "2026-12-19T15:59:22.312077+00:00",
+      "published_at": null
     }
   ]
 }
