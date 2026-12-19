@@ -219,6 +219,56 @@
       "supports_json": true,
       "max_tokens": 4096,
       "fallback": "github-gpt-4o-mini"
+    },
+    "openrouter-glm-free": {
+      "provider": "openrouter",
+      "model_id": "z-ai/glm-5.3:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0, verified 2026-12-19)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "model_id": "google/gemma-4-26b-a4b-it:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0, verified 2026-12-19)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0, verified 2026-12-19)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
+    },
+    "openrouter-nemotron-super-vl-free": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0, verified 2026-12-19)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
+    },
+    "openrouter-liquid-free": {
+      "provider": "openrouter",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0, verified 2026-12-19)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
     }
   },
   "agent_fallback_pool": [
@@ -226,6 +276,11 @@
     "openrouter-nemotron-ultra-free",
     "openrouter-nemotron-nano-free",
     "openrouter-gemma-free",
+    "openrouter-glm-free",
+    "openrouter-gemma-26b-free",
+    "openrouter-nemotron-lightning-free",
+    "openrouter-nemotron-super-vl-free",
+    "openrouter-liquid-free",
     "groq-gpt-oss-120b",
     "groq-gpt-oss-20b",
     "groq-llama-3.3-70b",

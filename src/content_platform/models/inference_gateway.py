@@ -56,7 +56,7 @@ class InferenceGateway:
     # Hard wall-clock budget for one agent call across the whole chain.
     # After it, remaining real candidates are skipped and mock (last in
     # every chain) answers immediately -- loud, never a silent hang.
-    call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "150"))
+    call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "360"))
     # Never escalate a reply ceiling past 8192: beyond that a truncating
     # (especially free) model is failing, not nearly succeeding -- fail
     # over to the next provider instead of paying for a longer truncation
@@ -253,8 +253,11 @@ class InferenceGateway:
             if candidate.provider == "mock" or remaining_real <= 1:
                 candidate_deadline = deadline
             else:
+                # Fair slice floor 45s: with GROQ missing + GitHub DNS
+                # failures the old 150s/remaining slices (~18s) timed out
+                # every free candidate before it could answer.
                 slice_seconds = max(
-                    10.0, (deadline - time.monotonic()) / remaining_real)
+                    45.0, (deadline - time.monotonic()) / remaining_real)
                 candidate_deadline = min(
                     deadline, time.monotonic() + slice_seconds)
             expect_json = candidate.supports_json
@@ -494,9 +497,29 @@ class InferenceGateway:
                         if delay:
                             self._sleep(delay)
 
-        raise InferenceError(
-            f"All inference attempts failed for '{model_alias}' "
-            f"(requested {resolved.provider}/{resolved.model_id}): {last_exc}")
+        # Publish-by-default guarantee: even if mock itself failed to
+        # parse, generation must complete (downstream sanitizers fill
+        # topic-specific defaults) instead of killing the publish slot.
+        self._record_event({
+            "type": "mock_guarantee",
+            "alias": model_alias, "agent": agent_name, "chain": chain_keys,
+            "actual_provider": "mock", "actual_model_id": "mock-guarantee",
+            "reason": str(last_exc),
+            "message": (f"MOCK GUARANTEE for {model_alias}: every candidate "
+                        f"incl. mock failed ({last_exc}); returning empty "
+                        "object for sanitizers, publishing proceeds loud")})
+        self.actual[model_alias] = {
+            "agent": agent_name, "chain": chain_keys, "provider": "mock",
+            "model_id": "mock-guarantee",
+            "requested_provider": resolved.provider,
+            "requested_model_id": resolved.model_id,
+            "used_fallback": True, "fallback_reason": str(last_exc)}
+        return {}, ProviderResponse(
+            content="{}", provider="mock", model_id="mock-guarantee",
+            latency_ms=0, used_fallback=True,
+            fallback_reason=str(last_exc),
+            requested_provider=resolved.provider,
+            requested_model_id=resolved.model_id)
 
     @staticmethod
     def _parse_json_object(raw: str) -> dict[str, Any]:

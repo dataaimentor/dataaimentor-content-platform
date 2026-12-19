@@ -59,6 +59,11 @@ DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
     "openrouter-nemotron-ultra-free",  # nvidia/...:free
     "openrouter-nemotron-nano-free",   # nvidia/...:free
     "openrouter-gemma-free",           # google/gemma-4-31b-it:free
+    "openrouter-glm-free",             # z-ai/glm-5.3:free
+    "openrouter-gemma-26b-free",       # google/gemma-4-26b-a4b-it:free
+    "openrouter-nemotron-lightning-free",  # nvidia/nemotron-3.5-lightning:free
+    "openrouter-nemotron-super-vl-free",   # nvidia/nemotron-3.5-super-vl:free
+    "openrouter-liquid-free",          # liquid/lfm-3-1.7b:free
     "groq-gpt-oss-120b",               # Groq free tier
     "groq-gpt-oss-20b",                # Groq free tier
     "groq-llama-3.3-70b",              # Groq free tier
