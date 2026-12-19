@@ -285,8 +285,7 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
             blockers.append(f"visual overlap: {beat} {len(cards)} cards (>3) — shrink cards on retry")
         if any(len(str(c)) > 48 for c in cards):
             blockers.append(f"visual overlap: {beat} card text too long — shrink cards on retry")
-        if headline and body and (headline.lower()[:24] in body.lower()
-                                  or body.lower()[:24] in headline.lower()):
+        if headline and body and body_duplicates_headline(headline, body):
             blockers.append(f"visual overlap: {beat} body duplicates headline")
         hero = scene.get("hero") if isinstance(scene.get("hero"), dict) else {}
         width = hero.get("width_pct") or scene.get("hero_width_pct")
@@ -368,6 +367,74 @@ def _est_headline_height(headline: str, size: int = 112) -> int:
 
 def layout_est_px(headline: str, cards: int) -> int:
     return _est_headline_height(headline) + 90 + min(cards, 3) * 118 + 40
+
+
+# --- Guaranteed non-duplicate body (mechanism body == headline class) ---
+_STOP = {"the","a","an","and","or","of","to","in","on","for","with","is","are",
+         "your","you","this","that","it","as","at","by","from","how","why"}
+
+def _content_tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", str(text or "").lower())
+            if len(t) > 2 and t not in _STOP}
+
+def body_duplicates_headline(headline: str, body: str) -> bool:
+    """Prefix duplicate OR semantic restatement (token containment).
+
+    The old prefix-only check missed bodies like headline
+    'Use repartition for skew' / body 'Repartition for skew spreads
+    hot keys' — same claim, different first 24 chars, QA blocked it.
+    """
+    h, b = str(headline or "").strip().lower(), str(body or "").strip().lower()
+    if not h or not b:
+        return False
+    if h[:24] in b or b[:24] in h:
+        return True
+    ht, bt = _content_tokens(h), _content_tokens(b)
+    if not ht or not bt:
+        return False
+    containment = len(ht & bt) / len(ht)
+    jaccard = len(ht & bt) / len(ht | bt)
+    return containment >= 0.6 or jaccard >= 0.5
+
+_FILL_CANDIDATES = {
+    "mechanism": ["Here is how it works in practice.",
+                  "Watch what changes on screen.",
+                  "This is the part most people miss."],
+    "cta": ["Free PDF in your DMs. Follow @dataaimentor."],
+    "outro": ["Free PDF in your DMs. Follow @dataaimentor."],
+}
+_FILL_DEFAULT = ["Watch the next step carefully.",
+                 "Here is the detail that matters.",
+                 "Save this for your next build."]
+
+def guarantee_non_duplicate_bodies(spec: dict[str, Any]) -> dict[str, Any]:
+    """Every scene body: >=5 chars and NOT a headline restatement.
+
+    Strips headline-overlapping sentences first (keeps real content);
+    if nothing distinct remains, picks the first deterministic fill
+    verified non-duplicate against that headline. Idempotent.
+    """
+    repairs: list[str] = []
+    for scene in [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]:
+        beat = str(scene.get("scene_type") or "scene")
+        headline = str(scene.get("headline") or "").strip()
+        body = str(scene.get("body") or "").strip()
+        if len(body) >= 5 and not body_duplicates_headline(headline, body):
+            continue
+        kept = [sent.strip() for sent in re.split(r"(?<=[.!?])\s+", body)
+                if sent.strip() and not body_duplicates_headline(headline, sent)]
+        new_body = _clip_words(" ".join(kept), 18, 140)
+        if len(new_body) < 5 or body_duplicates_headline(headline, new_body):
+            cands = _FILL_CANDIDATES.get(beat, []) + _FILL_DEFAULT
+            new_body = next((c for c in cands
+                             if not body_duplicates_headline(headline, c)),
+                            "Watch closely, this matters.")
+        if new_body != body:
+            scene["body"] = new_body
+            repairs.append(f"{beat}: body guaranteed non-duplicate")
+    if repairs:
+        spec.setdefault("qa_repairs", []).extend(repairs)
+    return spec
 
 def ensure_outro_cta(spec: dict[str, Any], keyword: str | None = None) -> dict[str, Any]:
     """Guarantee spoken outro: Comment KEYWORD + Follow @dataaimentor."""
@@ -491,6 +558,7 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
     if repairs:
         spec.setdefault("qa_repairs", []).extend(repairs)
     ensure_outro_cta(spec)
+    guarantee_non_duplicate_bodies(spec)
     return spec
 
 
