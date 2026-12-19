@@ -1,0 +1,65 @@
+{
+  "plan_id": "plan_brief-11385_32a902",
+  "topic": "Data Engineer to AI Engineer Career Path",
+  "brief_id": "brief-11385",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Data engineer? You're closer to AI than you think.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Data Engineer to AI Engineer Career Path.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Data Engineer to AI: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Data Engineer to AI: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Data Engineer to AI before you ship",
+        "body": "Proving Data Engineer to AI before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "Are you planning this switch in 2027?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Data Engineer to AI Engineer Career Path'",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

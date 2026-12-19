@@ -1,0 +1,32 @@
+{
+  "content_id": "brief-11385",
+  "title": "Data Engineer to AI Engineer Career Path",
+  "content_format": "research",
+  "topic": "Data Engineer to AI Engineer Career Path",
+  "category": "AI Engineering Careers",
+  "created_at": "2026-12-19T12:06:35.172181+00:00",
+  "updated_at": "2026-12-19T12:06:35.172181+00:00",
+  "model_provider": "mock",
+  "model_name": "mock-reasoning-v1",
+  "model_info": {
+    "provider": "mock",
+    "model_id": "mock-reasoning-v1",
+    "requested_provider": "openrouter",
+    "requested_model_id": "openrouter/free",
+    "used_mock": true,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-bafdfb3536f9"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-data-engineer-to-ai-engineer-career-path--11385/research.md",
+      "size_bytes": 594,
+      "sha256": "263f0060f6352394d46e2962d28953c9b46ef66968b3e68c87c63fbfffd93404"
+    }
+  ]
+}

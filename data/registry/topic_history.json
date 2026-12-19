@@ -704,6 +704,22 @@
       "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
       "concept_fingerprint": "cb0ce7f65c364c56",
       "recorded_at": "2026-12-19T10:24:27.577212+00:00"
+    },
+    {
+      "content_id": "cnt-a4fcede907",
+      "topic": "Data Engineer to AI Engineer Career Path",
+      "category": "AI Engineering Careers",
+      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "2eba36216fd28e96",
+      "recorded_at": "2026-12-19T12:06:35.179748+00:00"
+    },
+    {
+      "content_id": "cnt-40d4ce1791",
+      "topic": "Data Engineer to AI Engineer Career Path",
+      "category": "AI Engineering Careers",
+      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "2eba36216fd28e96",
+      "recorded_at": "2026-12-19T12:18:24.327142+00:00"
     }
   ]
 }

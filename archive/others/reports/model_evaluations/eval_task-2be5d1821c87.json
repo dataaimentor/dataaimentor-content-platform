@@ -1,0 +1,131 @@
+{
+  "task_id": "task-2be5d1821c87",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 13,
+      "successes": 0,
+      "failures": 13,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-gemma-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-glm-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-super-vl-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-liquid-free": {
+      "provider": "openrouter",
+      "calls": 14,
+      "successes": 0,
+      "failures": 14,
+      "rate_limits": 14,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "mock-reasoning": {
+      "provider": "mock",
+      "calls": 7,
+      "successes": 7,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 1.09,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 0.16
+    }
+  },
+  "evaluation": {
+    "status": "healthy",
+    "recommended_action": "none",
+    "notes": "MOCK reliability check: no real model evaluated provider health."
+  }
+}

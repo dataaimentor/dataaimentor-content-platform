@@ -15538,6 +15538,1092 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-bafdfb3536f9",
+      "idempotency_key": "research_agent:research_topic:bd39e381",
+      "created_at": "2026-12-19T12:04:31.546372+00:00",
+      "updated_at": "2026-12-19T12:05:33.708201+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers"
+      },
+      "output_ref": {
+        "brief_id": "brief-11385",
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data Engineer to AI: inputs, state and outputs",
+          "Data Engineer to AI: the edge case that breaks first",
+          "Proving Data Engineer to AI before you ship it"
+        ],
+        "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+          "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data Engineer to AI check passes."
+        },
+        "common_mistakes": [
+          "Shipping Data Engineer to AI without testing its edge case on real input.",
+          "Copying a Data Engineer to AI snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data Engineer to AI Engineer Career Path (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data Engineer to AI version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-401f0a864ae5",
+      "idempotency_key": "content_strategy_agent:plan_content:87f3e64c",
+      "created_at": "2026-12-19T12:05:33.741073+00:00",
+      "updated_at": "2026-12-19T12:06:35.146508+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Data Engineer to AI Engineer Career Path wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Data Engineer to AI Engineer Career Path.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Data Engineer to AI: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Data Engineer to AI: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Data Engineer to AI before you ship",
+            "body": "Proving Data Engineer to AI before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-8d3a38a63609",
+      "idempotency_key": "research_agent:rework_research_after_qa:6ec0aa75",
+      "created_at": "2026-12-19T12:10:08.052765+00:00",
+      "updated_at": "2026-12-19T12:11:09.461806+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "current_brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: hook headline too long (50 chars) — shrink on retry",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-11385",
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data Engineer to AI: inputs, state and outputs",
+          "Data Engineer to AI: the edge case that breaks first",
+          "Proving Data Engineer to AI before you ship it"
+        ],
+        "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+          "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data Engineer to AI check passes."
+        },
+        "common_mistakes": [
+          "Shipping Data Engineer to AI without testing its edge case on real input.",
+          "Copying a Data Engineer to AI snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data Engineer to AI Engineer Career Path (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data Engineer to AI version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e2f96736a627",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:9ded406f",
+      "created_at": "2026-12-19T12:11:09.493273+00:00",
+      "updated_at": "2026-12-19T12:12:10.823243+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: hook headline too long (50 chars) — shrink on retry",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Data Engineer to AI Engineer Career Path wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Data Engineer to AI Engineer Career Path.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Data Engineer to AI: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Data Engineer to AI: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Data Engineer to AI before you ship",
+            "body": "Proving Data Engineer to AI before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e5ea15b7d1e6",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:4c8cf977",
+      "created_at": "2026-12-19T12:15:27.824402+00:00",
+      "updated_at": "2026-12-19T12:16:21.572037+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 6,
+            "successes": 6,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 1.7300000000000002,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.29
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "MOCK reliability check: no real model evaluated provider health."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-35737db5272d",
+      "idempotency_key": "research_agent:research_topic:ec7222ab",
+      "created_at": "2026-12-19T12:16:21.601829+00:00",
+      "updated_at": "2026-12-19T12:17:22.868951+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers"
+      },
+      "output_ref": {
+        "brief_id": "brief-11385",
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data Engineer to AI: inputs, state and outputs",
+          "Data Engineer to AI: the edge case that breaks first",
+          "Proving Data Engineer to AI before you ship it"
+        ],
+        "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+          "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data Engineer to AI check passes."
+        },
+        "common_mistakes": [
+          "Shipping Data Engineer to AI without testing its edge case on real input.",
+          "Copying a Data Engineer to AI snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data Engineer to AI Engineer Career Path (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data Engineer to AI version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-28bf2632a902",
+      "idempotency_key": "content_strategy_agent:plan_content:cd9ffaa0",
+      "created_at": "2026-12-19T12:17:22.899850+00:00",
+      "updated_at": "2026-12-19T12:18:24.294881+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Data Engineer to AI Engineer Career Path wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Data Engineer to AI Engineer Career Path.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Data Engineer to AI: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Data Engineer to AI: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Data Engineer to AI before you ship",
+            "body": "Proving Data Engineer to AI before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-4fa8c2ad2183",
+      "idempotency_key": "research_agent:rework_research_after_qa:7f0f76a8",
+      "created_at": "2026-12-19T12:21:38.346766+00:00",
+      "updated_at": "2026-12-19T12:22:39.606666+00:00",
+      "agent_name": "research_agent",
+      "task_type": "rework_research_after_qa",
+      "input_ref": {
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "current_brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "revision_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: hook headline too long (50 chars) — shrink on retry",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "brief_id": "brief-11385",
+        "topic": "Data Engineer to AI Engineer Career Path",
+        "category": "AI Engineering Careers",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data Engineer to AI: inputs, state and outputs",
+          "Data Engineer to AI: the edge case that breaks first",
+          "Proving Data Engineer to AI before you ship it"
+        ],
+        "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+          "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data Engineer to AI check passes."
+        },
+        "common_mistakes": [
+          "Shipping Data Engineer to AI without testing its edge case on real input.",
+          "Copying a Data Engineer to AI snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data Engineer to AI Engineer Career Path (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data Engineer to AI version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-b4f418f3fc31",
+      "idempotency_key": "content_strategy_agent:rework_content_after_qa:edb5167d",
+      "created_at": "2026-12-19T12:22:39.635905+00:00",
+      "updated_at": "2026-12-19T12:23:41.031327+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "rework_content_after_qa",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-11385",
+          "topic": "Data Engineer to AI Engineer Career Path",
+          "category": "AI Engineering Careers",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data Engineer to AI: inputs, state and outputs",
+            "Data Engineer to AI: the edge case that breaks first",
+            "Proving Data Engineer to AI before you ship it"
+          ],
+          "technical_explanation": "Data Engineer to AI comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data Engineer to AI Engineer Career Path: run these checks on one real input\ncheck: Data Engineer to AI: inputs, state and outputs\ncheck: Data Engineer to AI: the edge case that breaks first\ncheck: Proving Data Engineer to AI before you ship it",
+            "explanation": "Run each Data Engineer to AI check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data Engineer to AI check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data Engineer to AI without testing its edge case on real input.",
+            "Copying a Data Engineer to AI snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data Engineer to AI on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data Engineer to AI version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        },
+        "format": "reel",
+        "qa_feedback": {
+          "format": "reel",
+          "attempt": 1,
+          "overall_score": 4.0,
+          "required_minimum_exclusive": 7.5,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: hook headline too long (50 chars) — shrink on retry",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "technical_qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Data Engineer to AI Engineer Career Path wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Data Engineer to AI Engineer Career Path.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Data Engineer to AI: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Data Engineer to AI: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Data Engineer to AI before you ship",
+            "body": "Proving Data Engineer to AI before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-2be5d1821c87",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:387b13ae",
+      "created_at": "2026-12-19T12:26:52.726616+00:00",
+      "updated_at": "2026-12-19T12:27:46.413493+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 12,
+            "successes": 0,
+            "failures": 12,
+            "rate_limits": 12,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 6,
+            "successes": 6,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 1.04,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.17
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "MOCK reliability check: no real model evaluated provider health."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }
