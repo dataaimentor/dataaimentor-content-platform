@@ -5515,8 +5515,19 @@
         "used_model_fallback": true,
         "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
       }
+    },
+    {
+      "timestamp": "2026-12-19T16:35:59.173806+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-8700bf7a8c",
+        "provider": "meta",
+        "event_id": "pub-ev-0a05347a2b6b"
+      }
     }
   ],
+  "version": "1.0",
   "model_telemetry": [
     {
       "timestamp": "2026-12-19T15:43:05.807346+00:00",
@@ -9348,6 +9359,5 @@
       "prompt_tokens": 614,
       "completion_tokens": 32
     }
-  ],
-  "version": "1.0"
+  ]
 }
