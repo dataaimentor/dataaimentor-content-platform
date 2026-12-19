@@ -7,50 +7,56 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "Topic (leave blank for auto-topic)"
+        description: "Optional topic override; leave empty for autonomous topic selection."
         required: false
+        default: ""
         type: string
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
-  group: content-pipeline
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  generate:
+  reel:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      # AI providers (set whichever you use; pipeline auto-detects)
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      CONTENT_MODEL: ""
+      LLM_PROVIDER: ""
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      # Publishing
-      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
       META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
       META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: pip
-      - name: Install ffmpeg + fonts
+
+      - name: Install ffmpeg and fonts
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-noto-core
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji
+
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Generate + publish song Reel
+
+      - name: Generate song Reel
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
@@ -60,23 +66,41 @@ jobs:
           else
             python scripts/run_pipeline.py --auto-topic --formats reel --song-reel --result-file output/result.json
           fi
-      - name: Upload artifacts (always, even on failure)
+
+      - name: Upload pipeline result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: daily-song-reel-${{ github.run_id }}
-          path: output/
-          retention-days: 14
+          name: daily-song-reel-pipeline-result
+          path: output/result.json
           if-no-files-found: ignore
+
+      - name: Publish Reel to Instagram and YouTube Shorts
+        if: success()
+        run: python scripts/publish_result.py output/result.json --channels instagram,youtube
+
+      - name: Upload generated media
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-song-reel-archive
+          path: |
+            output/
+            !output/**/raw/**
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Commit run archive back to repo
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add output/ 2>/dev/null || true
+          git add -f output/ || true
+          git add data/ || true
           if git diff --cached --quiet; then
-            echo "Nothing to archive."
+            echo "No generated archive changes to commit."
           else
-            git commit -m "chore: archive daily song reel run ${{ github.run_id }}"
-            git push
+            git commit -m "chore: archive daily song reel [skip ci]"
+            git pull --rebase origin main
+            git push origin main
           fi
