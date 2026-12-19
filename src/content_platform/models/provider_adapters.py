@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -251,19 +252,34 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
         if max_tokens:
             payload["max_tokens"] = int(max_tokens)
 
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-            },
-            method="POST",
-        )
         start = time.perf_counter()
-        try:
-            with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
+        body = None
+        # DNS retry: GitHub Models host intermittently fails resolution
+        # in Actions (gaierror); a fresh lookup usually succeeds.
+        for dns_attempt in range(4):
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {api_key}",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.URLError as exc:
+                reason = getattr(exc, "reason", exc)
+                is_dns = isinstance(reason, socket.gaierror) or any(
+                    m in str(reason).lower() for m in (
+                        "name or service not known", "temporary failure",
+                        "nodename nor servname", "getaddrinfo failed"))
+                if not is_dns or dns_attempt == 3:
+                    raise ProviderError(
+                        f"{self.provider_name} network/timeout error: {exc}") from exc
+                time.sleep(min(2 ** dns_attempt, 4))
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
                 raise RateLimitError(
@@ -275,7 +291,7 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
             raise ProviderError(
                 f"{self.provider_name} HTTP error {exc.code}{_http_error_detail(exc)}"
             ) from exc
-        except (urllib.error.URLError, TimeoutError) as exc:
+        except TimeoutError as exc:
             raise ProviderError(f"{self.provider_name} network/timeout error: {exc}") from exc
 
         elapsed_ms = (time.perf_counter() - start) * 1000.0
