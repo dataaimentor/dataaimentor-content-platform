@@ -2,56 +2,6 @@
   "version": "1.0",
   "model_telemetry": [
     {
-      "timestamp": "2026-12-12T08:59:35.700534+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 78,
-      "completion_tokens": 78
-    },
-    {
-      "timestamp": "2026-12-12T08:59:35.754452+00:00",
-      "model_key": "mock-fast",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 111,
-      "completion_tokens": 35
-    },
-    {
-      "timestamp": "2026-12-12T14:43:01.761618+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.05,
-      "error_type": null,
-      "prompt_tokens": 135,
-      "completion_tokens": 486
-    },
-    {
-      "timestamp": "2026-12-12T14:43:01.819879+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.02,
-      "error_type": null,
-      "prompt_tokens": 126,
-      "completion_tokens": 102
-    },
-    {
-      "timestamp": "2026-12-12T14:43:19.396064+00:00",
-      "model_key": "mock-qa",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.04,
-      "error_type": null,
-      "prompt_tokens": 74,
-      "completion_tokens": 78
-    },
-    {
       "timestamp": "2026-12-12T14:43:20.043262+00:00",
       "model_key": "mock-qa",
       "provider": "mock",
@@ -3000,6 +2950,56 @@
       "error_type": null,
       "prompt_tokens": 485,
       "completion_tokens": 910
+    },
+    {
+      "timestamp": "2026-12-19T08:55:04.813988+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:55:12.582574+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:56:38.248778+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-19T08:57:05.914881+00:00",
+      "model_key": "openrouter-nemotron-ultra-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 27160.71,
+      "error_type": null,
+      "prompt_tokens": 533,
+      "completion_tokens": 1218
+    },
+    {
+      "timestamp": "2026-12-19T08:57:24.647417+00:00",
+      "model_key": "openrouter-nemotron-nano-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 18670.48,
+      "error_type": null,
+      "prompt_tokens": 477,
+      "completion_tokens": 2542
     }
   ],
   "events": [
@@ -7221,6 +7221,56 @@
         "used_mock": false,
         "used_model_fallback": true,
         "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:54:57.651724+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-b7b9dc4fcfc1",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:57:05.938554+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-b7b9dc4fcfc1",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:57:05.957485+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-1854e0539866",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-19T08:57:24.667371+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-1854e0539866",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "used_mock": false,
+        "used_model_fallback": false,
+        "fallback_reason": null
       }
     }
   ]

@@ -5229,6 +5229,44 @@
       "created_at": "2026-12-19T08:15:40.124015+00:00",
       "updated_at": "2026-12-19T08:15:40.124015+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-7929f70c1f",
+      "content_title": "Embeddings Explained for Data Engineers",
+      "topic": "Embeddings Explained for Data Engineers",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+      "concept_fingerprint": "a419f2d59c9708ab",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "OpenAI Embeddings API Documentation",
+          "url": "https://platform.openai.com/docs/guides/embeddings",
+          "checked_at": "2025-08-27"
+        },
+        {
+          "title": "Sentence-Transformers Documentation",
+          "url": "https://www.sbert.net/docs/pretrained_models.html",
+          "checked_at": "2025-08-27"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T08:57:24.675750+00:00",
+      "updated_at": "2026-12-19T08:57:24.675750+00:00",
+      "published_at": null
     }
   ]
 }

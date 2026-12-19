@@ -1,0 +1,32 @@
+{
+  "content_id": "emb-001",
+  "title": "Embeddings Explained for Data Engineers",
+  "content_format": "research",
+  "topic": "Embeddings Explained for Data Engineers",
+  "category": "GenAI",
+  "created_at": "2026-12-19T08:57:24.671202+00:00",
+  "updated_at": "2026-12-19T08:57:24.671202+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "openrouter/free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-b7b9dc4fcfc1"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-embeddings-explained-for-data-engineers-mb-001/research.md",
+      "size_bytes": 1301,
+      "sha256": "cd37d29f8e6f94255ac0c94fe962f1a5c2dd8754c097589f34c2e9b930c9c19a"
+    }
+  ]
+}

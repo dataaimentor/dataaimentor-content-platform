@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_emb-001_539866",
+  "topic": "Embeddings Explained for Data Engineers",
+  "brief_id": "emb-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Technical",
+    "hook": "Embeddings are just numbers. Here's why they matter.",
+    "target_audience": "Data Engineers",
+    "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+    "companion_formats": [
+      "shorts",
+      "blog_post",
+      "pdf_guide"
+    ],
+    "rework_rationale": "No feedback to address; content aligns with requirements.",
+    "motion_cards": [
+      {
+        "title": "Generate embeddings",
+        "body": "Use sentence-transformers to turn text into vectors.",
+        "terminal_lines": [
+          "model = SentenceTransformer('all-MiniLM-L6-v2')"
+        ]
+      },
+      {
+        "title": "Store vectors",
+        "body": "Persist embeddings in a vector database like Pinecone.",
+        "terminal_lines": [
+          "pinecone vector add --id text --vector"
+        ]
+      },
+      {
+        "title": "Use in pipeline",
+        "body": "Load vectors and compute similarity for downstream tasks.",
+        "terminal_lines": [
+          "faiss index add --id 1 --vector"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "EMBEDDINGS",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "Have you stored embeddings in a warehouse yet?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

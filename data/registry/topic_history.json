@@ -672,6 +672,14 @@
       "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
       "concept_fingerprint": "b6ccf0084b444d17",
       "recorded_at": "2026-12-19T08:15:40.124015+00:00"
+    },
+    {
+      "content_id": "cnt-7929f70c1f",
+      "topic": "Embeddings Explained for Data Engineers",
+      "category": "GenAI",
+      "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+      "concept_fingerprint": "a419f2d59c9708ab",
+      "recorded_at": "2026-12-19T08:57:24.675750+00:00"
     }
   ]
 }

@@ -13127,6 +13127,166 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-b7b9dc4fcfc1",
+      "idempotency_key": "research_agent:research_topic:649b31ac",
+      "created_at": "2026-12-19T08:54:57.636408+00:00",
+      "updated_at": "2026-12-19T08:57:05.926400+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Embeddings Explained for Data Engineers",
+        "category": "GenAI"
+      },
+      "output_ref": {
+        "brief_id": "emb-001",
+        "topic": "Embeddings Explained for Data Engineers",
+        "category": "GenAI",
+        "target_audience": "Data engineers building pipelines for LLM-powered applications",
+        "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "embeddings explained for data engineers",
+          "vector representation",
+          "embedding models",
+          "pipeline integration"
+        ],
+        "technical_explanation": "Embeddings are dense vector representations that capture semantic meaning of text, images, or other data types, enabling downstream tasks such as similarity search, clustering, and classification. For data engineers, the key is to treat embeddings as first‑class artifacts in ETL/ELT pipelines: choose a model (e.g., OpenAI text‑embedding‑3‑large or a sentence‑transformers model), batch‑process source records, store the resulting vectors in a vector database or columnar store with appropriate indexing, and version both the model and the embedding schema to guarantee reproducibility. Proper normalization, dimensionality awareness, and monitoring drift are essential to maintain quality in production.",
+        "practical_example": {
+          "language": "python",
+          "code": "from sentence_transformers import SentenceTransformer\nimport numpy as np\n\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\ntexts = [\"customer support ticket\", \"billing inquiry\", \"product feedback\"]\nembeddings = model.encode(texts, normalize_embeddings=True)\n# cosine similarity between first two\nsim = np.dot(embeddings[0], embeddings[1])\nprint(f\"Cosine similarity: {sim:.4f}\")",
+          "explanation": "Shows how to load a lightweight embedding model, encode a batch of texts, normalize vectors, and compute cosine similarity — a common pattern for data engineers adding semantic search to pipelines."
+        },
+        "common_mistakes": [
+          "Using raw embeddings without normalization, leading to unreliable similarity scores",
+          "Ignoring model versioning, causing silent drift when the upstream model updates",
+          "Storing embeddings without metadata (model name, timestamp, input schema), making debugging difficult"
+        ],
+        "official_references": [
+          {
+            "title": "OpenAI Embeddings API Documentation",
+            "url": "https://platform.openai.com/docs/guides/embeddings",
+            "checked_at": "2025-08-27"
+          },
+          {
+            "title": "Sentence-Transformers Documentation",
+            "url": "https://www.sbert.net/docs/pretrained_models.html",
+            "checked_at": "2025-08-27"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on practical pipeline integration for data engineers rather than ML theory, covering versioning, storage, and monitoring concerns.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-08-27"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-1854e0539866",
+      "idempotency_key": "content_strategy_agent:plan_content:a7919d48",
+      "created_at": "2026-12-19T08:57:05.945302+00:00",
+      "updated_at": "2026-12-19T08:57:24.654264+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "emb-001",
+          "topic": "Embeddings Explained for Data Engineers",
+          "category": "GenAI",
+          "target_audience": "Data engineers building pipelines for LLM-powered applications",
+          "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "embeddings explained for data engineers",
+            "vector representation",
+            "embedding models",
+            "pipeline integration"
+          ],
+          "technical_explanation": "Embeddings are dense vector representations that capture semantic meaning of text, images, or other data types, enabling downstream tasks such as similarity search, clustering, and classification. For data engineers, the key is to treat embeddings as first‑class artifacts in ETL/ELT pipelines: choose a model (e.g., OpenAI text‑embedding‑3‑large or a sentence‑transformers model), batch‑process source records, store the resulting vectors in a vector database or columnar store with appropriate indexing, and version both the model and the embedding schema to guarantee reproducibility. Proper normalization, dimensionality awareness, and monitoring drift are essential to maintain quality in production.",
+          "practical_example": {
+            "language": "python",
+            "code": "from sentence_transformers import SentenceTransformer\nimport numpy as np\n\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\ntexts = [\"customer support ticket\", \"billing inquiry\", \"product feedback\"]\nembeddings = model.encode(texts, normalize_embeddings=True)\n# cosine similarity between first two\nsim = np.dot(embeddings[0], embeddings[1])\nprint(f\"Cosine similarity: {sim:.4f}\")",
+            "explanation": "Shows how to load a lightweight embedding model, encode a batch of texts, normalize vectors, and compute cosine similarity — a common pattern for data engineers adding semantic search to pipelines."
+          },
+          "common_mistakes": [
+            "Using raw embeddings without normalization, leading to unreliable similarity scores",
+            "Ignoring model versioning, causing silent drift when the upstream model updates",
+            "Storing embeddings without metadata (model name, timestamp, input schema), making debugging difficult"
+          ],
+          "official_references": [
+            {
+              "title": "OpenAI Embeddings API Documentation",
+              "url": "https://platform.openai.com/docs/guides/embeddings",
+              "checked_at": "2025-08-27"
+            },
+            {
+              "title": "Sentence-Transformers Documentation",
+              "url": "https://www.sbert.net/docs/pretrained_models.html",
+              "checked_at": "2025-08-27"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on practical pipeline integration for data engineers rather than ML theory, covering versioning, storage, and monitoring concerns.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-08-27"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Technical",
+        "hook": "Embeddings aren't just for NLP; they power pipelines.",
+        "target_audience": "Data Engineers",
+        "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+        "companion_formats": [
+          "shorts",
+          "blog_post",
+          "pdf_guide"
+        ],
+        "rework_rationale": "No feedback to address; content aligns with requirements.",
+        "motion_cards": [
+          {
+            "title": "Generate embeddings",
+            "body": "Use sentence-transformers to turn text into vectors.",
+            "terminal_lines": [
+              "model = SentenceTransformer('all-MiniLM-L6-v2')"
+            ]
+          },
+          {
+            "title": "Store vectors",
+            "body": "Persist embeddings in a vector database like Pinecone.",
+            "terminal_lines": [
+              "pinecone vector add --id text --vector"
+            ]
+          },
+          {
+            "title": "Use in pipeline",
+            "body": "Load vectors and compute similarity for downstream tasks.",
+            "terminal_lines": [
+              "faiss index add --id 1 --vector"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "EMBEDDINGS",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }
