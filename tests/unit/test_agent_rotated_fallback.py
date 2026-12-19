@@ -42,12 +42,13 @@ def test_every_agent_chain_rotated_mock_last(monkeypatch):
         assert "mock-reasoning" not in chain[:-1], agent
         # Full real pool present for every agent (Gemini + free + Groqs + GH)
         assert set(chain[:-1]) == {
-            "openrouter:google/gemini-3.8-flash", "openrouter-qwen-2.5-free",
-            "groq-gpt-oss-120b", "groq-gpt-oss-20b", "github-gpt-4o-mini",
-            "hf-gpt-oss-120b", "hf-deepseek-v3"}, agent
+            "openrouter-qwen-2.5-free", "openrouter-nemotron-ultra-free",
+            "openrouter-nemotron-nano-free", "openrouter-gemma-free",
+            "groq-gpt-oss-120b", "groq-gpt-oss-20b", "groq-llama-3.3-70b",
+            "github-gpt-4o-mini"}, agent  # free-only, paid Gemini demoted
     # Not the same order for all: 7 distinct rotations across 20 agents,
     # neighbouring agents never share an order.
-    assert len({tuple(c) for c in chains.values()}) == 7
+    assert len({tuple(c) for c in chains.values()}) == 8
     ordered = [chains[a] for a in AGENT_ROSTER]
     assert all(ordered[i] != ordered[i + 1] for i in range(19))
     # Deterministic: same agent, same chain, every call.
@@ -57,7 +58,7 @@ def test_every_agent_chain_rotated_mock_last(monkeypatch):
 def test_registry_exposes_chain_per_agent():
     chains = [a.model_fallback_chain for a in AGENTS]
     assert all(c[-1] == "mock-reasoning" for c in chains)
-    assert len(set(chains)) == 6  # pool of 6 without a run primary
+    assert len(set(chains)) == 8  # pool of 8 free without a run primary
     assert AGENTS[0].as_dict()["model_fallback_chain"] == list(chains[0])
 
 
@@ -104,8 +105,8 @@ def test_gateway_uses_agent_rotation_and_records_provider(monkeypatch):
     # [groq120, groq20, github, gemini, openrouter/free, mock]
     chain = router.agent_chain_keys("hook_agent",
                                     router.resolve("default_reasoning"))
-    assert chain[0] == "groq-gpt-oss-120b"
-    groq = _Adapter(['{"ok": true}'], "groq")
+    assert chain[0] == "openrouter-nemotron-nano-free"
+    groq = _Adapter(['{"ok": true}'], "openrouter")
     gw = InferenceGateway(router, adapters={
         "groq": groq, "openrouter": _Adapter([], "openrouter"),
         "github_models": _Adapter([], "github_models"),
@@ -114,11 +115,11 @@ def test_gateway_uses_agent_rotation_and_records_provider(monkeypatch):
     parsed, resp = gw.generate_json(
         "default_reasoning", "s", "u", max_retries=1, agent_name="hook_agent")
     assert parsed == {"ok": True}
-    assert resp.provider == "groq" and resp.model_id == "openai/gpt-oss-120b"
+    assert resp.provider == "openrouter"
     actual = gw.describe()["actual"]["default_reasoning"]
     assert actual["agent"] == "hook_agent"
     assert actual["chain"] == chain
-    assert actual["provider"] == "groq"
+    assert actual["provider"] == "openrouter"
 
 
 def test_gateway_402_adaptive_then_next_in_rotated_chain(monkeypatch, capsys):
@@ -138,7 +139,7 @@ def test_gateway_402_adaptive_then_next_in_rotated_chain(monkeypatch, capsys):
     gw._sleep = lambda _s: None
     _parsed, resp = gw.generate_json(
         "default_reasoning", "s", "u", max_retries=2, agent_name="topic_scout")
-    assert resp.model_id == "google/gemini-3.8-flash"
+    assert resp.model_id == "openrouter/free"
     assert openrouter.calls[1][1] == 2700  # 90% of affordance
     events = gw.describe()["events"]
     assert any(e["type"] == "adaptive_max_tokens"

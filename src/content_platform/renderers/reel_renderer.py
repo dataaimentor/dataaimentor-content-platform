@@ -298,8 +298,10 @@ class ReelRenderer:
             return wav_path
         if self.tts_backend in ("piper", "auto") and self._synthesize_piper_wav(script, wav_path):
             return wav_path
-        if self.tts_backend in ("huggingface", "hf") or (
-                self.tts_backend == "auto" and os.environ.get("HF_TOKEN", "").strip()):
+        # Free-only: HF Kokoro endpoint is credits-billed; never auto-call
+        # it. Only an explicit TTS_BACKEND=huggingface (operator opt-in,
+        # not set in workflows) may use it; auto = Piper/edge-tts free.
+        if self.tts_backend in ("huggingface", "hf"):
             if self._synthesize_huggingface(script, audio_path):
                 return audio_path
 

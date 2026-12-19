@@ -62,10 +62,10 @@ def test_missing_key_skip_is_loud_not_silent(monkeypatch):
     assert resp.provider == "mock"  # nothing else had a key: honest mock
     skips = [e for e in gw.events if e["type"] == "missing_api_key_skip"]
     assert {e["actual_model_id"] for e in skips} == {
-        "groq-gpt-oss-120b", "groq-gpt-oss-20b", "github-gpt-4o-mini",
-        "hf-gpt-oss-120b", "hf-deepseek-v3"}
+        "groq-gpt-oss-120b", "groq-gpt-oss-20b", "groq-llama-3.3-70b",
+        "github-gpt-4o-mini"}
     assert any("GROQ_API_KEY" in e["message"] for e in skips)
-    assert any("HF_TOKEN" in e["message"] for e in skips)
+    assert not any("HF_TOKEN" in e["message"] for e in skips)
 
 
 def test_later_provider_not_starved_by_budget(monkeypatch):
@@ -89,7 +89,7 @@ def test_later_provider_not_starved_by_budget(monkeypatch):
         "default_reasoning", system_prompt="s", user_prompt="u",
         timeout_seconds=45, max_retries=1, agent_name="content_strategy_agent")
     assert parsed == {"ok": True}
-    assert resp.provider in ("groq", "github_models", "huggingface")
+    assert resp.provider in ("groq", "github_models")
     for a in adapters.values():
         if isinstance(a, FakeAdapter):
             for c in a.calls:

@@ -460,3 +460,10 @@ Voice: Kokoro-82M via HF when HF_TOKEN set (TTS_BACKEND=auto), edge-tts
 fallback, translation-safe English unchanged. Image FLUX.1-schnell client is
 opt-in only; heroes remain real visuals/receipts (1.3). Workflow env must
 pass HF_TOKEN (App cannot edit workflows; snippet in HUGGINGFACE.md).
+
+## Amendment 2026-12-19 — ENTIRELY FREE MODELS ONLY
+Owner: "use only entirely free models. Why are u considering prepaid or paid tokens"
+No prepaid/paid/credits model in any chain ever. Paid Gemini/raw paid
+OpenRouter overrides demoted loudly to free pool; Hugging Face Inference
+Providers disabled (credits-billed). Chain: OpenRouter :free variants +
+Groq free + GitHub Models free, mock last loud, publish-by-default.

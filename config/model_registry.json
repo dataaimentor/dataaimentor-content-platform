@@ -1,9 +1,10 @@
 {
   "cost_control": {
     "allow_paid_fallback": false,
-    "pause_nonurgent_on_quota_exhaustion": true,
+    "free_only": true,
+    "pause_nonurgent_on_quota_exhaustion": false,
     "prefer_free_tier_and_open_source": true,
-    "huggingface_credits_opt_in": "HF_TOKEN presence is the operator opt-in for Hugging Face Inference Providers credits (pay-as-you-go / included credits); open models only, fair per-candidate budget slice caps spend per call"
+    "policy": "ENTIRELY FREE MODELS ONLY (owner 2026-12-19): no prepaid/paid/credits models ever. Paid candidates (raw Gemini/OpenRouter paid, Hugging Face Inference Providers credits) are removed from every chain; a paid CONTENT_MODEL override is demoted loudly to the free pool."
   },
   "aliases": {
     "default_reasoning": "mock-reasoning",
@@ -46,12 +47,12 @@
       "is_free_tier": true
     },
     "huggingface": {
-      "enabled": true,
+      "enabled": false,
       "requires_api_key": true,
       "api_key_env": "HF_TOKEN",
       "is_free_tier": false,
       "base_url": "https://router.huggingface.co/v1",
-      "notes": "Inference Providers OpenAI-compatible router; open-weight models; credits, not unlimited free"
+      "notes": "DISABLED free-only policy: Inference Providers is credits-billed (402 without prepaid credits), not entirely free. HF open models only via a truly free route (local Ollama) if added later."
     }
   },
   "models": {
@@ -110,7 +111,7 @@
       "is_paid": false,
       "supports_json": true,
       "max_tokens": 4096,
-      "fallback": "hf-gpt-oss-120b"
+      "fallback": "groq-llama-3.3-70b"
     },
     "openrouter-qwen-2.5-free": {
       "provider": "openrouter",
@@ -119,7 +120,7 @@
       "license_name": "Varies: OpenRouter Free Models Router picks a free model per request",
       "is_paid": false,
       "supports_json": false,
-      "fallback": "groq-gpt-oss-120b",
+      "fallback": "openrouter-nemotron-ultra-free",
       "max_tokens": 4096
     },
     "ollama-qwen2.5-7b": {
@@ -178,15 +179,57 @@
         "script",
         "qa"
       ]
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "openrouter-nemotron-nano-free"
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "openrouter-gemma-free"
+    },
+    "openrouter-gemma-free": {
+      "provider": "openrouter",
+      "model_id": "google/gemma-4-31b-it:free",
+      "license_category": "open_weight",
+      "license_name": "Free variant on OpenRouter (:free, $0)",
+      "is_paid": false,
+      "supports_json": false,
+      "max_tokens": 4096,
+      "fallback": "groq-gpt-oss-120b"
+    },
+    "groq-llama-3.3-70b": {
+      "provider": "groq",
+      "model_id": "llama-3.3-70b-versatile",
+      "license_category": "open_weight",
+      "license_name": "Llama 3.3 (Groq free tier)",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": "github-gpt-4o-mini"
     }
   },
   "agent_fallback_pool": [
     "openrouter-qwen-2.5-free",
+    "openrouter-nemotron-ultra-free",
+    "openrouter-nemotron-nano-free",
+    "openrouter-gemma-free",
     "groq-gpt-oss-120b",
     "groq-gpt-oss-20b",
-    "github-gpt-4o-mini",
-    "hf-gpt-oss-120b",
-    "hf-deepseek-v3"
+    "groq-llama-3.3-70b",
+    "github-gpt-4o-mini"
   ],
   "media_models": {
     "voice": {
@@ -197,7 +240,8 @@
       "model_env": "HF_TTS_MODEL",
       "voice_env": "HF_TTS_VOICE",
       "default_voice": "af_heart",
-      "endpoint": "https://router.huggingface.co/v1/audio/speech"
+      "endpoint": "https://router.huggingface.co/v1/audio/speech",
+      "notes": "HF credits route DISABLED free-only; TTS_BACKEND=auto must fall back to free edge-tts/Piper, never call HF paid endpoint."
     },
     "image": {
       "provider": "huggingface",
