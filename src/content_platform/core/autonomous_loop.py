@@ -277,6 +277,10 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
                             "content) — panel must be filled")
         if len(headline.split()) > 8 or len(headline) > 64:
             blockers.append(f"visual overlap: {beat} headline too long ({len(headline)} chars) — shrink on retry")
+        if cards and layout_est_px(headline, len(cards)) > _LAYOUT_BAND:
+            blockers.append(f"layout overlap: {beat} headline+{len(cards)} cards "
+                            f"est {layout_est_px(headline, len(cards))}px exceeds "
+                            f"content band {_LAYOUT_BAND}px (would hit caption band)")
         if len(cards) > 3:
             blockers.append(f"visual overlap: {beat} {len(cards)} cards (>3) — shrink cards on retry")
         if any(len(str(c)) > 48 for c in cards):
@@ -343,6 +347,56 @@ def _clip_words(text: str, max_words: int, max_chars: int) -> str:
     return out
 
 
+# Layout budget mirrors agents/shotcraft.layout_overlap_blockers:
+# headline est + 90 + min(cards,3)*118 + 40 must fit 816px band.
+# A 3-line headline (349px) + 3 cards = 833px -> always blocked.
+# Enforce by construction at INITIAL generation, not only QA retry.
+_LAYOUT_BAND = 816
+
+def _est_headline_height(headline: str, size: int = 112) -> int:
+    words = str(headline or "").split()[:9]
+    if not words:
+        return 0
+    lines, cur = 1, 0.0
+    for w in words:
+        ww = len(w) * 0.68 * size
+        if cur and cur + 0.3 * size + ww > 952:
+            lines += 1; cur = ww
+        else:
+            cur += (0.3 * size if cur else 0) + ww
+    return int(min(lines, 3) * size * 1.04)
+
+def layout_est_px(headline: str, cards: int) -> int:
+    return _est_headline_height(headline) + 90 + min(cards, 3) * 118 + 40
+
+def ensure_outro_cta(spec: dict[str, Any], keyword: str | None = None) -> dict[str, Any]:
+    """Guarantee spoken outro: Comment KEYWORD + Follow @dataaimentor."""
+    kw = str(keyword or spec.get("keyword") or "").strip().upper()
+    scenes = [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]
+    cta = next((x for x in reversed(scenes)
+                if str(x.get("scene_type") or "") in ("cta", "outro")), None)
+    ask = (f"Comment {kw} and I will DM you the free PDF. "
+           "Follow @dataaimentor." if kw else
+           "Comment below for the free PDF. Follow @dataaimentor.")
+    if cta is None:
+        cta = {"scene_type": "cta", "headline": f"Comment {kw}" if kw else "Your turn",
+               "body": "Free PDF in your DMs. Follow @dataaimentor.",
+               "narration": ask, "duration_sec": 4.0,
+               "keyword": kw, "kicker": "Your turn"}
+        spec.setdefault("scenes", []).append(cta)
+        spec.setdefault("qa_repairs", []).append("outro: cta scene created")
+    narration = str(cta.get("narration") or "").strip()
+    low = narration.lower()
+    if "comment" not in low or "follow" not in low or (kw and kw not in narration.upper()):
+        cta["narration"] = (narration + " " + ask).strip() if narration else ask
+        spec.setdefault("qa_repairs", []).append("outro: spoken keyword+follow guaranteed")
+    if kw:
+        cta["keyword"] = kw
+    spec["outro"] = {"headline": cta.get("headline") or f"Comment {kw}",
+                     "narration": cta["narration"], "keyword": kw,
+                     "follow": "Follow @dataaimentor", "logo": True}
+    return spec
+
 def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]:
     """Deterministic QA-retry repair: shrink cards/headline, dedupe body.
 
@@ -369,13 +423,29 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
             for card in cards:
                 text = _clip_words(str(card), 7, max_card_chars)
                 norm = text.lower()
-                if not text or norm in seen or norm in headline.lower():
+                if not text or norm in seen or (len(norm) >= 4 and norm in headline.lower()):
                     continue
                 seen.add(norm); kept.append(text)
                 if len(kept) >= max_cards:
                     break
             if kept != cards:
                 scene[key] = kept; repairs.append(f"{beat}: cards shrunk/deduped to {len(kept)}")
+        # Layout budget by construction (833>816 class): drop cards
+        # first (keep hook), then clip headline words until it fits.
+        for key in ("checklist", "cards"):
+            cards = scene.get(key)
+            if not isinstance(cards, list):
+                continue
+            while cards and layout_est_px(headline, len(cards)) > _LAYOUT_BAND:
+                cards = cards[:-1]
+                repairs.append(f"{beat}: cards dropped to {len(cards)} for 816px band")
+            scene[key] = cards
+        n_cards = len(scene.get("checklist") or scene.get("cards") or [])
+        while headline and layout_est_px(headline, n_cards) > _LAYOUT_BAND \
+                and len(headline.split()) > 3:
+            headline = " ".join(headline.split()[:-1])
+            scene["headline"] = headline
+            repairs.append(f"{beat}: headline clipped for 816px band")
         body = str(scene.get("body") or "").strip()
         if body:
             cards_text = " ".join(str(c) for c in (scene.get("checklist") or scene.get("cards") or [])).lower()
@@ -394,6 +464,7 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
                 scene["body"] = new_body; repairs.append(f"{beat}: body deduped/shrunk")
     if repairs:
         spec.setdefault("qa_repairs", []).extend(repairs)
+    ensure_outro_cta(spec)
     return spec
 
 

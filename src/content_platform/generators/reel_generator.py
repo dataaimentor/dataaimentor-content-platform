@@ -400,6 +400,13 @@ class ReelGenerator:
         # autonomous retry loop. Fill before validation, always.
         from content_platform.song_reel import sanitize_scene_bodies
         sanitize_scene_bodies({"scenes": scenes, "topic": topic}, topic)
+        # By construction at generation: 816px layout band + outro CTA.
+        from content_platform.core.autonomous_loop import (
+            ensure_outro_cta, shrink_repair_spec)
+        _spec = {"scenes": scenes, "keyword": kw, "topic": topic}
+        shrink_repair_spec(_spec, 1)
+        ensure_outro_cta(_spec, kw)
+        scenes = _spec["scenes"]
         voiceover = " ".join(s["narration"] for s in scenes)
         spec: dict[str, Any] = {
             "content_id": content_id,
