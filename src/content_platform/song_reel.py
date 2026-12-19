@@ -96,6 +96,37 @@ def build_lyrics(topic: str, brief: dict[str, Any], strategy: dict[str, Any],
             "\n[verse]\n" + "\n".join(verses) + "\n[outro]\n" + "\n".join(outro)}
 
 
+def sanitize_scene_bodies(spec: dict[str, Any],
+                          topic: str = "") -> list[str]:
+    """Fill empty/short scene bodies so schema validation (body
+    minLength 5) never kills the loop. Deterministic loop-back repair:
+    body <- narration/caption/headline/topic, never duplicating the
+    headline (strict visual QA overlap rule). Returns repairs made."""
+    repairs: list[str] = []
+    topic = _clean(topic or spec.get("topic"), 60) or "Data and AI"
+    for i, scene in enumerate(spec.get("scenes") or []):
+        if not isinstance(scene, dict):
+            continue
+        body = _clean(scene.get("body"), 220)
+        if len(body) >= 5:
+            scene["body"] = body
+            continue
+        headline = _clean(scene.get("headline"), 90)
+        fill = ""
+        for cand in (scene.get("narration"), scene.get("caption"),
+                     scene.get("before"), scene.get("after")):
+            cand = _clean(cand, 220)
+            if len(cand) >= 5 and cand.lower()[:24] not in headline.lower() \
+                    and headline.lower()[:24] not in cand.lower():
+                fill = cand
+                break
+        if not fill:
+            fill = f"{topic}, explained step by step."
+        scene["body"] = fill
+        repairs.append(f"scene {i + 1} body filled")
+    return repairs
+
+
 def apply_song_mode(spec: dict[str, Any], brief: dict[str, Any],
                     strategy: dict[str, Any], keyword: str,
                     day: _dt.date | None = None) -> dict[str, Any]:
@@ -119,6 +150,10 @@ def apply_song_mode(spec: dict[str, Any], brief: dict[str, Any],
         "reference_pattern": "persona hook, verse-per-concept, chorus, notes caption",
     }
     spec["format"] = "song_reel"
+    repairs = sanitize_scene_bodies(
+        spec, str(brief.get("topic") or spec.get("topic") or ""))
+    if repairs:
+        spec["song"]["scene_body_repairs"] = repairs
     return spec
 
 
@@ -138,4 +173,8 @@ def validate_song_spec(spec: dict[str, Any]) -> list[str]:
         problems.append("paid music model forbidden")
     if not spec.get("scenes"):
         problems.append("no scenes")
+    for i, scene in enumerate(spec.get("scenes") or []):
+        if isinstance(scene, dict) and len(
+                str(scene.get("body") or "").strip()) < 5:
+            problems.append(f"scene {i + 1} body empty/short")
     return problems

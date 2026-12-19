@@ -4,7 +4,9 @@ from pathlib import Path
 
 from content_platform.renderers.song_audio import make_backing_track
 from content_platform.song_reel import (GENRES, apply_song_mode,
-                                        genre_for_date, validate_song_spec)
+                                        genre_for_date,
+                                        sanitize_scene_bodies,
+                                        validate_song_spec)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -39,3 +41,41 @@ def test_song_slot_1700_no_collision():
     # >=90 min from guides 14:30 / 19:30, >=120 from 08:00 standard
     assert 17 * 60 - (14 * 60 + 30) >= 90
     assert (19 * 60 + 30) - 17 * 60 >= 90
+
+
+def test_empty_scene_body_sanitized_and_filled():
+    spec = {"topic": "MCP Servers", "scenes": [
+        {"scene_type": "hook", "headline": "Your AI is blind",
+         "body": "", "narration": "Your AI cannot see your tools yet"},
+        {"scene_type": "unlock", "headline": "Fix 1 unlocked",
+         "body": "  ", "narration": "Fix 1: Tools are callable."},
+        {"scene_type": "cta", "headline": "Comment MCPSONG",
+         "body": None, "narration": ""},
+    ]}
+    repairs = sanitize_scene_bodies(spec, "MCP Servers")
+    assert len(repairs) == 3
+    assert all(len(s["body"].strip()) >= 5 for s in spec["scenes"])
+    # body must not duplicate headline (strict visual QA overlap rule)
+    for s in spec["scenes"]:
+        assert s["headline"].lower()[:24] not in s["body"].lower()
+
+
+def test_apply_song_mode_fills_empty_bodies_and_validates():
+    spec = {"scenes": [{"headline": f"Beat {i}", "body": "",
+                        "narration": "x"} for i in range(6)]}
+    brief = {"topic": "MCP Servers",
+             "key_points": ["Tools are callable"]}
+    spec = apply_song_mode(spec, brief, {"hook": "Your AI is blind"},
+                           "MCPSONG", dt.date(2026, 12, 19))
+    assert all(len(s["body"].strip()) >= 5 for s in spec["scenes"])
+    assert validate_song_spec(spec) == []
+    spec["scenes"][0]["body"] = ""
+    assert any("body empty" in p for p in validate_song_spec(spec))
+
+
+def test_song_workflow_pythonpath_and_script_bootstrap():
+    # Workflow env PYTHONPATH is added via GitHub UI (App cannot push
+    # workflow files); the script bootstrap below makes it non-fatal.
+    for script in ("run_pipeline.py", "publish_scheduled.py"):
+        text = (ROOT / "scripts" / script).read_text()
+        assert "_sys.path.insert(0, _SRC)" in text, script

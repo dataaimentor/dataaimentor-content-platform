@@ -141,7 +141,7 @@ class ReelGenerator:
             body = _body(str(card["body"]), 84)  # one claim, minimalist word budget
             scenes.append(
                 {"scene_type": "unlock", "headline": f"Fix {i} unlocked",
-                 "body": "",
+                 "body": f"Now open: {title}",
                  "narration": f"Fix {i}: {title}.",
                  "duration_sec": 2.2, "card_index": i,
                  "emphasis_words": [str(i)], "sfx": "ding",
@@ -395,6 +395,11 @@ class ReelGenerator:
             scene["narration"] = sentence_trim(scene.get("narration", ""), 600)
             scene["body"] = sentence_trim(scene.get("body", ""), 400)
             scene["headline"] = word_trim(scene.get("headline", ""), 90)
+        # Loop-back sanitize/fill: empty/short bodies violate the reel
+        # schema (minLength 5) and deterministically exhaust the
+        # autonomous retry loop. Fill before validation, always.
+        from content_platform.song_reel import sanitize_scene_bodies
+        sanitize_scene_bodies({"scenes": scenes, "topic": topic}, topic)
         voiceover = " ".join(s["narration"] for s in scenes)
         spec: dict[str, Any] = {
             "content_id": content_id,
