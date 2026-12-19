@@ -21,7 +21,7 @@ def test_chain_free_before_mock(monkeypatch):
     monkeypatch.setenv("CONTENT_MODEL","google/gemini-3.8-flash")
     r=ModelRouter(load_platform_config().models)
     chain=[c.model_key for c in r.get_fallback_chain(r.resolve("default_reasoning"))]
-    assert chain==["openrouter-qwen-2.5-free","groq-gpt-oss-120b","groq-gpt-oss-20b","mock-reasoning"]
+    assert chain==["openrouter-qwen-2.5-free","groq-gpt-oss-120b","groq-gpt-oss-20b","hf-gpt-oss-120b","hf-deepseek-v3","hf-gpt-oss-20b","mock-reasoning"]
 def test_402_adaptive_retry_same_model(monkeypatch):
     a=A([ProviderError("openrouter HTTP error 402: requires more credits, or fewer max_tokens. You requested up to 4096 tokens, but can only afford 3000"),'{"topic":"SQL"}'])
     parsed,resp=gw(monkeypatch,a).generate_json("default_reasoning","s","Topic: SQL",max_retries=2)
