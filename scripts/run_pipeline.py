@@ -4,6 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys as _sys
+from pathlib import Path as _Path
+_SRC = str(_Path(__file__).resolve().parents[1] / "src")
+if _SRC not in _sys.path:
+    _sys.path.insert(0, _SRC)
 
 from content_platform.core.pipeline import ContentPipeline
 from content_platform.core.state_manager import StateManager

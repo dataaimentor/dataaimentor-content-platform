@@ -172,9 +172,13 @@ class ContentPipeline:
             return spec
         try:
             edited, report = self.reel_studio.run(spec, brief, strategy)
+            from content_platform.song_reel import sanitize_scene_bodies
+            sanitize_scene_bodies(edited, str(edited.get("topic") or ""))
             self.reel_gen.state.validate(edited, self.reel_gen.SCHEMA_FILE)
         except Exception as exc:  # noqa: BLE001 - never block the daily reel on the studio
             logger.warning("Reel studio skipped (%s); rendering the generator's reel.", exc)
+            from content_platform.song_reel import sanitize_scene_bodies
+            sanitize_scene_bodies(spec, str(spec.get("topic") or ""))
             return spec
         logger.info("Reel studio: %s", "; ".join(report.as_dict()["notes"]))
         return edited
@@ -328,9 +332,24 @@ class ContentPipeline:
                         spec = apply_song_mode(spec, brief, strategy,
                                                reel_keyword or "SONG")
                         problems = validate_song_spec(spec)
+                        if problems and qa_attempt < max_qa_attempts:
+                            # Loop-back to design/editing managers and
+                            # regenerate instead of rendering a spec
+                            # that validation already rejected.
+                            route = route_failure("qa", "; ".join(problems))
+                            print(f"::warning title=Song QA loop-back::"
+                                  f"attempt {qa_attempt} "
+                                  f"route={route['department']}/"
+                                  f"{route['manager']} :: "
+                                  f"{'; '.join(problems)[:300]}", flush=True)
+                            model_warnings.append(
+                                f"Song QA loop-back attempt {qa_attempt}: "
+                                f"{problems}")
+                            continue
                         if problems:
                             model_warnings.append(
-                                f"Song QA problems (looping): {problems}")
+                                f"Song QA problems on final attempt "
+                                f"(publishing, never empty slot): {problems}")
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
