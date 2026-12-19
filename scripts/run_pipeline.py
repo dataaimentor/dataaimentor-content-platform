@@ -26,6 +26,7 @@ def main() -> None:
     )
     parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
     parser.add_argument("--deep-reel", action="store_true", help="Generate >30s deep explainer Reel")
+    parser.add_argument("--song-reel", action="store_true", help="Song Reel: topic explained as a song (17:00 IST slot)")
     parser.add_argument("--result-file", default="", help="Write the complete pipeline result JSON to this path")
     args = parser.parse_args()
 
@@ -110,7 +111,7 @@ def main() -> None:
         return pipeline.run_for_topic(
             topic=_state["topic"], category=_state["category"],
             pillar=_state["pillar"], formats=args.formats,
-            guide_target_pages=args.target_pages, deep_reel=args.deep_reel)
+            guide_target_pages=args.target_pages, deep_reel=args.deep_reel, song_reel=args.song_reel)
 
     pipeline = None
     try:
@@ -119,7 +120,7 @@ def main() -> None:
             result = pipeline.run_for_topic(
                 topic=topic, category=category, pillar=pillar,
                 formats=args.formats, guide_target_pages=args.target_pages,
-                deep_reel=args.deep_reel)
+                deep_reel=args.deep_reel, song_reel=args.song_reel)
         else:
             # Generation half of loop-until-publish: loop until a
             # QA-approved item exists; publish step retries to confirm.
