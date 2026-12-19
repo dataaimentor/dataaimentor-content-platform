@@ -13,7 +13,7 @@ from content_platform.agents.motion_studio import MotionStudio
 from content_platform.agents.reliability_agent import ReliabilityAgent
 from content_platform.agents.research_agent import ResearchAgent
 from content_platform.agents.technical_qa_agent import TechnicalQAAgent
-from content_platform.core.autonomous_loop import route_failure, strict_visual_blockers
+from content_platform.core.autonomous_loop import route_failure, shrink_repair_spec, strict_visual_blockers
 from content_platform.core.event_manager import EventManager
 from content_platform.core.orchestrator import Orchestrator
 from content_platform.core.state_manager import StateManager
@@ -313,7 +313,7 @@ class ContentPipeline:
                 3, 1 + int(self.config.settings.get("qa_rework", {}).get("max_retries", 3)))
             max_qa_attempts = min(
                 max_qa_attempts,
-                max(1, int(os.environ.get("LOOP_QA_MAX_ATTEMPTS", "4"))))
+                max(1, int(os.environ.get("LOOP_QA_MAX_ATTEMPTS", "3"))))
             gate = None
             spec: dict[str, Any] = {}
             media_paths: list[str] = []
@@ -350,6 +350,8 @@ class ContentPipeline:
                             model_warnings.append(
                                 f"Song QA problems on final attempt "
                                 f"(publishing, never empty slot): {problems}")
+                    if qa_attempt > 1:
+                        spec = shrink_repair_spec(spec, qa_attempt)
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
