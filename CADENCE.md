@@ -41,6 +41,7 @@ slots from this repo start within 120 minutes of each other (both enforced by te
 | Slot id | Time | Days | Format | Role | Gated asset | Keyword |
 | --- | --- | --- | --- | --- | --- | --- |
 | `motion_reel_morning` | 08:00 | daily | motion reel | reach | per-reel specific PDF, committed pre-publish | per-post, e.g. `SQLAGENT` |
+| `song_reel_evening` | 17:00 | daily | song reel (folk/DJ/energetic rotating) | reach/shares | per-reel PDF | per-post |
 | `opportunity_card_midday` | 11:30 | daily | opportunity card (image) | comments, profile visits | opportunity pack: links, eligibility, deadline, starter checklist PDF | per-post, e.g. `FREECERT` |
 | `handbook_carousel_evening` | 21:30 | Mon/Wed/Fri | handbook carousel (8–20 slides) | comments, saves | handbook PDF, previewed with real pages | per-post, e.g. `SPARKBOOK` |
 | `free_list_saturday` | 21:30 | Sat | free list | shares, saves | full linked list of free/open-source tools | per-week, e.g. `FREETOOLS` |
@@ -126,3 +127,5 @@ gates. Until then the env vars above do nothing.
   metric for 3 consecutive posts; fix the asset/hook before re-enabling.
 - Never move a slot into the 90-minute buffer around 14:30/19:30 to chase a
   metric — change the format or asset first.
+
+Song reel: `CADENCE_SONG_REEL_ENABLED`, workflow `.github/workflows/daily_song_reels.yml` (create via browser UI, cron `30 11 * * *` = 17:00 IST, `--song-reel`).

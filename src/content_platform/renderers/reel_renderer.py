@@ -397,6 +397,11 @@ class ReelRenderer:
             self.ffmpeg_exe, voice_path, cues, sfx_dir,
             output_dir / "mixed_audio.m4a", total_duration,
         )
+        if spec.get("song"):
+            from content_platform.renderers.song_audio import song_mix
+            mixed, backend = song_mix(self.ffmpeg_exe, voice_path, spec,
+                                      total_duration, output_dir)
+            spec["song"]["backend_used"] = backend
 
         # 3) Real-visuals engine (v6): real execution footage for trap topics.
         if os.environ.get("REAL_VISUALS") == "1" or spec.get("visual_engine") == "real":

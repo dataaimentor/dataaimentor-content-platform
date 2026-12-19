@@ -187,6 +187,7 @@ class ContentPipeline:
         formats: list[str] | None = None,
         guide_target_pages: int = 3,
         deep_reel: bool = False,
+        song_reel: bool = False,
     ) -> dict[str, Any]:
         """Run research -> strategy -> generate -> render -> QA -> store -> queue (awaiting approval)."""
         self._announce_model()
@@ -321,6 +322,15 @@ class ContentPipeline:
                         motion_mode=self._motion_mode(strategy, deep_reel),
                     )
                     spec = self._edit_reel(spec, brief, strategy)
+                    if song_reel:
+                        from content_platform.song_reel import (
+                            apply_song_mode, validate_song_spec)
+                        spec = apply_song_mode(spec, brief, strategy,
+                                               reel_keyword or "SONG")
+                        problems = validate_song_spec(spec)
+                        if problems:
+                            model_warnings.append(
+                                f"Song QA problems (looping): {problems}")
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]

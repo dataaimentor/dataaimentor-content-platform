@@ -15,7 +15,11 @@ comparison frame), never a codebase to modify.
 a breakout attempt plus a conversion machine: hook in 2s, keyword + PDF
 comment engine, save/share bait, follow ask. English voice and text,
 always (references may be Hindi/Hinglish — we are not). Voice-only,
-translation-safe audio (no music/SFX bed) so Instagram audio translation
+translation-safe audio (no music/SFX bed) — EXCEPT the owner-approved
+17:00 IST Song Reel (2026-12-19): topic explained as a song, genre
+rotates daily folk/DJ/energetic/hip-hop/rock/lo-fi/classical-fusion,
+free/open-source music only (ACE-Step/MusicGen local, else procedural
+backing + free TTS chant), never paid/prepaid music models so Instagram audio translation
 can work when published in-app; there is no Graph API translation
 parameter — never invent one.
 
@@ -467,27 +471,3 @@ No prepaid/paid/credits model in any chain ever. Paid Gemini/raw paid
 OpenRouter overrides demoted loudly to free pool; Hugging Face Inference
 Providers disabled (credits-billed). Chain: OpenRouter :free variants +
 Groq free + GitHub Models free, mock last loud, publish-by-default.
-
-## Amendment 2026-12-19 — SELF-SUSTAINABLE LOOP-UNTIL-PUBLISH
-Owner: "our entire pipeline should be self sustainable, self reliable
-and entirely autonomous end to end. If something breaks, the other
-agents should take care of that. Loop everything until success, until
-publishing to Instagram."
-- Publish-confirmed is the only successful exit; never an empty slot,
-  never silent qa_blocked / exit-0-nothing-published.
-- Every stage failure loops to its department manager with an
-  escalating repair: retry -> alternate FREE model -> fast
-  Pillow+FFmpeg renderer -> design rework/re-roll uniqueness ->
-  alternate topic -> deterministic loud fallback.
-- Strict visual QA (fill, overlap, safe zones, hook+keyword first 3s,
-  poster, outro logo/follow/comment) loops back to design+editing;
-  final attempt downgrades non-catastrophic visual defects to loud
-  warnings so the slot fills; catastrophic classes still block (1.8).
-- Publish retries duplicate-safe (never retry published queue items;
-  uncertain containers reconcile by creation_id).
-- Bounded caps + loud ledger: LOOP_MAX_ATTEMPTS=8, LOOP_MAX_PER_CLASS=4,
-  LOOP_DEADLINE_SECONDS=2100, LOOP_PUBLISH_RETRIES=5,
-  LOOP_QA_MAX_ATTEMPTS=4. Exhaustion raises loudly; ops playbooks rerun.
-- Implementation: `core/autonomous_loop.py`, wired in run_pipeline
-  (generation loop), pipeline QA rework (visual loop-back),
-  publish_scheduled (publish loop). Skill: `autonomous-loop`.

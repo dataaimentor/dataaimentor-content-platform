@@ -26,6 +26,7 @@ EXPECTED_FORMATS = {
     "handbook_carousel",
     "free_list",
     "community_prompt",
+    "song_reel",
 }
 GUIDES_TIMES = {"14:30", "19:30"}
 

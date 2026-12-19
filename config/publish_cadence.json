@@ -1,325 +1,376 @@
 {
-    "account": "@dataaimentor",
-    "comment_poller": {
-        "cron_utc": "*/15 * * * *",
-        "note": "Already live; no edit needed. Keyword comments are answered within ~15 minutes.",
-        "workflow": ".github/workflows/comment_to_pdf.yml"
+  "account": "@dataaimentor",
+  "comment_poller": {
+    "cron_utc": "*/15 * * * *",
+    "note": "Already live; no edit needed. Keyword comments are answered within ~15 minutes.",
+    "workflow": ".github/workflows/comment_to_pdf.yml"
+  },
+  "env_vars": [
+    {
+      "default": "true",
+      "name": "CADENCE_MOTION_REEL_ENABLED",
+      "purpose": "Gate for the existing 08:00 IST motion reel slot.",
+      "status": "proposed_not_read_yet"
     },
-    "env_vars": [
-        {
-            "default": "true",
-            "name": "CADENCE_MOTION_REEL_ENABLED",
-            "purpose": "Gate for the existing 08:00 IST motion reel slot.",
-            "status": "proposed_not_read_yet"
-        },
-        {
-            "default": "false",
-            "name": "CADENCE_OPPORTUNITY_CARD_ENABLED",
-            "purpose": "Enable the daily 11:30 IST opportunity card once its generator + asset QA exist.",
-            "status": "proposed_not_read_yet"
-        },
-        {
-            "default": "false",
-            "name": "CADENCE_HANDBOOK_CAROUSEL_ENABLED",
-            "purpose": "Enable the Mon/Wed/Fri 21:30 IST handbook carousel.",
-            "status": "proposed_not_read_yet"
-        },
-        {
-            "default": "false",
-            "name": "CADENCE_FREE_LIST_ENABLED",
-            "purpose": "Enable the Saturday 21:30 IST free list.",
-            "status": "proposed_not_read_yet"
-        },
-        {
-            "default": "false",
-            "name": "CADENCE_COMMUNITY_PROMPT_ENABLED",
-            "purpose": "Enable the Sunday 21:30 IST community prompt.",
-            "status": "proposed_not_read_yet"
-        },
-        {
-            "default": "false",
-            "name": "AUTO_PUBLISH",
-            "purpose": "Existing publishing safety switch; a slot may only publish with AUTO_PUBLISH=true inside its own enabled gate.",
-            "status": "existing"
-        },
-        {
-            "default": "unset_means_on",
-            "name": "COMMENT_DM_ENABLED",
-            "purpose": "Existing Actions variable for comment_to_pdf.yml; must not be 'false' or keyword comments get no DM and every slot's CTA breaks.",
-            "status": "existing"
-        },
-        {
-            "default": "unset_means_growth_sprint_share",
-            "name": "MOTION_TUTORIAL",
-            "purpose": "Existing override (1/0) for the motion_tutorial archetype share in the morning reel slot.",
-            "status": "existing"
-        }
-    ],
-    "external_slots_do_not_touch": [
-        {
-            "days_of_week": [
-                "mon",
-                "tue",
-                "wed",
-                "thu",
-                "fri",
-                "sat",
-                "sun"
-            ],
-            "id": "guides_lesson_afternoon",
-            "owner_repo": "guides",
-            "time_ist": "14:30"
-        },
-        {
-            "days_of_week": [
-                "mon",
-                "tue",
-                "wed",
-                "thu",
-                "fri",
-                "sat",
-                "sun"
-            ],
-            "id": "guides_lesson_evening",
-            "owner_repo": "guides",
-            "time_ist": "19:30"
-        }
-    ],
-    "goal": "58 -> 5000 followers by 2027-01-01",
-    "language": "en",
-    "min_gap_minutes_between_slots": 120,
-    "min_gap_minutes_from_guides": 90,
-    "note": "Cadence plan as config + docs only (CADENCE.md). Nothing reads this file yet: enabling a slot needs the workflow edits listed per slot, which the Muse GitHub App cannot make (no workflows permission). Do not treat enabled_by_default as live.",
-    "principles": [
-        "Keyword-gated asset on every post; no asset, no post (skip the slot rather than publish bare).",
-        "Motion reels for reach, handbook carousels for comments/saves.",
-        "Daily opportunity image card; weekly free list and weekly community prompt.",
-        "Cadence without an asset dilutes: extra slots stay off until their asset pipeline passes QA.",
-        "Caption line 1 is the keyword CTA, then the hook/prompt, save/share ask, hashtags last (<=5).",
-        "Open-source first for tools/lists; English only.",
-        "Never collide with, or crowd, the guides repo lessons."
-    ],
-    "review_rules": [
-        "Review daily against comments_per_1000_views (primary), profile visits/1k and saves+shares/1k.",
-        "Disable a slot (env var to false) if it trails the morning reel on its primary metric for 3 consecutive posts; fix the asset/hook before re-enabling.",
-        "Tue/Thu evenings stay empty from this repo on purpose: guides lessons only, no stacking, and a clean read on whether evening slots help.",
-        "If a slot has no QA-passed asset that day, skip it. A missed slot beats a bare post."
-    ],
-    "rollout_phases": [
-        {
-            "exit_criteria": "Morning reel publishes reliably with per-reel keyword + PDF and QA pass.",
-            "name": "now",
-            "phase": 0,
-            "slots": [
-                "motion_reel_morning"
-            ]
-        },
-        {
-            "exit_criteria": "Generator + asset exist and pass QA for 3 consecutive dry runs; then set the slot env var to true. One slot at a time, at least 2 days apart, so metric movement is attributable.",
-            "name": "asset_engines",
-            "phase": 1,
-            "slots": [
-                "opportunity_card_midday",
-                "handbook_carousel_evening"
-            ]
-        },
-        {
-            "exit_criteria": "Phase 1 slots hold comments/1k at or above the morning reel for a week; then enable one weekly slot per week.",
-            "name": "weekly_rituals",
-            "phase": 2,
-            "slots": [
-                "free_list_saturday",
-                "community_prompt_sunday"
-            ]
-        }
-    ],
-    "slots": [
-        {
-            "asset": {
-                "description": "Specific PDF generated for this reel post-QA and committed before publish; caption CTA carries its real page count.",
-                "required": true,
-                "type": "per_reel_pdf"
-            },
-            "cron_utc": "30 2 * * *",
-            "days_of_week": [
-                "mon",
-                "tue",
-                "wed",
-                "thu",
-                "fri",
-                "sat",
-                "sun"
-            ],
-            "enabled_by_default": true,
-            "env_default": "true",
-            "env_var": "CADENCE_MOTION_REEL_ENABLED",
-            "format": "motion_reel",
-            "id": "motion_reel_morning",
-            "keyword": {
-                "cta_first_line": true,
-                "example": "SQLAGENT",
-                "mode": "per_post_specific",
-                "note": "LLM-suggested sanitised or deterministic, collision-checked against the lead-magnet catalog and registry.",
-                "required": true
-            },
-            "live_today": true,
-            "primary_metric": "comments_per_1000_views",
-            "role": "reach",
-            "time_ist": "08:00",
-            "workflow": {
-                "action": "none_required",
-                "detail": "Already scheduled 30 2 * * * UTC = 08:00 IST. Optional future edit: gate on CADENCE_MOTION_REEL_ENABLED and pass MOTION_TUTORIAL through.",
-                "file": ".github/workflows/daily_reels.yml"
-            }
-        },
-        {
-            "asset": {
-                "description": "One concrete opportunity per day (open-source project, free course/certification, dataset, tool or role) as an image card previewing a gated pack: links, eligibility, deadline and a starter checklist PDF. Skip the day if no verified, in-date opportunity exists.",
-                "required": true,
-                "type": "opportunity_pack"
-            },
-            "cron_utc": "0 6 * * *",
-            "days_of_week": [
-                "mon",
-                "tue",
-                "wed",
-                "thu",
-                "fri",
-                "sat",
-                "sun"
-            ],
-            "enabled_by_default": false,
-            "env_default": "false",
-            "env_var": "CADENCE_OPPORTUNITY_CARD_ENABLED",
-            "format": "opportunity_card",
-            "id": "opportunity_card_midday",
-            "keyword": {
-                "cta_first_line": true,
-                "example": "FREECERT",
-                "mode": "per_post_specific",
-                "note": "Specific to that day's opportunity, collision-checked like reel keywords; never reuse a keyword for a different asset.",
-                "required": true
-            },
-            "live_today": false,
-            "primary_metric": "comments_per_1000_views",
-            "role": "comments_and_profile_visits",
-            "time_ist": "11:30",
-            "workflow": {
-                "action": "create_new",
-                "detail": "New workflow needed: cron 0 6 * * * UTC = 11:30 IST, gated on vars.CADENCE_OPPORTUNITY_CARD_ENABLED == 'true', AUTO_PUBLISH=true only inside that gate. Cannot be created by the Muse GitHub App (no workflows permission).",
-                "file": ".github/workflows/cadence_opportunity_card.yml"
-            }
-        },
-        {
-            "asset": {
-                "description": "8-20 slide carousel previewing the actual handbook PDF (real pages, not a mock cover), final slide is the keyword CTA.",
-                "required": true,
-                "type": "handbook_pdf"
-            },
-            "cron_utc": "0 16 * * 1,3,5",
-            "days_of_week": [
-                "mon",
-                "wed",
-                "fri"
-            ],
-            "enabled_by_default": false,
-            "env_default": "false",
-            "env_var": "CADENCE_HANDBOOK_CAROUSEL_ENABLED",
-            "format": "handbook_carousel",
-            "id": "handbook_carousel_evening",
-            "keyword": {
-                "cta_first_line": true,
-                "example": "SPARKBOOK",
-                "mode": "per_post_specific",
-                "note": "Specific to the handbook topic; one keyword per handbook, collision-checked against catalog and registry.",
-                "required": true
-            },
-            "live_today": false,
-            "primary_metric": "comments_per_1000_views",
-            "role": "comments_and_saves",
-            "time_ist": "21:30",
-            "workflow": {
-                "action": "edit_existing",
-                "detail": "Schedule is currently paused (commented 30 7 * * * UTC = 13:00 IST, paused because it split reach with the guides lessons). Do NOT restore 13:00. Replace the paused schedule with 0 16 * * 1,3,5 UTC = 21:30 IST Mon/Wed/Fri, gate on vars.CADENCE_HANDBOOK_CAROUSEL_ENABLED == 'true', and select the handbook carousel format. Needs workflows permission.",
-                "file": ".github/workflows/daily_carousels.yml"
-            }
-        },
-        {
-            "asset": {
-                "description": "Weekly list of free, open-source-first tools/resources; the gated asset is the full linked list (PDF or page), the post shows the names and one-line verdicts only.",
-                "required": true,
-                "type": "free_tools_link_list"
-            },
-            "cron_utc": "0 16 * * 6",
-            "days_of_week": [
-                "sat"
-            ],
-            "enabled_by_default": false,
-            "env_default": "false",
-            "env_var": "CADENCE_FREE_LIST_ENABLED",
-            "format": "free_list",
-            "id": "free_list_saturday",
-            "keyword": {
-                "cta_first_line": true,
-                "example": "FREETOOLS",
-                "mode": "per_post_specific",
-                "note": "Specific to that week's list theme (e.g. FREETOOLS, OSSSQL); a fresh keyword each week so old comments never receive a stale list.",
-                "required": true
-            },
-            "live_today": false,
-            "primary_metric": "shares_per_1000_views",
-            "role": "shares_and_saves",
-            "time_ist": "21:30",
-            "workflow": {
-                "action": "create_new",
-                "detail": "New weekly workflow (shared with community_prompt, separate jobs/gates): cron 0 16 * * 6 UTC = 21:30 IST Sat, gated on vars.CADENCE_FREE_LIST_ENABLED == 'true'. Cannot be created by the Muse GitHub App (no workflows permission).",
-                "file": ".github/workflows/cadence_weekly.yml"
-            }
-        },
-        {
-            "asset": {
-                "description": "Starter checklist/template PDF tied to the prompt (e.g. weekly planning or stack-audit template), so the prompt still gates a real asset.",
-                "required": true,
-                "type": "community_resource_pack"
-            },
-            "cron_utc": "0 16 * * 0",
-            "days_of_week": [
-                "sun"
-            ],
-            "enabled_by_default": false,
-            "env_default": "false",
-            "env_var": "CADENCE_COMMUNITY_PROMPT_ENABLED",
-            "format": "community_prompt",
-            "id": "community_prompt_sunday",
-            "keyword": {
-                "cta_first_line": true,
-                "example": "STACK",
-                "mode": "per_post_specific",
-                "note": "One comment does both jobs: 'Comment STACK + your current stack' \u2014 the keyword triggers the DM and the rest of the comment is the community answer. No second, competing comment ask.",
-                "required": true
-            },
-            "live_today": false,
-            "primary_metric": "comments_per_1000_views",
-            "role": "comments_and_replies",
-            "time_ist": "21:30",
-            "workflow": {
-                "action": "create_new",
-                "detail": "New weekly workflow (shared with free_list, separate jobs/gates): cron 0 16 * * 0 UTC = 21:30 IST Sun, gated on vars.CADENCE_COMMUNITY_PROMPT_ENABLED == 'true'. Cannot be created by the Muse GitHub App (no workflows permission).",
-                "file": ".github/workflows/cadence_weekly.yml"
-            }
-        }
-    ],
-    "status": "plan_only_not_wired",
-    "timezone": "Asia/Kolkata",
-    "version": "1.0",
-    "workflows_not_to_revive": [
-        {
-            "detail": "Paused 19:00 IST slot landed 30 minutes before the 19:30 guides lesson. Leave paused; this plan deliberately has no 19:00 slot.",
-            "file": ".github/workflows/daily_deep_reels.yml"
-        },
-        {
-            "detail": "Only its paused 13:00 IST schedule must not return (split reach with guides). The file itself is reused for the 21:30 handbook slot, see handbook_carousel_evening.",
-            "file": ".github/workflows/daily_carousels.yml"
-        }
-    ]
+    {
+      "default": "false",
+      "name": "CADENCE_OPPORTUNITY_CARD_ENABLED",
+      "purpose": "Enable the daily 11:30 IST opportunity card once its generator + asset QA exist.",
+      "status": "proposed_not_read_yet"
+    },
+    {
+      "default": "false",
+      "name": "CADENCE_HANDBOOK_CAROUSEL_ENABLED",
+      "purpose": "Enable the Mon/Wed/Fri 21:30 IST handbook carousel.",
+      "status": "proposed_not_read_yet"
+    },
+    {
+      "default": "false",
+      "name": "CADENCE_FREE_LIST_ENABLED",
+      "purpose": "Enable the Saturday 21:30 IST free list.",
+      "status": "proposed_not_read_yet"
+    },
+    {
+      "default": "false",
+      "name": "CADENCE_COMMUNITY_PROMPT_ENABLED",
+      "purpose": "Enable the Sunday 21:30 IST community prompt.",
+      "status": "proposed_not_read_yet"
+    },
+    {
+      "default": "false",
+      "name": "AUTO_PUBLISH",
+      "purpose": "Existing publishing safety switch; a slot may only publish with AUTO_PUBLISH=true inside its own enabled gate.",
+      "status": "existing"
+    },
+    {
+      "default": "unset_means_on",
+      "name": "COMMENT_DM_ENABLED",
+      "purpose": "Existing Actions variable for comment_to_pdf.yml; must not be 'false' or keyword comments get no DM and every slot's CTA breaks.",
+      "status": "existing"
+    },
+    {
+      "default": "unset_means_growth_sprint_share",
+      "name": "MOTION_TUTORIAL",
+      "purpose": "Existing override (1/0) for the motion_tutorial archetype share in the morning reel slot.",
+      "status": "existing"
+    },
+    {
+      "name": "CADENCE_SONG_REEL_ENABLED",
+      "default": "false",
+      "status": "proposed_not_read_yet",
+      "purpose": "Gate for 17:00 IST song reel; flip on once daily_song_reels.yml lands."
+    }
+  ],
+  "external_slots_do_not_touch": [
+    {
+      "days_of_week": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "id": "guides_lesson_afternoon",
+      "owner_repo": "guides",
+      "time_ist": "14:30"
+    },
+    {
+      "days_of_week": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "id": "guides_lesson_evening",
+      "owner_repo": "guides",
+      "time_ist": "19:30"
+    }
+  ],
+  "goal": "58 -> 5000 followers by 2027-01-01",
+  "language": "en",
+  "min_gap_minutes_between_slots": 120,
+  "min_gap_minutes_from_guides": 90,
+  "note": "Cadence plan as config + docs only (CADENCE.md). Nothing reads this file yet: enabling a slot needs the workflow edits listed per slot, which the Muse GitHub App cannot make (no workflows permission). Do not treat enabled_by_default as live.",
+  "principles": [
+    "Keyword-gated asset on every post; no asset, no post (skip the slot rather than publish bare).",
+    "Motion reels for reach, handbook carousels for comments/saves.",
+    "Daily opportunity image card; weekly free list and weekly community prompt.",
+    "Cadence without an asset dilutes: extra slots stay off until their asset pipeline passes QA.",
+    "Caption line 1 is the keyword CTA, then the hook/prompt, save/share ask, hashtags last (<=5).",
+    "Open-source first for tools/lists; English only.",
+    "Never collide with, or crowd, the guides repo lessons."
+  ],
+  "review_rules": [
+    "Review daily against comments_per_1000_views (primary), profile visits/1k and saves+shares/1k.",
+    "Disable a slot (env var to false) if it trails the morning reel on its primary metric for 3 consecutive posts; fix the asset/hook before re-enabling.",
+    "Tue/Thu evenings stay empty from this repo on purpose: guides lessons only, no stacking, and a clean read on whether evening slots help.",
+    "If a slot has no QA-passed asset that day, skip it. A missed slot beats a bare post."
+  ],
+  "rollout_phases": [
+    {
+      "exit_criteria": "Morning reel publishes reliably with per-reel keyword + PDF and QA pass.",
+      "name": "now",
+      "phase": 0,
+      "slots": [
+        "motion_reel_morning"
+      ]
+    },
+    {
+      "exit_criteria": "Generator + asset exist and pass QA for 3 consecutive dry runs; then set the slot env var to true. One slot at a time, at least 2 days apart, so metric movement is attributable.",
+      "name": "asset_engines",
+      "phase": 1,
+      "slots": [
+        "opportunity_card_midday",
+        "handbook_carousel_evening"
+      ]
+    },
+    {
+      "exit_criteria": "Phase 1 slots hold comments/1k at or above the morning reel for a week; then enable one weekly slot per week.",
+      "name": "weekly_rituals",
+      "phase": 2,
+      "slots": [
+        "free_list_saturday",
+        "community_prompt_sunday"
+      ]
+    },
+    {
+      "phase": 3,
+      "slots": [
+        "song_reel_evening"
+      ],
+      "note": "Owner-approved 2026-12-19 song reel, genre rotates daily."
+    }
+  ],
+  "slots": [
+    {
+      "asset": {
+        "description": "Specific PDF generated for this reel post-QA and committed before publish; caption CTA carries its real page count.",
+        "required": true,
+        "type": "per_reel_pdf"
+      },
+      "cron_utc": "30 2 * * *",
+      "days_of_week": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "enabled_by_default": true,
+      "env_default": "true",
+      "env_var": "CADENCE_MOTION_REEL_ENABLED",
+      "format": "motion_reel",
+      "id": "motion_reel_morning",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "SQLAGENT",
+        "mode": "per_post_specific",
+        "note": "LLM-suggested sanitised or deterministic, collision-checked against the lead-magnet catalog and registry.",
+        "required": true
+      },
+      "live_today": true,
+      "primary_metric": "comments_per_1000_views",
+      "role": "reach",
+      "time_ist": "08:00",
+      "workflow": {
+        "action": "none_required",
+        "detail": "Already scheduled 30 2 * * * UTC = 08:00 IST. Optional future edit: gate on CADENCE_MOTION_REEL_ENABLED and pass MOTION_TUTORIAL through.",
+        "file": ".github/workflows/daily_reels.yml"
+      }
+    },
+    {
+      "asset": {
+        "description": "One concrete opportunity per day (open-source project, free course/certification, dataset, tool or role) as an image card previewing a gated pack: links, eligibility, deadline and a starter checklist PDF. Skip the day if no verified, in-date opportunity exists.",
+        "required": true,
+        "type": "opportunity_pack"
+      },
+      "cron_utc": "0 6 * * *",
+      "days_of_week": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "enabled_by_default": false,
+      "env_default": "false",
+      "env_var": "CADENCE_OPPORTUNITY_CARD_ENABLED",
+      "format": "opportunity_card",
+      "id": "opportunity_card_midday",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "FREECERT",
+        "mode": "per_post_specific",
+        "note": "Specific to that day's opportunity, collision-checked like reel keywords; never reuse a keyword for a different asset.",
+        "required": true
+      },
+      "live_today": false,
+      "primary_metric": "comments_per_1000_views",
+      "role": "comments_and_profile_visits",
+      "time_ist": "11:30",
+      "workflow": {
+        "action": "create_new",
+        "detail": "New workflow needed: cron 0 6 * * * UTC = 11:30 IST, gated on vars.CADENCE_OPPORTUNITY_CARD_ENABLED == 'true', AUTO_PUBLISH=true only inside that gate. Cannot be created by the Muse GitHub App (no workflows permission).",
+        "file": ".github/workflows/cadence_opportunity_card.yml"
+      }
+    },
+    {
+      "asset": {
+        "description": "8-20 slide carousel previewing the actual handbook PDF (real pages, not a mock cover), final slide is the keyword CTA.",
+        "required": true,
+        "type": "handbook_pdf"
+      },
+      "cron_utc": "0 16 * * 1,3,5",
+      "days_of_week": [
+        "mon",
+        "wed",
+        "fri"
+      ],
+      "enabled_by_default": false,
+      "env_default": "false",
+      "env_var": "CADENCE_HANDBOOK_CAROUSEL_ENABLED",
+      "format": "handbook_carousel",
+      "id": "handbook_carousel_evening",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "SPARKBOOK",
+        "mode": "per_post_specific",
+        "note": "Specific to the handbook topic; one keyword per handbook, collision-checked against catalog and registry.",
+        "required": true
+      },
+      "live_today": false,
+      "primary_metric": "comments_per_1000_views",
+      "role": "comments_and_saves",
+      "time_ist": "21:30",
+      "workflow": {
+        "action": "edit_existing",
+        "detail": "Schedule is currently paused (commented 30 7 * * * UTC = 13:00 IST, paused because it split reach with the guides lessons). Do NOT restore 13:00. Replace the paused schedule with 0 16 * * 1,3,5 UTC = 21:30 IST Mon/Wed/Fri, gate on vars.CADENCE_HANDBOOK_CAROUSEL_ENABLED == 'true', and select the handbook carousel format. Needs workflows permission.",
+        "file": ".github/workflows/daily_carousels.yml"
+      }
+    },
+    {
+      "asset": {
+        "description": "Weekly list of free, open-source-first tools/resources; the gated asset is the full linked list (PDF or page), the post shows the names and one-line verdicts only.",
+        "required": true,
+        "type": "free_tools_link_list"
+      },
+      "cron_utc": "0 16 * * 6",
+      "days_of_week": [
+        "sat"
+      ],
+      "enabled_by_default": false,
+      "env_default": "false",
+      "env_var": "CADENCE_FREE_LIST_ENABLED",
+      "format": "free_list",
+      "id": "free_list_saturday",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "FREETOOLS",
+        "mode": "per_post_specific",
+        "note": "Specific to that week's list theme (e.g. FREETOOLS, OSSSQL); a fresh keyword each week so old comments never receive a stale list.",
+        "required": true
+      },
+      "live_today": false,
+      "primary_metric": "shares_per_1000_views",
+      "role": "shares_and_saves",
+      "time_ist": "21:30",
+      "workflow": {
+        "action": "create_new",
+        "detail": "New weekly workflow (shared with community_prompt, separate jobs/gates): cron 0 16 * * 6 UTC = 21:30 IST Sat, gated on vars.CADENCE_FREE_LIST_ENABLED == 'true'. Cannot be created by the Muse GitHub App (no workflows permission).",
+        "file": ".github/workflows/cadence_weekly.yml"
+      }
+    },
+    {
+      "asset": {
+        "description": "Starter checklist/template PDF tied to the prompt (e.g. weekly planning or stack-audit template), so the prompt still gates a real asset.",
+        "required": true,
+        "type": "community_resource_pack"
+      },
+      "cron_utc": "0 16 * * 0",
+      "days_of_week": [
+        "sun"
+      ],
+      "enabled_by_default": false,
+      "env_default": "false",
+      "env_var": "CADENCE_COMMUNITY_PROMPT_ENABLED",
+      "format": "community_prompt",
+      "id": "community_prompt_sunday",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "STACK",
+        "mode": "per_post_specific",
+        "note": "One comment does both jobs: 'Comment STACK + your current stack' \u2014 the keyword triggers the DM and the rest of the comment is the community answer. No second, competing comment ask.",
+        "required": true
+      },
+      "live_today": false,
+      "primary_metric": "comments_per_1000_views",
+      "role": "comments_and_replies",
+      "time_ist": "21:30",
+      "workflow": {
+        "action": "create_new",
+        "detail": "New weekly workflow (shared with free_list, separate jobs/gates): cron 0 16 * * 0 UTC = 21:30 IST Sun, gated on vars.CADENCE_COMMUNITY_PROMPT_ENABLED == 'true'. Cannot be created by the Muse GitHub App (no workflows permission).",
+        "file": ".github/workflows/cadence_weekly.yml"
+      }
+    },
+    {
+      "asset": {
+        "description": "Specific PDF generated for this reel post-QA and committed before publish; caption CTA carries its real page count.",
+        "required": true,
+        "type": "per_reel_pdf"
+      },
+      "cron_utc": "30 11 * * *",
+      "days_of_week": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "enabled_by_default": false,
+      "env_default": "false",
+      "env_var": "CADENCE_SONG_REEL_ENABLED",
+      "format": "song_reel",
+      "id": "song_reel_evening",
+      "keyword": {
+        "cta_first_line": true,
+        "example": "SQLAGENT",
+        "mode": "per_post_specific",
+        "note": "LLM-suggested sanitised or deterministic, collision-checked against the lead-magnet catalog and registry.",
+        "required": true
+      },
+      "live_today": false,
+      "primary_metric": "shares_per_1000_views",
+      "role": "reach + shares: topic explained as a song, genre rotates daily (folk/DJ/energetic/...)",
+      "time_ist": "17:00",
+      "workflow": {
+        "file": ".github/workflows/daily_song_reels.yml",
+        "action": "create_new",
+        "detail": "Create daily_song_reels.yml cron 30 11 * * * (17:00 IST), run_pipeline --song-reel, publish via Meta API. Workflow file needs browser UI (App lacks workflows permission); prepared at workspace daily_song_reels.yml."
+      }
+    }
+  ],
+  "status": "plan_only_not_wired",
+  "timezone": "Asia/Kolkata",
+  "version": "1.0",
+  "workflows_not_to_revive": [
+    {
+      "detail": "Paused 19:00 IST slot landed 30 minutes before the 19:30 guides lesson. Leave paused; this plan deliberately has no 19:00 slot.",
+      "file": ".github/workflows/daily_deep_reels.yml"
+    },
+    {
+      "detail": "Only its paused 13:00 IST schedule must not return (split reach with guides). The file itself is reused for the 21:30 handbook slot, see handbook_carousel_evening.",
+      "file": ".github/workflows/daily_carousels.yml"
+    }
+  ]
 }
