@@ -1,82 +1,81 @@
 {
-  "version": 1,
   "hooks": [
     {
       "content_id": "cnt-03bbdbf014",
-      "topic": "SQL Execution Order Explained",
-      "hook": "SQL doesn't run in the order you write it.",
       "hook_pattern": "contrarian",
-      "at": "2026-12-13T04:07:35+00:00"
+      "at": "2026-12-13T04:07:35+00:00",
+      "hook": "SQL doesn't run in the order you write it.",
+      "topic": "SQL Execution Order Explained"
     },
     {
       "content_id": "cnt-0860141a54",
-      "topic": "NULL Join Keys Silently Dropping Rows",
-      "hook": "Your JOIN is silently dropping rows.",
       "hook_pattern": "mistake",
-      "at": "2026-12-14T04:05:58+00:00"
+      "at": "2026-12-14T04:05:58+00:00",
+      "hook": "Your JOIN is silently dropping rows.",
+      "topic": "NULL Join Keys Silently Dropping Rows"
     },
     {
       "content_id": "cnt-c2460a56a6",
-      "topic": "Small Files Problem in Data Lakes",
-      "hook": "Thousands of tiny files are slowing your lake.",
       "hook_pattern": "mistake",
-      "at": "2026-12-15T03:59:43+00:00"
+      "at": "2026-12-15T03:59:43+00:00",
+      "hook": "Thousands of tiny files are slowing your lake.",
+      "topic": "Small Files Problem in Data Lakes"
     },
     {
       "content_id": "cnt-5e87e923fe",
-      "topic": "Why LLMs Hallucinate on Your Company Data",
-      "hook": "Your chatbot isn't lying. It's guessing.",
       "hook_pattern": "mistake",
-      "at": "2026-12-16T03:01:19+00:00"
+      "at": "2026-12-16T03:01:19+00:00",
+      "hook": "Your chatbot isn't lying. It's guessing.",
+      "topic": "Why LLMs Hallucinate on Your Company Data"
     },
     {
       "content_id": "cnt-738656e940",
-      "topic": "COUNT Star vs COUNT Column in SQL",
-      "hook": "COUNT(*) and COUNT(col) are not the same.",
       "hook_pattern": "contrarian",
-      "at": "2026-12-17T03:05:37+00:00"
+      "at": "2026-12-17T03:05:37+00:00",
+      "hook": "COUNT(*) and COUNT(col) are not the same.",
+      "topic": "COUNT Star vs COUNT Column in SQL"
     },
     {
       "content_id": "cnt-b2444cb187",
-      "topic": "Spark Out of Memory Errors and Disk Spill",
-      "hook": "Spark OOM? More memory won't fix it.",
       "hook_pattern": "contrarian",
-      "at": "2026-12-18T03:08:20+00:00"
+      "at": "2026-12-18T03:08:20+00:00",
+      "hook": "Spark OOM? More memory won't fix it.",
+      "topic": "Spark Out of Memory Errors and Disk Spill"
     },
     {
       "content_id": "cnt-7ab539de1e",
-      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
-      "hook": "Used RANK? Your top 3 may have 4 rows.",
       "hook_pattern": "statement",
-      "at": "2026-12-18T06:32:08+00:00"
+      "at": "2026-12-18T06:32:08+00:00",
+      "hook": "Used RANK? Your top 3 may have 4 rows.",
+      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK"
     },
     {
       "content_id": "cnt-1383a43990",
-      "topic": "Star Schema vs Snowflake Schema",
-      "hook": "Star or snowflake schema? Most pick wrong.",
       "hook_pattern": "mistake",
-      "at": "2026-12-18T10:22:07+00:00"
+      "at": "2026-12-18T10:22:07+00:00",
+      "hook": "Star or snowflake schema? Most pick wrong.",
+      "topic": "Star Schema vs Snowflake Schema"
     },
     {
       "content_id": "cnt-355e6ac915",
-      "topic": "Timezone Bugs in Data Pipelines",
-      "hook": "One timezone bug can wreck a whole report.",
       "hook_pattern": "mistake",
-      "at": "2026-12-18T11:13:42+00:00"
+      "at": "2026-12-18T11:13:42+00:00",
+      "hook": "One timezone bug can wreck a whole report.",
+      "topic": "Timezone Bugs in Data Pipelines"
     },
     {
       "content_id": "cnt-0fd7eea4dc",
-      "topic": "LLM Temperature and Top-p Explained",
-      "hook": "Same prompt, different answer. Here's why.",
       "hook_pattern": "statement",
-      "at": "2026-12-18T22:24:30+00:00"
+      "at": "2026-12-18T22:24:30+00:00",
+      "hook": "Same prompt, different answer. Here's why.",
+      "topic": "LLM Temperature and Top-p Explained"
     },
     {
       "content_id": "cnt-5fd1553c4d",
-      "topic": "Data Quality Checks Every Pipeline Needs",
-      "hook": "Your pipeline passed. Your data didn't.",
       "hook_pattern": "statement",
-      "at": "2026-12-18T22:46:59+00:00"
+      "at": "2026-12-18T22:46:59+00:00",
+      "hook": "Your pipeline passed. Your data didn't.",
+      "topic": "Data Quality Checks Every Pipeline Needs"
     },
     {
       "content_id": "cnt-141d1d3a88",
@@ -84,6 +83,14 @@
       "hook": "Design a clickstream pipeline in 60 seconds.",
       "hook_pattern": "statement",
       "at": "2026-12-19T16:32:19+00:00"
+    },
+    {
+      "content_id": "cnt-8700bf7a8c",
+      "topic": "Clickstream Pipeline System Design Question",
+      "hook": "Design a clickstream pipeline in 60 seconds.",
+      "hook_pattern": "statement",
+      "at": "2026-12-19T16:33:00+00:00"
     }
-  ]
+  ],
+  "version": 1
 }

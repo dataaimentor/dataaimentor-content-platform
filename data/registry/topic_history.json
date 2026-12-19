@@ -1,781 +1,780 @@
 {
-  "version": "1.0",
   "topics": [
     {
       "recorded_at": "2026-12-01T19:41:56.006137+00:00",
-      "content_id": "cnt-9b0e7c975c",
-      "topic": "SQL QUALIFY Clause for Clean Window Filtering",
       "learning_objective": "Understand how SQL QUALIFY Clause for Clean Window Filtering works in production pipelines and when to apply it.",
+      "content_id": "cnt-9b0e7c975c",
+      "category": "SQL",
       "concept_fingerprint": "798c367be6c316d4",
-      "category": "SQL"
+      "topic": "SQL QUALIFY Clause for Clean Window Filtering"
     },
     {
       "recorded_at": "2026-12-01T19:42:11.649720+00:00",
-      "content_id": "cnt-c3a6f222db",
-      "topic": "SQL QUALIFY Clause for Clean Window Filtering",
       "learning_objective": "Understand how SQL QUALIFY Clause for Clean Window Filtering works in production pipelines and when to apply it.",
+      "content_id": "cnt-c3a6f222db",
+      "category": "SQL",
       "concept_fingerprint": "798c367be6c316d4",
-      "category": "SQL"
+      "topic": "SQL QUALIFY Clause for Clean Window Filtering"
     },
     {
       "recorded_at": "2026-12-01T20:32:18.931996+00:00",
-      "content_id": "cnt-9d2de0d42d",
-      "topic": "PySpark Broadcast Joins vs Shuffle Joins",
       "learning_objective": "Understand the core mechanics and practical trade-offs of PySpark Broadcast Joins vs Shuffle Joins.",
+      "content_id": "cnt-9d2de0d42d",
+      "category": "PySpark",
       "concept_fingerprint": "89e73cc73bf85201",
-      "category": "PySpark"
+      "topic": "PySpark Broadcast Joins vs Shuffle Joins"
     },
     {
       "recorded_at": "2026-12-01T20:41:16.781344+00:00",
-      "content_id": "cnt-04aeefadba",
-      "topic": "Apache Spark Adaptive Query Execution Explained",
       "learning_objective": "Understand the core mechanics and practical trade-offs of Apache Spark Adaptive Query Execution Explained.",
+      "content_id": "cnt-04aeefadba",
+      "category": "Apache Spark",
       "concept_fingerprint": "fb3c09d645abfffd",
-      "category": "Apache Spark"
+      "topic": "Apache Spark Adaptive Query Execution Explained"
     },
     {
       "recorded_at": "2026-12-01T20:41:59.201791+00:00",
-      "content_id": "cnt-6095a1d9d1",
-      "topic": "Apache Spark Adaptive Query Execution Explained",
       "learning_objective": "Understand the core mechanics and practical trade-offs of Apache Spark Adaptive Query Execution Explained.",
+      "content_id": "cnt-6095a1d9d1",
+      "category": "Apache Spark",
       "concept_fingerprint": "fb3c09d645abfffd",
-      "category": "Apache Spark"
+      "topic": "Apache Spark Adaptive Query Execution Explained"
     },
     {
       "recorded_at": "2026-12-01T20:48:23.421119+00:00",
-      "content_id": "cnt-c23d52381c",
-      "topic": "Databricks Delta Lake Liquid Clustering",
       "learning_objective": "Understand the core mechanics and practical trade-offs of Databricks Delta Lake Liquid Clustering.",
+      "content_id": "cnt-c23d52381c",
+      "category": "Databricks",
       "concept_fingerprint": "2cddb48264753e4f",
-      "category": "Databricks"
+      "topic": "Databricks Delta Lake Liquid Clustering"
     },
     {
       "recorded_at": "2026-12-01T20:48:57.669408+00:00",
-      "content_id": "cnt-9d81891f81",
-      "topic": "Databricks Delta Lake Liquid Clustering",
       "learning_objective": "Understand the core mechanics and practical trade-offs of Databricks Delta Lake Liquid Clustering.",
+      "content_id": "cnt-9d81891f81",
+      "category": "Databricks",
       "concept_fingerprint": "2cddb48264753e4f",
-      "category": "Databricks"
+      "topic": "Databricks Delta Lake Liquid Clustering"
     },
     {
       "recorded_at": "2026-12-02T07:01:50.400241+00:00",
-      "content_id": "cnt-7fa769454b",
-      "topic": "Python Generators vs Lists for Streaming ETL",
       "learning_objective": "Understand how Python Generators vs Lists for Streaming ETL works in production pipelines and when to apply it.",
+      "content_id": "cnt-7fa769454b",
+      "category": "Python",
       "concept_fingerprint": "e478dc5a662cce08",
-      "category": "Python"
+      "topic": "Python Generators vs Lists for Streaming ETL"
     },
     {
       "recorded_at": "2026-12-02T07:02:49.208974+00:00",
-      "content_id": "cnt-b748214b45",
-      "topic": "Snowflake Dynamic Tables vs Streams and Tasks",
       "learning_objective": "Understand how Snowflake Dynamic Tables vs Streams and Tasks works in production pipelines and when to apply it.",
+      "content_id": "cnt-b748214b45",
+      "category": "Snowflake",
       "concept_fingerprint": "5946c04e853d76b5",
-      "category": "Snowflake"
+      "topic": "Snowflake Dynamic Tables vs Streams and Tasks"
     },
     {
       "recorded_at": "2026-12-02T07:07:36.565885+00:00",
-      "content_id": "cnt-a98272907b",
-      "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
       "learning_objective": "Understand how Microsoft Fabric OneLake Shortcuts Architecture works in production pipelines and when to apply it.",
+      "content_id": "cnt-a98272907b",
+      "category": "Microsoft Fabric",
       "concept_fingerprint": "1a9c8b72d26b68d3",
-      "category": "Microsoft Fabric"
+      "topic": "Microsoft Fabric OneLake Shortcuts Architecture"
     },
     {
       "recorded_at": "2026-12-02T07:08:01.779860+00:00",
-      "content_id": "cnt-a0cfce36fa",
-      "topic": "Microsoft Fabric OneLake Shortcuts Architecture",
       "learning_objective": "Understand how Microsoft Fabric OneLake Shortcuts Architecture works in production pipelines and when to apply it.",
+      "content_id": "cnt-a0cfce36fa",
+      "category": "Microsoft Fabric",
       "concept_fingerprint": "1a9c8b72d26b68d3",
-      "category": "Microsoft Fabric"
+      "topic": "Microsoft Fabric OneLake Shortcuts Architecture"
     },
     {
       "recorded_at": "2026-12-02T10:00:18.923229+00:00",
-      "content_id": "cnt-8671024f13",
-      "topic": "BigQuery Partitioning vs Clustering Cost Control",
       "learning_objective": "Understand how BigQuery Partitioning vs Clustering Cost Control works in production pipelines and when to apply it.",
+      "content_id": "cnt-8671024f13",
+      "category": "BigQuery",
       "concept_fingerprint": "b3d794f94b71208f",
-      "category": "BigQuery"
+      "topic": "BigQuery Partitioning vs Clustering Cost Control"
     },
     {
       "recorded_at": "2026-12-02T10:43:18.922779+00:00",
-      "content_id": "cnt-7cf5c47740",
-      "topic": "Airflow dynamic task mapping for fan-out pipelines",
       "learning_objective": "Understand how Airflow dynamic task mapping for fan-out pipelines works in production pipelines and when to apply it.",
+      "content_id": "cnt-7cf5c47740",
+      "category": "Data Engineering",
       "concept_fingerprint": "51d0a0378abca8c5",
-      "category": "Data Engineering"
+      "topic": "Airflow dynamic task mapping for fan-out pipelines"
     },
     {
       "recorded_at": "2026-12-02T10:43:58.578190+00:00",
-      "content_id": "cnt-dd6b9a6fbe",
-      "topic": "RAG evaluation metrics for production systems",
       "learning_objective": "Understand how RAG evaluation metrics for production systems works in production pipelines and when to apply it.",
+      "content_id": "cnt-dd6b9a6fbe",
+      "category": "Data Engineering",
       "concept_fingerprint": "5c787704fcfeaa27",
-      "category": "Data Engineering"
+      "topic": "RAG evaluation metrics for production systems"
     },
     {
       "recorded_at": "2026-12-02T10:44:28.271887+00:00",
-      "content_id": "cnt-4b11073851",
-      "topic": "RAG evaluation metrics for production systems",
       "learning_objective": "Understand how RAG evaluation metrics for production systems works in production pipelines and when to apply it.",
+      "content_id": "cnt-4b11073851",
+      "category": "Data Engineering",
       "concept_fingerprint": "5c787704fcfeaa27",
-      "category": "Data Engineering"
+      "topic": "RAG evaluation metrics for production systems"
     },
     {
       "recorded_at": "2026-12-02T10:52:19.597149+00:00",
-      "content_id": "cnt-c561f17c10",
-      "topic": "Delta Lake liquid clustering for data engineering",
       "learning_objective": "Understand how Delta Lake liquid clustering for data engineering works in production pipelines and when to apply it.",
+      "content_id": "cnt-c561f17c10",
+      "category": "Data Engineering",
       "concept_fingerprint": "68d5d5414d598fbe",
-      "category": "Data Engineering"
+      "topic": "Delta Lake liquid clustering for data engineering"
     },
     {
       "recorded_at": "2026-12-02T15:40:41.060589+00:00",
-      "content_id": "cnt-8504978435",
-      "topic": "Idempotent Pipeline Design with MERGE Upserts",
       "learning_objective": "Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.",
+      "content_id": "cnt-8504978435",
+      "category": "ETL and ELT",
       "concept_fingerprint": "27390c02d88df6c0",
-      "category": "ETL and ELT"
+      "topic": "Idempotent Pipeline Design with MERGE Upserts"
     },
     {
       "recorded_at": "2026-12-02T15:41:23.554893+00:00",
-      "content_id": "cnt-da6149c2bd",
-      "topic": "Idempotent Pipeline Design with MERGE Upserts",
       "learning_objective": "Understand how Idempotent Pipeline Design with MERGE Upserts works in production pipelines and when to apply it.",
+      "content_id": "cnt-da6149c2bd",
+      "category": "ETL and ELT",
       "concept_fingerprint": "27390c02d88df6c0",
-      "category": "ETL and ELT"
+      "topic": "Idempotent Pipeline Design with MERGE Upserts"
     },
     {
       "recorded_at": "2026-12-03T04:42:31.793992+00:00",
-      "content_id": "cnt-8a18d15292",
-      "topic": "SCD Type 2 Implementation Patterns in SQL",
       "learning_objective": "Understand how SCD Type 2 Implementation Patterns in SQL works in production pipelines and when to apply it.",
+      "content_id": "cnt-8a18d15292",
+      "category": "Data Warehousing",
       "concept_fingerprint": "4f9db1371e46e093",
-      "category": "Data Warehousing"
+      "topic": "SCD Type 2 Implementation Patterns in SQL"
     },
     {
       "recorded_at": "2026-12-03T10:10:54.340187+00:00",
-      "content_id": "cnt-e9faedc27c",
-      "topic": "Handling Late-Arriving Data in Event Pipelines",
       "learning_objective": "Understand how Handling Late-Arriving Data in Event Pipelines works in production pipelines and when to apply it.",
+      "content_id": "cnt-e9faedc27c",
+      "category": "Data Engineering",
       "concept_fingerprint": "3c518d46a7cf3004",
-      "category": "Data Engineering"
+      "topic": "Handling Late-Arriving Data in Event Pipelines"
     },
     {
       "recorded_at": "2026-12-03T15:59:40.966071+00:00",
-      "content_id": "cnt-a9e3967c13",
-      "topic": "Parquet Row Groups and Predicate Pushdown",
       "learning_objective": "Understand how Parquet Row Groups and Predicate Pushdown works in production pipelines and when to apply it.",
+      "content_id": "cnt-a9e3967c13",
+      "category": "Data Engineering",
       "concept_fingerprint": "334e0ec83daef54f",
-      "category": "Data Engineering"
+      "topic": "Parquet Row Groups and Predicate Pushdown"
     },
     {
       "recorded_at": "2026-12-03T16:00:04.898535+00:00",
-      "content_id": "cnt-8285d7be76",
-      "topic": "Parquet Row Groups and Predicate Pushdown",
       "learning_objective": "Understand how Parquet Row Groups and Predicate Pushdown works in production pipelines and when to apply it.",
+      "content_id": "cnt-8285d7be76",
+      "category": "Data Engineering",
       "concept_fingerprint": "334e0ec83daef54f",
-      "category": "Data Engineering"
+      "topic": "Parquet Row Groups and Predicate Pushdown"
     },
     {
       "recorded_at": "2026-12-04T03:53:00.772437+00:00",
-      "content_id": "cnt-484f8bccfa",
-      "topic": "Python Pydantic Validation at Ingestion Boundaries",
       "learning_objective": "Understand how Python Pydantic Validation at Ingestion Boundaries works in production pipelines and when to apply it.",
+      "content_id": "cnt-484f8bccfa",
+      "category": "Python",
       "concept_fingerprint": "cbd7bc9d7ded6549",
-      "category": "Python"
+      "topic": "Python Pydantic Validation at Ingestion Boundaries"
     },
     {
       "recorded_at": "2026-12-04T08:47:05.857644+00:00",
-      "content_id": "cnt-1b27be259a",
-      "topic": "SQL Indexing: B-Tree vs Covering Indexes",
       "learning_objective": "Understand how SQL Indexing: B-Tree vs Covering Indexes works in production pipelines and when to apply it.",
+      "content_id": "cnt-1b27be259a",
+      "category": "SQL",
       "concept_fingerprint": "2f8ee2298a512ef2",
-      "category": "SQL"
+      "topic": "SQL Indexing: B-Tree vs Covering Indexes"
     },
     {
       "recorded_at": "2026-12-04T14:43:24.176673+00:00",
-      "content_id": "cnt-4e4cfe4635",
-      "topic": "Azure Data Factory vs Azure Databricks for ELT",
       "learning_objective": "Understand how Azure Data Factory vs Azure Databricks for ELT works in production pipelines and when to apply it.",
+      "content_id": "cnt-4e4cfe4635",
+      "category": "Azure",
       "concept_fingerprint": "6defc4e2f402e8b6",
-      "category": "Azure"
+      "topic": "Azure Data Factory vs Azure Databricks for ELT"
     },
     {
       "recorded_at": "2026-12-04T14:43:49.461417+00:00",
-      "content_id": "cnt-98166b2aed",
-      "topic": "Azure Data Factory vs Azure Databricks for ELT",
       "learning_objective": "Understand how Azure Data Factory vs Azure Databricks for ELT works in production pipelines and when to apply it.",
+      "content_id": "cnt-98166b2aed",
+      "category": "Azure",
       "concept_fingerprint": "6defc4e2f402e8b6",
-      "category": "Azure"
+      "topic": "Azure Data Factory vs Azure Databricks for ELT"
     },
     {
       "recorded_at": "2026-12-05T03:29:00.968637+00:00",
-      "content_id": "cnt-5b58af0d7e",
-      "topic": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
       "learning_objective": "Understand how GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion works in production pipelines and when to apply it.",
+      "content_id": "cnt-5b58af0d7e",
+      "category": "Google Cloud Platform",
       "concept_fingerprint": "07126c7b3b6dbdeb",
-      "category": "Google Cloud Platform"
+      "topic": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion"
     },
     {
       "recorded_at": "2026-12-05T08:30:15.621119+00:00",
-      "content_id": "cnt-1c14768798",
-      "topic": "Delta Lake Time Travel and Vacuum Retention",
       "learning_objective": "Understand how Delta Lake Time Travel and Vacuum Retention works in production pipelines and when to apply it.",
+      "content_id": "cnt-1c14768798",
+      "category": "Databricks",
       "concept_fingerprint": "83bf30eced922f85",
-      "category": "Databricks"
+      "topic": "Delta Lake Time Travel and Vacuum Retention"
     },
     {
       "recorded_at": "2026-12-05T14:25:37.313518+00:00",
-      "content_id": "cnt-1b3586643a",
-      "topic": "PySpark UDFs vs Native Spark SQL Functions",
       "learning_objective": "Understand how PySpark UDFs vs Native Spark SQL Functions works in production pipelines and when to apply it.",
+      "content_id": "cnt-1b3586643a",
+      "category": "PySpark",
       "concept_fingerprint": "2f0bc98ce07d0c3b",
-      "category": "PySpark"
+      "topic": "PySpark UDFs vs Native Spark SQL Functions"
     },
     {
       "recorded_at": "2026-12-05T14:26:05.960377+00:00",
-      "content_id": "cnt-abe6884eb7",
-      "topic": "PySpark UDFs vs Native Spark SQL Functions",
       "learning_objective": "Understand how PySpark UDFs vs Native Spark SQL Functions works in production pipelines and when to apply it.",
+      "content_id": "cnt-abe6884eb7",
+      "category": "PySpark",
       "concept_fingerprint": "2f0bc98ce07d0c3b",
-      "category": "PySpark"
+      "topic": "PySpark UDFs vs Native Spark SQL Functions"
     },
     {
       "recorded_at": "2026-12-06T03:18:01.763676+00:00",
-      "content_id": "cnt-2fbbfadf71",
-      "topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
       "learning_objective": "Understand how Medallion Architecture: Bronze, Silver, Gold Boundaries works in production pipelines and when to apply it.",
+      "content_id": "cnt-2fbbfadf71",
+      "category": "Data Warehousing",
       "concept_fingerprint": "4666c4595a2e9834",
-      "category": "Data Warehousing"
+      "topic": "Medallion Architecture: Bronze, Silver, Gold Boundaries"
     },
     {
       "recorded_at": "2026-12-06T08:27:03.263329+00:00",
-      "content_id": "cnt-5e3ac0a8ff",
-      "topic": "Data Contracts Between Producers and Consumers",
       "learning_objective": "Understand how Data Contracts Between Producers and Consumers works in production pipelines and when to apply it.",
+      "content_id": "cnt-5e3ac0a8ff",
+      "category": "Data Engineering",
       "concept_fingerprint": "ea3582f1f841057d",
-      "category": "Data Engineering"
+      "topic": "Data Contracts Between Producers and Consumers"
     },
     {
       "recorded_at": "2026-12-06T14:21:06.062081+00:00",
-      "content_id": "cnt-621837c9fd",
-      "topic": "Change Data Capture with Debezium and Kafka",
       "learning_objective": "Understand how Change Data Capture with Debezium and Kafka works in production pipelines and when to apply it.",
+      "content_id": "cnt-621837c9fd",
+      "category": "ETL and ELT",
       "concept_fingerprint": "eedd1594836748ce",
-      "category": "ETL and ELT"
+      "topic": "Change Data Capture with Debezium and Kafka"
     },
     {
       "recorded_at": "2026-12-06T14:21:26.581014+00:00",
-      "content_id": "cnt-b6cedbd680",
-      "topic": "Change Data Capture with Debezium and Kafka",
       "learning_objective": "Understand how Change Data Capture with Debezium and Kafka works in production pipelines and when to apply it.",
+      "content_id": "cnt-b6cedbd680",
+      "category": "ETL and ELT",
       "concept_fingerprint": "eedd1594836748ce",
-      "category": "ETL and ELT"
+      "topic": "Change Data Capture with Debezium and Kafka"
     },
     {
       "recorded_at": "2026-12-07T03:27:28.765407+00:00",
-      "content_id": "cnt-2b0c210fe3",
-      "topic": "SQL CTEs vs Temporary Tables for Query Readability",
       "learning_objective": "Understand how SQL CTEs vs Temporary Tables for Query Readability works in production pipelines and when to apply it.",
+      "content_id": "cnt-2b0c210fe3",
+      "category": "SQL",
       "concept_fingerprint": "bb926622db3dd341",
-      "category": "SQL"
+      "topic": "SQL CTEs vs Temporary Tables for Query Readability"
     },
     {
       "recorded_at": "2026-12-07T09:04:27.363088+00:00",
-      "content_id": "cnt-51efec956e",
-      "topic": "Snowflake Micro-Partitions and Clustering Keys",
       "learning_objective": "Understand how Snowflake Micro-Partitions and Clustering Keys works in production pipelines and when to apply it.",
+      "content_id": "cnt-51efec956e",
+      "category": "Snowflake",
       "concept_fingerprint": "77c980212c97cf6a",
-      "category": "Snowflake"
+      "topic": "Snowflake Micro-Partitions and Clustering Keys"
     },
     {
       "recorded_at": "2026-12-07T14:41:53.725621+00:00",
-      "content_id": "cnt-eecc8b54a7",
-      "topic": "Airflow Deferrable Operators to Free Worker Slots",
       "learning_objective": "Understand how Airflow Deferrable Operators to Free Worker Slots works in production pipelines and when to apply it.",
+      "content_id": "cnt-eecc8b54a7",
+      "category": "Airflow",
       "concept_fingerprint": "5d376fd59edf463f",
-      "category": "Airflow"
+      "topic": "Airflow Deferrable Operators to Free Worker Slots"
     },
     {
       "recorded_at": "2026-12-07T14:42:19.990447+00:00",
-      "content_id": "cnt-a0772038e6",
-      "topic": "Airflow Deferrable Operators to Free Worker Slots",
       "learning_objective": "Understand how Airflow Deferrable Operators to Free Worker Slots works in production pipelines and when to apply it.",
+      "content_id": "cnt-a0772038e6",
+      "category": "Airflow",
       "concept_fingerprint": "5d376fd59edf463f",
-      "category": "Airflow"
+      "topic": "Airflow Deferrable Operators to Free Worker Slots"
     },
     {
       "recorded_at": "2026-12-08T03:26:54.767246+00:00",
-      "content_id": "cnt-e0e92cc4f2",
-      "topic": "Python Context Managers for Safe Resource Cleanup",
       "learning_objective": "Understand how Python Context Managers for Safe Resource Cleanup works in production pipelines and when to apply it.",
+      "content_id": "cnt-e0e92cc4f2",
+      "category": "Python",
       "concept_fingerprint": "5fc9adf57d950a28",
-      "category": "Python"
+      "topic": "Python Context Managers for Safe Resource Cleanup"
     },
     {
       "recorded_at": "2026-12-08T08:44:20.273422+00:00",
-      "content_id": "cnt-5a391dc9c2",
-      "topic": "Designing Partition Keys to Prevent Data Skew",
       "learning_objective": "Understand how Designing Partition Keys to Prevent Data Skew works in production pipelines and when to apply it.",
+      "content_id": "cnt-5a391dc9c2",
+      "category": "System Design",
       "concept_fingerprint": "162606a8788eb42a",
-      "category": "System Design"
+      "topic": "Designing Partition Keys to Prevent Data Skew"
     },
     {
       "recorded_at": "2026-12-08T14:43:12.324016+00:00",
-      "content_id": "cnt-f56692258b",
-      "topic": "Data Engineering Interview: Designing a Deduplication Job",
       "learning_objective": "Understand how Data Engineering Interview: Designing a Deduplication Job works in production pipelines and when to apply it.",
+      "content_id": "cnt-f56692258b",
+      "category": "Data Engineering Interviews",
       "concept_fingerprint": "1e4fb47121548519",
-      "category": "Data Engineering Interviews"
+      "topic": "Data Engineering Interview: Designing a Deduplication Job"
     },
     {
       "recorded_at": "2026-12-08T14:43:59.172830+00:00",
-      "content_id": "cnt-9f3a2b2633",
-      "topic": "Data Engineering Interview: Designing a Deduplication Job",
       "learning_objective": "Understand how Data Engineering Interview: Designing a Deduplication Job works in production pipelines and when to apply it.",
+      "content_id": "cnt-9f3a2b2633",
+      "category": "Data Engineering Interviews",
       "concept_fingerprint": "1e4fb47121548519",
-      "category": "Data Engineering Interviews"
+      "topic": "Data Engineering Interview: Designing a Deduplication Job"
     },
     {
       "recorded_at": "2026-12-09T03:47:56.970430+00:00",
-      "content_id": "cnt-ed62346cfb",
-      "topic": "Apache Iceberg Hidden Partitioning Explained",
       "learning_objective": "Understand how Apache Iceberg Hidden Partitioning Explained works in production pipelines and when to apply it.",
+      "content_id": "cnt-ed62346cfb",
+      "category": "Data Warehousing",
       "concept_fingerprint": "9ff8029ac8e9bf7c",
-      "category": "Data Warehousing"
+      "topic": "Apache Iceberg Hidden Partitioning Explained"
     },
     {
       "recorded_at": "2026-12-09T09:34:21.127156+00:00",
-      "content_id": "cnt-ad6d238b9d",
-      "topic": "Backfilling Partitioned Pipelines Safely",
       "learning_objective": "Understand how Backfilling Partitioned Pipelines Safely works in production pipelines and when to apply it.",
+      "content_id": "cnt-ad6d238b9d",
+      "category": "ETL and ELT",
       "concept_fingerprint": "c09c00077389f86e",
-      "category": "ETL and ELT"
+      "topic": "Backfilling Partitioned Pipelines Safely"
     },
     {
       "recorded_at": "2026-12-09T15:15:19.730824+00:00",
-      "content_id": "cnt-22a30220c1",
-      "topic": "Cloud Architecture: Object Storage vs Block Storage",
       "learning_objective": "Understand how Cloud Architecture: Object Storage vs Block Storage works in production pipelines and when to apply it.",
+      "content_id": "cnt-22a30220c1",
+      "category": "Cloud Architecture",
       "concept_fingerprint": "410ba6f083ecbcdf",
-      "category": "Cloud Architecture"
+      "topic": "Cloud Architecture: Object Storage vs Block Storage"
     },
     {
       "recorded_at": "2026-12-09T15:15:49.450914+00:00",
-      "content_id": "cnt-7d8a5d1006",
-      "topic": "Cloud Architecture: Object Storage vs Block Storage",
       "learning_objective": "Understand how Cloud Architecture: Object Storage vs Block Storage works in production pipelines and when to apply it.",
+      "content_id": "cnt-7d8a5d1006",
+      "category": "Cloud Architecture",
       "concept_fingerprint": "410ba6f083ecbcdf",
-      "category": "Cloud Architecture"
+      "topic": "Cloud Architecture: Object Storage vs Block Storage"
     },
     {
       "recorded_at": "2026-12-10T04:04:42.127212+00:00",
-      "content_id": "cnt-db2b07e34a",
-      "topic": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
       "learning_objective": "Understand how Data Engineering Interview: Batch vs Micro-Batch vs Streaming works in production pipelines and when to apply it.",
+      "content_id": "cnt-db2b07e34a",
+      "category": "Data Engineering Interviews",
       "concept_fingerprint": "f580c7abb85ac5dd",
-      "category": "Data Engineering Interviews"
+      "topic": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming"
     },
     {
       "recorded_at": "2026-12-10T09:38:38.460794+00:00",
-      "content_id": "cnt-0826290909",
-      "topic": "Model Context Protocol (MCP) Tools vs Resources",
       "learning_objective": "Understand how Model Context Protocol (MCP) Tools vs Resources works in production pipelines and when to apply it.",
+      "content_id": "cnt-0826290909",
+      "category": "MCP",
       "concept_fingerprint": "fa3f14cd937e35b0",
-      "category": "MCP"
+      "topic": "Model Context Protocol (MCP) Tools vs Resources"
     },
     {
       "recorded_at": "2026-12-10T13:47:26.086219+00:00",
-      "content_id": "cnt-9d183f26de",
-      "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
       "learning_objective": "Understand how Hybrid Search in RAG: BM25 Plus Vector Similarity works in production pipelines and when to apply it.",
+      "content_id": "cnt-9d183f26de",
+      "category": "RAG",
       "concept_fingerprint": "66d6e193b6c456e9",
-      "category": "RAG"
+      "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity"
     },
     {
       "recorded_at": "2026-12-10T13:48:20.772922+00:00",
-      "content_id": "cnt-be907e0f13",
-      "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
       "learning_objective": "Understand how Hybrid Search in RAG: BM25 Plus Vector Similarity works in production pipelines and when to apply it.",
+      "content_id": "cnt-be907e0f13",
+      "category": "RAG",
       "concept_fingerprint": "66d6e193b6c456e9",
-      "category": "RAG"
+      "topic": "Hybrid Search in RAG: BM25 Plus Vector Similarity"
     },
     {
       "recorded_at": "2026-12-10T15:17:36.643078+00:00",
-      "content_id": "cnt-5906bf68e4",
-      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
       "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "content_id": "cnt-5906bf68e4",
+      "category": "LLM Engineering",
       "concept_fingerprint": "a29a674d14b074eb",
-      "category": "LLM Engineering"
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents"
     },
     {
       "recorded_at": "2026-12-10T15:17:55.106902+00:00",
-      "content_id": "cnt-799ce33167",
-      "topic": "Structured Outputs with JSON Schema for Reliable Agents",
       "learning_objective": "Understand how Structured Outputs with JSON Schema for Reliable Agents works in production pipelines and when to apply it.",
+      "content_id": "cnt-799ce33167",
+      "category": "LLM Engineering",
       "concept_fingerprint": "a29a674d14b074eb",
-      "category": "LLM Engineering"
+      "topic": "Structured Outputs with JSON Schema for Reliable Agents"
     },
     {
       "recorded_at": "2026-12-10T19:20:58.516533+00:00",
-      "content_id": "cnt-9b249bb3ac",
-      "topic": "ReAct Agent Loop: Thought, Action, Observation",
       "learning_objective": "Understand how ReAct Agent Loop: Thought, Action, Observation works in production pipelines and when to apply it.",
+      "content_id": "cnt-9b249bb3ac",
+      "category": "AI Agents",
       "concept_fingerprint": "f084db7e0c366a45",
-      "category": "AI Agents"
+      "topic": "ReAct Agent Loop: Thought, Action, Observation"
     },
     {
       "recorded_at": "2026-12-10T19:31:53.176971+00:00",
-      "content_id": "cnt-1f43d0c797",
-      "topic": "Chunking Strategies for Technical Documentation RAG",
       "learning_objective": "Understand how Chunking Strategies for Technical Documentation RAG works in production pipelines and when to apply it.",
+      "content_id": "cnt-1f43d0c797",
+      "category": "RAG",
       "concept_fingerprint": "3906128b596cd67c",
-      "category": "RAG"
+      "topic": "Chunking Strategies for Technical Documentation RAG"
     },
     {
       "recorded_at": "2026-12-10T19:49:19.444721+00:00",
-      "content_id": "cnt-c4787bab89",
-      "topic": "HNSW vs IVF Flat Indexing in Vector Databases",
       "learning_objective": "Understand how HNSW vs IVF Flat Indexing in Vector Databases works in production pipelines and when to apply it.",
+      "content_id": "cnt-c4787bab89",
+      "category": "Vector Databases",
       "concept_fingerprint": "777f68bafb8fc705",
-      "category": "Vector Databases"
+      "topic": "HNSW vs IVF Flat Indexing in Vector Databases"
     },
     {
       "recorded_at": "2026-12-10T19:52:14.867854+00:00",
-      "content_id": "cnt-6e1dcd1d64",
-      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
       "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+      "content_id": "cnt-6e1dcd1d64",
+      "category": "LLM Engineering",
       "concept_fingerprint": "eb24807bc5ad1c4f",
-      "category": "LLM Engineering"
+      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall"
     },
     {
       "recorded_at": "2026-12-10T19:52:32.166314+00:00",
-      "content_id": "cnt-8c7f4acdcf",
-      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall",
       "learning_objective": "Understand how Evaluating RAG Pipelines with Faithfulness and Recall works in production pipelines and when to apply it.",
+      "content_id": "cnt-8c7f4acdcf",
+      "category": "LLM Engineering",
       "concept_fingerprint": "eb24807bc5ad1c4f",
-      "category": "LLM Engineering"
+      "topic": "Evaluating RAG Pipelines with Faithfulness and Recall"
     },
     {
       "recorded_at": "2026-12-11T04:00:23.549698+00:00",
-      "content_id": "cnt-02ff02c02e",
-      "topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
       "learning_objective": "Understand how Agentic Workflows: Deterministic Router vs Autonomous Planner works in production pipelines and when to apply it.",
+      "content_id": "cnt-02ff02c02e",
+      "category": "Agentic Workflows",
       "concept_fingerprint": "4a938ae4df9b9383",
-      "category": "Agentic Workflows"
+      "topic": "Agentic Workflows: Deterministic Router vs Autonomous Planner"
     },
     {
       "recorded_at": "2026-12-11T09:24:39.005029+00:00",
-      "content_id": "cnt-c91f096aba",
-      "topic": "Preventing Prompt Injection in Tool-Calling Agents",
       "learning_objective": "Understand how Preventing Prompt Injection in Tool-Calling Agents works in production pipelines and when to apply it.",
+      "content_id": "cnt-c91f096aba",
+      "category": "AI Agents",
       "concept_fingerprint": "2f20a4cfea674087",
-      "category": "AI Agents"
+      "topic": "Preventing Prompt Injection in Tool-Calling Agents"
     },
     {
       "recorded_at": "2026-12-11T15:07:28.994968+00:00",
-      "content_id": "cnt-36f4895d1f",
-      "topic": "Semantic Caching to Cut LLM Latency and Token Spend",
       "learning_objective": "Understand how Semantic Caching to Cut LLM Latency and Token Spend works in production pipelines and when to apply it.",
+      "content_id": "cnt-36f4895d1f",
+      "category": "LLM Engineering",
       "concept_fingerprint": "0f4285a5098c6020",
-      "category": "LLM Engineering"
+      "topic": "Semantic Caching to Cut LLM Latency and Token Spend"
     },
     {
       "recorded_at": "2026-12-11T15:08:14.125481+00:00",
-      "content_id": "cnt-6ede630705",
-      "topic": "Semantic Caching to Cut LLM Latency and Token Spend",
       "learning_objective": "Understand how Semantic Caching to Cut LLM Latency and Token Spend works in production pipelines and when to apply it.",
+      "content_id": "cnt-6ede630705",
+      "category": "LLM Engineering",
       "concept_fingerprint": "0f4285a5098c6020",
-      "category": "LLM Engineering"
+      "topic": "Semantic Caching to Cut LLM Latency and Token Spend"
     },
     {
       "recorded_at": "2026-12-12T03:53:36.680752+00:00",
-      "content_id": "cnt-a98dad99e6",
-      "topic": "Reranking Retrieved Chunks with Cross-Encoders",
       "learning_objective": "Understand how Reranking Retrieved Chunks with Cross-Encoders works in production pipelines and when to apply it.",
+      "content_id": "cnt-a98dad99e6",
+      "category": "RAG",
       "concept_fingerprint": "1ba5d3c1df796c9f",
-      "category": "RAG"
+      "topic": "Reranking Retrieved Chunks with Cross-Encoders"
     },
     {
       "recorded_at": "2026-12-12T08:59:35.356151+00:00",
-      "content_id": "cnt-e40c9b8785",
-      "topic": "Context Window Management and Compaction Patterns",
       "learning_objective": "Understand how Context Window Management and Compaction Patterns works in production pipelines and when to apply it.",
+      "content_id": "cnt-e40c9b8785",
+      "category": "LLM Engineering",
       "concept_fingerprint": "197681bfd73c63fe",
-      "category": "LLM Engineering"
+      "topic": "Context Window Management and Compaction Patterns"
     },
     {
       "recorded_at": "2026-12-12T14:43:01.843959+00:00",
-      "content_id": "cnt-7b6470e5e8",
-      "topic": "Building Idempotent AI Automation Pipelines",
       "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "content_id": "cnt-7b6470e5e8",
+      "category": "AI Automation",
       "concept_fingerprint": "a23f0c56a3d36ae7",
-      "category": "AI Automation"
+      "topic": "Building Idempotent AI Automation Pipelines"
     },
     {
       "recorded_at": "2026-12-12T14:43:19.431845+00:00",
-      "content_id": "cnt-a2cd14e2de",
-      "topic": "Building Idempotent AI Automation Pipelines",
       "learning_objective": "Understand how Building Idempotent AI Automation Pipelines works in production pipelines and when to apply it.",
+      "content_id": "cnt-a2cd14e2de",
+      "category": "AI Automation",
       "concept_fingerprint": "a23f0c56a3d36ae7",
-      "category": "AI Automation"
+      "topic": "Building Idempotent AI Automation Pipelines"
     },
     {
       "recorded_at": "2026-12-13T04:07:23.887761+00:00",
-      "content_id": "cnt-03bbdbf014",
-      "topic": "SQL Execution Order Explained",
       "learning_objective": "Understand how SQL Execution Order Explained works in production pipelines and when to apply it.",
+      "content_id": "cnt-03bbdbf014",
+      "category": "SQL",
       "concept_fingerprint": "cae7d45233086df5",
-      "category": "SQL"
+      "topic": "SQL Execution Order Explained"
     },
     {
       "recorded_at": "2026-12-14T04:05:52.593386+00:00",
-      "content_id": "cnt-0860141a54",
-      "topic": "NULL Join Keys Silently Dropping Rows",
       "learning_objective": "Understand how NULL Join Keys Silently Dropping Rows works in production pipelines and when to apply it.",
+      "content_id": "cnt-0860141a54",
+      "category": "SQL",
       "concept_fingerprint": "9f73d2b38b98428b",
-      "category": "SQL"
+      "topic": "NULL Join Keys Silently Dropping Rows"
     },
     {
       "recorded_at": "2026-12-15T03:59:36.963171+00:00",
-      "content_id": "cnt-c2460a56a6",
-      "topic": "Small Files Problem in Data Lakes",
       "learning_objective": "Understand how Small Files Problem in Data Lakes works in production pipelines and when to apply it.",
+      "content_id": "cnt-c2460a56a6",
+      "category": "Data Engineering",
       "concept_fingerprint": "b28a0922245fd906",
-      "category": "Data Engineering"
+      "topic": "Small Files Problem in Data Lakes"
     },
     {
       "recorded_at": "2026-12-16T03:01:13.358048+00:00",
-      "content_id": "cnt-5e87e923fe",
-      "topic": "Why LLMs Hallucinate on Your Company Data",
       "learning_objective": "Understand how Why LLMs Hallucinate on Your Company Data works in production pipelines and when to apply it.",
+      "content_id": "cnt-5e87e923fe",
+      "category": "LLM Engineering",
       "concept_fingerprint": "54d95744fe92105c",
-      "category": "LLM Engineering"
+      "topic": "Why LLMs Hallucinate on Your Company Data"
     },
     {
       "recorded_at": "2026-12-17T03:05:28.534089+00:00",
-      "content_id": "cnt-738656e940",
-      "topic": "COUNT Star vs COUNT Column in SQL",
       "learning_objective": "Understand how COUNT Star vs COUNT Column in SQL works in production pipelines and when to apply it.",
+      "content_id": "cnt-738656e940",
+      "category": "SQL",
       "concept_fingerprint": "34c8fd1230174faf",
-      "category": "SQL"
+      "topic": "COUNT Star vs COUNT Column in SQL"
     },
     {
       "recorded_at": "2026-12-18T03:08:15.274523+00:00",
-      "content_id": "cnt-b2444cb187",
-      "topic": "Spark Out of Memory Errors and Disk Spill",
       "learning_objective": "Understand how Spark Out of Memory Errors and Disk Spill works in production pipelines and when to apply it.",
+      "content_id": "cnt-b2444cb187",
+      "category": "Apache Spark",
       "concept_fingerprint": "576dc971a7f6d77d",
-      "category": "Apache Spark"
+      "topic": "Spark Out of Memory Errors and Disk Spill"
     },
     {
       "recorded_at": "2026-12-18T06:30:24.554350+00:00",
-      "content_id": "cnt-7ab539de1e",
-      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK",
       "learning_objective": "Differentiate the tie-handling mechanics and output sequence gaps between ROW_NUMBER, RANK, and DENSE_RANK in SQL window functions.",
+      "content_id": "cnt-7ab539de1e",
+      "category": "SQL",
       "concept_fingerprint": "11159bdc5dc96ec6",
-      "category": "SQL"
+      "topic": "ROW_NUMBER vs RANK vs DENSE_RANK"
     },
     {
       "recorded_at": "2026-12-18T07:32:07.320129+00:00",
-      "content_id": "cnt-c650413e41",
-      "topic": "Text-to-SQL Agents: Where They Break",
       "learning_objective": "Identify the primary architectural failure points in text-to-SQL agents and implement evaluation guardrails to prevent silent semantic errors.",
+      "content_id": "cnt-c650413e41",
+      "category": "AI Agents",
       "concept_fingerprint": "2d7965bb60298e02",
-      "category": "AI Agents"
+      "topic": "Text-to-SQL Agents: Where They Break"
     },
     {
       "recorded_at": "2026-12-18T10:20:36.865170+00:00",
-      "content_id": "cnt-1383a43990",
-      "topic": "Star Schema vs Snowflake Schema",
       "learning_objective": "Understand the structural, performance, and maintenance trade-offs between star schema and snowflake schema designs in modern analytical data warehouses.",
+      "content_id": "cnt-1383a43990",
+      "category": "Data Warehousing",
       "concept_fingerprint": "c5c98a23caf478c1",
-      "category": "Data Warehousing"
+      "topic": "Star Schema vs Snowflake Schema"
     },
     {
       "recorded_at": "2026-12-18T11:12:09.086649+00:00",
-      "content_id": "cnt-355e6ac915",
-      "topic": "Timezone Bugs in Data Pipelines",
       "learning_objective": "Understand how Timezone Bugs in Data Pipelines works in production pipelines and when to apply it.",
+      "content_id": "cnt-355e6ac915",
+      "category": "Data Engineering",
       "concept_fingerprint": "19a66d432a55a1d0",
-      "category": "Data Engineering"
+      "topic": "Timezone Bugs in Data Pipelines"
     },
     {
+      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-18T22:02:52.678988+00:00",
       "content_id": "cnt-33051be8d5",
-      "topic": "SQL Interview Question: Find Duplicate Rows",
       "category": "Data Engineering Interviews",
-      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
       "concept_fingerprint": "8f8a0fdd4c49b041",
-      "recorded_at": "2026-12-18T22:02:52.678988+00:00"
+      "topic": "SQL Interview Question: Find Duplicate Rows"
     },
     {
+      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-18T22:05:49.514850+00:00",
       "content_id": "cnt-a9f36877d5",
-      "topic": "SQL Interview Question: Find Duplicate Rows",
       "category": "Data Engineering Interviews",
-      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
       "concept_fingerprint": "8f8a0fdd4c49b041",
-      "recorded_at": "2026-12-18T22:05:49.514850+00:00"
+      "topic": "SQL Interview Question: Find Duplicate Rows"
     },
     {
+      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-18T22:14:11.820852+00:00",
       "content_id": "cnt-ce486d77a2",
-      "topic": "SQL Interview Question: Find Duplicate Rows",
       "category": "Data Engineering Interviews",
-      "learning_objective": "Predict what SQL Interview Question and Find Duplicate Rows each do on the same input, including edge cases, before you run it.",
       "concept_fingerprint": "8f8a0fdd4c49b041",
-      "recorded_at": "2026-12-18T22:14:11.820852+00:00"
+      "topic": "SQL Interview Question: Find Duplicate Rows"
     },
     {
-      "content_id": "cnt-0fd7eea4dc",
-      "topic": "LLM Temperature and Top-p Explained",
-      "category": "LLM Engineering",
       "learning_objective": "Understand how temperature and top-p control randomness and diversity in LLM text generation.",
-      "concept_fingerprint": "ae05ea2e99647600",
-      "recorded_at": "2026-12-18T22:22:14.634583+00:00"
-    },
-    {
-      "content_id": "cnt-5fd1553c4d",
-      "topic": "Data Quality Checks Every Pipeline Needs",
-      "category": "Data Engineering",
-      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
-      "concept_fingerprint": "3be39631f232d61b",
-      "recorded_at": "2026-12-18T22:44:28.217920+00:00"
-    },
-    {
-      "content_id": "cnt-91caf9c96d",
-      "topic": "Data Quality Checks Every Pipeline Needs",
-      "category": "Data Engineering",
-      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
-      "concept_fingerprint": "3be39631f232d61b",
-      "recorded_at": "2026-12-18T22:46:59.160435+00:00"
-    },
-    {
-      "content_id": "cnt-72d076443d",
-      "topic": "7 Hook Formulas for Data and AI Reels",
-      "category": "AI Engineering Careers",
-      "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
-      "concept_fingerprint": "97230e25cf16c9a1",
-      "recorded_at": "2026-12-19T07:49:24.082879+00:00"
-    },
-    {
-      "content_id": "cnt-847c327138",
-      "topic": "PySpark repartition vs coalesce",
-      "category": "PySpark",
-      "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
-      "concept_fingerprint": "c65a76ffb4b8ba83",
-      "recorded_at": "2026-12-19T08:01:26.213496+00:00"
-    },
-    {
-      "content_id": "cnt-87067d1fb3",
-      "topic": "Schema Evolution in Parquet and Delta Tables",
-      "category": "Databricks",
-      "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
-      "concept_fingerprint": "b6ccf0084b444d17",
-      "recorded_at": "2026-12-19T08:15:40.124015+00:00"
-    },
-    {
-      "content_id": "cnt-7929f70c1f",
-      "topic": "Embeddings Explained for Data Engineers",
-      "category": "GenAI",
-      "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
-      "concept_fingerprint": "a419f2d59c9708ab",
-      "recorded_at": "2026-12-19T08:57:24.675750+00:00"
-    },
-    {
-      "content_id": "cnt-eeef5a2ca8",
-      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
-      "category": "Data Warehousing",
-      "learning_objective": "Understand the differences, strengths, and use cases of data lake, data warehouse, and lakehouse architectures.",
-      "concept_fingerprint": "557c81e33014c7c7",
-      "recorded_at": "2026-12-19T09:54:17.181617+00:00"
-    },
-    {
-      "content_id": "cnt-52a6205dc4",
-      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
-      "category": "Data Warehousing",
-      "learning_objective": "Explain the differences among a data lake, a data warehouse, and a lakehouse and when to use each for data workloads.",
-      "concept_fingerprint": "73c5d5755263387c",
-      "recorded_at": "2026-12-19T10:10:43.127942+00:00"
-    },
-    {
-      "content_id": "cnt-d41345b952",
-      "topic": "Kafka Consumer Lag Explained",
-      "category": "Data Engineering",
-      "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
-      "concept_fingerprint": "cb0ce7f65c364c56",
-      "recorded_at": "2026-12-19T10:24:27.577212+00:00"
-    },
-    {
-      "content_id": "cnt-a4fcede907",
-      "topic": "Data Engineer to AI Engineer Career Path",
-      "category": "AI Engineering Careers",
-      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
-      "concept_fingerprint": "2eba36216fd28e96",
-      "recorded_at": "2026-12-19T12:06:35.179748+00:00"
-    },
-    {
-      "content_id": "cnt-40d4ce1791",
-      "topic": "Data Engineer to AI Engineer Career Path",
-      "category": "AI Engineering Careers",
-      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
-      "concept_fingerprint": "2eba36216fd28e96",
-      "recorded_at": "2026-12-19T12:18:24.327142+00:00"
-    },
-    {
-      "content_id": "cnt-77b84291b6",
-      "topic": "Exactly-Once vs At-Least-Once Delivery",
-      "category": "System Design",
-      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
-      "concept_fingerprint": "b11cffe729f29ed8",
-      "recorded_at": "2026-12-19T12:35:08.269156+00:00"
-    },
-    {
-      "content_id": "cnt-f9842a3caf",
-      "topic": "Exactly-Once vs At-Least-Once Delivery",
-      "category": "System Design",
-      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
-      "concept_fingerprint": "b11cffe729f29ed8",
-      "recorded_at": "2026-12-19T12:37:09.452793+00:00"
-    },
-    {
-      "content_id": "cnt-da491435ba",
-      "topic": "Nested JSON Explode and Flatten in PySpark",
-      "category": "PySpark",
-      "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
-      "concept_fingerprint": "8a4fcc3239313c0b",
-      "recorded_at": "2026-12-19T12:39:10.877675+00:00"
-    },
-    {
-      "content_id": "cnt-aa16d2ca69",
-      "topic": "Airflow Catchup Surprises on New DAGs",
-      "category": "Airflow",
-      "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
-      "concept_fingerprint": "c8daf7a7af932c83",
-      "recorded_at": "2026-12-19T12:41:13.373764+00:00"
-    },
-    {
-      "content_id": "cnt-377a8a77cb",
-      "topic": "Versioning Prompts Like Code",
+      "recorded_at": "2026-12-18T22:22:14.634583+00:00",
+      "content_id": "cnt-0fd7eea4dc",
       "category": "LLM Engineering",
+      "concept_fingerprint": "ae05ea2e99647600",
+      "topic": "LLM Temperature and Top-p Explained"
+    },
+    {
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "recorded_at": "2026-12-18T22:44:28.217920+00:00",
+      "content_id": "cnt-5fd1553c4d",
+      "category": "Data Engineering",
+      "concept_fingerprint": "3be39631f232d61b",
+      "topic": "Data Quality Checks Every Pipeline Needs"
+    },
+    {
+      "learning_objective": "Learn which data quality checks every pipeline needs and how to implement them.",
+      "recorded_at": "2026-12-18T22:46:59.160435+00:00",
+      "content_id": "cnt-91caf9c96d",
+      "category": "Data Engineering",
+      "concept_fingerprint": "3be39631f232d61b",
+      "topic": "Data Quality Checks Every Pipeline Needs"
+    },
+    {
+      "learning_objective": "Learn seven proven hook formulas tailored for data and AI reels to increase viewer retention and engagement.",
+      "recorded_at": "2026-12-19T07:49:24.082879+00:00",
+      "content_id": "cnt-72d076443d",
+      "category": "AI Engineering Careers",
+      "concept_fingerprint": "97230e25cf16c9a1",
+      "topic": "7 Hook Formulas for Data and AI Reels"
+    },
+    {
+      "learning_objective": "Predict what PySpark repartition and coalesce each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-19T08:01:26.213496+00:00",
+      "content_id": "cnt-847c327138",
+      "category": "PySpark",
+      "concept_fingerprint": "c65a76ffb4b8ba83",
+      "topic": "PySpark repartition vs coalesce"
+    },
+    {
+      "learning_objective": "Understand how schema evolution works in Parquet and Delta Tables, including supported operations, limitations, and best practices for safe schema changes",
+      "recorded_at": "2026-12-19T08:15:40.124015+00:00",
+      "content_id": "cnt-87067d1fb3",
+      "category": "Databricks",
+      "concept_fingerprint": "b6ccf0084b444d17",
+      "topic": "Schema Evolution in Parquet and Delta Tables"
+    },
+    {
+      "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
+      "recorded_at": "2026-12-19T08:57:24.675750+00:00",
+      "content_id": "cnt-7929f70c1f",
+      "category": "GenAI",
+      "concept_fingerprint": "a419f2d59c9708ab",
+      "topic": "Embeddings Explained for Data Engineers"
+    },
+    {
+      "learning_objective": "Understand the differences, strengths, and use cases of data lake, data warehouse, and lakehouse architectures.",
+      "recorded_at": "2026-12-19T09:54:17.181617+00:00",
+      "content_id": "cnt-eeef5a2ca8",
+      "category": "Data Warehousing",
+      "concept_fingerprint": "557c81e33014c7c7",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse"
+    },
+    {
+      "learning_objective": "Explain the differences among a data lake, a data warehouse, and a lakehouse and when to use each for data workloads.",
+      "recorded_at": "2026-12-19T10:10:43.127942+00:00",
+      "content_id": "cnt-52a6205dc4",
+      "category": "Data Warehousing",
+      "concept_fingerprint": "73c5d5755263387c",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse"
+    },
+    {
+      "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
+      "recorded_at": "2026-12-19T10:24:27.577212+00:00",
+      "content_id": "cnt-d41345b952",
+      "category": "Data Engineering",
+      "concept_fingerprint": "cb0ce7f65c364c56",
+      "topic": "Kafka Consumer Lag Explained"
+    },
+    {
+      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T12:06:35.179748+00:00",
+      "content_id": "cnt-a4fcede907",
+      "category": "AI Engineering Careers",
+      "concept_fingerprint": "2eba36216fd28e96",
+      "topic": "Data Engineer to AI Engineer Career Path"
+    },
+    {
+      "learning_objective": "Explain Data Engineer to AI through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T12:18:24.327142+00:00",
+      "content_id": "cnt-40d4ce1791",
+      "category": "AI Engineering Careers",
+      "concept_fingerprint": "2eba36216fd28e96",
+      "topic": "Data Engineer to AI Engineer Career Path"
+    },
+    {
+      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-19T12:35:08.269156+00:00",
+      "content_id": "cnt-77b84291b6",
+      "category": "System Design",
+      "concept_fingerprint": "b11cffe729f29ed8",
+      "topic": "Exactly-Once vs At-Least-Once Delivery"
+    },
+    {
+      "learning_objective": "Predict what Exactly-Once and At-Least-Once Delivery each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-19T12:37:09.452793+00:00",
+      "content_id": "cnt-f9842a3caf",
+      "category": "System Design",
+      "concept_fingerprint": "b11cffe729f29ed8",
+      "topic": "Exactly-Once vs At-Least-Once Delivery"
+    },
+    {
+      "learning_objective": "Predict what Nested JSON Explode and Flatten in PySpark each do on the same input, including edge cases, before you run it.",
+      "recorded_at": "2026-12-19T12:39:10.877675+00:00",
+      "content_id": "cnt-da491435ba",
+      "category": "PySpark",
+      "concept_fingerprint": "8a4fcc3239313c0b",
+      "topic": "Nested JSON Explode and Flatten in PySpark"
+    },
+    {
+      "learning_objective": "Explain Airflow Catchup Surprises on through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T12:41:13.373764+00:00",
+      "content_id": "cnt-aa16d2ca69",
+      "category": "Airflow",
+      "concept_fingerprint": "c8daf7a7af932c83",
+      "topic": "Airflow Catchup Surprises on New DAGs"
+    },
+    {
       "learning_objective": "Explain Versioning Prompts Like Code through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T12:43:16.796843+00:00",
+      "content_id": "cnt-377a8a77cb",
+      "category": "LLM Engineering",
       "concept_fingerprint": "a4d0685ab409f456",
-      "recorded_at": "2026-12-19T12:43:16.796843+00:00"
+      "topic": "Versioning Prompts Like Code"
     },
     {
+      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T15:38:39.950440+00:00",
       "content_id": "cnt-c1b21fc848",
-      "topic": "Too Many Indexes Slowing Down Writes",
       "category": "SQL",
-      "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "be2bd443a5b4677a",
-      "recorded_at": "2026-12-19T15:38:39.950440+00:00"
+      "topic": "Too Many Indexes Slowing Down Writes"
     },
     {
-      "content_id": "cnt-1f0975d0a5",
-      "topic": "Too Many Indexes Slowing Down Writes",
-      "category": "SQL",
       "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
+      "recorded_at": "2026-12-19T15:50:52.783164+00:00",
+      "content_id": "cnt-1f0975d0a5",
+      "category": "SQL",
       "concept_fingerprint": "be2bd443a5b4677a",
-      "recorded_at": "2026-12-19T15:50:52.783164+00:00"
+      "topic": "Too Many Indexes Slowing Down Writes"
     },
     {
       "content_id": "cnt-141d1d3a88",
@@ -784,6 +783,15 @@
       "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "0b2e87f90d89be3c",
       "recorded_at": "2026-12-19T16:28:42.068899+00:00"
+    },
+    {
+      "content_id": "cnt-8700bf7a8c",
+      "topic": "Clickstream Pipeline System Design Question",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "0b2e87f90d89be3c",
+      "recorded_at": "2026-12-19T16:28:51.389616+00:00"
     }
-  ]
+  ],
+  "version": "1.0"
 }

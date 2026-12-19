@@ -1,5 +1,4 @@
 {
-  "version": "1.0",
   "assets": [
     {
       "content_id": "cnt-9b0e7c975c",
@@ -10,20 +9,20 @@
       "stored_at": "2026-12-01T19:42:11.636573+00:00"
     },
     {
-      "content_id": "cnt-9b0e7c975c",
-      "role": "reel_1",
-      "sha256": "efa34bfa18c1e2064ae7bd91a15c85d66ab1abdbe87b66b40379003743c49496",
       "size_bytes": 210116,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9b0e7c975c/reel_1_efa34bfa18.jpg",
+      "content_id": "cnt-9b0e7c975c",
+      "sha256": "efa34bfa18c1e2064ae7bd91a15c85d66ab1abdbe87b66b40379003743c49496",
+      "role": "reel_1",
       "stored_at": "2026-12-01T19:42:11.637437+00:00"
     },
     {
-      "content_id": "cnt-c3a6f222db",
-      "role": "guide_0",
-      "sha256": "547796901511e484be0da077ab5081489feffae58dc0a4da7b76dbef2931cb70",
-      "size_bytes": 104267,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c3a6f222db/guide_0_5477969015.pdf",
-      "stored_at": "2026-12-01T19:42:12.092278+00:00"
+      "content_id": "cnt-c3a6f222db",
+      "sha256": "547796901511e484be0da077ab5081489feffae58dc0a4da7b76dbef2931cb70",
+      "stored_at": "2026-12-01T19:42:12.092278+00:00",
+      "role": "guide_0",
+      "size_bytes": 104267
     },
     {
       "content_id": "cnt-9d2de0d42d",
@@ -66,11 +65,11 @@
       "stored_at": "2026-12-01T20:32:19.551965+00:00"
     },
     {
-      "content_id": "cnt-9d2de0d42d",
-      "role": "carousel_5",
-      "sha256": "6692c2e8ec678f685670c3cd11e39203553ff818d225339df28bb392c2c2046a",
       "size_bytes": 89345,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9d2de0d42d/carousel_5_6692c2e8ec.jpg",
+      "content_id": "cnt-9d2de0d42d",
+      "sha256": "6692c2e8ec678f685670c3cd11e39203553ff818d225339df28bb392c2c2046a",
+      "role": "carousel_5",
       "stored_at": "2026-12-01T20:32:19.553062+00:00"
     },
     {
@@ -82,20 +81,20 @@
       "stored_at": "2026-12-01T20:41:59.190286+00:00"
     },
     {
-      "content_id": "cnt-04aeefadba",
-      "role": "reel_1",
-      "sha256": "192666e0f86d2945585af2ac7a56299bd961034462716c51859a3f5fa7c78aa0",
       "size_bytes": 222578,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-04aeefadba/reel_1_192666e0f8.jpg",
+      "content_id": "cnt-04aeefadba",
+      "sha256": "192666e0f86d2945585af2ac7a56299bd961034462716c51859a3f5fa7c78aa0",
+      "role": "reel_1",
       "stored_at": "2026-12-01T20:41:59.191237+00:00"
     },
     {
-      "content_id": "cnt-6095a1d9d1",
-      "role": "guide_0",
-      "sha256": "20726367a64afc45407682ab709872c8a0b49fa5cddb8c434ad82894450f6c39",
-      "size_bytes": 100539,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-6095a1d9d1/guide_0_20726367a6.pdf",
-      "stored_at": "2026-12-01T20:41:59.615853+00:00"
+      "content_id": "cnt-6095a1d9d1",
+      "sha256": "20726367a64afc45407682ab709872c8a0b49fa5cddb8c434ad82894450f6c39",
+      "stored_at": "2026-12-01T20:41:59.615853+00:00",
+      "role": "guide_0",
+      "size_bytes": 100539
     },
     {
       "content_id": "cnt-c23d52381c",
@@ -106,20 +105,20 @@
       "stored_at": "2026-12-01T20:48:57.655987+00:00"
     },
     {
-      "content_id": "cnt-c23d52381c",
-      "role": "reel_1",
-      "sha256": "f4360a786cb9585896b666076a89a8548204c8802f80b503806cb15f8c06a423",
       "size_bytes": 210312,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c23d52381c/reel_1_f4360a786c.jpg",
+      "content_id": "cnt-c23d52381c",
+      "sha256": "f4360a786cb9585896b666076a89a8548204c8802f80b503806cb15f8c06a423",
+      "role": "reel_1",
       "stored_at": "2026-12-01T20:48:57.657392+00:00"
     },
     {
-      "content_id": "cnt-9d81891f81",
-      "role": "guide_0",
-      "sha256": "bf0376bf7153774afa6796bb4ec5f039a597a9d4c1f709d6bcbc82a8a85d7c3e",
-      "size_bytes": 99213,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9d81891f81/guide_0_bf0376bf71.pdf",
-      "stored_at": "2026-12-01T20:48:58.114093+00:00"
+      "content_id": "cnt-9d81891f81",
+      "sha256": "bf0376bf7153774afa6796bb4ec5f039a597a9d4c1f709d6bcbc82a8a85d7c3e",
+      "stored_at": "2026-12-01T20:48:58.114093+00:00",
+      "role": "guide_0",
+      "size_bytes": 99213
     },
     {
       "content_id": "cnt-7fa769454b",
@@ -130,11 +129,11 @@
       "stored_at": "2026-12-02T07:01:54.581112+00:00"
     },
     {
-      "content_id": "cnt-7fa769454b",
-      "role": "reel_1",
-      "sha256": "f67ed8e76f7f3de6c147bcdb03394da1403cd5b966ee4ca0f1179a9da1b2e15e",
       "size_bytes": 201236,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7fa769454b/reel_1_f67ed8e76f.jpg",
+      "content_id": "cnt-7fa769454b",
+      "sha256": "f67ed8e76f7f3de6c147bcdb03394da1403cd5b966ee4ca0f1179a9da1b2e15e",
+      "role": "reel_1",
       "stored_at": "2026-12-02T07:01:54.582253+00:00"
     },
     {
@@ -178,11 +177,11 @@
       "stored_at": "2026-12-02T07:02:49.511250+00:00"
     },
     {
-      "content_id": "cnt-b748214b45",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b748214b45/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-b748214b45",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-02T07:02:49.511912+00:00"
     },
     {
@@ -194,20 +193,20 @@
       "stored_at": "2026-12-02T07:08:01.766969+00:00"
     },
     {
-      "content_id": "cnt-a98272907b",
-      "role": "reel_1",
-      "sha256": "3b9ab34cd43355c808b876dc193d294ccf4d3f7969c79dcd165a9bc3c92eec55",
       "size_bytes": 209861,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a98272907b/reel_1_3b9ab34cd4.jpg",
+      "content_id": "cnt-a98272907b",
+      "sha256": "3b9ab34cd43355c808b876dc193d294ccf4d3f7969c79dcd165a9bc3c92eec55",
+      "role": "reel_1",
       "stored_at": "2026-12-02T07:08:01.768133+00:00"
     },
     {
-      "content_id": "cnt-a0cfce36fa",
-      "role": "guide_0",
-      "sha256": "76459cee6e1ca860daa8c32a46681c6d36279fcac9192ce26db53e45f7e5373d",
-      "size_bytes": 102852,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a0cfce36fa/guide_0_76459cee6e.pdf",
-      "stored_at": "2026-12-02T07:08:02.166285+00:00"
+      "content_id": "cnt-a0cfce36fa",
+      "sha256": "76459cee6e1ca860daa8c32a46681c6d36279fcac9192ce26db53e45f7e5373d",
+      "stored_at": "2026-12-02T07:08:02.166285+00:00",
+      "role": "guide_0",
+      "size_bytes": 102852
     },
     {
       "content_id": "cnt-8671024f13",
@@ -250,11 +249,11 @@
       "stored_at": "2026-12-02T10:00:19.225507+00:00"
     },
     {
-      "content_id": "cnt-8671024f13",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8671024f13/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-8671024f13",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-02T10:00:19.226194+00:00"
     },
     {
@@ -298,11 +297,11 @@
       "stored_at": "2026-12-02T10:43:19.398311+00:00"
     },
     {
-      "content_id": "cnt-7cf5c47740",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7cf5c47740/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-7cf5c47740",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-02T10:43:19.399549+00:00"
     },
     {
@@ -314,20 +313,20 @@
       "stored_at": "2026-12-02T10:44:28.257242+00:00"
     },
     {
-      "content_id": "cnt-dd6b9a6fbe",
-      "role": "reel_1",
-      "sha256": "ac4e3bd08b48a2265ae9bc8d5aa4f1d25fc8731d17ea95d8cac1a646f5e991fc",
       "size_bytes": 208436,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-dd6b9a6fbe/reel_1_ac4e3bd08b.jpg",
+      "content_id": "cnt-dd6b9a6fbe",
+      "sha256": "ac4e3bd08b48a2265ae9bc8d5aa4f1d25fc8731d17ea95d8cac1a646f5e991fc",
+      "role": "reel_1",
       "stored_at": "2026-12-02T10:44:28.258605+00:00"
     },
     {
-      "content_id": "cnt-4b11073851",
-      "role": "guide_0",
-      "sha256": "c020a4c33138eb3623374f317ab3e31f5e63a640e64a9ddf8ff67dbe1268ed76",
-      "size_bytes": 102194,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4b11073851/guide_0_c020a4c331.pdf",
-      "stored_at": "2026-12-02T10:44:28.699968+00:00"
+      "content_id": "cnt-4b11073851",
+      "sha256": "c020a4c33138eb3623374f317ab3e31f5e63a640e64a9ddf8ff67dbe1268ed76",
+      "stored_at": "2026-12-02T10:44:28.699968+00:00",
+      "role": "guide_0",
+      "size_bytes": 102194
     },
     {
       "content_id": "cnt-c561f17c10",
@@ -338,11 +337,11 @@
       "stored_at": "2026-12-02T10:52:41.339015+00:00"
     },
     {
-      "content_id": "cnt-c561f17c10",
-      "role": "reel_1",
-      "sha256": "946ea147f8467bfa2f5d90275e4a7290cd8d351c03eeadb41a58308f175625a8",
       "size_bytes": 203325,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c561f17c10/reel_1_946ea147f8.jpg",
+      "content_id": "cnt-c561f17c10",
+      "sha256": "946ea147f8467bfa2f5d90275e4a7290cd8d351c03eeadb41a58308f175625a8",
+      "role": "reel_1",
       "stored_at": "2026-12-02T10:52:41.341070+00:00"
     },
     {
@@ -354,20 +353,20 @@
       "stored_at": "2026-12-02T15:41:22.417547+00:00"
     },
     {
-      "content_id": "cnt-8504978435",
-      "role": "reel_1",
-      "sha256": "6542883384e30bbf2fdcd3b40a6e395f942d493982335051628d52cced3f6911",
       "size_bytes": 211431,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8504978435/reel_1_6542883384.jpg",
+      "content_id": "cnt-8504978435",
+      "sha256": "6542883384e30bbf2fdcd3b40a6e395f942d493982335051628d52cced3f6911",
+      "role": "reel_1",
       "stored_at": "2026-12-02T15:41:22.654098+00:00"
     },
     {
-      "content_id": "cnt-da6149c2bd",
-      "role": "guide_0",
-      "sha256": "25f6792579d76fb3ae3cff9e7144763a557c31128ed2a760c2281f095fd4d388",
-      "size_bytes": 102667,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-da6149c2bd/guide_0_25f6792579.pdf",
-      "stored_at": "2026-12-02T15:41:25.755918+00:00"
+      "content_id": "cnt-da6149c2bd",
+      "sha256": "25f6792579d76fb3ae3cff9e7144763a557c31128ed2a760c2281f095fd4d388",
+      "stored_at": "2026-12-02T15:41:25.755918+00:00",
+      "role": "guide_0",
+      "size_bytes": 102667
     },
     {
       "content_id": "cnt-8a18d15292",
@@ -378,11 +377,11 @@
       "stored_at": "2026-12-03T04:42:42.002552+00:00"
     },
     {
-      "content_id": "cnt-8a18d15292",
-      "role": "reel_1",
-      "sha256": "014b2281565c488a1256c57b3d436008561aca739e7f5469daea3e1734886f01",
       "size_bytes": 200759,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8a18d15292/reel_1_014b228156.jpg",
+      "content_id": "cnt-8a18d15292",
+      "sha256": "014b2281565c488a1256c57b3d436008561aca739e7f5469daea3e1734886f01",
+      "role": "reel_1",
       "stored_at": "2026-12-03T04:42:42.003988+00:00"
     },
     {
@@ -426,11 +425,11 @@
       "stored_at": "2026-12-03T10:10:54.806297+00:00"
     },
     {
-      "content_id": "cnt-e9faedc27c",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-e9faedc27c/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-e9faedc27c",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-03T10:10:54.807733+00:00"
     },
     {
@@ -442,20 +441,20 @@
       "stored_at": "2026-12-03T16:00:04.884680+00:00"
     },
     {
-      "content_id": "cnt-a9e3967c13",
-      "role": "reel_1",
-      "sha256": "e409fef0e57f6f0815d21cfd687e2dfeef8ea4df50b66a33eb071b5c5a64a7b9",
       "size_bytes": 207862,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a9e3967c13/reel_1_e409fef0e5.jpg",
+      "content_id": "cnt-a9e3967c13",
+      "sha256": "e409fef0e57f6f0815d21cfd687e2dfeef8ea4df50b66a33eb071b5c5a64a7b9",
+      "role": "reel_1",
       "stored_at": "2026-12-03T16:00:04.885956+00:00"
     },
     {
-      "content_id": "cnt-8285d7be76",
-      "role": "guide_0",
-      "sha256": "423dde044fd3e131999ed0f6f45ae21d187b8d7a5170dba5774d1ed60bc9a5f6",
-      "size_bytes": 102521,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8285d7be76/guide_0_423dde044f.pdf",
-      "stored_at": "2026-12-03T16:00:05.290494+00:00"
+      "content_id": "cnt-8285d7be76",
+      "sha256": "423dde044fd3e131999ed0f6f45ae21d187b8d7a5170dba5774d1ed60bc9a5f6",
+      "stored_at": "2026-12-03T16:00:05.290494+00:00",
+      "role": "guide_0",
+      "size_bytes": 102521
     },
     {
       "content_id": "cnt-484f8bccfa",
@@ -466,11 +465,11 @@
       "stored_at": "2026-12-04T03:53:19.528800+00:00"
     },
     {
-      "content_id": "cnt-484f8bccfa",
-      "role": "reel_1",
-      "sha256": "9915fd732511a9100dde497f5c705cc10fb8a31f47492da10d5900b909e77ea1",
       "size_bytes": 206899,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-484f8bccfa/reel_1_9915fd7325.jpg",
+      "content_id": "cnt-484f8bccfa",
+      "sha256": "9915fd732511a9100dde497f5c705cc10fb8a31f47492da10d5900b909e77ea1",
+      "role": "reel_1",
       "stored_at": "2026-12-04T03:53:19.530406+00:00"
     },
     {
@@ -514,11 +513,11 @@
       "stored_at": "2026-12-04T08:47:06.151739+00:00"
     },
     {
-      "content_id": "cnt-1b27be259a",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1b27be259a/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-1b27be259a",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-04T08:47:06.153283+00:00"
     },
     {
@@ -530,20 +529,20 @@
       "stored_at": "2026-12-04T14:43:49.447127+00:00"
     },
     {
-      "content_id": "cnt-4e4cfe4635",
-      "role": "reel_1",
-      "sha256": "51b56e6cf123e7e1fd8391a91519750c1cead54d9e01b3632a0d3e9d7e287ada",
       "size_bytes": 207512,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4e4cfe4635/reel_1_51b56e6cf1.jpg",
+      "content_id": "cnt-4e4cfe4635",
+      "sha256": "51b56e6cf123e7e1fd8391a91519750c1cead54d9e01b3632a0d3e9d7e287ada",
+      "role": "reel_1",
       "stored_at": "2026-12-04T14:43:49.448509+00:00"
     },
     {
-      "content_id": "cnt-98166b2aed",
-      "role": "guide_0",
-      "sha256": "7feb4701e8fb1851ee7906b73370ea26a294858457b79a9fa11ba425d692e480",
-      "size_bytes": 102884,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-98166b2aed/guide_0_7feb4701e8.pdf",
-      "stored_at": "2026-12-04T14:43:49.830962+00:00"
+      "content_id": "cnt-98166b2aed",
+      "sha256": "7feb4701e8fb1851ee7906b73370ea26a294858457b79a9fa11ba425d692e480",
+      "stored_at": "2026-12-04T14:43:49.830962+00:00",
+      "role": "guide_0",
+      "size_bytes": 102884
     },
     {
       "content_id": "cnt-5b58af0d7e",
@@ -554,11 +553,11 @@
       "stored_at": "2026-12-05T03:29:13.007405+00:00"
     },
     {
-      "content_id": "cnt-5b58af0d7e",
-      "role": "reel_1",
-      "sha256": "90c925fbcdb68206043a65e8a72fcc7f875e159de08a2117fa3304ec6e1916e4",
       "size_bytes": 209487,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5b58af0d7e/reel_1_90c925fbcd.jpg",
+      "content_id": "cnt-5b58af0d7e",
+      "sha256": "90c925fbcdb68206043a65e8a72fcc7f875e159de08a2117fa3304ec6e1916e4",
+      "role": "reel_1",
       "stored_at": "2026-12-05T03:29:13.009063+00:00"
     },
     {
@@ -602,11 +601,11 @@
       "stored_at": "2026-12-05T08:30:16.085639+00:00"
     },
     {
-      "content_id": "cnt-1c14768798",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1c14768798/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-1c14768798",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-05T08:30:16.087274+00:00"
     },
     {
@@ -618,20 +617,20 @@
       "stored_at": "2026-12-05T14:26:05.941640+00:00"
     },
     {
-      "content_id": "cnt-1b3586643a",
-      "role": "reel_1",
-      "sha256": "18ab0f4dadcd4c24a9113e1f0b3d074e4310247f509fda4d0c7e5c9263d4f937",
       "size_bytes": 208662,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1b3586643a/reel_1_18ab0f4dad.jpg",
+      "content_id": "cnt-1b3586643a",
+      "sha256": "18ab0f4dadcd4c24a9113e1f0b3d074e4310247f509fda4d0c7e5c9263d4f937",
+      "role": "reel_1",
       "stored_at": "2026-12-05T14:26:05.943472+00:00"
     },
     {
-      "content_id": "cnt-abe6884eb7",
-      "role": "guide_0",
-      "sha256": "b50d1bbf4a35dcab4181d8519558bd46db93b10293154b69a57e0908e4b17135",
-      "size_bytes": 102872,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-abe6884eb7/guide_0_b50d1bbf4a.pdf",
-      "stored_at": "2026-12-05T14:26:06.438202+00:00"
+      "content_id": "cnt-abe6884eb7",
+      "sha256": "b50d1bbf4a35dcab4181d8519558bd46db93b10293154b69a57e0908e4b17135",
+      "stored_at": "2026-12-05T14:26:06.438202+00:00",
+      "role": "guide_0",
+      "size_bytes": 102872
     },
     {
       "content_id": "cnt-2fbbfadf71",
@@ -642,11 +641,11 @@
       "stored_at": "2026-12-06T03:18:12.210396+00:00"
     },
     {
-      "content_id": "cnt-2fbbfadf71",
-      "role": "reel_1",
-      "sha256": "6514e817d0ca51b6c8397324b4b3c50a4b899fd93d45ebad78aa29d0de7c7f2a",
       "size_bytes": 206617,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2fbbfadf71/reel_1_6514e817d0.jpg",
+      "content_id": "cnt-2fbbfadf71",
+      "sha256": "6514e817d0ca51b6c8397324b4b3c50a4b899fd93d45ebad78aa29d0de7c7f2a",
+      "role": "reel_1",
       "stored_at": "2026-12-06T03:18:12.212013+00:00"
     },
     {
@@ -690,11 +689,11 @@
       "stored_at": "2026-12-06T08:27:03.606725+00:00"
     },
     {
-      "content_id": "cnt-5e3ac0a8ff",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5e3ac0a8ff/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-5e3ac0a8ff",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-06T08:27:03.608097+00:00"
     },
     {
@@ -706,20 +705,20 @@
       "stored_at": "2026-12-06T14:21:26.556745+00:00"
     },
     {
-      "content_id": "cnt-621837c9fd",
-      "role": "reel_1",
-      "sha256": "26e7d08273d03ae1e18728997c4f75632889216b11fbe32e16523dbba0a35936",
       "size_bytes": 210357,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-621837c9fd/reel_1_26e7d08273.jpg",
+      "content_id": "cnt-621837c9fd",
+      "sha256": "26e7d08273d03ae1e18728997c4f75632889216b11fbe32e16523dbba0a35936",
+      "role": "reel_1",
       "stored_at": "2026-12-06T14:21:26.558925+00:00"
     },
     {
-      "content_id": "cnt-b6cedbd680",
-      "role": "guide_0",
-      "sha256": "445056dbe2e8a3aa10b5f87373c71aeac8714ea27de51fd266816094e9112fc5",
-      "size_bytes": 102554,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b6cedbd680/guide_0_445056dbe2.pdf",
-      "stored_at": "2026-12-06T14:21:27.145284+00:00"
+      "content_id": "cnt-b6cedbd680",
+      "sha256": "445056dbe2e8a3aa10b5f87373c71aeac8714ea27de51fd266816094e9112fc5",
+      "stored_at": "2026-12-06T14:21:27.145284+00:00",
+      "role": "guide_0",
+      "size_bytes": 102554
     },
     {
       "content_id": "cnt-2b0c210fe3",
@@ -730,11 +729,11 @@
       "stored_at": "2026-12-07T03:27:49.638299+00:00"
     },
     {
-      "content_id": "cnt-2b0c210fe3",
-      "role": "reel_1",
-      "sha256": "8c72bad6de52eb59c9bd59062d8dcbada514ad68b1d06cd515386c022af5fa8f",
       "size_bytes": 208334,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-2b0c210fe3/reel_1_8c72bad6de.jpg",
+      "content_id": "cnt-2b0c210fe3",
+      "sha256": "8c72bad6de52eb59c9bd59062d8dcbada514ad68b1d06cd515386c022af5fa8f",
+      "role": "reel_1",
       "stored_at": "2026-12-07T03:27:49.641530+00:00"
     },
     {
@@ -778,11 +777,11 @@
       "stored_at": "2026-12-07T09:04:27.661054+00:00"
     },
     {
-      "content_id": "cnt-51efec956e",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51efec956e/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-51efec956e",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-07T09:04:27.662158+00:00"
     },
     {
@@ -794,20 +793,20 @@
       "stored_at": "2026-12-07T14:42:19.971105+00:00"
     },
     {
-      "content_id": "cnt-eecc8b54a7",
-      "role": "reel_1",
-      "sha256": "3a22a6da7f2c0d66b5b576a8a4f76fcdb84e6d905d0b3e0c9ca2371301817e77",
       "size_bytes": 210622,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-eecc8b54a7/reel_1_3a22a6da7f.jpg",
+      "content_id": "cnt-eecc8b54a7",
+      "sha256": "3a22a6da7f2c0d66b5b576a8a4f76fcdb84e6d905d0b3e0c9ca2371301817e77",
+      "role": "reel_1",
       "stored_at": "2026-12-07T14:42:19.972862+00:00"
     },
     {
-      "content_id": "cnt-a0772038e6",
-      "role": "guide_0",
-      "sha256": "a93c0882ffbadeaea93412cb8bfe0575b1b7788f608db1ab16133be42cf18b6a",
-      "size_bytes": 103386,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a0772038e6/guide_0_a93c0882ff.pdf",
-      "stored_at": "2026-12-07T14:42:20.466802+00:00"
+      "content_id": "cnt-a0772038e6",
+      "sha256": "a93c0882ffbadeaea93412cb8bfe0575b1b7788f608db1ab16133be42cf18b6a",
+      "stored_at": "2026-12-07T14:42:20.466802+00:00",
+      "role": "guide_0",
+      "size_bytes": 103386
     },
     {
       "content_id": "cnt-e0e92cc4f2",
@@ -818,11 +817,11 @@
       "stored_at": "2026-12-08T03:27:10.751685+00:00"
     },
     {
-      "content_id": "cnt-e0e92cc4f2",
-      "role": "reel_1",
-      "sha256": "0d85be2575e0b55346cd458d449db841317e1ae6d75f8c8c343fb35e40c71821",
       "size_bytes": 212977,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-e0e92cc4f2/reel_1_0d85be2575.jpg",
+      "content_id": "cnt-e0e92cc4f2",
+      "sha256": "0d85be2575e0b55346cd458d449db841317e1ae6d75f8c8c343fb35e40c71821",
+      "role": "reel_1",
       "stored_at": "2026-12-08T03:27:10.753929+00:00"
     },
     {
@@ -866,11 +865,11 @@
       "stored_at": "2026-12-08T08:44:20.618554+00:00"
     },
     {
-      "content_id": "cnt-5a391dc9c2",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5a391dc9c2/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-5a391dc9c2",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-08T08:44:20.620059+00:00"
     },
     {
@@ -882,20 +881,20 @@
       "stored_at": "2026-12-08T14:43:59.129231+00:00"
     },
     {
-      "content_id": "cnt-f56692258b",
-      "role": "reel_1",
-      "sha256": "54ef549fa6635fde328493ffd59656c046dacb96ed640052ea167f9bbce088ae",
       "size_bytes": 216023,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-f56692258b/reel_1_54ef549fa6.jpg",
+      "content_id": "cnt-f56692258b",
+      "sha256": "54ef549fa6635fde328493ffd59656c046dacb96ed640052ea167f9bbce088ae",
+      "role": "reel_1",
       "stored_at": "2026-12-08T14:43:59.131492+00:00"
     },
     {
-      "content_id": "cnt-9f3a2b2633",
-      "role": "guide_0",
-      "sha256": "942cd73b7c22ca8c933aa357c1878599154e6baa91d5bf3f08103c9d770270f4",
-      "size_bytes": 103241,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9f3a2b2633/guide_0_942cd73b7c.pdf",
-      "stored_at": "2026-12-08T14:43:59.667563+00:00"
+      "content_id": "cnt-9f3a2b2633",
+      "sha256": "942cd73b7c22ca8c933aa357c1878599154e6baa91d5bf3f08103c9d770270f4",
+      "stored_at": "2026-12-08T14:43:59.667563+00:00",
+      "role": "guide_0",
+      "size_bytes": 103241
     },
     {
       "content_id": "cnt-ed62346cfb",
@@ -906,11 +905,11 @@
       "stored_at": "2026-12-09T03:48:15.395630+00:00"
     },
     {
-      "content_id": "cnt-ed62346cfb",
-      "role": "reel_1",
-      "sha256": "abd2e5e1519ac46f10f1db43bf3b821d56c1c75157cd2a0a2e306ffb17d7fb15",
       "size_bytes": 204251,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ed62346cfb/reel_1_abd2e5e151.jpg",
+      "content_id": "cnt-ed62346cfb",
+      "sha256": "abd2e5e1519ac46f10f1db43bf3b821d56c1c75157cd2a0a2e306ffb17d7fb15",
+      "role": "reel_1",
       "stored_at": "2026-12-09T03:48:15.398200+00:00"
     },
     {
@@ -954,11 +953,11 @@
       "stored_at": "2026-12-09T09:34:21.574770+00:00"
     },
     {
-      "content_id": "cnt-ad6d238b9d",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ad6d238b9d/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-ad6d238b9d",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-09T09:34:21.576579+00:00"
     },
     {
@@ -970,20 +969,20 @@
       "stored_at": "2026-12-09T15:15:49.426012+00:00"
     },
     {
-      "content_id": "cnt-22a30220c1",
-      "role": "reel_1",
-      "sha256": "8bfa6cf0bbcd5a9e506ca88e4fc014b253c1f0dbee410ec37ab405dc419eac83",
       "size_bytes": 213965,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-22a30220c1/reel_1_8bfa6cf0bb.jpg",
+      "content_id": "cnt-22a30220c1",
+      "sha256": "8bfa6cf0bbcd5a9e506ca88e4fc014b253c1f0dbee410ec37ab405dc419eac83",
+      "role": "reel_1",
       "stored_at": "2026-12-09T15:15:49.428129+00:00"
     },
     {
-      "content_id": "cnt-7d8a5d1006",
-      "role": "guide_0",
-      "sha256": "7fbb0f8a7f31e880673d9cd01830094576823e2c690d75c822ae143c979bff62",
-      "size_bytes": 102915,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7d8a5d1006/guide_0_7fbb0f8a7f.pdf",
-      "stored_at": "2026-12-09T15:15:50.014410+00:00"
+      "content_id": "cnt-7d8a5d1006",
+      "sha256": "7fbb0f8a7f31e880673d9cd01830094576823e2c690d75c822ae143c979bff62",
+      "stored_at": "2026-12-09T15:15:50.014410+00:00",
+      "role": "guide_0",
+      "size_bytes": 102915
     },
     {
       "content_id": "cnt-db2b07e34a",
@@ -994,11 +993,11 @@
       "stored_at": "2026-12-10T04:05:04.421632+00:00"
     },
     {
-      "content_id": "cnt-db2b07e34a",
-      "role": "reel_1",
-      "sha256": "5cdd03da9a7e06d01d87e93473a877ce6dfde297f5b18b9bd7f9f1dc8541414d",
       "size_bytes": 211675,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-db2b07e34a/reel_1_5cdd03da9a.jpg",
+      "content_id": "cnt-db2b07e34a",
+      "sha256": "5cdd03da9a7e06d01d87e93473a877ce6dfde297f5b18b9bd7f9f1dc8541414d",
+      "role": "reel_1",
       "stored_at": "2026-12-10T04:05:04.423593+00:00"
     },
     {
@@ -1042,11 +1041,11 @@
       "stored_at": "2026-12-10T09:38:38.803613+00:00"
     },
     {
-      "content_id": "cnt-0826290909",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0826290909/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-0826290909",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-10T09:38:38.805213+00:00"
     },
     {
@@ -1058,20 +1057,20 @@
       "stored_at": "2026-12-10T13:48:20.746484+00:00"
     },
     {
-      "content_id": "cnt-9d183f26de",
-      "role": "reel_1",
-      "sha256": "808aebda50611552517c323430bfc702664ee759730db236849348c6334526dc",
       "size_bytes": 211448,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9d183f26de/reel_1_808aebda50.jpg",
+      "content_id": "cnt-9d183f26de",
+      "sha256": "808aebda50611552517c323430bfc702664ee759730db236849348c6334526dc",
+      "role": "reel_1",
       "stored_at": "2026-12-10T13:48:20.748745+00:00"
     },
     {
-      "content_id": "cnt-be907e0f13",
-      "role": "guide_0",
-      "sha256": "7484468344dd374fc0029f755916f63e4f511aa299efa7fd260f62fa369081a1",
-      "size_bytes": 103368,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-be907e0f13/guide_0_7484468344.pdf",
-      "stored_at": "2026-12-10T13:48:21.356505+00:00"
+      "content_id": "cnt-be907e0f13",
+      "sha256": "7484468344dd374fc0029f755916f63e4f511aa299efa7fd260f62fa369081a1",
+      "stored_at": "2026-12-10T13:48:21.356505+00:00",
+      "role": "guide_0",
+      "size_bytes": 103368
     },
     {
       "content_id": "cnt-5906bf68e4",
@@ -1082,20 +1081,20 @@
       "stored_at": "2026-12-10T15:17:55.088198+00:00"
     },
     {
-      "content_id": "cnt-5906bf68e4",
-      "role": "reel_1",
-      "sha256": "813b1a0248c08f06961c4e17b9c43bfa527a02e36317c14fee9df6cf69043424",
       "size_bytes": 217294,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5906bf68e4/reel_1_813b1a0248.jpg",
+      "content_id": "cnt-5906bf68e4",
+      "sha256": "813b1a0248c08f06961c4e17b9c43bfa527a02e36317c14fee9df6cf69043424",
+      "role": "reel_1",
       "stored_at": "2026-12-10T15:17:55.089859+00:00"
     },
     {
-      "content_id": "cnt-799ce33167",
-      "role": "guide_0",
-      "sha256": "92ff8da8b6afa29207b33265a8f5048e9850514545e55b7a07741810f578cf8e",
-      "size_bytes": 103438,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-799ce33167/guide_0_92ff8da8b6.pdf",
-      "stored_at": "2026-12-10T15:17:55.476382+00:00"
+      "content_id": "cnt-799ce33167",
+      "sha256": "92ff8da8b6afa29207b33265a8f5048e9850514545e55b7a07741810f578cf8e",
+      "stored_at": "2026-12-10T15:17:55.476382+00:00",
+      "role": "guide_0",
+      "size_bytes": 103438
     },
     {
       "content_id": "cnt-9b249bb3ac",
@@ -1106,11 +1105,11 @@
       "stored_at": "2026-12-10T19:21:24.178436+00:00"
     },
     {
-      "content_id": "cnt-9b249bb3ac",
-      "role": "reel_1",
-      "sha256": "51ab8747a95a96cf259c85ea0499a257992901f4310a3523aeeebb3915644eac",
       "size_bytes": 204859,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-9b249bb3ac/reel_1_51ab8747a9.jpg",
+      "content_id": "cnt-9b249bb3ac",
+      "sha256": "51ab8747a95a96cf259c85ea0499a257992901f4310a3523aeeebb3915644eac",
+      "role": "reel_1",
       "stored_at": "2026-12-10T19:21:24.180706+00:00"
     },
     {
@@ -1122,11 +1121,11 @@
       "stored_at": "2026-12-10T19:32:08.143516+00:00"
     },
     {
-      "content_id": "cnt-1f43d0c797",
-      "role": "reel_1",
-      "sha256": "9b7c68f6e4e99b5b7447c7d4c1e19b64f4a922e7007d80ec4da8e9a580c069ce",
       "size_bytes": 209859,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1f43d0c797/reel_1_9b7c68f6e4.jpg",
+      "content_id": "cnt-1f43d0c797",
+      "sha256": "9b7c68f6e4e99b5b7447c7d4c1e19b64f4a922e7007d80ec4da8e9a580c069ce",
+      "role": "reel_1",
       "stored_at": "2026-12-10T19:32:08.145356+00:00"
     },
     {
@@ -1138,11 +1137,11 @@
       "stored_at": "2026-12-10T19:49:49.520558+00:00"
     },
     {
-      "content_id": "cnt-c4787bab89",
-      "role": "reel_1",
-      "sha256": "edfda5e388dd4ddf7e36e3560d600b4aab9fdaed188cb37fb573259d0cb652a7",
       "size_bytes": 204926,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c4787bab89/reel_1_edfda5e388.jpg",
+      "content_id": "cnt-c4787bab89",
+      "sha256": "edfda5e388dd4ddf7e36e3560d600b4aab9fdaed188cb37fb573259d0cb652a7",
+      "role": "reel_1",
       "stored_at": "2026-12-10T19:49:49.522778+00:00"
     },
     {
@@ -1154,20 +1153,20 @@
       "stored_at": "2026-12-10T19:52:32.143426+00:00"
     },
     {
-      "content_id": "cnt-6e1dcd1d64",
-      "role": "reel_1",
-      "sha256": "69458305cf59ae59e656f21284140748b047a3eb29a3ca9fd5bf1c197fa6016a",
       "size_bytes": 213897,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-6e1dcd1d64/reel_1_69458305cf.jpg",
+      "content_id": "cnt-6e1dcd1d64",
+      "sha256": "69458305cf59ae59e656f21284140748b047a3eb29a3ca9fd5bf1c197fa6016a",
+      "role": "reel_1",
       "stored_at": "2026-12-10T19:52:32.145869+00:00"
     },
     {
-      "content_id": "cnt-8c7f4acdcf",
-      "role": "guide_0",
-      "sha256": "9dbfe2c938a6284a077186e362a52d915ef1e3edc6fd2370059555f9ba800009",
-      "size_bytes": 102983,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8c7f4acdcf/guide_0_9dbfe2c938.pdf",
-      "stored_at": "2026-12-10T19:52:32.565247+00:00"
+      "content_id": "cnt-8c7f4acdcf",
+      "sha256": "9dbfe2c938a6284a077186e362a52d915ef1e3edc6fd2370059555f9ba800009",
+      "stored_at": "2026-12-10T19:52:32.565247+00:00",
+      "role": "guide_0",
+      "size_bytes": 102983
     },
     {
       "content_id": "cnt-02ff02c02e",
@@ -1178,11 +1177,11 @@
       "stored_at": "2026-12-11T04:00:33.995814+00:00"
     },
     {
-      "content_id": "cnt-02ff02c02e",
-      "role": "reel_1",
-      "sha256": "ff32467c3b04b55508b0bbc2706829b7979b2d3a8358f90e83cdbb36a26ccdc3",
       "size_bytes": 215755,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-02ff02c02e/reel_1_ff32467c3b.jpg",
+      "content_id": "cnt-02ff02c02e",
+      "sha256": "ff32467c3b04b55508b0bbc2706829b7979b2d3a8358f90e83cdbb36a26ccdc3",
+      "role": "reel_1",
       "stored_at": "2026-12-11T04:00:34.001916+00:00"
     },
     {
@@ -1226,11 +1225,11 @@
       "stored_at": "2026-12-11T09:24:39.376430+00:00"
     },
     {
-      "content_id": "cnt-c91f096aba",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c91f096aba/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-c91f096aba",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-11T09:24:39.378541+00:00"
     },
     {
@@ -1242,20 +1241,20 @@
       "stored_at": "2026-12-11T15:08:14.087666+00:00"
     },
     {
-      "content_id": "cnt-36f4895d1f",
-      "role": "reel_1",
-      "sha256": "df9eecacd6e998c73e12a400df6bfc1d891e3f665aa7ec2754acfd59e00332a4",
       "size_bytes": 213038,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-36f4895d1f/reel_1_df9eecacd6.jpg",
+      "content_id": "cnt-36f4895d1f",
+      "sha256": "df9eecacd6e998c73e12a400df6bfc1d891e3f665aa7ec2754acfd59e00332a4",
+      "role": "reel_1",
       "stored_at": "2026-12-11T15:08:14.091006+00:00"
     },
     {
-      "content_id": "cnt-6ede630705",
-      "role": "guide_0",
-      "sha256": "637acd180641ef32c937ec4861c414aae5b76817051191f58202d8c52ff84c0f",
-      "size_bytes": 103106,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-6ede630705/guide_0_637acd1806.pdf",
-      "stored_at": "2026-12-11T15:08:14.753408+00:00"
+      "content_id": "cnt-6ede630705",
+      "sha256": "637acd180641ef32c937ec4861c414aae5b76817051191f58202d8c52ff84c0f",
+      "stored_at": "2026-12-11T15:08:14.753408+00:00",
+      "role": "guide_0",
+      "size_bytes": 103106
     },
     {
       "content_id": "cnt-a98dad99e6",
@@ -1266,11 +1265,11 @@
       "stored_at": "2026-12-12T03:53:47.150456+00:00"
     },
     {
-      "content_id": "cnt-a98dad99e6",
-      "role": "reel_1",
-      "sha256": "c7d9df9beb7e0d273dfc96753e31c2c06c04c52ee2805cbb4039948158229299",
       "size_bytes": 210919,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a98dad99e6/reel_1_c7d9df9beb.jpg",
+      "content_id": "cnt-a98dad99e6",
+      "sha256": "c7d9df9beb7e0d273dfc96753e31c2c06c04c52ee2805cbb4039948158229299",
+      "role": "reel_1",
       "stored_at": "2026-12-12T03:53:47.152605+00:00"
     },
     {
@@ -1314,11 +1313,11 @@
       "stored_at": "2026-12-12T08:59:35.713282+00:00"
     },
     {
-      "content_id": "cnt-e40c9b8785",
-      "role": "carousel_5",
-      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
       "size_bytes": 60355,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-e40c9b8785/carousel_5_ee037dc50e.png",
+      "content_id": "cnt-e40c9b8785",
+      "sha256": "ee037dc50ebc51306bbcba3a67e8ca3b33e5bdff5c5b8fbaf4136891b56b2522",
+      "role": "carousel_5",
       "stored_at": "2026-12-12T08:59:35.715404+00:00"
     },
     {
@@ -1330,20 +1329,20 @@
       "stored_at": "2026-12-12T14:43:19.403491+00:00"
     },
     {
-      "content_id": "cnt-7b6470e5e8",
-      "role": "reel_1",
-      "sha256": "709cfcec5c7ecd557cc74b92fd9aa7510841f54d4626371ab05c1a8805d4f9d3",
       "size_bytes": 207147,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7b6470e5e8/reel_1_709cfcec5c.jpg",
+      "content_id": "cnt-7b6470e5e8",
+      "sha256": "709cfcec5c7ecd557cc74b92fd9aa7510841f54d4626371ab05c1a8805d4f9d3",
+      "role": "reel_1",
       "stored_at": "2026-12-12T14:43:19.405986+00:00"
     },
     {
-      "content_id": "cnt-a2cd14e2de",
-      "role": "guide_0",
-      "sha256": "285d2f1b1f5d6ec9857e52ee3b940a480996ca8eea7f9a39834efce77b758352",
-      "size_bytes": 104130,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-a2cd14e2de/guide_0_285d2f1b1f.pdf",
-      "stored_at": "2026-12-12T14:43:20.048104+00:00"
+      "content_id": "cnt-a2cd14e2de",
+      "sha256": "285d2f1b1f5d6ec9857e52ee3b940a480996ca8eea7f9a39834efce77b758352",
+      "stored_at": "2026-12-12T14:43:20.048104+00:00",
+      "role": "guide_0",
+      "size_bytes": 104130
     },
     {
       "content_id": "cnt-03bbdbf014",
@@ -1354,11 +1353,11 @@
       "stored_at": "2026-12-13T04:07:35.176456+00:00"
     },
     {
-      "content_id": "cnt-03bbdbf014",
-      "role": "reel_1",
-      "sha256": "28680389ba90ffedee12adf9ab93c2125cc254a5b5a166b01e8981cf571d431b",
       "size_bytes": 168106,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-03bbdbf014/reel_1_28680389ba.jpg",
+      "content_id": "cnt-03bbdbf014",
+      "sha256": "28680389ba90ffedee12adf9ab93c2125cc254a5b5a166b01e8981cf571d431b",
+      "role": "reel_1",
       "stored_at": "2026-12-13T04:07:35.178123+00:00"
     },
     {
@@ -1370,11 +1369,11 @@
       "stored_at": "2026-12-14T04:05:58.777822+00:00"
     },
     {
-      "content_id": "cnt-0860141a54",
-      "role": "reel_1",
-      "sha256": "57b426616c22e8d9b3ce47d109e7befaec49828ca3abc47e63ad1bf8ce179043",
       "size_bytes": 170981,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0860141a54/reel_1_57b426616c.jpg",
+      "content_id": "cnt-0860141a54",
+      "sha256": "57b426616c22e8d9b3ce47d109e7befaec49828ca3abc47e63ad1bf8ce179043",
+      "role": "reel_1",
       "stored_at": "2026-12-14T04:05:58.786868+00:00"
     },
     {
@@ -1386,11 +1385,11 @@
       "stored_at": "2026-12-15T03:59:43.751051+00:00"
     },
     {
-      "content_id": "cnt-c2460a56a6",
-      "role": "reel_1",
-      "sha256": "1aa395c4a24a7d0137fae5cab8e85f333587bd7b63ea4cf72765e641b2c0fe0b",
       "size_bytes": 176556,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-c2460a56a6/reel_1_1aa395c4a2.jpg",
+      "content_id": "cnt-c2460a56a6",
+      "sha256": "1aa395c4a24a7d0137fae5cab8e85f333587bd7b63ea4cf72765e641b2c0fe0b",
+      "role": "reel_1",
       "stored_at": "2026-12-15T03:59:43.753391+00:00"
     },
     {
@@ -1402,11 +1401,11 @@
       "stored_at": "2026-12-16T03:01:19.299105+00:00"
     },
     {
-      "content_id": "cnt-5e87e923fe",
-      "role": "reel_1",
-      "sha256": "a1c0e7d92072f69ecc5db5b591317665b63fc90eda96012ddd3cbc8b00431fa4",
       "size_bytes": 173137,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5e87e923fe/reel_1_a1c0e7d920.jpg",
+      "content_id": "cnt-5e87e923fe",
+      "sha256": "a1c0e7d92072f69ecc5db5b591317665b63fc90eda96012ddd3cbc8b00431fa4",
+      "role": "reel_1",
       "stored_at": "2026-12-16T03:01:19.302523+00:00"
     },
     {
@@ -1418,11 +1417,11 @@
       "stored_at": "2026-12-17T03:05:37.599427+00:00"
     },
     {
-      "content_id": "cnt-738656e940",
-      "role": "reel_1",
-      "sha256": "de040fae31d2c9f466d424e30557e8d9318b89f68c6baf4c000b546d4cbc9067",
       "size_bytes": 178380,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-738656e940/reel_1_de040fae31.jpg",
+      "content_id": "cnt-738656e940",
+      "sha256": "de040fae31d2c9f466d424e30557e8d9318b89f68c6baf4c000b546d4cbc9067",
+      "role": "reel_1",
       "stored_at": "2026-12-17T03:05:37.602117+00:00"
     },
     {
@@ -1434,11 +1433,11 @@
       "stored_at": "2026-12-18T03:08:20.269579+00:00"
     },
     {
-      "content_id": "cnt-b2444cb187",
-      "role": "reel_1",
-      "sha256": "40e9706e9a2cd45a622b65dd9d274d4a4c1e67a179db2e7214d3a8326941a05d",
       "size_bytes": 173135,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-b2444cb187/reel_1_40e9706e9a.jpg",
+      "content_id": "cnt-b2444cb187",
+      "sha256": "40e9706e9a2cd45a622b65dd9d274d4a4c1e67a179db2e7214d3a8326941a05d",
+      "role": "reel_1",
       "stored_at": "2026-12-18T03:08:20.271344+00:00"
     },
     {
@@ -1450,11 +1449,11 @@
       "stored_at": "2026-12-18T06:32:08.906244+00:00"
     },
     {
-      "content_id": "cnt-7ab539de1e",
-      "role": "reel_1",
-      "sha256": "0000c1d0f200aa58258c911b730574a4baf4198083aedfc7833ef534fbbd640c",
       "size_bytes": 178126,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-7ab539de1e/reel_1_0000c1d0f2.jpg",
+      "content_id": "cnt-7ab539de1e",
+      "sha256": "0000c1d0f200aa58258c911b730574a4baf4198083aedfc7833ef534fbbd640c",
+      "role": "reel_1",
       "stored_at": "2026-12-18T06:32:08.907861+00:00"
     },
     {
@@ -1466,11 +1465,11 @@
       "stored_at": "2026-12-18T10:22:07.013423+00:00"
     },
     {
-      "content_id": "cnt-1383a43990",
-      "role": "reel_1",
-      "sha256": "c5f67237008a1bef98b5fcb174ff55719efaec32b442dc3e0a2e94d9d5402933",
       "size_bytes": 102725,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-1383a43990/reel_1_c5f6723700.jpg",
+      "content_id": "cnt-1383a43990",
+      "sha256": "c5f67237008a1bef98b5fcb174ff55719efaec32b442dc3e0a2e94d9d5402933",
+      "role": "reel_1",
       "stored_at": "2026-12-18T10:22:07.015168+00:00"
     },
     {
@@ -1482,11 +1481,11 @@
       "stored_at": "2026-12-18T11:13:42.882194+00:00"
     },
     {
-      "content_id": "cnt-355e6ac915",
-      "role": "reel_1",
-      "sha256": "ce0ad51ae30012b24de0d65e79c39a16b5cfe5239e4cf1c08ff27baa0068031c",
       "size_bytes": 96266,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-355e6ac915/reel_1_ce0ad51ae3.jpg",
+      "content_id": "cnt-355e6ac915",
+      "sha256": "ce0ad51ae30012b24de0d65e79c39a16b5cfe5239e4cf1c08ff27baa0068031c",
+      "role": "reel_1",
       "stored_at": "2026-12-18T11:13:42.883987+00:00"
     },
     {
@@ -1498,11 +1497,11 @@
       "stored_at": "2026-12-18T22:24:30.683891+00:00"
     },
     {
-      "content_id": "cnt-0fd7eea4dc",
-      "role": "reel_1",
-      "sha256": "ff6da6d2a3bf34d086832dea871de06ec64b2fcae066da03171a6b20e2197135",
       "size_bytes": 97579,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-0fd7eea4dc/reel_1_ff6da6d2a3.jpg",
+      "content_id": "cnt-0fd7eea4dc",
+      "sha256": "ff6da6d2a3bf34d086832dea871de06ec64b2fcae066da03171a6b20e2197135",
+      "role": "reel_1",
       "stored_at": "2026-12-18T22:24:30.685579+00:00"
     },
     {
@@ -1514,20 +1513,20 @@
       "stored_at": "2026-12-18T22:46:59.126878+00:00"
     },
     {
-      "content_id": "cnt-5fd1553c4d",
-      "role": "reel_1",
-      "sha256": "14953f4e78d3b335856da648600234bf978e6afae880e88fbb45002f6a840c30",
       "size_bytes": 103224,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5fd1553c4d/reel_1_14953f4e78.jpg",
+      "content_id": "cnt-5fd1553c4d",
+      "sha256": "14953f4e78d3b335856da648600234bf978e6afae880e88fbb45002f6a840c30",
+      "role": "reel_1",
       "stored_at": "2026-12-18T22:46:59.128768+00:00"
     },
     {
-      "content_id": "cnt-91caf9c96d",
-      "role": "guide_0",
-      "sha256": "84b9306dc90e60601b620af83e9bc07578d104305fac9ecf6ead2e189471c665",
-      "size_bytes": 107441,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-91caf9c96d/guide_0_84b9306dc9.pdf",
-      "stored_at": "2026-12-18T22:47:09.201970+00:00"
+      "content_id": "cnt-91caf9c96d",
+      "sha256": "84b9306dc90e60601b620af83e9bc07578d104305fac9ecf6ead2e189471c665",
+      "stored_at": "2026-12-18T22:47:09.201970+00:00",
+      "role": "guide_0",
+      "size_bytes": 107441
     },
     {
       "content_id": "cnt-141d1d3a88",
@@ -1544,6 +1543,15 @@
       "size_bytes": 76298,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_1_a93af7b576.jpg",
       "stored_at": "2026-12-19T16:32:19.955593+00:00"
+    },
+    {
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-8700bf7a8c/reel_1_0ccef8d60b.jpg",
+      "content_id": "cnt-8700bf7a8c",
+      "sha256": "0ccef8d60b59d223a797cd75c1d10f5dc5685c816625088fbd0ca64fa15a636b",
+      "stored_at": "2026-12-19T16:33:00.605433+00:00",
+      "role": "reel_1",
+      "size_bytes": 108240
     }
-  ]
+  ],
+  "version": "1.0"
 }

@@ -1,1919 +1,1096 @@
 {
+  "guides": [
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31",
+      "content_id": "cnt-9e6ad7bb31",
+      "associated_reel_id": "cnt-cd46b00a7d",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-11-30T20:45:39.880127+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-2894cb",
+      "content_id": "cnt-fea02894cb",
+      "associated_reel_id": "cnt-094c40214a",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T06:03:26.912711+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-4ea4b2",
+      "content_id": "cnt-81764ea4b2",
+      "associated_reel_id": "cnt-24e0047269",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T15:43:35.319634+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db",
+      "content_id": "cnt-c3a6f222db",
+      "associated_reel_id": null,
+      "title": "SQL QUALIFY Clause for Clean Window Filtering",
+      "created_at": "2026-12-01T19:42:12.100675+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-apache-spark-adaptive-query-execution-expl-a1d9d1",
+      "content_id": "cnt-6095a1d9d1",
+      "associated_reel_id": null,
+      "title": "Apache Spark Adaptive Query Execution Explained",
+      "created_at": "2026-12-01T20:41:59.623474+00:00",
+      "quality_score": 8.0
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "assets": [
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-databricks-delta-lake-liquid-clustering-891f81",
+      "content_id": "cnt-9d81891f81",
+      "associated_reel_id": null,
+      "title": "Databricks Delta Lake Liquid Clustering",
+      "created_at": "2026-12-01T20:48:58.122131+00:00",
+      "quality_score": 8.0
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-ce36fa",
+      "content_id": "cnt-a0cfce36fa",
+      "associated_reel_id": "cnt-a98272907b",
+      "title": "Microsoft Fabric OneLake Shortcuts Architecture",
+      "created_at": "2026-12-02T07:08:02.175600+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-rag-evaluation-metrics-for-production-syst-073851",
+      "content_id": "cnt-4b11073851",
+      "associated_reel_id": "cnt-dd6b9a6fbe",
+      "title": "RAG evaluation metrics for production systems",
+      "created_at": "2026-12-02T10:44:28.709322+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-idempotent-pipeline-design-with-merge-upse-49c2bd",
+      "content_id": "cnt-da6149c2bd",
+      "associated_reel_id": "cnt-8504978435",
+      "title": "Idempotent Pipeline Design with MERGE Upserts",
+      "created_at": "2026-12-02T15:41:25.764117+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-03-parquet-row-groups-and-predicate-pushdown-d7be76",
+      "content_id": "cnt-8285d7be76",
+      "associated_reel_id": "cnt-a9e3967c13",
+      "title": "Parquet Row Groups and Predicate Pushdown",
+      "created_at": "2026-12-03T16:00:05.300097+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-04-azure-data-factory-vs-azure-databricks-for-6b2aed",
+      "content_id": "cnt-98166b2aed",
+      "associated_reel_id": "cnt-4e4cfe4635",
+      "title": "Azure Data Factory vs Azure Databricks for ELT",
+      "created_at": "2026-12-04T14:43:49.840503+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-884eb7",
+      "content_id": "cnt-abe6884eb7",
+      "associated_reel_id": "cnt-1b3586643a",
+      "title": "PySpark UDFs vs Native Spark SQL Functions",
+      "created_at": "2026-12-05T14:26:06.449348+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-06-change-data-capture-with-debezium-and-kafk-dbd680",
+      "content_id": "cnt-b6cedbd680",
+      "associated_reel_id": "cnt-621837c9fd",
+      "title": "Change Data Capture with Debezium and Kafka",
+      "created_at": "2026-12-06T14:21:27.160592+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-07-airflow-deferrable-operators-to-free-worke-2038e6",
+      "content_id": "cnt-a0772038e6",
+      "associated_reel_id": "cnt-eecc8b54a7",
+      "title": "Airflow Deferrable Operators to Free Worker Slots",
+      "created_at": "2026-12-07T14:42:20.480718+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-08-data-engineering-interview-designing-a-ded-2b2633",
+      "content_id": "cnt-9f3a2b2633",
+      "associated_reel_id": "cnt-f56692258b",
+      "title": "Data Engineering Interview: Designing a Deduplication Job",
+      "created_at": "2026-12-08T14:43:59.678461+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-09-cloud-architecture-object-storage-vs-block-5d1006",
+      "content_id": "cnt-7d8a5d1006",
+      "associated_reel_id": "cnt-22a30220c1",
+      "title": "Cloud Architecture: Object Storage vs Block Storage",
+      "created_at": "2026-12-09T15:15:50.030395+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-7e0f13",
+      "content_id": "cnt-be907e0f13",
+      "associated_reel_id": "cnt-9d183f26de",
+      "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
+      "created_at": "2026-12-10T13:48:21.373480+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-structured-outputs-with-json-schema-for-re-e33167",
+      "content_id": "cnt-799ce33167",
+      "associated_reel_id": "cnt-5906bf68e4",
+      "title": "Structured Outputs with JSON Schema for Reliable Agents",
+      "created_at": "2026-12-10T15:17:55.487086+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-evaluating-rag-pipelines-with-faithfulness-4acdcf",
+      "content_id": "cnt-8c7f4acdcf",
+      "associated_reel_id": "cnt-6e1dcd1d64",
+      "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
+      "created_at": "2026-12-10T19:52:32.577113+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-11-semantic-caching-to-cut-llm-latency-and-to-630705",
+      "content_id": "cnt-6ede630705",
+      "associated_reel_id": "cnt-36f4895d1f",
+      "title": "Semantic Caching to Cut LLM Latency and Token Spend",
+      "created_at": "2026-12-11T15:08:14.774132+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-12-building-idempotent-ai-automation-pipeline-14e2de",
+      "content_id": "cnt-a2cd14e2de",
+      "associated_reel_id": "cnt-7b6470e5e8",
+      "title": "Building Idempotent AI Automation Pipelines",
+      "created_at": "2026-12-12T14:43:20.067239+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "review",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "guide.md",
+        "guide.pdf"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-18-data-quality-checks-every-pipeline-needs-f9c96d",
+      "content_id": "cnt-91caf9c96d",
+      "associated_reel_id": "cnt-5fd1553c4d",
+      "title": "Data Quality Checks Every Pipeline Needs",
+      "created_at": "2026-12-18T22:47:09.216318+00:00",
+      "quality_score": 1.5
+    }
+  ],
   "content_plans": [
     {
-      "created_at": "2026-11-30T20:45:29.914702+00:00",
+      "plan_id": "plan_brief-95559_7bb579",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/11/plan_brief-95559_7bb579.json",
-      "plan_id": "plan_brief-95559_7bb579"
+      "created_at": "2026-11-30T20:45:29.914702+00:00"
     },
     {
-      "created_at": "2026-12-01T04:33:02.230297+00:00",
+      "plan_id": "plan_brief-88344_60f388",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-88344_60f388.json",
-      "plan_id": "plan_brief-88344_60f388"
+      "created_at": "2026-12-01T04:33:02.230297+00:00"
     },
     {
-      "created_at": "2026-12-01T06:03:15.622098+00:00",
+      "plan_id": "plan_brief-45965_e2d0c4",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-45965_e2d0c4.json",
-      "plan_id": "plan_brief-45965_e2d0c4"
+      "created_at": "2026-12-01T06:03:15.622098+00:00"
     },
     {
-      "created_at": "2026-12-01T10:06:13.492288+00:00",
+      "plan_id": "plan_brief-37954_08ee20",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-37954_08ee20.json",
-      "plan_id": "plan_brief-37954_08ee20"
+      "created_at": "2026-12-01T10:06:13.492288+00:00"
     },
     {
-      "created_at": "2026-12-01T15:43:21.333819+00:00",
+      "plan_id": "plan_brief-79436_d766d0",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79436_d766d0.json",
-      "plan_id": "plan_brief-79436_d766d0"
+      "created_at": "2026-12-01T15:43:21.333819+00:00"
     },
     {
-      "created_at": "2026-12-01T19:41:56.005185+00:00",
+      "plan_id": "plan_brief-52613_1cd893",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52613_1cd893.json",
-      "plan_id": "plan_brief-52613_1cd893"
+      "created_at": "2026-12-01T19:41:56.005185+00:00"
     },
     {
-      "created_at": "2026-12-01T20:32:18.930863+00:00",
+      "plan_id": "plan_brief-33141879_678f31",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-33141879_678f31.json",
-      "plan_id": "plan_brief-33141879_678f31"
+      "created_at": "2026-12-01T20:32:18.930863+00:00"
     },
     {
-      "created_at": "2026-12-01T20:41:16.780817+00:00",
+      "plan_id": "plan_brief-500db30b_3b253e",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-500db30b_3b253e.json",
-      "plan_id": "plan_brief-500db30b_3b253e"
+      "created_at": "2026-12-01T20:41:16.780817+00:00"
     },
     {
-      "created_at": "2026-12-01T20:48:23.419755+00:00",
+      "plan_id": "plan_brief-b14b5f26_935d0a",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-b14b5f26_935d0a.json",
-      "plan_id": "plan_brief-b14b5f26_935d0a"
+      "created_at": "2026-12-01T20:48:23.419755+00:00"
     },
     {
-      "created_at": "2026-12-02T07:01:50.399303+00:00",
+      "plan_id": "plan_brief-28066_52f7b0",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-28066_52f7b0.json",
-      "plan_id": "plan_brief-28066_52f7b0"
+      "created_at": "2026-12-02T07:01:50.399303+00:00"
     },
     {
-      "created_at": "2026-12-02T07:02:49.208367+00:00",
+      "plan_id": "plan_brief-55856_a7757f",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-55856_a7757f.json",
-      "plan_id": "plan_brief-55856_a7757f"
+      "created_at": "2026-12-02T07:02:49.208367+00:00"
     },
     {
-      "created_at": "2026-12-02T07:07:36.565229+00:00",
+      "plan_id": "plan_brief-18797_2447f5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-18797_2447f5.json",
-      "plan_id": "plan_brief-18797_2447f5"
+      "created_at": "2026-12-02T07:07:36.565229+00:00"
     },
     {
-      "created_at": "2026-12-02T10:00:18.922559+00:00",
+      "plan_id": "plan_brief-93895_88fbc1",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-93895_88fbc1.json",
-      "plan_id": "plan_brief-93895_88fbc1"
+      "created_at": "2026-12-02T10:00:18.922559+00:00"
     },
     {
-      "created_at": "2026-12-02T10:43:18.921598+00:00",
+      "plan_id": "plan_brief-09917_bdaeda",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-09917_bdaeda.json",
-      "plan_id": "plan_brief-09917_bdaeda"
+      "created_at": "2026-12-02T10:43:18.921598+00:00"
     },
     {
-      "created_at": "2026-12-02T10:43:58.577208+00:00",
+      "plan_id": "plan_brief-65845_1820fd",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-65845_1820fd.json",
-      "plan_id": "plan_brief-65845_1820fd"
+      "created_at": "2026-12-02T10:43:58.577208+00:00"
     },
     {
-      "created_at": "2026-12-02T10:52:19.595976+00:00",
+      "plan_id": "plan_brief-29124_a27418",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-29124_a27418.json",
-      "plan_id": "plan_brief-29124_a27418"
+      "created_at": "2026-12-02T10:52:19.595976+00:00"
     },
     {
-      "created_at": "2026-12-02T15:40:41.059575+00:00",
+      "plan_id": "plan_brief-16102_1a8fc5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-16102_1a8fc5.json",
-      "plan_id": "plan_brief-16102_1a8fc5"
+      "created_at": "2026-12-02T15:40:41.059575+00:00"
     },
     {
-      "created_at": "2026-12-03T04:42:31.792886+00:00",
+      "plan_id": "plan_brief-90975_70fde5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-90975_70fde5.json",
-      "plan_id": "plan_brief-90975_70fde5"
+      "created_at": "2026-12-03T04:42:31.792886+00:00"
     },
     {
-      "created_at": "2026-12-03T10:10:54.338891+00:00",
+      "plan_id": "plan_brief-55345_c03623",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-55345_c03623.json",
-      "plan_id": "plan_brief-55345_c03623"
+      "created_at": "2026-12-03T10:10:54.338891+00:00"
     },
     {
-      "created_at": "2026-12-03T15:59:40.965242+00:00",
+      "plan_id": "plan_brief-83702_6741b5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-83702_6741b5.json",
-      "plan_id": "plan_brief-83702_6741b5"
+      "created_at": "2026-12-03T15:59:40.965242+00:00"
     },
     {
-      "created_at": "2026-12-04T03:53:00.771615+00:00",
+      "plan_id": "plan_brief-73873_1b0209",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-73873_1b0209.json",
-      "plan_id": "plan_brief-73873_1b0209"
+      "created_at": "2026-12-04T03:53:00.771615+00:00"
     },
     {
-      "created_at": "2026-12-04T08:47:05.856635+00:00",
+      "plan_id": "plan_brief-36025_2b1fb6",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-36025_2b1fb6.json",
-      "plan_id": "plan_brief-36025_2b1fb6"
+      "created_at": "2026-12-04T08:47:05.856635+00:00"
     },
     {
-      "created_at": "2026-12-04T14:43:24.175745+00:00",
+      "plan_id": "plan_brief-71623_165d56",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-71623_165d56.json",
-      "plan_id": "plan_brief-71623_165d56"
+      "created_at": "2026-12-04T14:43:24.175745+00:00"
     },
     {
-      "created_at": "2026-12-05T03:29:00.967356+00:00",
+      "plan_id": "plan_brief-44844_6e07ea",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-44844_6e07ea.json",
-      "plan_id": "plan_brief-44844_6e07ea"
+      "created_at": "2026-12-05T03:29:00.967356+00:00"
     },
     {
-      "created_at": "2026-12-05T08:30:15.619553+00:00",
+      "plan_id": "plan_brief-57507_667a1d",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-57507_667a1d.json",
-      "plan_id": "plan_brief-57507_667a1d"
+      "created_at": "2026-12-05T08:30:15.619553+00:00"
     },
     {
-      "created_at": "2026-12-05T14:25:37.312180+00:00",
+      "plan_id": "plan_brief-91398_358523",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-91398_358523.json",
-      "plan_id": "plan_brief-91398_358523"
+      "created_at": "2026-12-05T14:25:37.312180+00:00"
     },
     {
-      "created_at": "2026-12-06T03:18:01.762244+00:00",
+      "plan_id": "plan_brief-25880_7c14f5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-25880_7c14f5.json",
-      "plan_id": "plan_brief-25880_7c14f5"
+      "created_at": "2026-12-06T03:18:01.762244+00:00"
     },
     {
-      "created_at": "2026-12-06T08:27:03.261943+00:00",
+      "plan_id": "plan_brief-78044_d6ec70",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-78044_d6ec70.json",
-      "plan_id": "plan_brief-78044_d6ec70"
+      "created_at": "2026-12-06T08:27:03.261943+00:00"
     },
     {
-      "created_at": "2026-12-06T14:21:06.060464+00:00",
+      "plan_id": "plan_brief-95080_66e721",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-95080_66e721.json",
-      "plan_id": "plan_brief-95080_66e721"
+      "created_at": "2026-12-06T14:21:06.060464+00:00"
     },
     {
-      "created_at": "2026-12-07T03:27:28.763502+00:00",
+      "plan_id": "plan_brief-85231_f2564b",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-85231_f2564b.json",
-      "plan_id": "plan_brief-85231_f2564b"
+      "created_at": "2026-12-07T03:27:28.763502+00:00"
     },
     {
-      "created_at": "2026-12-07T09:04:27.362046+00:00",
+      "plan_id": "plan_brief-50600_7210eb",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-50600_7210eb.json",
-      "plan_id": "plan_brief-50600_7210eb"
+      "created_at": "2026-12-07T09:04:27.362046+00:00"
     },
     {
-      "created_at": "2026-12-07T14:41:53.724139+00:00",
+      "plan_id": "plan_brief-05408_381604",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-05408_381604.json",
-      "plan_id": "plan_brief-05408_381604"
+      "created_at": "2026-12-07T14:41:53.724139+00:00"
     },
     {
-      "created_at": "2026-12-08T03:26:54.765775+00:00",
+      "plan_id": "plan_brief-81111_ffbcbf",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-81111_ffbcbf.json",
-      "plan_id": "plan_brief-81111_ffbcbf"
+      "created_at": "2026-12-08T03:26:54.765775+00:00"
     },
     {
-      "created_at": "2026-12-08T08:44:20.271892+00:00",
+      "plan_id": "plan_brief-73574_6418f7",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-73574_6418f7.json",
-      "plan_id": "plan_brief-73574_6418f7"
+      "created_at": "2026-12-08T08:44:20.271892+00:00"
     },
     {
-      "created_at": "2026-12-08T14:43:12.322587+00:00",
+      "plan_id": "plan_brief-95849_990521",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-95849_990521.json",
-      "plan_id": "plan_brief-95849_990521"
+      "created_at": "2026-12-08T14:43:12.322587+00:00"
     },
     {
-      "created_at": "2026-12-09T03:47:56.968840+00:00",
+      "plan_id": "plan_brief-86673_df56fb",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-86673_df56fb.json",
-      "plan_id": "plan_brief-86673_df56fb"
+      "created_at": "2026-12-09T03:47:56.968840+00:00"
     },
     {
-      "created_at": "2026-12-09T09:34:21.125190+00:00",
+      "plan_id": "plan_brief-52708_7536e4",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52708_7536e4.json",
-      "plan_id": "plan_brief-52708_7536e4"
+      "created_at": "2026-12-09T09:34:21.125190+00:00"
     },
     {
-      "created_at": "2026-12-09T15:15:19.728886+00:00",
+      "plan_id": "plan_brief-26378_575149",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-26378_575149.json",
-      "plan_id": "plan_brief-26378_575149"
+      "created_at": "2026-12-09T15:15:19.728886+00:00"
     },
     {
-      "created_at": "2026-12-10T04:04:42.125629+00:00",
+      "plan_id": "plan_brief-53162_405dda",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-53162_405dda.json",
-      "plan_id": "plan_brief-53162_405dda"
+      "created_at": "2026-12-10T04:04:42.125629+00:00"
     },
     {
-      "created_at": "2026-12-10T09:38:38.459109+00:00",
+      "plan_id": "plan_brief-66216_aee58c",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-66216_aee58c.json",
-      "plan_id": "plan_brief-66216_aee58c"
+      "created_at": "2026-12-10T09:38:38.459109+00:00"
     },
     {
-      "created_at": "2026-12-10T13:47:26.083418+00:00",
+      "plan_id": "plan_brief-84914_7fb715",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-84914_7fb715.json",
-      "plan_id": "plan_brief-84914_7fb715"
+      "created_at": "2026-12-10T13:47:26.083418+00:00"
     },
     {
-      "created_at": "2026-12-10T15:17:36.641850+00:00",
+      "plan_id": "plan_brief-06217_668875",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-06217_668875.json",
-      "plan_id": "plan_brief-06217_668875"
+      "created_at": "2026-12-10T15:17:36.641850+00:00"
     },
     {
-      "created_at": "2026-12-10T19:20:58.514704+00:00",
+      "plan_id": "plan_brief-70559_4891f3",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-70559_4891f3.json",
-      "plan_id": "plan_brief-70559_4891f3"
+      "created_at": "2026-12-10T19:20:58.514704+00:00"
     },
     {
-      "created_at": "2026-12-10T19:31:53.175622+00:00",
+      "plan_id": "plan_brief-21348_136c98",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-21348_136c98.json",
-      "plan_id": "plan_brief-21348_136c98"
+      "created_at": "2026-12-10T19:31:53.175622+00:00"
     },
     {
-      "created_at": "2026-12-10T19:49:19.443029+00:00",
+      "plan_id": "plan_brief-92663_72f028",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-92663_72f028.json",
-      "plan_id": "plan_brief-92663_72f028"
+      "created_at": "2026-12-10T19:49:19.443029+00:00"
     },
     {
-      "created_at": "2026-12-10T19:52:14.866235+00:00",
+      "plan_id": "plan_brief-33001_bf15f0",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-33001_bf15f0.json",
-      "plan_id": "plan_brief-33001_bf15f0"
+      "created_at": "2026-12-10T19:52:14.866235+00:00"
     },
     {
-      "created_at": "2026-12-11T04:00:23.548053+00:00",
+      "plan_id": "plan_brief-18652_9efa80",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-18652_9efa80.json",
-      "plan_id": "plan_brief-18652_9efa80"
+      "created_at": "2026-12-11T04:00:23.548053+00:00"
     },
     {
-      "created_at": "2026-12-11T09:24:39.003342+00:00",
+      "plan_id": "plan_brief-53065_dbce82",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-53065_dbce82.json",
-      "plan_id": "plan_brief-53065_dbce82"
+      "created_at": "2026-12-11T09:24:39.003342+00:00"
     },
     {
-      "created_at": "2026-12-11T15:07:28.992964+00:00",
+      "plan_id": "plan_brief-47989_1856ab",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-47989_1856ab.json",
-      "plan_id": "plan_brief-47989_1856ab"
+      "created_at": "2026-12-11T15:07:28.992964+00:00"
     },
     {
-      "created_at": "2026-12-12T03:53:36.678976+00:00",
+      "plan_id": "plan_brief-95917_e7fa81",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-95917_e7fa81.json",
-      "plan_id": "plan_brief-95917_e7fa81"
+      "created_at": "2026-12-12T03:53:36.678976+00:00"
     },
     {
-      "created_at": "2026-12-12T08:59:35.354247+00:00",
+      "plan_id": "plan_brief-37284_81a92a",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-37284_81a92a.json",
-      "plan_id": "plan_brief-37284_81a92a"
+      "created_at": "2026-12-12T08:59:35.354247+00:00"
     },
     {
-      "created_at": "2026-12-12T14:43:01.841909+00:00",
+      "plan_id": "plan_brief-46475_2b3db4",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-46475_2b3db4.json",
-      "plan_id": "plan_brief-46475_2b3db4"
+      "created_at": "2026-12-12T14:43:01.841909+00:00"
     },
     {
-      "created_at": "2026-12-13T04:07:23.886393+00:00",
+      "plan_id": "plan_brief-80075_b52b89",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-80075_b52b89.json",
-      "plan_id": "plan_brief-80075_b52b89"
+      "created_at": "2026-12-13T04:07:23.886393+00:00"
     },
     {
-      "created_at": "2026-12-14T04:05:52.591512+00:00",
+      "plan_id": "plan_brief-19116_2fc2e0",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-19116_2fc2e0.json",
-      "plan_id": "plan_brief-19116_2fc2e0"
+      "created_at": "2026-12-14T04:05:52.591512+00:00"
     },
     {
-      "created_at": "2026-12-15T03:59:36.960945+00:00",
+      "plan_id": "plan_brief-07295_e5b021",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-07295_e5b021.json",
-      "plan_id": "plan_brief-07295_e5b021"
+      "created_at": "2026-12-15T03:59:36.960945+00:00"
     },
     {
-      "created_at": "2026-12-16T03:01:13.355919+00:00",
+      "plan_id": "plan_brief-43859_3686a3",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-43859_3686a3.json",
-      "plan_id": "plan_brief-43859_3686a3"
+      "created_at": "2026-12-16T03:01:13.355919+00:00"
     },
     {
-      "created_at": "2026-12-17T03:05:28.531861+00:00",
+      "plan_id": "plan_brief-80563_cd3be5",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-80563_cd3be5.json",
-      "plan_id": "plan_brief-80563_cd3be5"
+      "created_at": "2026-12-17T03:05:28.531861+00:00"
     },
     {
-      "created_at": "2026-12-18T03:08:15.273042+00:00",
+      "plan_id": "plan_brief-08963_363c42",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-08963_363c42.json",
-      "plan_id": "plan_brief-08963_363c42"
+      "created_at": "2026-12-18T03:08:15.273042+00:00"
     },
     {
-      "created_at": "2026-12-18T06:30:24.552775+00:00",
+      "plan_id": "plan_sql-row-number-rank-dense-rank_c1affd",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_sql-row-number-rank-dense-rank_c1affd.json",
-      "plan_id": "plan_sql-row-number-rank-dense-rank_c1affd"
+      "created_at": "2026-12-18T06:30:24.552775+00:00"
     },
     {
-      "created_at": "2026-12-18T07:32:07.317803+00:00",
+      "plan_id": "plan_text-to-sql-agents-breakdowns_04cbe9",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_text-to-sql-agents-breakdowns_04cbe9.json",
-      "plan_id": "plan_text-to-sql-agents-breakdowns_04cbe9"
+      "created_at": "2026-12-18T07:32:07.317803+00:00"
     },
     {
-      "created_at": "2026-12-18T10:20:36.863550+00:00",
+      "plan_id": "plan_dw-star-vs-snowflake-001_05b576",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dw-star-vs-snowflake-001_05b576.json",
-      "plan_id": "plan_dw-star-vs-snowflake-001_05b576"
+      "created_at": "2026-12-18T10:20:36.863550+00:00"
     },
     {
-      "created_at": "2026-12-18T11:12:09.080292+00:00",
+      "plan_id": "plan_brief-06225_8236f8",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-06225_8236f8.json",
-      "plan_id": "plan_brief-06225_8236f8"
+      "created_at": "2026-12-18T11:12:09.080292+00:00"
     },
     {
       "plan_id": "plan_brief-54718_44189f",
-      "created_at": "2026-12-18T22:02:52.676420+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54718_44189f.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54718_44189f.json",
+      "created_at": "2026-12-18T22:02:52.676420+00:00"
     },
     {
       "plan_id": "plan_brief-79134_8f0566",
-      "created_at": "2026-12-18T22:05:49.512328+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79134_8f0566.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-79134_8f0566.json",
+      "created_at": "2026-12-18T22:05:49.512328+00:00"
     },
     {
       "plan_id": "plan_llm-temp-topp-001_0b8105",
-      "created_at": "2026-12-18T22:22:14.632948+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_llm-temp-topp-001_0b8105.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_llm-temp-topp-001_0b8105.json",
+      "created_at": "2026-12-18T22:22:14.632948+00:00"
     },
     {
       "plan_id": "plan_dqc-every-pipeline_d81f5a",
-      "created_at": "2026-12-18T22:44:28.216192+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dqc-every-pipeline_d81f5a.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dqc-every-pipeline_d81f5a.json",
+      "created_at": "2026-12-18T22:44:28.216192+00:00"
     },
     {
       "plan_id": "plan_hook-formulas-data-ai-reels-001_4b7ba5",
-      "created_at": "2026-12-19T07:49:24.080185+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_hook-formulas-data-ai-reels-001_4b7ba5.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_hook-formulas-data-ai-reels-001_4b7ba5.json",
+      "created_at": "2026-12-19T07:49:24.080185+00:00"
     },
     {
       "plan_id": "plan_brief-52435_bbb292",
-      "created_at": "2026-12-19T08:01:26.210995+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52435_bbb292.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-52435_bbb292.json",
+      "created_at": "2026-12-19T08:01:26.210995+00:00"
     },
     {
       "plan_id": "plan_schema-evolution-parquet-delta-001_f79efd",
-      "created_at": "2026-12-19T08:15:40.122066+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_schema-evolution-parquet-delta-001_f79efd.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_schema-evolution-parquet-delta-001_f79efd.json",
+      "created_at": "2026-12-19T08:15:40.122066+00:00"
     },
     {
       "plan_id": "plan_emb-001_539866",
-      "created_at": "2026-12-19T08:57:24.673916+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_emb-001_539866.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_emb-001_539866.json",
+      "created_at": "2026-12-19T08:57:24.673916+00:00"
     },
     {
       "plan_id": "plan_DLW-001_be6a38",
-      "created_at": "2026-12-19T09:54:17.179143+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_DLW-001_be6a38.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_DLW-001_be6a38.json",
+      "created_at": "2026-12-19T09:54:17.179143+00:00"
     },
     {
       "plan_id": "plan_dl-dw-lh-001_f24849",
-      "created_at": "2026-12-19T10:10:43.123546+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dl-dw-lh-001_f24849.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dl-dw-lh-001_f24849.json",
+      "created_at": "2026-12-19T10:10:43.123546+00:00"
     },
     {
       "plan_id": "plan_kafka-consumer-lag-explained-001_0b638b",
-      "created_at": "2026-12-19T10:24:27.574651+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_kafka-consumer-lag-explained-001_0b638b.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_kafka-consumer-lag-explained-001_0b638b.json",
+      "created_at": "2026-12-19T10:24:27.574651+00:00"
     },
     {
       "plan_id": "plan_brief-11385_864ae5",
-      "created_at": "2026-12-19T12:06:35.176284+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-11385_864ae5.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-11385_864ae5.json",
+      "created_at": "2026-12-19T12:06:35.176284+00:00"
     },
     {
       "plan_id": "plan_brief-11385_32a902",
-      "created_at": "2026-12-19T12:18:24.324472+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-11385_32a902.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-11385_32a902.json",
+      "created_at": "2026-12-19T12:18:24.324472+00:00"
     },
     {
       "plan_id": "plan_brief-54119_3dd3b2",
-      "created_at": "2026-12-19T12:35:08.267295+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54119_3dd3b2.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54119_3dd3b2.json",
+      "created_at": "2026-12-19T12:35:08.267295+00:00"
     },
     {
       "plan_id": "plan_brief-54119_662046",
-      "created_at": "2026-12-19T12:37:09.450756+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54119_662046.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-54119_662046.json",
+      "created_at": "2026-12-19T12:37:09.450756+00:00"
     },
     {
       "plan_id": "plan_brief-22793_b563fe",
-      "created_at": "2026-12-19T12:39:10.875774+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-22793_b563fe.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-22793_b563fe.json",
+      "created_at": "2026-12-19T12:39:10.875774+00:00"
     },
     {
       "plan_id": "plan_brief-74972_71710e",
-      "created_at": "2026-12-19T12:41:13.371932+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-74972_71710e.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-74972_71710e.json",
+      "created_at": "2026-12-19T12:41:13.371932+00:00"
     },
     {
       "plan_id": "plan_brief-13383_72c15b",
-      "created_at": "2026-12-19T12:43:16.794989+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-13383_72c15b.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-13383_72c15b.json",
+      "created_at": "2026-12-19T12:43:16.794989+00:00"
     },
     {
       "plan_id": "plan_brief-35896_3ea269",
-      "created_at": "2026-12-19T15:38:39.946756+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-35896_3ea269.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-35896_3ea269.json",
+      "created_at": "2026-12-19T15:38:39.946756+00:00"
     },
     {
       "plan_id": "plan_brief-35896_d14d9f",
-      "created_at": "2026-12-19T15:50:52.780250+00:00",
-      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-35896_d14d9f.json"
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-35896_d14d9f.json",
+      "created_at": "2026-12-19T15:50:52.780250+00:00"
     },
     {
       "plan_id": "plan_brief-51481_ef0c40",
       "created_at": "2026-12-19T16:28:42.067067+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-51481_ef0c40.json"
+    },
+    {
+      "plan_id": "plan_brief-04093_084c16",
+      "created_at": "2026-12-19T16:28:51.386766+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief-04093_084c16.json"
     }
   ],
-  "carousels": [
-    {
-      "content_id": "cnt-d1223000db",
-      "created_at": "2026-12-01T10:06:13.937842+00:00",
-      "quality_status": "blocked",
-      "assets": [],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-python-generators-vs-lists-for-streaming-e-3000db",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-9d2de0d42d",
-      "created_at": "2026-12-01T20:32:19.565559+00:00",
-      "quality_status": "blocked",
-      "assets": [
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "PySpark Broadcast Joins vs Shuffle Joins",
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-e0d42d",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-b748214b45",
-      "created_at": "2026-12-02T07:02:49.520435+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Snowflake Dynamic Tables vs Streams and Tasks",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-snowflake-dynamic-tables-vs-streams-and-ta-214b45",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-8671024f13",
-      "created_at": "2026-12-02T10:00:19.235046+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "BigQuery Partitioning vs Clustering Cost Control",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-bigquery-partitioning-vs-clustering-cost-c-024f13",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-7cf5c47740",
-      "created_at": "2026-12-02T10:43:19.414585+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Airflow dynamic task mapping for fan-out pipelines",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-airflow-dynamic-task-mapping-for-fan-out-p-c47740",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-e9faedc27c",
-      "created_at": "2026-12-03T10:10:54.822637+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Handling Late-Arriving Data in Event Pipelines",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-03-handling-late-arriving-data-in-event-pipel-edc27c",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-1b27be259a",
-      "created_at": "2026-12-04T08:47:06.170106+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "SQL Indexing: B-Tree vs Covering Indexes",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-04-sql-indexing-b-tree-vs-covering-indexes-be259a",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-1c14768798",
-      "created_at": "2026-12-05T08:30:16.103008+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Delta Lake Time Travel and Vacuum Retention",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-05-delta-lake-time-travel-and-vacuum-retentio-768798",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-5e3ac0a8ff",
-      "created_at": "2026-12-06T08:27:03.619763+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Data Contracts Between Producers and Consumers",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-06-data-contracts-between-producers-and-consu-c0a8ff",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-51efec956e",
-      "created_at": "2026-12-07T09:04:27.673458+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Snowflake Micro-Partitions and Clustering Keys",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-07-snowflake-micro-partitions-and-clustering-ec956e",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-5a391dc9c2",
-      "created_at": "2026-12-08T08:44:20.650173+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Designing Partition Keys to Prevent Data Skew",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-ad6d238b9d",
-      "created_at": "2026-12-09T09:34:21.591782+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Backfilling Partitioned Pipelines Safely",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-09-backfilling-partitioned-pipelines-safely-238b9d",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-0826290909",
-      "created_at": "2026-12-10T09:38:38.817609+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Model Context Protocol (MCP) Tools vs Resources",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-10-model-context-protocol-mcp-tools-vs-resour-290909",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-c91f096aba",
-      "created_at": "2026-12-11T09:24:39.392469+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Preventing Prompt Injection in Tool-Calling Agents",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-11-preventing-prompt-injection-in-tool-callin-096aba",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-e40c9b8785",
-      "created_at": "2026-12-12T08:59:35.729359+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "content.md",
-        "caption.md",
-        "slide_01.png",
-        "slide_02.png",
-        "slide_03.png",
-        "slide_04.png",
-        "slide_05.png",
-        "slide_06.png"
-      ],
-      "title": "Context Window Management and Compaction Patterns",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785",
-      "approval_status": "awaiting_approval"
-    }
-  ],
-  "reels": [
-    {
-      "content_id": "cnt-cd46b00a7d",
-      "associated_guide_id": "cnt-9e6ad7bb31",
-      "created_at": "2026-11-30T20:45:39.292121+00:00",
-      "quality_status": "blocked",
-      "assets": [],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_fd0d392549.pdf",
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-11-30-python-generators-vs-lists-for-streaming-e-b00a7d",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-44a58d4d09",
-      "associated_guide_id": null,
-      "created_at": "2026-12-01T04:33:09.739522+00:00",
-      "quality_status": "blocked",
-      "assets": [],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "associated_pdf_url": null,
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-8d4d09",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-094c40214a",
-      "associated_guide_id": "cnt-fea02894cb",
-      "created_at": "2026-12-01T06:03:25.635094+00:00",
-      "quality_status": "blocked",
-      "assets": [],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7a1f8b3450.pdf",
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-40214a",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-24e0047269",
-      "associated_guide_id": "cnt-81764ea4b2",
-      "created_at": "2026-12-01T15:43:34.465758+00:00",
-      "quality_status": "blocked",
-      "assets": [],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c4e1936cea.pdf",
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-047269",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-9b0e7c975c",
-      "associated_guide_id": null,
-      "created_at": "2026-12-01T19:42:11.645199+00:00",
-      "quality_status": "blocked",
-      "assets": [
-        "video.mp4"
-      ],
-      "title": "SQL QUALIFY Clause for Clean Window Filtering",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-sql-qualify-clause-for-clean-window-filter-7c975c",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-04aeefadba",
-      "associated_guide_id": null,
-      "created_at": "2026-12-01T20:41:59.198867+00:00",
-      "quality_status": "blocked",
-      "assets": [
-        "video.mp4"
-      ],
-      "title": "Apache Spark Adaptive Query Execution Explained",
-      "associated_pdf_url": null,
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-apache-spark-adaptive-query-execution-expl-efadba",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-c23d52381c",
-      "associated_guide_id": null,
-      "created_at": "2026-12-01T20:48:57.665591+00:00",
-      "quality_status": "blocked",
-      "assets": [
-        "video.mp4"
-      ],
-      "title": "Databricks Delta Lake Liquid Clustering",
-      "associated_pdf_url": null,
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-databricks-delta-lake-liquid-clustering-52381c",
-      "approval_status": "qa_blocked"
-    },
-    {
-      "content_id": "cnt-7fa769454b",
-      "associated_guide_id": null,
-      "created_at": "2026-12-02T07:01:54.612708+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-a98272907b",
-      "associated_guide_id": "cnt-a0cfce36fa",
-      "created_at": "2026-12-02T07:08:01.776790+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Microsoft Fabric OneLake Shortcuts Architecture",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_76459cee6e.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-dd6b9a6fbe",
-      "associated_guide_id": "cnt-4b11073851",
-      "created_at": "2026-12-02T10:44:28.268251+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "RAG evaluation metrics for production systems",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c020a4c331.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-c561f17c10",
-      "associated_guide_id": null,
-      "created_at": "2026-12-02T10:52:41.355024+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Delta Lake liquid clustering for data engineering",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-delta-lake-liquid-clustering-for-data-engi-f17c10",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-8504978435",
-      "associated_guide_id": "cnt-da6149c2bd",
-      "created_at": "2026-12-02T15:41:23.253827+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Idempotent Pipeline Design with MERGE Upserts",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_25f6792579.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-8a18d15292",
-      "associated_guide_id": null,
-      "created_at": "2026-12-03T04:42:42.014944+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "SCD Type 2 Implementation Patterns in SQL",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-scd-type-2-implementation-patterns-in-sql-d15292",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-a9e3967c13",
-      "associated_guide_id": "cnt-8285d7be76",
-      "created_at": "2026-12-03T16:00:04.895347+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Parquet Row Groups and Predicate Pushdown",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_423dde044f.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-484f8bccfa",
-      "associated_guide_id": null,
-      "created_at": "2026-12-04T03:53:19.540233+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Python Pydantic Validation at Ingestion Boundaries",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-4e4cfe4635",
-      "associated_guide_id": "cnt-98166b2aed",
-      "created_at": "2026-12-04T14:43:49.458203+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Azure Data Factory vs Azure Databricks for ELT",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7feb4701e8.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-azure-data-factory-vs-azure-databricks-for-fe4635",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-5b58af0d7e",
-      "associated_guide_id": null,
-      "created_at": "2026-12-05T03:29:13.020267+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-1b3586643a",
-      "associated_guide_id": "cnt-abe6884eb7",
-      "created_at": "2026-12-05T14:26:05.956035+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "PySpark UDFs vs Native Spark SQL Functions",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_b50d1bbf4a.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-2fbbfadf71",
-      "associated_guide_id": null,
-      "created_at": "2026-12-06T03:18:12.221603+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-medallion-architecture-bronze-silver-gold-fadf71",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-621837c9fd",
-      "associated_guide_id": "cnt-b6cedbd680",
-      "created_at": "2026-12-06T14:21:26.575787+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Change Data Capture with Debezium and Kafka",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_445056dbe2.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-2b0c210fe3",
-      "associated_guide_id": null,
-      "created_at": "2026-12-07T03:27:49.658091+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "SQL CTEs vs Temporary Tables for Query Readability",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea-210fe3",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-eecc8b54a7",
-      "associated_guide_id": "cnt-a0772038e6",
-      "created_at": "2026-12-07T14:42:19.986454+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Airflow Deferrable Operators to Free Worker Slots",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_a93c0882ff.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-07-airflow-deferrable-operators-to-free-worke-8b54a7",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-e0e92cc4f2",
-      "associated_guide_id": null,
-      "created_at": "2026-12-08T03:27:10.765895+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Python Context Managers for Safe Resource Cleanup",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-f56692258b",
-      "associated_guide_id": "cnt-9f3a2b2633",
-      "created_at": "2026-12-08T14:43:59.168423+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Data Engineering Interview: Designing a Deduplication Job",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_942cd73b7c.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-data-engineering-interview-designing-a-ded-92258b",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-ed62346cfb",
-      "associated_guide_id": null,
-      "created_at": "2026-12-09T03:48:15.414710+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Apache Iceberg Hidden Partitioning Explained",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-apache-iceberg-hidden-partitioning-explain-346cfb",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-22a30220c1",
-      "associated_guide_id": "cnt-7d8a5d1006",
-      "created_at": "2026-12-09T15:15:49.446094+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Cloud Architecture: Object Storage vs Block Storage",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7fbb0f8a7f.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-db2b07e34a",
-      "associated_guide_id": null,
-      "created_at": "2026-12-10T04:05:04.435759+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-9d183f26de",
-      "associated_guide_id": "cnt-be907e0f13",
-      "created_at": "2026-12-10T13:48:20.767404+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7484468344.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-5906bf68e4",
-      "associated_guide_id": "cnt-799ce33167",
-      "created_at": "2026-12-10T15:17:55.102087+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.wav"
-      ],
-      "title": "Structured Outputs with JSON Schema for Reliable Agents",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_92ff8da8b6.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-9b249bb3ac",
-      "associated_guide_id": null,
-      "created_at": "2026-12-10T19:21:24.196427+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "ReAct Agent Loop: Thought, Action, Observation",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-1f43d0c797",
-      "associated_guide_id": null,
-      "created_at": "2026-12-10T19:32:08.156720+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Chunking Strategies for Technical Documentation RAG",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-chunking-strategies-for-technical-document-d0c797",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-c4787bab89",
-      "associated_guide_id": null,
-      "created_at": "2026-12-10T19:49:49.535711+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "HNSW vs IVF Flat Indexing in Vector Databases",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hnsw-vs-ivf-flat-indexing-in-vector-databa-7bab89",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-6e1dcd1d64",
-      "associated_guide_id": "cnt-8c7f4acdcf",
-      "created_at": "2026-12-10T19:52:32.161466+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_9dbfe2c938.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-evaluating-rag-pipelines-with-faithfulness-cd1d64",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-02ff02c02e",
-      "associated_guide_id": null,
-      "created_at": "2026-12-11T04:00:34.015203+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-11-agentic-workflows-deterministic-router-vs-02c02e",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-36f4895d1f",
-      "associated_guide_id": "cnt-6ede630705",
-      "created_at": "2026-12-11T15:08:14.118756+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Semantic Caching to Cut LLM Latency and Token Spend",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_637acd1806.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-11-semantic-caching-to-cut-llm-latency-and-to-895d1f",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-a98dad99e6",
-      "associated_guide_id": null,
-      "created_at": "2026-12-12T03:53:47.172906+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Reranking Retrieved Chunks with Cross-Encoders",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-7b6470e5e8",
-      "associated_guide_id": "cnt-a2cd14e2de",
-      "created_at": "2026-12-12T14:43:19.425220+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.wav"
-      ],
-      "title": "Building Idempotent AI Automation Pipelines",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_285d2f1b1f.pdf",
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-03bbdbf014",
-      "associated_guide_id": null,
-      "created_at": "2026-12-13T04:07:35.189183+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "SQL Execution Order Explained",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-13-sql-execution-order-explained-dbf014",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-0860141a54",
-      "associated_guide_id": null,
-      "created_at": "2026-12-14T04:05:59.188531+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "NULL Join Keys Silently Dropping Rows",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-c2460a56a6",
-      "associated_guide_id": null,
-      "created_at": "2026-12-15T03:59:43.773890+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Small Files Problem in Data Lakes",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-15-small-files-problem-in-data-lakes-0a56a6",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-5e87e923fe",
-      "associated_guide_id": null,
-      "created_at": "2026-12-16T03:01:19.325193+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Why LLMs Hallucinate on Your Company Data",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-738656e940",
-      "associated_guide_id": null,
-      "created_at": "2026-12-17T03:05:37.624526+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "COUNT Star vs COUNT Column in SQL",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-17-count-star-vs-count-column-in-sql-56e940",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-b2444cb187",
-      "associated_guide_id": null,
-      "created_at": "2026-12-18T03:08:20.285258+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "Spark Out of Memory Errors and Disk Spill",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-7ab539de1e",
-      "associated_guide_id": null,
-      "created_at": "2026-12-18T06:32:08.922297+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.mp3"
-      ],
-      "title": "ROW_NUMBER vs RANK vs DENSE_RANK",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-1383a43990",
-      "associated_guide_id": null,
-      "created_at": "2026-12-18T10:22:07.030429+00:00",
-      "quality_status": "passed",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.m4a"
-      ],
-      "title": "Star Schema vs Snowflake Schema",
-      "associated_pdf_url": null,
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-star-schema-vs-snowflake-schema-a43990",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-355e6ac915",
-      "associated_guide_id": null,
-      "created_at": "2026-12-18T11:13:42.899096+00:00",
-      "quality_status": "review",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.m4a"
-      ],
-      "title": "Timezone Bugs in Data Pipelines",
-      "associated_pdf_url": null,
-      "quality_score": 4.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915",
-      "approval_status": "awaiting_approval"
-    },
-    {
-      "content_id": "cnt-0fd7eea4dc",
-      "title": "LLM Temperature and Top-p Explained",
-      "created_at": "2026-12-18T22:24:30.702143+00:00",
-      "approval_status": "awaiting_approval",
-      "quality_status": "review",
-      "quality_score": 4.5,
-      "associated_guide_id": null,
-      "associated_pdf_url": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-llm-temperature-and-top-p-explained-eea4dc",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.m4a"
-      ]
-    },
-    {
-      "content_id": "cnt-5fd1553c4d",
-      "title": "Data Quality Checks Every Pipeline Needs",
-      "created_at": "2026-12-18T22:46:59.143677+00:00",
-      "approval_status": "awaiting_approval",
-      "quality_status": "review",
-      "quality_score": 4.5,
-      "associated_guide_id": "cnt-91caf9c96d",
-      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_84b9306dc9.pdf",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-data-quality-checks-every-pipeline-needs-553c4d",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.m4a"
-      ]
-    },
-    {
-      "content_id": "cnt-141d1d3a88",
-      "title": "Clickstream Pipeline System Design Question",
-      "created_at": "2026-12-19T16:32:19.973337+00:00",
-      "approval_status": "awaiting_approval",
-      "quality_status": "review",
-      "quality_score": 4.0,
-      "associated_guide_id": null,
-      "associated_pdf_url": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-19-clickstream-pipeline-system-design-questio-1d3a88",
-      "assets": [
-        "script.md",
-        "caption.md",
-        "video.mp4",
-        "cover.jpg",
-        "audio.m4a"
-      ]
-    }
-  ],
-  "updated_at": "2026-12-19T16:32:19.998261+00:00",
-  "version": "1.0",
   "research": [
     {
       "content_id": "brief-95559",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-11-30T20:45:29.909389+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-11-30-python-generators-vs-lists-for-streaming-e--95559",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-11-30-python-generators-vs-lists-for-streaming-e--95559"
     },
     {
       "content_id": "brief-88344",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T04:33:02.228119+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--88344",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--88344"
     },
     {
       "content_id": "brief-45965",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T06:03:15.620479+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--45965",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--45965"
     },
     {
       "content_id": "brief-37954",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T10:06:13.490260+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--37954",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--37954"
     },
     {
       "content_id": "brief-79436",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-01T15:43:21.331063+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--79436",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-python-generators-vs-lists-for-streaming-e--79436"
     },
     {
       "content_id": "brief-52613",
+      "title": "SQL QUALIFY Clause for Clean Window Filtering",
       "created_at": "2026-12-01T19:41:55.995116+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-sql-qualify-clause-for-clean-window-filter--52613",
-      "title": "SQL QUALIFY Clause for Clean Window Filtering"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-sql-qualify-clause-for-clean-window-filter--52613"
     },
     {
       "content_id": "brief-33141879",
+      "title": "PySpark Broadcast Joins vs Shuffle Joins",
       "created_at": "2026-12-01T20:32:18.928762+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-141879",
-      "title": "PySpark Broadcast Joins vs Shuffle Joins"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-141879"
     },
     {
       "content_id": "brief-500db30b",
+      "title": "Apache Spark Adaptive Query Execution Explained",
       "created_at": "2026-12-01T20:41:16.779529+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-apache-spark-adaptive-query-execution-expl-0db30b",
-      "title": "Apache Spark Adaptive Query Execution Explained"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-apache-spark-adaptive-query-execution-expl-0db30b"
     },
     {
       "content_id": "brief-b14b5f26",
+      "title": "Databricks Delta Lake Liquid Clustering",
       "created_at": "2026-12-01T20:48:23.399702+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-databricks-delta-lake-liquid-clustering-4b5f26",
-      "title": "Databricks Delta Lake Liquid Clustering"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-01-databricks-delta-lake-liquid-clustering-4b5f26"
     },
     {
       "content_id": "brief-28066",
+      "title": "Python Generators vs Lists for Streaming ETL",
       "created_at": "2026-12-02T07:01:50.397308+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-python-generators-vs-lists-for-streaming-e--28066",
-      "title": "Python Generators vs Lists for Streaming ETL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-python-generators-vs-lists-for-streaming-e--28066"
     },
     {
       "content_id": "brief-55856",
+      "title": "Snowflake Dynamic Tables vs Streams and Tasks",
       "created_at": "2026-12-02T07:02:49.206883+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-snowflake-dynamic-tables-vs-streams-and-ta--55856",
-      "title": "Snowflake Dynamic Tables vs Streams and Tasks"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-snowflake-dynamic-tables-vs-streams-and-ta--55856"
     },
     {
       "content_id": "brief-18797",
+      "title": "Microsoft Fabric OneLake Shortcuts Architecture",
       "created_at": "2026-12-02T07:07:36.563683+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-microsoft-fabric-onelake-shortcuts-archite--18797",
-      "title": "Microsoft Fabric OneLake Shortcuts Architecture"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-microsoft-fabric-onelake-shortcuts-archite--18797"
     },
     {
       "content_id": "brief-93895",
+      "title": "BigQuery Partitioning vs Clustering Cost Control",
       "created_at": "2026-12-02T10:00:18.921140+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-bigquery-partitioning-vs-clustering-cost-c--93895",
-      "title": "BigQuery Partitioning vs Clustering Cost Control"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-bigquery-partitioning-vs-clustering-cost-c--93895"
     },
     {
       "content_id": "brief-09917",
+      "title": "Airflow dynamic task mapping for fan-out pipelines",
       "created_at": "2026-12-02T10:43:18.919106+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-airflow-dynamic-task-mapping-for-fan-out-p--09917",
-      "title": "Airflow dynamic task mapping for fan-out pipelines"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-airflow-dynamic-task-mapping-for-fan-out-p--09917"
     },
     {
       "content_id": "brief-65845",
+      "title": "RAG evaluation metrics for production systems",
       "created_at": "2026-12-02T10:43:58.575131+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-rag-evaluation-metrics-for-production-syst--65845",
-      "title": "RAG evaluation metrics for production systems"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-rag-evaluation-metrics-for-production-syst--65845"
     },
     {
       "content_id": "brief-29124",
+      "title": "Delta Lake liquid clustering for data engineering",
       "created_at": "2026-12-02T10:52:19.593487+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-delta-lake-liquid-clustering-for-data-engi--29124",
-      "title": "Delta Lake liquid clustering for data engineering"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-delta-lake-liquid-clustering-for-data-engi--29124"
     },
     {
       "content_id": "brief-16102",
+      "title": "Idempotent Pipeline Design with MERGE Upserts",
       "created_at": "2026-12-02T15:40:41.057433+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-idempotent-pipeline-design-with-merge-upse--16102",
-      "title": "Idempotent Pipeline Design with MERGE Upserts"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-02-idempotent-pipeline-design-with-merge-upse--16102"
     },
     {
       "content_id": "brief-90975",
+      "title": "SCD Type 2 Implementation Patterns in SQL",
       "created_at": "2026-12-03T04:42:31.790708+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-scd-type-2-implementation-patterns-in-sql--90975",
-      "title": "SCD Type 2 Implementation Patterns in SQL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-scd-type-2-implementation-patterns-in-sql--90975"
     },
     {
       "content_id": "brief-55345",
+      "title": "Handling Late-Arriving Data in Event Pipelines",
       "created_at": "2026-12-03T10:10:54.336226+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-handling-late-arriving-data-in-event-pipel--55345",
-      "title": "Handling Late-Arriving Data in Event Pipelines"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-handling-late-arriving-data-in-event-pipel--55345"
     },
     {
       "content_id": "brief-83702",
+      "title": "Parquet Row Groups and Predicate Pushdown",
       "created_at": "2026-12-03T15:59:40.963644+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-parquet-row-groups-and-predicate-pushdown--83702",
-      "title": "Parquet Row Groups and Predicate Pushdown"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-03-parquet-row-groups-and-predicate-pushdown--83702"
     },
     {
       "content_id": "brief-73873",
+      "title": "Python Pydantic Validation at Ingestion Boundaries",
       "created_at": "2026-12-04T03:53:00.769999+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-python-pydantic-validation-at-ingestion-bo--73873",
-      "title": "Python Pydantic Validation at Ingestion Boundaries"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-python-pydantic-validation-at-ingestion-bo--73873"
     },
     {
       "content_id": "brief-36025",
+      "title": "SQL Indexing: B-Tree vs Covering Indexes",
       "created_at": "2026-12-04T08:47:05.854684+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-sql-indexing-b-tree-vs-covering-indexes--36025",
-      "title": "SQL Indexing: B-Tree vs Covering Indexes"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-sql-indexing-b-tree-vs-covering-indexes--36025"
     },
     {
       "content_id": "brief-71623",
+      "title": "Azure Data Factory vs Azure Databricks for ELT",
       "created_at": "2026-12-04T14:43:24.174125+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-azure-data-factory-vs-azure-databricks-for--71623",
-      "title": "Azure Data Factory vs Azure Databricks for ELT"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-04-azure-data-factory-vs-azure-databricks-for--71623"
     },
     {
       "content_id": "brief-44844",
+      "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
       "created_at": "2026-12-05T03:29:00.961980+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie--44844",
-      "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie--44844"
     },
     {
       "content_id": "brief-57507",
+      "title": "Delta Lake Time Travel and Vacuum Retention",
       "created_at": "2026-12-05T08:30:15.616747+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-delta-lake-time-travel-and-vacuum-retentio--57507",
-      "title": "Delta Lake Time Travel and Vacuum Retention"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-delta-lake-time-travel-and-vacuum-retentio--57507"
     },
     {
       "content_id": "brief-91398",
+      "title": "PySpark UDFs vs Native Spark SQL Functions",
       "created_at": "2026-12-05T14:25:37.309896+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions--91398",
-      "title": "PySpark UDFs vs Native Spark SQL Functions"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions--91398"
     },
     {
       "content_id": "brief-25880",
+      "title": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
       "created_at": "2026-12-06T03:18:01.759984+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-medallion-architecture-bronze-silver-gold--25880",
-      "title": "Medallion Architecture: Bronze, Silver, Gold Boundaries"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-medallion-architecture-bronze-silver-gold--25880"
     },
     {
       "content_id": "brief-78044",
+      "title": "Data Contracts Between Producers and Consumers",
       "created_at": "2026-12-06T08:27:03.259491+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-data-contracts-between-producers-and-consu--78044",
-      "title": "Data Contracts Between Producers and Consumers"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-data-contracts-between-producers-and-consu--78044"
     },
     {
       "content_id": "brief-95080",
+      "title": "Change Data Capture with Debezium and Kafka",
       "created_at": "2026-12-06T14:21:06.057225+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-change-data-capture-with-debezium-and-kafk--95080",
-      "title": "Change Data Capture with Debezium and Kafka"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-06-change-data-capture-with-debezium-and-kafk--95080"
     },
     {
       "content_id": "brief-85231",
+      "title": "SQL CTEs vs Temporary Tables for Query Readability",
       "created_at": "2026-12-07T03:27:28.760395+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea--85231",
-      "title": "SQL CTEs vs Temporary Tables for Query Readability"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea--85231"
     },
     {
       "content_id": "brief-50600",
+      "title": "Snowflake Micro-Partitions and Clustering Keys",
       "created_at": "2026-12-07T09:04:27.360151+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-snowflake-micro-partitions-and-clustering--50600",
-      "title": "Snowflake Micro-Partitions and Clustering Keys"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-snowflake-micro-partitions-and-clustering--50600"
     },
     {
       "content_id": "brief-05408",
+      "title": "Airflow Deferrable Operators to Free Worker Slots",
       "created_at": "2026-12-07T14:41:53.721622+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-airflow-deferrable-operators-to-free-worke--05408",
-      "title": "Airflow Deferrable Operators to Free Worker Slots"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-07-airflow-deferrable-operators-to-free-worke--05408"
     },
     {
       "content_id": "brief-81111",
+      "title": "Python Context Managers for Safe Resource Cleanup",
       "created_at": "2026-12-08T03:26:54.763549+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-python-context-managers-for-safe-resource--81111",
-      "title": "Python Context Managers for Safe Resource Cleanup"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-python-context-managers-for-safe-resource--81111"
     },
     {
       "content_id": "brief-73574",
+      "title": "Designing Partition Keys to Prevent Data Skew",
       "created_at": "2026-12-08T08:44:20.269271+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-designing-partition-keys-to-prevent-data-s--73574",
-      "title": "Designing Partition Keys to Prevent Data Skew"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-designing-partition-keys-to-prevent-data-s--73574"
     },
     {
       "content_id": "brief-95849",
+      "title": "Data Engineering Interview: Designing a Deduplication Job",
       "created_at": "2026-12-08T14:43:12.320010+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-data-engineering-interview-designing-a-ded--95849",
-      "title": "Data Engineering Interview: Designing a Deduplication Job"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-08-data-engineering-interview-designing-a-ded--95849"
     },
     {
       "content_id": "brief-86673",
+      "title": "Apache Iceberg Hidden Partitioning Explained",
       "created_at": "2026-12-09T03:47:56.965456+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-apache-iceberg-hidden-partitioning-explain--86673",
-      "title": "Apache Iceberg Hidden Partitioning Explained"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-apache-iceberg-hidden-partitioning-explain--86673"
     },
     {
       "content_id": "brief-52708",
+      "title": "Backfilling Partitioned Pipelines Safely",
       "created_at": "2026-12-09T09:34:21.122285+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-backfilling-partitioned-pipelines-safely--52708",
-      "title": "Backfilling Partitioned Pipelines Safely"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-backfilling-partitioned-pipelines-safely--52708"
     },
     {
       "content_id": "brief-26378",
+      "title": "Cloud Architecture: Object Storage vs Block Storage",
       "created_at": "2026-12-09T15:15:19.725785+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-cloud-architecture-object-storage-vs-block--26378",
-      "title": "Cloud Architecture: Object Storage vs Block Storage"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-09-cloud-architecture-object-storage-vs-block--26378"
     },
     {
       "content_id": "brief-53162",
+      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
       "created_at": "2026-12-10T04:04:42.123039+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-data-engineering-interview-batch-vs-micro--53162",
-      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-data-engineering-interview-batch-vs-micro--53162"
     },
     {
       "content_id": "brief-66216",
+      "title": "Model Context Protocol (MCP) Tools vs Resources",
       "created_at": "2026-12-10T09:38:38.456382+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-model-context-protocol-mcp-tools-vs-resour--66216",
-      "title": "Model Context Protocol (MCP) Tools vs Resources"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-model-context-protocol-mcp-tools-vs-resour--66216"
     },
     {
       "content_id": "brief-84914",
+      "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
       "created_at": "2026-12-10T13:47:26.079777+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi--84914",
-      "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi--84914"
     },
     {
       "content_id": "brief-06217",
+      "title": "Structured Outputs with JSON Schema for Reliable Agents",
       "created_at": "2026-12-10T15:17:36.639785+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-structured-outputs-with-json-schema-for-re--06217",
-      "title": "Structured Outputs with JSON Schema for Reliable Agents"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-structured-outputs-with-json-schema-for-re--06217"
     },
     {
       "content_id": "brief-70559",
+      "title": "ReAct Agent Loop: Thought, Action, Observation",
       "created_at": "2026-12-10T19:20:58.511824+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-react-agent-loop-thought-action-observatio--70559",
-      "title": "ReAct Agent Loop: Thought, Action, Observation"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-react-agent-loop-thought-action-observatio--70559"
     },
     {
       "content_id": "brief-21348",
+      "title": "Chunking Strategies for Technical Documentation RAG",
       "created_at": "2026-12-10T19:31:53.173222+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-chunking-strategies-for-technical-document--21348",
-      "title": "Chunking Strategies for Technical Documentation RAG"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-chunking-strategies-for-technical-document--21348"
     },
     {
       "content_id": "brief-92663",
+      "title": "HNSW vs IVF Flat Indexing in Vector Databases",
       "created_at": "2026-12-10T19:49:19.438012+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-hnsw-vs-ivf-flat-indexing-in-vector-databa--92663",
-      "title": "HNSW vs IVF Flat Indexing in Vector Databases"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-hnsw-vs-ivf-flat-indexing-in-vector-databa--92663"
     },
     {
       "content_id": "brief-33001",
+      "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
       "created_at": "2026-12-10T19:52:14.863349+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-evaluating-rag-pipelines-with-faithfulness--33001",
-      "title": "Evaluating RAG Pipelines with Faithfulness and Recall"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-10-evaluating-rag-pipelines-with-faithfulness--33001"
     },
     {
       "content_id": "brief-18652",
+      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
       "created_at": "2026-12-11T04:00:23.545433+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-agentic-workflows-deterministic-router-vs--18652",
-      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-agentic-workflows-deterministic-router-vs--18652"
     },
     {
       "content_id": "brief-53065",
+      "title": "Preventing Prompt Injection in Tool-Calling Agents",
       "created_at": "2026-12-11T09:24:39.000585+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-preventing-prompt-injection-in-tool-callin--53065",
-      "title": "Preventing Prompt Injection in Tool-Calling Agents"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-preventing-prompt-injection-in-tool-callin--53065"
     },
     {
       "content_id": "brief-47989",
+      "title": "Semantic Caching to Cut LLM Latency and Token Spend",
       "created_at": "2026-12-11T15:07:28.989762+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-semantic-caching-to-cut-llm-latency-and-to--47989",
-      "title": "Semantic Caching to Cut LLM Latency and Token Spend"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-11-semantic-caching-to-cut-llm-latency-and-to--47989"
     },
     {
       "content_id": "brief-95917",
+      "title": "Reranking Retrieved Chunks with Cross-Encoders",
       "created_at": "2026-12-12T03:53:36.676194+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-reranking-retrieved-chunks-with-cross-enco--95917",
-      "title": "Reranking Retrieved Chunks with Cross-Encoders"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-reranking-retrieved-chunks-with-cross-enco--95917"
     },
     {
       "content_id": "brief-37284",
+      "title": "Context Window Management and Compaction Patterns",
       "created_at": "2026-12-12T08:59:35.351013+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-context-window-management-and-compaction-p--37284",
-      "title": "Context Window Management and Compaction Patterns"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-context-window-management-and-compaction-p--37284"
     },
     {
       "content_id": "brief-46475",
+      "title": "Building Idempotent AI Automation Pipelines",
       "created_at": "2026-12-12T14:43:01.838771+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-building-idempotent-ai-automation-pipeline--46475",
-      "title": "Building Idempotent AI Automation Pipelines"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-12-building-idempotent-ai-automation-pipeline--46475"
     },
     {
       "content_id": "brief-80075",
+      "title": "SQL Execution Order Explained",
       "created_at": "2026-12-13T04:07:23.884046+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-13-sql-execution-order-explained--80075",
-      "title": "SQL Execution Order Explained"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-13-sql-execution-order-explained--80075"
     },
     {
       "content_id": "brief-19116",
+      "title": "NULL Join Keys Silently Dropping Rows",
       "created_at": "2026-12-14T04:05:52.588598+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-14-null-join-keys-silently-dropping-rows--19116",
-      "title": "NULL Join Keys Silently Dropping Rows"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-14-null-join-keys-silently-dropping-rows--19116"
     },
     {
       "content_id": "brief-07295",
+      "title": "Small Files Problem in Data Lakes",
       "created_at": "2026-12-15T03:59:36.957477+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-15-small-files-problem-in-data-lakes--07295",
-      "title": "Small Files Problem in Data Lakes"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-15-small-files-problem-in-data-lakes--07295"
     },
     {
       "content_id": "brief-43859",
+      "title": "Why LLMs Hallucinate on Your Company Data",
       "created_at": "2026-12-16T03:01:13.352442+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-16-why-llms-hallucinate-on-your-company-data--43859",
-      "title": "Why LLMs Hallucinate on Your Company Data"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-16-why-llms-hallucinate-on-your-company-data--43859"
     },
     {
       "content_id": "brief-80563",
+      "title": "COUNT Star vs COUNT Column in SQL",
       "created_at": "2026-12-17T03:05:28.528166+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-17-count-star-vs-count-column-in-sql--80563",
-      "title": "COUNT Star vs COUNT Column in SQL"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-17-count-star-vs-count-column-in-sql--80563"
     },
     {
       "content_id": "brief-08963",
+      "title": "Spark Out of Memory Errors and Disk Spill",
       "created_at": "2026-12-18T03:08:15.270891+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-spark-out-of-memory-errors-and-disk-spill--08963",
-      "title": "Spark Out of Memory Errors and Disk Spill"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-spark-out-of-memory-errors-and-disk-spill--08963"
     },
     {
       "content_id": "sql-row-number-rank-dense-rank",
+      "title": "ROW_NUMBER vs RANK vs DENSE_RANK",
       "created_at": "2026-12-18T06:30:24.550248+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-row-number-vs-rank-vs-dense-rank-e-rank",
-      "title": "ROW_NUMBER vs RANK vs DENSE_RANK"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-row-number-vs-rank-vs-dense-rank-e-rank"
     },
     {
       "content_id": "text-to-sql-agents-breakdowns",
+      "title": "Text-to-SQL Agents: Where They Break",
       "created_at": "2026-12-18T07:32:07.314233+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-text-to-sql-agents-where-they-break-kdowns",
-      "title": "Text-to-SQL Agents: Where They Break"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-text-to-sql-agents-where-they-break-kdowns"
     },
     {
       "content_id": "dw-star-vs-snowflake-001",
+      "title": "Star Schema vs Snowflake Schema",
       "created_at": "2026-12-18T10:20:36.860709+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-star-schema-vs-snowflake-schema-ke-001",
-      "title": "Star Schema vs Snowflake Schema"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-star-schema-vs-snowflake-schema-ke-001"
     },
     {
       "content_id": "brief-06225",
+      "title": "Timezone Bugs in Data Pipelines",
       "created_at": "2026-12-18T11:12:09.071886+00:00",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-timezone-bugs-in-data-pipelines--06225",
-      "title": "Timezone Bugs in Data Pipelines"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-18-timezone-bugs-in-data-pipelines--06225"
     },
     {
       "content_id": "brief-54718",
@@ -2022,304 +1199,1156 @@
       "title": "Clickstream Pipeline System Design Question",
       "created_at": "2026-12-19T16:28:42.064613+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-clickstream-pipeline-system-design-questio--51481"
+    },
+    {
+      "content_id": "brief-04093",
+      "title": "Clickstream Pipeline System Design Question",
+      "created_at": "2026-12-19T16:28:51.382563+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-clickstream-pipeline-system-design-questio--04093"
     }
   ],
-  "guides": [
+  "carousels": [
     {
-      "content_id": "cnt-9e6ad7bb31",
-      "created_at": "2026-11-30T20:45:39.880127+00:00",
       "quality_status": "blocked",
-      "associated_reel_id": "cnt-cd46b00a7d",
-      "title": "Python Generators vs Lists for Streaming ETL",
+      "approval_status": "qa_blocked",
       "assets": [],
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-11-30-python-generators-vs-lists-for-streaming-e-d7bb31",
-      "approval_status": "qa_blocked"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-python-generators-vs-lists-for-streaming-e-3000db",
+      "content_id": "cnt-d1223000db",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T10:06:13.937842+00:00",
+      "quality_score": null
     },
     {
-      "content_id": "cnt-fea02894cb",
-      "created_at": "2026-12-01T06:03:26.912711+00:00",
       "quality_status": "blocked",
-      "associated_reel_id": "cnt-094c40214a",
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "assets": [],
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-2894cb",
-      "approval_status": "qa_blocked"
+      "approval_status": "qa_blocked",
+      "assets": [
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-01-pyspark-broadcast-joins-vs-shuffle-joins-e0d42d",
+      "content_id": "cnt-9d2de0d42d",
+      "title": "PySpark Broadcast Joins vs Shuffle Joins",
+      "created_at": "2026-12-01T20:32:19.565559+00:00",
+      "quality_score": 8.0
     },
     {
-      "content_id": "cnt-81764ea4b2",
-      "created_at": "2026-12-01T15:43:35.319634+00:00",
-      "quality_status": "blocked",
-      "associated_reel_id": "cnt-24e0047269",
-      "title": "Python Generators vs Lists for Streaming ETL",
-      "assets": [],
-      "quality_score": null,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-python-generators-vs-lists-for-streaming-e-4ea4b2",
-      "approval_status": "qa_blocked"
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-snowflake-dynamic-tables-vs-streams-and-ta-214b45",
+      "content_id": "cnt-b748214b45",
+      "title": "Snowflake Dynamic Tables vs Streams and Tasks",
+      "created_at": "2026-12-02T07:02:49.520435+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-c3a6f222db",
-      "created_at": "2026-12-01T19:42:12.100675+00:00",
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-bigquery-partitioning-vs-clustering-cost-c-024f13",
+      "content_id": "cnt-8671024f13",
+      "title": "BigQuery Partitioning vs Clustering Cost Control",
+      "created_at": "2026-12-02T10:00:19.235046+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-02-airflow-dynamic-task-mapping-for-fan-out-p-c47740",
+      "content_id": "cnt-7cf5c47740",
+      "title": "Airflow dynamic task mapping for fan-out pipelines",
+      "created_at": "2026-12-02T10:43:19.414585+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-03-handling-late-arriving-data-in-event-pipel-edc27c",
+      "content_id": "cnt-e9faedc27c",
+      "title": "Handling Late-Arriving Data in Event Pipelines",
+      "created_at": "2026-12-03T10:10:54.822637+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-04-sql-indexing-b-tree-vs-covering-indexes-be259a",
+      "content_id": "cnt-1b27be259a",
+      "title": "SQL Indexing: B-Tree vs Covering Indexes",
+      "created_at": "2026-12-04T08:47:06.170106+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-05-delta-lake-time-travel-and-vacuum-retentio-768798",
+      "content_id": "cnt-1c14768798",
+      "title": "Delta Lake Time Travel and Vacuum Retention",
+      "created_at": "2026-12-05T08:30:16.103008+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-06-data-contracts-between-producers-and-consu-c0a8ff",
+      "content_id": "cnt-5e3ac0a8ff",
+      "title": "Data Contracts Between Producers and Consumers",
+      "created_at": "2026-12-06T08:27:03.619763+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-07-snowflake-micro-partitions-and-clustering-ec956e",
+      "content_id": "cnt-51efec956e",
+      "title": "Snowflake Micro-Partitions and Clustering Keys",
+      "created_at": "2026-12-07T09:04:27.673458+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-08-designing-partition-keys-to-prevent-data-s-1dc9c2",
+      "content_id": "cnt-5a391dc9c2",
+      "title": "Designing Partition Keys to Prevent Data Skew",
+      "created_at": "2026-12-08T08:44:20.650173+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-09-backfilling-partitioned-pipelines-safely-238b9d",
+      "content_id": "cnt-ad6d238b9d",
+      "title": "Backfilling Partitioned Pipelines Safely",
+      "created_at": "2026-12-09T09:34:21.591782+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-10-model-context-protocol-mcp-tools-vs-resour-290909",
+      "content_id": "cnt-0826290909",
+      "title": "Model Context Protocol (MCP) Tools vs Resources",
+      "created_at": "2026-12-10T09:38:38.817609+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-11-preventing-prompt-injection-in-tool-callin-096aba",
+      "content_id": "cnt-c91f096aba",
+      "title": "Preventing Prompt Injection in Tool-Calling Agents",
+      "created_at": "2026-12-11T09:24:39.392469+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "assets": [
+        "content.md",
+        "caption.md",
+        "slide_01.png",
+        "slide_02.png",
+        "slide_03.png",
+        "slide_04.png",
+        "slide_05.png",
+        "slide_06.png"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/carousels/2026-12-12-context-window-management-and-compaction-p-9b8785",
+      "content_id": "cnt-e40c9b8785",
+      "title": "Context Window Management and Compaction Patterns",
+      "created_at": "2026-12-12T08:59:35.729359+00:00",
+      "quality_score": 8.8
+    }
+  ],
+  "reels": [
+    {
       "quality_status": "blocked",
-      "associated_reel_id": null,
+      "approval_status": "qa_blocked",
+      "associated_guide_id": "cnt-9e6ad7bb31",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-11-30-python-generators-vs-lists-for-streaming-e-b00a7d",
+      "content_id": "cnt-cd46b00a7d",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_fd0d392549.pdf",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-11-30T20:45:39.292121+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "associated_guide_id": null,
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-8d4d09",
+      "content_id": "cnt-44a58d4d09",
+      "associated_pdf_url": null,
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T04:33:09.739522+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "associated_guide_id": "cnt-fea02894cb",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-40214a",
+      "content_id": "cnt-094c40214a",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7a1f8b3450.pdf",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T06:03:25.635094+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "associated_guide_id": "cnt-81764ea4b2",
+      "assets": [],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-python-generators-vs-lists-for-streaming-e-047269",
+      "content_id": "cnt-24e0047269",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c4e1936cea.pdf",
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-01T15:43:34.465758+00:00",
+      "quality_score": null
+    },
+    {
+      "quality_status": "blocked",
+      "approval_status": "qa_blocked",
+      "associated_guide_id": null,
+      "assets": [
+        "video.mp4"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-sql-qualify-clause-for-clean-window-filter-7c975c",
+      "content_id": "cnt-9b0e7c975c",
+      "associated_pdf_url": null,
       "title": "SQL QUALIFY Clause for Clean Window Filtering",
-      "assets": [
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-sql-qualify-clause-for-clean-window-filter-f222db",
-      "approval_status": "qa_blocked"
+      "created_at": "2026-12-01T19:42:11.645199+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-6095a1d9d1",
-      "created_at": "2026-12-01T20:41:59.623474+00:00",
       "quality_status": "blocked",
-      "associated_reel_id": null,
+      "approval_status": "qa_blocked",
+      "associated_guide_id": null,
+      "assets": [
+        "video.mp4"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-apache-spark-adaptive-query-execution-expl-efadba",
+      "content_id": "cnt-04aeefadba",
+      "associated_pdf_url": null,
       "title": "Apache Spark Adaptive Query Execution Explained",
-      "assets": [
-        "guide.pdf"
-      ],
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-apache-spark-adaptive-query-execution-expl-a1d9d1",
-      "approval_status": "qa_blocked"
+      "created_at": "2026-12-01T20:41:59.198867+00:00",
+      "quality_score": 8.0
     },
     {
-      "content_id": "cnt-9d81891f81",
-      "created_at": "2026-12-01T20:48:58.122131+00:00",
       "quality_status": "blocked",
-      "associated_reel_id": null,
+      "approval_status": "qa_blocked",
+      "associated_guide_id": null,
+      "assets": [
+        "video.mp4"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-01-databricks-delta-lake-liquid-clustering-52381c",
+      "content_id": "cnt-c23d52381c",
+      "associated_pdf_url": null,
       "title": "Databricks Delta Lake Liquid Clustering",
-      "assets": [
-        "guide.pdf"
-      ],
-      "quality_score": 8.0,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-01-databricks-delta-lake-liquid-clustering-891f81",
-      "approval_status": "qa_blocked"
+      "created_at": "2026-12-01T20:48:57.665591+00:00",
+      "quality_score": 8.0
     },
     {
-      "content_id": "cnt-a0cfce36fa",
-      "created_at": "2026-12-02T07:08:02.175600+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-a98272907b",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-python-generators-vs-lists-for-streaming-e-69454b",
+      "content_id": "cnt-7fa769454b",
+      "associated_pdf_url": null,
+      "title": "Python Generators vs Lists for Streaming ETL",
+      "created_at": "2026-12-02T07:01:54.612708+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-a0cfce36fa",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-72907b",
+      "content_id": "cnt-a98272907b",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_76459cee6e.pdf",
       "title": "Microsoft Fabric OneLake Shortcuts Architecture",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-microsoft-fabric-onelake-shortcuts-archite-ce36fa",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-02T07:08:01.776790+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-4b11073851",
-      "created_at": "2026-12-02T10:44:28.709322+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-dd6b9a6fbe",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-4b11073851",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-rag-evaluation-metrics-for-production-syst-9a6fbe",
+      "content_id": "cnt-dd6b9a6fbe",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_c020a4c331.pdf",
       "title": "RAG evaluation metrics for production systems",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-rag-evaluation-metrics-for-production-syst-073851",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-02T10:44:28.268251+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-da6149c2bd",
-      "created_at": "2026-12-02T15:41:25.764117+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-8504978435",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-delta-lake-liquid-clustering-for-data-engi-f17c10",
+      "content_id": "cnt-c561f17c10",
+      "associated_pdf_url": null,
+      "title": "Delta Lake liquid clustering for data engineering",
+      "created_at": "2026-12-02T10:52:41.355024+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-da6149c2bd",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-02-idempotent-pipeline-design-with-merge-upse-978435",
+      "content_id": "cnt-8504978435",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_25f6792579.pdf",
       "title": "Idempotent Pipeline Design with MERGE Upserts",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-02-idempotent-pipeline-design-with-merge-upse-49c2bd",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-02T15:41:23.253827+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-8285d7be76",
-      "created_at": "2026-12-03T16:00:05.300097+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-a9e3967c13",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-scd-type-2-implementation-patterns-in-sql-d15292",
+      "content_id": "cnt-8a18d15292",
+      "associated_pdf_url": null,
+      "title": "SCD Type 2 Implementation Patterns in SQL",
+      "created_at": "2026-12-03T04:42:42.014944+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-8285d7be76",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-03-parquet-row-groups-and-predicate-pushdown-967c13",
+      "content_id": "cnt-a9e3967c13",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_423dde044f.pdf",
       "title": "Parquet Row Groups and Predicate Pushdown",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-03-parquet-row-groups-and-predicate-pushdown-d7be76",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-03T16:00:04.895347+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-98166b2aed",
-      "created_at": "2026-12-04T14:43:49.840503+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-4e4cfe4635",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-python-pydantic-validation-at-ingestion-bo-8bccfa",
+      "content_id": "cnt-484f8bccfa",
+      "associated_pdf_url": null,
+      "title": "Python Pydantic Validation at Ingestion Boundaries",
+      "created_at": "2026-12-04T03:53:19.540233+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-98166b2aed",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-04-azure-data-factory-vs-azure-databricks-for-fe4635",
+      "content_id": "cnt-4e4cfe4635",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7feb4701e8.pdf",
       "title": "Azure Data Factory vs Azure Databricks for ELT",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-04-azure-data-factory-vs-azure-databricks-for-6b2aed",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-04T14:43:49.458203+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-abe6884eb7",
-      "created_at": "2026-12-05T14:26:06.449348+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-1b3586643a",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-gcp-pub-sub-dead-letter-topics-for-resilie-af0d7e",
+      "content_id": "cnt-5b58af0d7e",
+      "associated_pdf_url": null,
+      "title": "GCP Pub/Sub Dead-Letter Topics for Resilient Ingestion",
+      "created_at": "2026-12-05T03:29:13.020267+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-abe6884eb7",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-86643a",
+      "content_id": "cnt-1b3586643a",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_b50d1bbf4a.pdf",
       "title": "PySpark UDFs vs Native Spark SQL Functions",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-05-pyspark-udfs-vs-native-spark-sql-functions-884eb7",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-05T14:26:05.956035+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-b6cedbd680",
-      "created_at": "2026-12-06T14:21:27.160592+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-621837c9fd",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-medallion-architecture-bronze-silver-gold-fadf71",
+      "content_id": "cnt-2fbbfadf71",
+      "associated_pdf_url": null,
+      "title": "Medallion Architecture: Bronze, Silver, Gold Boundaries",
+      "created_at": "2026-12-06T03:18:12.221603+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-b6cedbd680",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-06-change-data-capture-with-debezium-and-kafk-37c9fd",
+      "content_id": "cnt-621837c9fd",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_445056dbe2.pdf",
       "title": "Change Data Capture with Debezium and Kafka",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-06-change-data-capture-with-debezium-and-kafk-dbd680",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-06T14:21:26.575787+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-a0772038e6",
-      "created_at": "2026-12-07T14:42:20.480718+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-eecc8b54a7",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-07-sql-ctes-vs-temporary-tables-for-query-rea-210fe3",
+      "content_id": "cnt-2b0c210fe3",
+      "associated_pdf_url": null,
+      "title": "SQL CTEs vs Temporary Tables for Query Readability",
+      "created_at": "2026-12-07T03:27:49.658091+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-a0772038e6",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-07-airflow-deferrable-operators-to-free-worke-8b54a7",
+      "content_id": "cnt-eecc8b54a7",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_a93c0882ff.pdf",
       "title": "Airflow Deferrable Operators to Free Worker Slots",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-07-airflow-deferrable-operators-to-free-worke-2038e6",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-07T14:42:19.986454+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-9f3a2b2633",
-      "created_at": "2026-12-08T14:43:59.678461+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-f56692258b",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-python-context-managers-for-safe-resource-2cc4f2",
+      "content_id": "cnt-e0e92cc4f2",
+      "associated_pdf_url": null,
+      "title": "Python Context Managers for Safe Resource Cleanup",
+      "created_at": "2026-12-08T03:27:10.765895+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-9f3a2b2633",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-08-data-engineering-interview-designing-a-ded-92258b",
+      "content_id": "cnt-f56692258b",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_942cd73b7c.pdf",
       "title": "Data Engineering Interview: Designing a Deduplication Job",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-08-data-engineering-interview-designing-a-ded-2b2633",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-08T14:43:59.168423+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-7d8a5d1006",
-      "created_at": "2026-12-09T15:15:50.030395+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-22a30220c1",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-apache-iceberg-hidden-partitioning-explain-346cfb",
+      "content_id": "cnt-ed62346cfb",
+      "associated_pdf_url": null,
+      "title": "Apache Iceberg Hidden Partitioning Explained",
+      "created_at": "2026-12-09T03:48:15.414710+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-7d8a5d1006",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-09-cloud-architecture-object-storage-vs-block-0220c1",
+      "content_id": "cnt-22a30220c1",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7fbb0f8a7f.pdf",
       "title": "Cloud Architecture: Object Storage vs Block Storage",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-09-cloud-architecture-object-storage-vs-block-5d1006",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-09T15:15:49.446094+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-be907e0f13",
-      "created_at": "2026-12-10T13:48:21.373480+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-9d183f26de",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-data-engineering-interview-batch-vs-micro-07e34a",
+      "content_id": "cnt-db2b07e34a",
+      "associated_pdf_url": null,
+      "title": "Data Engineering Interview: Batch vs Micro-Batch vs Streaming",
+      "created_at": "2026-12-10T04:05:04.435759+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-be907e0f13",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-3f26de",
+      "content_id": "cnt-9d183f26de",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_7484468344.pdf",
       "title": "Hybrid Search in RAG: BM25 Plus Vector Similarity",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-hybrid-search-in-rag-bm25-plus-vector-simi-7e0f13",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-10T13:48:20.767404+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-799ce33167",
-      "created_at": "2026-12-10T15:17:55.487086+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-5906bf68e4",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-799ce33167",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.wav"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-structured-outputs-with-json-schema-for-re-bf68e4",
+      "content_id": "cnt-5906bf68e4",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_92ff8da8b6.pdf",
       "title": "Structured Outputs with JSON Schema for Reliable Agents",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-structured-outputs-with-json-schema-for-re-e33167",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-10T15:17:55.102087+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-8c7f4acdcf",
-      "created_at": "2026-12-10T19:52:32.577113+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-6e1dcd1d64",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-react-agent-loop-thought-action-observatio-9bb3ac",
+      "content_id": "cnt-9b249bb3ac",
+      "associated_pdf_url": null,
+      "title": "ReAct Agent Loop: Thought, Action, Observation",
+      "created_at": "2026-12-10T19:21:24.196427+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-chunking-strategies-for-technical-document-d0c797",
+      "content_id": "cnt-1f43d0c797",
+      "associated_pdf_url": null,
+      "title": "Chunking Strategies for Technical Documentation RAG",
+      "created_at": "2026-12-10T19:32:08.156720+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-hnsw-vs-ivf-flat-indexing-in-vector-databa-7bab89",
+      "content_id": "cnt-c4787bab89",
+      "associated_pdf_url": null,
+      "title": "HNSW vs IVF Flat Indexing in Vector Databases",
+      "created_at": "2026-12-10T19:49:49.535711+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-8c7f4acdcf",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-10-evaluating-rag-pipelines-with-faithfulness-cd1d64",
+      "content_id": "cnt-6e1dcd1d64",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_9dbfe2c938.pdf",
       "title": "Evaluating RAG Pipelines with Faithfulness and Recall",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-10-evaluating-rag-pipelines-with-faithfulness-4acdcf",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-10T19:52:32.161466+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-6ede630705",
-      "created_at": "2026-12-11T15:08:14.774132+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-36f4895d1f",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-11-agentic-workflows-deterministic-router-vs-02c02e",
+      "content_id": "cnt-02ff02c02e",
+      "associated_pdf_url": null,
+      "title": "Agentic Workflows: Deterministic Router vs Autonomous Planner",
+      "created_at": "2026-12-11T04:00:34.015203+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-6ede630705",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-11-semantic-caching-to-cut-llm-latency-and-to-895d1f",
+      "content_id": "cnt-36f4895d1f",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_637acd1806.pdf",
       "title": "Semantic Caching to Cut LLM Latency and Token Spend",
-      "assets": [
-        "guide.md",
-        "guide.pdf"
-      ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-11-semantic-caching-to-cut-llm-latency-and-to-630705",
-      "approval_status": "awaiting_approval"
+      "created_at": "2026-12-11T15:08:14.118756+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-a2cd14e2de",
-      "created_at": "2026-12-12T14:43:20.067239+00:00",
       "quality_status": "passed",
-      "associated_reel_id": "cnt-7b6470e5e8",
-      "title": "Building Idempotent AI Automation Pipelines",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
       "assets": [
-        "guide.md",
-        "guide.pdf"
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
       ],
-      "quality_score": 8.8,
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-12-building-idempotent-ai-automation-pipeline-14e2de",
-      "approval_status": "awaiting_approval"
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-reranking-retrieved-chunks-with-cross-enco-ad99e6",
+      "content_id": "cnt-a98dad99e6",
+      "associated_pdf_url": null,
+      "title": "Reranking Retrieved Chunks with Cross-Encoders",
+      "created_at": "2026-12-12T03:53:47.172906+00:00",
+      "quality_score": 8.8
     },
     {
-      "content_id": "cnt-91caf9c96d",
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-a2cd14e2de",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.wav"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-12-building-idempotent-ai-automation-pipeline-70e5e8",
+      "content_id": "cnt-7b6470e5e8",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_285d2f1b1f.pdf",
+      "title": "Building Idempotent AI Automation Pipelines",
+      "created_at": "2026-12-12T14:43:19.425220+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-13-sql-execution-order-explained-dbf014",
+      "content_id": "cnt-03bbdbf014",
+      "associated_pdf_url": null,
+      "title": "SQL Execution Order Explained",
+      "created_at": "2026-12-13T04:07:35.189183+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-14-null-join-keys-silently-dropping-rows-141a54",
+      "content_id": "cnt-0860141a54",
+      "associated_pdf_url": null,
+      "title": "NULL Join Keys Silently Dropping Rows",
+      "created_at": "2026-12-14T04:05:59.188531+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-15-small-files-problem-in-data-lakes-0a56a6",
+      "content_id": "cnt-c2460a56a6",
+      "associated_pdf_url": null,
+      "title": "Small Files Problem in Data Lakes",
+      "created_at": "2026-12-15T03:59:43.773890+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-16-why-llms-hallucinate-on-your-company-data-e923fe",
+      "content_id": "cnt-5e87e923fe",
+      "associated_pdf_url": null,
+      "title": "Why LLMs Hallucinate on Your Company Data",
+      "created_at": "2026-12-16T03:01:19.325193+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-17-count-star-vs-count-column-in-sql-56e940",
+      "content_id": "cnt-738656e940",
+      "associated_pdf_url": null,
+      "title": "COUNT Star vs COUNT Column in SQL",
+      "created_at": "2026-12-17T03:05:37.624526+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-spark-out-of-memory-errors-and-disk-spill-4cb187",
+      "content_id": "cnt-b2444cb187",
+      "associated_pdf_url": null,
+      "title": "Spark Out of Memory Errors and Disk Spill",
+      "created_at": "2026-12-18T03:08:20.285258+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.mp3"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-row-number-vs-rank-vs-dense-rank-39de1e",
+      "content_id": "cnt-7ab539de1e",
+      "associated_pdf_url": null,
+      "title": "ROW_NUMBER vs RANK vs DENSE_RANK",
+      "created_at": "2026-12-18T06:32:08.922297+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "passed",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-star-schema-vs-snowflake-schema-a43990",
+      "content_id": "cnt-1383a43990",
+      "associated_pdf_url": null,
+      "title": "Star Schema vs Snowflake Schema",
+      "created_at": "2026-12-18T10:22:07.030429+00:00",
+      "quality_score": 8.8
+    },
+    {
+      "quality_status": "review",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-timezone-bugs-in-data-pipelines-6ac915",
+      "content_id": "cnt-355e6ac915",
+      "associated_pdf_url": null,
+      "title": "Timezone Bugs in Data Pipelines",
+      "created_at": "2026-12-18T11:13:42.899096+00:00",
+      "quality_score": 4.0
+    },
+    {
+      "quality_status": "review",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": null,
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-llm-temperature-and-top-p-explained-eea4dc",
+      "content_id": "cnt-0fd7eea4dc",
+      "associated_pdf_url": null,
+      "title": "LLM Temperature and Top-p Explained",
+      "created_at": "2026-12-18T22:24:30.702143+00:00",
+      "quality_score": 4.5
+    },
+    {
+      "quality_status": "review",
+      "approval_status": "awaiting_approval",
+      "associated_guide_id": "cnt-91caf9c96d",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ],
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-18-data-quality-checks-every-pipeline-needs-553c4d",
+      "content_id": "cnt-5fd1553c4d",
+      "associated_pdf_url": "https://dataaimentor.github.io/guides/guide_0_84b9306dc9.pdf",
       "title": "Data Quality Checks Every Pipeline Needs",
-      "created_at": "2026-12-18T22:47:09.216318+00:00",
+      "created_at": "2026-12-18T22:46:59.143677+00:00",
+      "quality_score": 4.5
+    },
+    {
+      "content_id": "cnt-141d1d3a88",
+      "title": "Clickstream Pipeline System Design Question",
+      "created_at": "2026-12-19T16:32:19.973337+00:00",
       "approval_status": "awaiting_approval",
       "quality_status": "review",
-      "quality_score": 1.5,
-      "associated_reel_id": "cnt-5fd1553c4d",
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/guides/2026-12-18-data-quality-checks-every-pipeline-needs-f9c96d",
+      "quality_score": 4.0,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-19-clickstream-pipeline-system-design-questio-1d3a88",
       "assets": [
-        "guide.md",
-        "guide.pdf"
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ]
+    },
+    {
+      "content_id": "cnt-8700bf7a8c",
+      "title": "Clickstream Pipeline System Design Question",
+      "created_at": "2026-12-19T16:33:00.631663+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "review",
+      "quality_score": 4.0,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-19-clickstream-pipeline-system-design-questio-bf7a8c",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
       ]
     }
-  ]
+  ],
+  "updated_at": "2026-12-19T16:33:00.657543+00:00",
+  "version": "1.0"
 }

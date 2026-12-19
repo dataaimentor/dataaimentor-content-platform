@@ -1,37 +1,36 @@
 {
-  "version": "1.0",
   "entries": [
     {
-      "keyword": "SCHEMA",
-      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-schema.pdf",
-      "title": "Star Schema vs Snowflake Schema Guide",
       "pages": 11,
+      "date": "2026-12-18",
+      "keyword": "SCHEMA",
       "content_id": "cnt-1383a43990",
-      "date": "2026-12-18"
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-schema.pdf",
+      "title": "Star Schema vs Snowflake Schema Guide"
     },
     {
+      "pages": 10,
+      "date": "2026-12-18",
       "keyword": "TIMEZONE",
-      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-timezone.pdf",
-      "title": "Timezone Bugs in Data Pipelines Guide",
-      "pages": 10,
       "content_id": "cnt-355e6ac915",
-      "date": "2026-12-18"
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-timezone.pdf",
+      "title": "Timezone Bugs in Data Pipelines Guide"
     },
     {
+      "pages": 10,
+      "date": "2026-12-18",
       "keyword": "SAMPLING",
-      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-sampling.pdf",
-      "title": "LLM Temperature and Top-p Explained Guide",
-      "pages": 10,
       "content_id": "cnt-0fd7eea4dc",
-      "date": "2026-12-18"
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-sampling.pdf",
+      "title": "LLM Temperature and Top-p Explained Guide"
     },
     {
-      "keyword": "CHECKS",
-      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-checks.pdf",
-      "title": "Data Quality Checks Every Pipeline Needs Guide",
       "pages": 10,
+      "date": "2026-12-18",
+      "keyword": "CHECKS",
       "content_id": "cnt-5fd1553c4d",
-      "date": "2026-12-18"
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-checks.pdf",
+      "title": "Data Quality Checks Every Pipeline Needs Guide"
     },
     {
       "keyword": "CLICKSTREAM",
@@ -40,6 +39,15 @@
       "pages": 9,
       "content_id": "cnt-141d1d3a88",
       "date": "2026-12-19"
+    },
+    {
+      "keyword": "CLICKSTREAM",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-clickstream.pdf",
+      "title": "Clickstream Pipeline System Design Question Guide",
+      "pages": 9,
+      "content_id": "cnt-8700bf7a8c",
+      "date": "2026-12-19"
     }
-  ]
+  ],
+  "version": "1.0"
 }
