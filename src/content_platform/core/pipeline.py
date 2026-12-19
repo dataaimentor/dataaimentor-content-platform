@@ -13,7 +13,7 @@ from content_platform.agents.motion_studio import MotionStudio
 from content_platform.agents.reliability_agent import ReliabilityAgent
 from content_platform.agents.research_agent import ResearchAgent
 from content_platform.agents.technical_qa_agent import TechnicalQAAgent
-from content_platform.core.autonomous_loop import route_failure, shrink_repair_spec, strict_visual_blockers
+from content_platform.core.autonomous_loop import ensure_outro_cta, route_failure, shrink_repair_spec, strict_visual_blockers
 from content_platform.core.event_manager import EventManager
 from content_platform.core.orchestrator import Orchestrator
 from content_platform.core.state_manager import StateManager
@@ -350,8 +350,10 @@ class ContentPipeline:
                             model_warnings.append(
                                 f"Song QA problems on final attempt "
                                 f"(publishing, never empty slot): {problems}")
-                    if qa_attempt > 1:
-                        spec = shrink_repair_spec(spec, qa_attempt)
+                    # Initial generation too (not just retry): shrink
+                    # to 816px band + guarantee spoken outro CTA.
+                    spec = shrink_repair_spec(spec, qa_attempt)
+                    spec = ensure_outro_cta(spec, reel_keyword)
                     rendered = self.reel_renderer.render(spec, attempt_dir)
                     media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
