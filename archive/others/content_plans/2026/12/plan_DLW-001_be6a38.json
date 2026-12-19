@@ -1,0 +1,75 @@
+{
+  "plan_id": "plan_DLW-001_be6a38",
+  "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+  "brief_id": "DLW-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "educational",
+    "hook": "Lake, warehouse, lakehouse: which one wins?",
+    "target_audience": "intermediate data engineers and analysts",
+    "learning_objective": "Understand differences, strengths, and use cases of data lake, data warehouse, and lakehouse architectures",
+    "companion_formats": [
+      "shorts",
+      "carousel",
+      "blog"
+    ],
+    "rework_rationale": "No QA feedback supplied; hook crafted to meet all constraints (≤8 words, contrarian claim, keyword inclusion, big on screen).",
+    "motion_cards": [
+      {
+        "title": "Data Lake Basics",
+        "body": "Store raw, unstructured data at scale, no schema required.",
+        "terminal_lines": [
+          "aws s3 ls",
+          "spark read parquet"
+        ]
+      },
+      {
+        "title": "Warehouse Limits",
+        "body": "Structured, query‑optimized storage with strict schema and ACID.",
+        "terminal_lines": [
+          "snowflake query",
+          "bigquery load"
+        ]
+      },
+      {
+        "title": "Lakehouse Advantage",
+        "body": "Blends lake flexibility with warehouse speed and ACID.",
+        "terminal_lines": [
+          "delta lake",
+          "iceberg query"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "LAKEHOUSE",
+    "hook_type": "contrarian",
+    "comment_question": "Which one does your company run on?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

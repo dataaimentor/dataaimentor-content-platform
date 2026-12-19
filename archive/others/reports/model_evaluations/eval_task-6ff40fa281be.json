@@ -1,0 +1,76 @@
+{
+  "task_id": "task-6ff40fa281be",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 6,
+      "successes": 0,
+      "failures": 6,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 2,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 68143.16,
+      "last_error": "ProviderError",
+      "success_rate": 0.667,
+      "avg_latency_ms": 22714.39
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 3,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 104525.63,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 34841.88
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 8,
+      "successes": 0,
+      "failures": 8,
+      "rate_limits": 8,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 4,
+      "successes": 4,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 139175.38,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 34793.85
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 29776.75,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 29776.75
+    }
+  },
+  "evaluation": {
+    "status": "partial_degradation",
+    "recommended_action": "Cycle primarily through openrouter-nemotron-nano-free, nemotron-lightning-free, or nemotron-ultra-free (all 100% success, no rate limits). Use openrouter-qwen-2.5-free as a secondary fallback (66.7% success). Avoid openrouter-gemma-26b-free until rate limits fully reset (6 rate limits, 0% success). Avoid github-gpt-4o-mini due to consistent ProviderError across all calls. Implement a circuit breaker to pause gemma-26b-free attempts and monitor rate-limit headers before re-queuing.",
+    "notes": "Telemetry review: github-gpt-4o-mini has 0% success, all 6 calls failed with ProviderError - marked unusable. openrouter-gemma-26b-free triggered 6 rate limits and has 0% success - currently blocked. openrouter-qwen-2.5-free achieved 2/3 successes with 1 ProviderError failure; viable as backup. openrouter-nemotron-nano-free, nemotron-lightning-free, and nemotron-ultra-free all report 100% success, zero rate limits, and healthy latency - recommended as primary free fallbacks. No paid API recommendations included."
+  }
+}

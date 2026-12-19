@@ -1,0 +1,64 @@
+{
+  "plan_id": "plan_kafka-consumer-lag-explained-001_0b638b",
+  "topic": "Kafka Consumer Lag Explained",
+  "brief_id": "kafka-consumer-lag-explained-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Your dashboard is late. Blame consumer lag.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Kafka Consumer Lag Explained.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Kafka Consumer Lag: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Kafka Consumer Lag: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Kafka Consumer Lag before you ship",
+        "body": "Proving Kafka Consumer Lag before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "Do you alert on consumer lag today?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

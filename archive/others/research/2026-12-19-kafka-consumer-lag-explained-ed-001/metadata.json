@@ -1,0 +1,32 @@
+{
+  "content_id": "kafka-consumer-lag-explained-001",
+  "title": "Kafka Consumer Lag Explained",
+  "content_format": "research",
+  "topic": "Kafka Consumer Lag Explained",
+  "category": "Data Engineering",
+  "created_at": "2026-12-19T10:24:27.570697+00:00",
+  "updated_at": "2026-12-19T10:24:27.570697+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "openrouter/free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-235c6555629d"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-kafka-consumer-lag-explained-ed-001/research.md",
+      "size_bytes": 1380,
+      "sha256": "307ec691ea86ab7a074b1835c74a76587830e94d37b1ff82ea38efa5cb89c74b"
+    }
+  ]
+}

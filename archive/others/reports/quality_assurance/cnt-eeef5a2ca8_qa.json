@@ -1,0 +1,106 @@
+{
+  "content_id": "cnt-eeef5a2ca8",
+  "format": "reel",
+  "approved": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "overall_score": 9.0,
+      "blockers": [
+        "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+      ],
+      "qa_report": {
+        "overall_score": 9,
+        "technical_correctness_score": 9,
+        "educational_clarity_score": 10,
+        "evidence_quality_score": 9,
+        "critical_blockers": [],
+        "suggested_corrections": [
+          "Amend 'no schema required' to 'schema-on-read' in the Data Lake Basics narration for technically precise language without sacrificing accessibility",
+          "Clarify that lakehouse unified access isn't Spark-exclusive; note that Trino, Presto, or native warehouse connectors can also access lakehouse formats if the target audience broadens beyond Databricks"
+        ],
+        "approval_recommendation": "Approve with minor editorial clarifications",
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-lightning:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+        "warnings": [
+          "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "approved": false,
+      "overall_score": 7.0,
+      "blockers": [
+        "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+      ],
+      "qa_report": {
+        "overall_score": 7,
+        "technical_correctness_score": 7,
+        "educational_clarity_score": 7,
+        "evidence_quality_score": 8,
+        "critical_blockers": [
+          "Table row mapping incorrectly links 'Assuming a data lake' to 'The Warehouse Trap', obscuring the distinct definitions of warehouse trap, lake swamp, and lakehouse fix.",
+          "SQL snippet in terminal lines uses invalid syntax 'SET *' which is not valid Delta Lake/Spark SQL MERGE syntax."
+        ],
+        "suggested_corrections": [
+          "Revise the table in Fix 1 scene to accurately map: 1→Warehouse Trap (rigid schemas/kill agility), 2→Lake Swamp (schema-on-read chaos), 3→Lakehouse Fix (unify ACID transactions on object storage). Align narration and table rows accordingly.",
+          "Correct the MERGE statement SQL snippet to valid Delta Lake syntax, e.g., 'WHEN MATCHED THEN UPDATE SET t.col_a = s.col_a, t.col_b = s.col_b' or use column-specific assignments instead of 'SET *'."
+        ],
+        "approval_recommendation": "conditional approval pending corrections",
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-lightning:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+        "warnings": [
+          "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+          "Table row mapping incorrectly links 'Assuming a data lake' to 'The Warehouse Trap', obscuring the distinct definitions of warehouse trap, lake swamp, and lakehouse fix.",
+          "SQL snippet in terminal lines uses invalid syntax 'SET *' which is not valid Delta Lake/Spark SQL MERGE syntax.",
+          "QA score 7.0 <= 7.5 (warning only, publishing)"
+        ]
+      }
+    },
+    {
+      "attempt": 3,
+      "approved": false,
+      "overall_score": 7.0,
+      "blockers": [
+        "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+      ],
+      "qa_report": {
+        "overall_score": 7,
+        "technical_correctness_score": 7,
+        "educational_clarity_score": 7,
+        "evidence_quality_score": 8,
+        "critical_blockers": [
+          "Warehouse Trap description inaccurately attributes 'schema-on-read chaos' to warehouses, which typically enforce schema-on-write; this may confuse learners about the fundamental difference between warehouse and lake architectures.",
+          "Table narrative row ['1', 'Assuming a data lake', 'Warehouse Trap'] presents a semantically unclear progression that could misrepresent the standard relationship where ungoverned data lakes become 'data swamps', not warehouses."
+        ],
+        "suggested_corrections": [
+          "Reframe the Warehouse Trap body/text to focus on 'rigid schema-on-write constraints kill agility' and clarify that 'schema-on-read chaos' is characteristic of unmanaged data lakes, not warehouses.",
+          "Revise the table rows to clearly map: 1) Misapplying warehouse constraints on a data lake → Warehouse Trap, 2) Untrained/ungoverned data lake → Lake Swamp, 3) Lakehouse architecture with ACID guarantees → Lakehouse Fix."
+        ],
+        "approval_recommendation": "Conditional approval. Technical descriptions require revision for accuracy regarding schema paradigms, and the narrative table should be clarified to align with established data lake/warehouse/lakehouse definitions. Code examples are valid Delta Lake syntax.",
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-lightning:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "used_deterministic_fallback": false,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+        "warnings": [
+          "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+          "Warehouse Trap description inaccurately attributes 'schema-on-read chaos' to warehouses, which typically enforce schema-on-write; this may confuse learners about the fundamental difference between warehouse and lake architectures.",
+          "Table narrative row ['1', 'Assuming a data lake', 'Warehouse Trap'] presents a semantically unclear progression that could misrepresent the standard relationship where ungoverned data lakes become 'data swamps', not warehouses.",
+          "QA score 7.0 <= 7.5 (warning only, publishing)"
+        ]
+      }
+    }
+  ]
+}

@@ -5267,6 +5267,422 @@
       "created_at": "2026-12-19T08:57:24.675750+00:00",
       "updated_at": "2026-12-19T08:57:24.675750+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-eeef5a2ca8",
+      "content_title": "Data Lake vs Data Warehouse vs Lakehouse",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand the differences, strengths, and use cases of data lake, data warehouse, and lakehouse architectures.",
+      "concept_fingerprint": "557c81e33014c7c7",
+      "status": "qa_blocked",
+      "sources": [
+        {
+          "title": "AWS Data Lake Overview",
+          "url": "https://docs.aws.amazon.com/data-lake/latest/dg/what-is.html",
+          "checked_at": "2023-10-01"
+        },
+        {
+          "title": "Snowflake Data Warehouse Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/data-warehouses.html",
+          "checked_at": "2023-10-01"
+        },
+        {
+          "title": "Databricks Lakehouse Documentation",
+          "url": "https://docs.databricks.com/lakehouse/index.html",
+          "checked_at": "2023-10-01"
+        }
+      ],
+      "qa_score": 7.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": false,
+          "overall_score": 9.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 9,
+            "technical_correctness_score": 9,
+            "educational_clarity_score": 10,
+            "evidence_quality_score": 9,
+            "critical_blockers": [],
+            "suggested_corrections": [
+              "Amend 'no schema required' to 'schema-on-read' in the Data Lake Basics narration for technically precise language without sacrificing accessibility",
+              "Clarify that lakehouse unified access isn't Spark-exclusive; note that Trino, Presto, or native warehouse connectors can also access lakehouse formats if the target audience broadens beyond Databricks"
+            ],
+            "approval_recommendation": "Approve with minor editorial clarifications",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "approved": false,
+          "overall_score": 7.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 7,
+            "technical_correctness_score": 7,
+            "educational_clarity_score": 7,
+            "evidence_quality_score": 8,
+            "critical_blockers": [
+              "Table row mapping incorrectly links 'Assuming a data lake' to 'The Warehouse Trap', obscuring the distinct definitions of warehouse trap, lake swamp, and lakehouse fix.",
+              "SQL snippet in terminal lines uses invalid syntax 'SET *' which is not valid Delta Lake/Spark SQL MERGE syntax."
+            ],
+            "suggested_corrections": [
+              "Revise the table in Fix 1 scene to accurately map: 1→Warehouse Trap (rigid schemas/kill agility), 2→Lake Swamp (schema-on-read chaos), 3→Lakehouse Fix (unify ACID transactions on object storage). Align narration and table rows accordingly.",
+              "Correct the MERGE statement SQL snippet to valid Delta Lake syntax, e.g., 'WHEN MATCHED THEN UPDATE SET t.col_a = s.col_a, t.col_b = s.col_b' or use column-specific assignments instead of 'SET *'."
+            ],
+            "approval_recommendation": "conditional approval pending corrections",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Table row mapping incorrectly links 'Assuming a data lake' to 'The Warehouse Trap', obscuring the distinct definitions of warehouse trap, lake swamp, and lakehouse fix.",
+              "SQL snippet in terminal lines uses invalid syntax 'SET *' which is not valid Delta Lake/Spark SQL MERGE syntax.",
+              "QA score 7.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        },
+        {
+          "attempt": 3,
+          "approved": false,
+          "overall_score": 7.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 7,
+            "technical_correctness_score": 7,
+            "educational_clarity_score": 7,
+            "evidence_quality_score": 8,
+            "critical_blockers": [
+              "Warehouse Trap description inaccurately attributes 'schema-on-read chaos' to warehouses, which typically enforce schema-on-write; this may confuse learners about the fundamental difference between warehouse and lake architectures.",
+              "Table narrative row ['1', 'Assuming a data lake', 'Warehouse Trap'] presents a semantically unclear progression that could misrepresent the standard relationship where ungoverned data lakes become 'data swamps', not warehouses."
+            ],
+            "suggested_corrections": [
+              "Reframe the Warehouse Trap body/text to focus on 'rigid schema-on-write constraints kill agility' and clarify that 'schema-on-read chaos' is characteristic of unmanaged data lakes, not warehouses.",
+              "Revise the table rows to clearly map: 1) Misapplying warehouse constraints on a data lake → Warehouse Trap, 2) Untrained/ungoverned data lake → Lake Swamp, 3) Lakehouse architecture with ACID guarantees → Lakehouse Fix."
+            ],
+            "approval_recommendation": "Conditional approval. Technical descriptions require revision for accuracy regarding schema paradigms, and the narrative table should be clarified to align with established data lake/warehouse/lakehouse definitions. Code examples are valid Delta Lake syntax.",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Warehouse Trap description inaccurately attributes 'schema-on-read chaos' to warehouses, which typically enforce schema-on-write; this may confuse learners about the fundamental difference between warehouse and lake architectures.",
+              "Table narrative row ['1', 'Assuming a data lake', 'Warehouse Trap'] presents a semantically unclear progression that could misrepresent the standard relationship where ungoverned data lakes become 'data swamps', not warehouses.",
+              "QA score 7.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        }
+      ],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T09:54:17.181617+00:00",
+      "updated_at": "2026-12-19T10:08:34.357838+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-52a6205dc4",
+      "content_title": "Data Lake vs Data Warehouse vs Lakehouse",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+      "category": "Data Warehousing",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Explain the differences among a data lake, a data warehouse, and a lakehouse and when to use each for data workloads.",
+      "concept_fingerprint": "73c5d5755263387c",
+      "status": "qa_blocked",
+      "sources": [
+        {
+          "title": "What is a Data Lake?",
+          "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/",
+          "checked_at": "2024-06-01"
+        },
+        {
+          "title": "Amazon Redshift Data Warehouse",
+          "url": "https://aws.amazon.com/redshift/",
+          "checked_at": "2024-06-01"
+        },
+        {
+          "title": "Delta Lake Documentation",
+          "url": "https://docs.delta.io/latest/index.html",
+          "checked_at": "2024-06-01"
+        }
+      ],
+      "qa_score": 7.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": false,
+          "overall_score": 5.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 5,
+            "technical_correctness_score": 6,
+            "educational_clarity_score": 5,
+            "evidence_quality_score": 4,
+            "critical_blockers": [
+              "Misleading 'Fix' framing: Scenes repeatedly label factual comparisons as 'Fix 1/2/3', which obscures the learning objective and may confuse beginners into thinking there are errors to correct rather than concepts to understand.",
+              "Inaccurate terminal commands: `lakehouse-cli export data` and `docker run lakehouse:latest` are presented as valid commands, but no standard lakehouse CLI or official Docker image exists; `aws glue crawler start` has incorrect CLI syntax.",
+              "Oversimplified lake/warehouse dichotomy: 'Lake stores raw files; warehouse uses structured tables' is reductive; data lakes can enforce schemas, and modern warehouses handle semi-structured data.",
+              "Unsupported numerical/architectural claims: 'reduces ETL' and 'scales cheaply' are asserted without workload context or proof, which can mislead beginners about trade-offs.",
+              "References listed but not integrated: The provided AWS and Delta Lake URLs are cited at the top but never referenced, quoted, or used to ground the script's content."
+            ],
+            "suggested_corrections": [
+              "Reframe 'Fix 1/2/3' scenes as 'Key Concept 1/2/3' or 'Understanding 1/2/3' to align with the learning objective and remove the implication of errors.",
+              "Replace or remove inaccurate code snippets; if demonstrating commands, use validated examples such as `spark-sql --conf spark.sql.catalog=delta_lake`, `aws glue start-crawler --name my_crawler`, or omit code if it distracts from the conceptual flow.",
+              "Add nuance to the lake/warehouse description: acknowledge that data lakes can use schema-on-read/write, and that modern cloud warehouses (e.g., Redshift, Snowflake) natively parse semi-structured formats like JSON/Parquet.",
+              "Ground claims about ETL reduction and cost scaling with qualifiers (e.g., 'can reduce traditional batch ETL when combined with table formats like Delta Lake') and cite typical workload patterns.",
+              "Integrate the provided references directly into the narration or a 'source' overlay, e.g., 'As AWS explains, a data lake stores raw files in object storage...' to improve evidence quality and credibility."
+            ],
+            "approval_recommendation": "requires_revision",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Misleading 'Fix' framing: Scenes repeatedly label factual comparisons as 'Fix 1/2/3', which obscures the learning objective and may confuse beginners into thinking there are errors to correct rather than concepts to understand.",
+              "Inaccurate terminal commands: `lakehouse-cli export data` and `docker run lakehouse:latest` are presented as valid commands, but no standard lakehouse CLI or official Docker image exists; `aws glue crawler start` has incorrect CLI syntax.",
+              "Oversimplified lake/warehouse dichotomy: 'Lake stores raw files; warehouse uses structured tables' is reductive; data lakes can enforce schemas, and modern warehouses handle semi-structured data.",
+              "Unsupported numerical/architectural claims: 'reduces ETL' and 'scales cheaply' are asserted without workload context or proof, which can mislead beginners about trade-offs.",
+              "References listed but not integrated: The provided AWS and Delta Lake URLs are cited at the top but never referenced, quoted, or used to ground the script's content.",
+              "QA score 5.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "approved": false,
+          "overall_score": 9.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 9,
+            "technical_correctness_score": 10,
+            "educational_clarity_score": 9,
+            "evidence_quality_score": 9,
+            "critical_blockers": [],
+            "suggested_corrections": [
+              "Consider adding a concise contrast note on schema-on-write vs schema-on-read to reinforce the data lake/warehouse distinction for beginners",
+              "The spark-sql command could explicitly specify the full catalog identifier (e.g., --conf spark.sql.catalog.lakehouse=...) for absolute clarity, though the current form is not incorrect"
+            ],
+            "approval_recommendation": "Approve for production as educational reel; content is technically accurate, clearly structured, and aligns with provided references.",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran"
+            ]
+          }
+        },
+        {
+          "attempt": 3,
+          "approved": false,
+          "overall_score": 7.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)"
+          ],
+          "qa_report": {
+            "overall_score": 7,
+            "technical_correctness_score": 7,
+            "educational_clarity_score": 9,
+            "evidence_quality_score": 8,
+            "critical_blockers": [
+              "Terminal command snippets show incomplete syntax: `spark-sql --conf spark.sql.catalog.warehouse=` and `spark-sql --conf spark.sql.catalog.lakehouse=` lack a configured path value, making them technically invalid as written.",
+              "Description 'Lake stores raw files, reads on demand; no upfront structure' oversimplifies data lake governance; modern data lakes typically employ metadata catalogs (e.g., AWS Glue, Hive Metastore) to enable schema-on-read patterns, and the 'no structure' claim could mislead learners about cataloging best practices."
+            ],
+            "suggested_corrections": [
+              "Revise terminal lines to show a complete configuration, e.g., `spark-sql --conf spark.sql.catalog.warehouse=s3://my-warehouse/` or remove the trailing `=` and add a brief caption explaining the config purpose.",
+              "Add a clarifying note or visual cue that data lakes often use a metadata catalog to organize files on-read, distinguishing the *absence of upfront schema enforcement* from *absence of any organization*.",
+              "Frame 'Lakehouse Unified' as combining lake flexibility with warehouse performance *and* enabling ACID transactions and unified metadata via open table formats (e.g., Delta Lake), rather than implying it resolves all integration challenges automatically."
+            ],
+            "approval_recommendation": "Conditionally approved for release with the suggested corrections. The content is engaging and pedagogically sound for a beginner audience, but the technical syntax and oversimplifications should be addressed to maintain accuracy and credibility.",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Terminal command snippets show incomplete syntax: `spark-sql --conf spark.sql.catalog.warehouse=` and `spark-sql --conf spark.sql.catalog.lakehouse=` lack a configured path value, making them technically invalid as written.",
+              "Description 'Lake stores raw files, reads on demand; no upfront structure' oversimplifies data lake governance; modern data lakes typically employ metadata catalogs (e.g., AWS Glue, Hive Metastore) to enable schema-on-read patterns, and the 'no structure' claim could mislead learners about cataloging best practices.",
+              "QA score 7.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        }
+      ],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T10:10:43.127942+00:00",
+      "updated_at": "2026-12-19T10:22:07.321153+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-d41345b952",
+      "content_title": "Kafka Consumer Lag Explained",
+      "topic": "Kafka Consumer Lag Explained",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
+      "concept_fingerprint": "cb0ce7f65c364c56",
+      "status": "qa_blocked",
+      "sources": [
+        {
+          "title": "Apache Kafka Documentation - Consumer Configurations",
+          "url": "https://kafka.apache.org/documentation/#consumerconfigs",
+          "checked_at": "2025-09-27"
+        },
+        {
+          "title": "Apache Kafka Documentation - Monitoring Consumer Lag",
+          "url": "https://kafka.apache.org/documentation/#monitoring",
+          "checked_at": "2025-09-27"
+        }
+      ],
+      "qa_score": 4.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": false,
+          "overall_score": 8.8,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 8.8,
+            "technical_correctness_score": 9.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [],
+            "suggested_corrections": [],
+            "approval_recommendation": "approve",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "approved": false,
+          "overall_score": 4.0,
+          "blockers": [
+            "layout overlap: hook headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: mechanism headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "layout overlap: mechanism body duplicates headline",
+            "layout overlap: cta headline+3 cards est 833px exceeds content band 816px (would hit caption band)",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline",
+            "visual overlap: mechanism body duplicates headline"
+          ],
+          "qa_report": {
+            "overall_score": 4.0,
+            "technical_correctness_score": 4.0,
+            "educational_clarity_score": 8.7,
+            "evidence_quality_score": 8.6,
+            "critical_blockers": [
+              "Missing official references."
+            ],
+            "suggested_corrections": [],
+            "approval_recommendation": "reject",
+            "notes": "MOCK QA: deterministic checks only; no real model reviewed this content.",
+            "model_provider": "mock",
+            "model_name": "mock-reasoning-v1",
+            "used_mock": true,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+            "warnings": [
+              "Missing official references.",
+              "Missing official references (warning only, publishing)",
+              "QA review by mock/mock-reasoning-v1 (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Missing official references.",
+              "QA score 4.0 <= 7.5 (warning only, publishing)",
+              "Technical QA recommended rejection (warning only)"
+            ]
+          }
+        }
+      ],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-19T10:24:27.577212+00:00",
+      "updated_at": "2026-12-19T10:32:57.862039+00:00",
+      "published_at": null
     }
   ]
 }

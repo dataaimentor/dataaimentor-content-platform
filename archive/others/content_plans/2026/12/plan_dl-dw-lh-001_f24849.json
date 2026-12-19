@@ -1,0 +1,78 @@
+{
+  "plan_id": "plan_dl-dw-lh-001_f24849",
+  "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+  "brief_id": "dl-dw-lh-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "educational",
+    "hook": "Lake, warehouse, lakehouse: which one wins?",
+    "target_audience": "beginners",
+    "learning_objective": "Explain differences among a data lake, a data warehouse, and a lakehouse and when to use each for data workloads.",
+    "companion_formats": [
+      "reel",
+      "infographic",
+      "quick guide"
+    ],
+    "rework_rationale": "No QA feedback; hook and cards satisfy all constraints.",
+    "motion_cards": [
+      {
+        "title": "Fix: Data Lake vs Warehouse",
+        "body": "Lake stores raw files; warehouse uses structured tables; lakehouse merges both.",
+        "terminal_lines": [
+          "aws s3 cp raw_data/ s3://mylake/",
+          "snowflake -q \"SELECT * FROM table\"",
+          "delta lakehouse --version"
+        ]
+      },
+      {
+        "title": "Fix: Lakehouse Benefits",
+        "body": "Lakehouse gives SQL on raw data, reduces ETL, and scales cheaply.",
+        "terminal_lines": [
+          "spark-sql --conf spark.sql.catalog=lakehouse",
+          "lakehouse-cli export data",
+          "docker run lakehouse:latest"
+        ]
+      },
+      {
+        "title": "Fix: When to Choose",
+        "body": "Use lake for raw ingestion, warehouse for reporting, lakehouse for unified analytics.",
+        "terminal_lines": [
+          "aws glue crawler start",
+          "dbt run --models analytics",
+          "mlflow ui serve"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "LAKEHOUSE",
+    "hook_type": "contrarian",
+    "comment_question": "Which one does your company run on?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

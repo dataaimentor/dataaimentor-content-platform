@@ -349,6 +349,21 @@
       "plan_id": "plan_emb-001_539866",
       "created_at": "2026-12-19T08:57:24.673916+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_emb-001_539866.json"
+    },
+    {
+      "plan_id": "plan_DLW-001_be6a38",
+      "created_at": "2026-12-19T09:54:17.179143+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_DLW-001_be6a38.json"
+    },
+    {
+      "plan_id": "plan_dl-dw-lh-001_f24849",
+      "created_at": "2026-12-19T10:10:43.123546+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dl-dw-lh-001_f24849.json"
+    },
+    {
+      "plan_id": "plan_kafka-consumer-lag-explained-001_0b638b",
+      "created_at": "2026-12-19T10:24:27.574651+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_kafka-consumer-lag-explained-001_0b638b.json"
     }
   ],
   "carousels": [
@@ -1457,7 +1472,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T08:57:24.674099+00:00",
+  "updated_at": "2026-12-19T10:24:27.574939+00:00",
   "version": "1.0",
   "research": [
     {
@@ -1879,6 +1894,24 @@
       "title": "Embeddings Explained for Data Engineers",
       "created_at": "2026-12-19T08:57:24.671202+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-embeddings-explained-for-data-engineers-mb-001"
+    },
+    {
+      "content_id": "DLW-001",
+      "title": "Data Lake vs Data Warehouse vs Lakehouse",
+      "created_at": "2026-12-19T09:54:17.175516+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-data-lake-vs-data-warehouse-vs-lakehouse-LW-001"
+    },
+    {
+      "content_id": "dl-dw-lh-001",
+      "title": "Data Lake vs Data Warehouse vs Lakehouse",
+      "created_at": "2026-12-19T10:10:43.117706+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-data-lake-vs-data-warehouse-vs-lakehouse-lh-001"
+    },
+    {
+      "content_id": "kafka-consumer-lag-explained-001",
+      "title": "Kafka Consumer Lag Explained",
+      "created_at": "2026-12-19T10:24:27.570697+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-19-kafka-consumer-lag-explained-ed-001"
     }
   ],
   "guides": [

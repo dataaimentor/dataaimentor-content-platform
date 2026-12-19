@@ -680,6 +680,30 @@
       "learning_objective": "Understand what embeddings are, how they are generated, and how to integrate them into data pipelines.",
       "concept_fingerprint": "a419f2d59c9708ab",
       "recorded_at": "2026-12-19T08:57:24.675750+00:00"
+    },
+    {
+      "content_id": "cnt-eeef5a2ca8",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand the differences, strengths, and use cases of data lake, data warehouse, and lakehouse architectures.",
+      "concept_fingerprint": "557c81e33014c7c7",
+      "recorded_at": "2026-12-19T09:54:17.181617+00:00"
+    },
+    {
+      "content_id": "cnt-52a6205dc4",
+      "topic": "Data Lake vs Data Warehouse vs Lakehouse",
+      "category": "Data Warehousing",
+      "learning_objective": "Explain the differences among a data lake, a data warehouse, and a lakehouse and when to use each for data workloads.",
+      "concept_fingerprint": "73c5d5755263387c",
+      "recorded_at": "2026-12-19T10:10:43.127942+00:00"
+    },
+    {
+      "content_id": "cnt-d41345b952",
+      "topic": "Kafka Consumer Lag Explained",
+      "category": "Data Engineering",
+      "learning_objective": "Understand what Kafka consumer lag is, why it matters for data freshness, and how to measure and reduce it in production.",
+      "concept_fingerprint": "cb0ce7f65c364c56",
+      "recorded_at": "2026-12-19T10:24:27.577212+00:00"
     }
   ]
 }
