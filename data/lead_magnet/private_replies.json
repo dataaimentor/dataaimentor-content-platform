@@ -7,6 +7,14 @@
       "message_id": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3Njk1NjE4MTMxMDozNDAyODIzNjY4NDE3MTAzMDEyNDQyNjA1NjAwNzk0ODkzOTU3ODg6MzMxNTkzODMzMjU4MjAyNjI1NzU4NjM0NDg0MTkxNzIzNTIZD",
       "status": "sent",
       "updated_at": "2026-12-18T06:02:52Z"
+    },
+    "18456789985135999": {
+      "attempts": 1,
+      "error": "Meta Messaging error (HTTP 400, code=-1): (#-1) The comment that you are trying to reply to already has a reply.",
+      "guide": "data-engineering",
+      "media_id": "17959434909036261",
+      "status": "failed",
+      "updated_at": "2026-12-19T07:29:47Z"
     }
   },
   "version": "1.0"
