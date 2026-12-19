@@ -270,6 +270,19 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                 with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429:
+                    raise RateLimitError(
+                        f"{self.provider_name} rate limit exceeded (HTTP 429){_http_error_detail(exc)}",
+                        retry_after=_retry_after_seconds(exc)) from exc
+                if exc.code in (401, 403):
+                    raise AuthenticationError(
+                        f"{self.provider_name} authentication failed (HTTP {exc.code})") from exc
+                raise ProviderError(
+                    f"{self.provider_name} HTTP error {exc.code}{_http_error_detail(exc)}") from exc
+            except TimeoutError as exc:
+                raise ProviderError(
+                    f"{self.provider_name} network/timeout error: {exc}") from exc
             except urllib.error.URLError as exc:
                 reason = getattr(exc, "reason", exc)
                 is_dns = isinstance(reason, socket.gaierror) or any(
@@ -280,20 +293,6 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                     raise ProviderError(
                         f"{self.provider_name} network/timeout error: {exc}") from exc
                 time.sleep(min(2 ** dns_attempt, 4))
-        except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                raise RateLimitError(
-                    f"{self.provider_name} rate limit exceeded (HTTP 429){_http_error_detail(exc)}",
-                    retry_after=_retry_after_seconds(exc),
-                ) from exc
-            if exc.code in (401, 403):
-                raise AuthenticationError(f"{self.provider_name} authentication failed (HTTP {exc.code})") from exc
-            raise ProviderError(
-                f"{self.provider_name} HTTP error {exc.code}{_http_error_detail(exc)}"
-            ) from exc
-        except TimeoutError as exc:
-            raise ProviderError(f"{self.provider_name} network/timeout error: {exc}") from exc
-
         elapsed_ms = (time.perf_counter() - start) * 1000.0
         if isinstance(body.get("error"), dict):
             # OpenRouter can report an upstream failure inside an HTTP 200 body.
