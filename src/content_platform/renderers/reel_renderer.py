@@ -47,7 +47,7 @@ class ReelRenderer:
         self.fps = fps
         self.tts_voice = tts_voice
         # Seconds to wait before each extra edge-tts attempt.
-        self.tts_retry_delays: tuple[float, ...] = (5.0, 15.0, 30.0)
+        self.tts_retry_delays: tuple[float, ...] = (2.0, 5.0)  # was (5,15,30): 50s/scene worst case
         self.tts_rate = tts_rate
         self.logo_path = logo_path or (self.template_path.parents[2] / "assets" / "logo.png")
         self.tts_backend = (tts_backend or os.environ.get("TTS_BACKEND", "edge")).strip().lower()
@@ -338,17 +338,19 @@ class ReelRenderer:
             base = int(str(self.tts_rate).replace("%", "").replace("+", "") or 18)
             self.tts_rate = f"{round((100 + base) * pace - 100):+d}%"
         # 1) Per-scene TTS first: scene duration follows the voice, not vice versa.
+        # Per-scene TTS in parallel (network-bound edge-tts): 8 scenes
+        # sequential was a top render cost. Order preserved.
+        from concurrent.futures import ThreadPoolExecutor
+        def _tts(job: tuple[int, dict[str, Any]]) -> Path:
+            idx, scene = job
+            return self._synthesize_audio(
+                str(scene.get("narration", "")),
+                output_dir / f"voice_{idx}.mp3",
+                float(scene.get("duration_sec", 4.0)))
+        with ThreadPoolExecutor(max_workers=min(4, max(1, len(scenes)))) as pool:
+            voice_segments = list(pool.map(_tts, enumerate(scenes, start=1)))
         durations: list[float] = []
-        voice_segments: list[Path] = []
-        for idx, scene in enumerate(scenes, start=1):
-            seg = output_dir / f"voice_{idx}.mp3"
-            audio = self._synthesize_audio(
-                str(scene.get("narration", "")), seg, float(scene.get("duration_sec", 4.0))
-            )
-            voice_segments.append(audio)
-            if audio.suffix == ".wav":
-                # TTS is down: don't pay the retry ladder again for every scene.
-                self.tts_retry_delays = ()
+        for scene, audio in zip(scenes, voice_segments):
             spoken = self._probe_duration(audio)
             spec_dur = float(scene.get("duration_sec", 4.0))
             durations.append(round(max(spec_dur, spoken + 0.35) if spoken else spec_dur, 2))
