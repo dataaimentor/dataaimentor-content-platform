@@ -161,6 +161,12 @@
       "title": "Department Collaboration",
       "path": "skills/department-collaboration/SKILL.md",
       "description": "Maker+critic pairs per department, MCP blackboard, monitor arbitration, pair consensus."
+    },
+    {
+      "id": "autonomous-loop",
+      "title": "Autonomous Loop",
+      "path": "skills/autonomous-loop/SKILL.md",
+      "description": "Loop every failure to its owner until Instagram publish is confirmed."
     }
   ],
   "archetype_skills": {

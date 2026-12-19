@@ -58,16 +58,90 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             print(f"OPS_MONITOR warning (continuing): {exc}")
 
-    pipeline = ContentPipeline(cfg)  # prints resolved provider/model + loud mock warnings
+    # Self-sustainable loop-until-approved (owner 19 Dec): any stage
+    # failure loops back to its department manager with a repair
+    # (alternate FREE model / fast renderer / alternate topic /
+    # deterministic fallback) instead of exiting with an empty slot.
+    # The publish step loops the same way; Instagram-confirmed publish
+    # is the only successful exit of the whole workflow. Bounded caps
+    # + loud ledger in the result file. LOOP_UNTIL_PUBLISH=0 disables.
+    import os as _os
+    from content_platform.core.autonomous_loop import (
+        LoopExhausted, LoopPolicy, run_until_published)
+
+    _FREE_ROTATION = [
+        "openrouter/free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-31b-it:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+    ]
+    _state = {"topic": topic, "category": category, "pillar": pillar}
+
+    def _generate(ctx):
+        repair = str(ctx.get("repair") or "")
+        if "alternate_free_model" in repair or "shorter_prompt" in repair:
+            _os.environ["CONTENT_MODEL"] = _FREE_ROTATION[
+                ctx["attempt"] % len(_FREE_ROTATION)]
+            print(f"LOOP repair: CONTENT_MODEL={_os.environ['CONTENT_MODEL']}",
+                  flush=True)
+        if repair in ("fast_renderer", "simplified_spec"):
+            _os.environ["RENDER_TIME_BUDGET_SECONDS"] = "1"  # fast Pillow+FFmpeg
+            print("LOOP repair: fast open-source renderer forced", flush=True)
+        if ctx.get("alternate_topic") and (args.auto_topic or not args.topic.strip()):
+            sm = StateManager(cfg.resolve_path("data_dir"),
+                              cfg.resolve_path("schemas_dir"))
+            reg = ContentRegistry(sm)
+            items = reg.list_items() + [
+                {"topic": t} for t in ctx.get("tried_topics", [])]
+            picked = TopicDiscovery().next_topic(items)
+            if picked and picked["topic"] != _state["topic"]:
+                print(f"LOOP repair: alternate topic {picked['topic']!r} "
+                      f"(tried {ctx.get('tried_topics')})", flush=True)
+                _state.update(topic=picked["topic"],
+                              category=picked["category"],
+                              pillar=picked["pillar"])
+        _os.environ["LOOP_REPAIR"] = repair
+        _os.environ["LOOP_GUARANTEED_FALLBACK"] = (
+            "1" if ctx.get("guaranteed_fallback") else "0")
+        pipeline = ContentPipeline(cfg)
+        _state["pipeline"] = pipeline
+        return pipeline.run_for_topic(
+            topic=_state["topic"], category=_state["category"],
+            pillar=_state["pillar"], formats=args.formats,
+            guide_target_pages=args.target_pages, deep_reel=args.deep_reel)
+
+    pipeline = None
     try:
-        result = pipeline.run_for_topic(
-            topic=topic,
-            category=category,
-            pillar=pillar,
-            formats=args.formats,
-            guide_target_pages=args.target_pages,
-            deep_reel=args.deep_reel,
-        )
+        if _os.environ.get("LOOP_UNTIL_PUBLISH", "1").strip() == "0":
+            pipeline = ContentPipeline(cfg)
+            result = pipeline.run_for_topic(
+                topic=topic, category=category, pillar=pillar,
+                formats=args.formats, guide_target_pages=args.target_pages,
+                deep_reel=args.deep_reel)
+        else:
+            # Generation half of loop-until-publish: loop until a
+            # QA-approved item exists; publish step retries to confirm.
+            outcome = run_until_published(
+                _generate,
+                lambda result, ctx: {"status": "ok", "deferred_to_publish_step": True},
+                policy=LoopPolicy.from_env())
+            result = outcome["result"]
+            result["loop_ledger"] = outcome["loop_ledger"]
+            result["loop_attempts"] = outcome["attempt"]
+            pipeline = _state.get("pipeline")
+    except LoopExhausted as exc:
+        # Loud failure (never silent empty slot): result file carries the
+        # full ledger; ops monitor playbooks rerun the workflow.
+        if args.result_file:
+            from pathlib import Path
+            Path(args.result_file).write_text(json.dumps({
+                "error": str(exc), "topic": _state["topic"],
+                "loop_ledger": exc.ledger, "items": [],
+            }, indent=2) + "\n", encoding="utf-8")
+        print(f"::error title=Autonomous loop exhausted::{exc}", flush=True)
+        raise
     except Exception as exc:
         # Even on failure, leave a result file naming the resolved/actual
         # model and every fallback event, so a mock run is diagnosable.
@@ -76,9 +150,9 @@ def main() -> None:
             Path(args.result_file).write_text(json.dumps({
                 "error": str(exc),
                 "topic": topic,
-                "model_info": pipeline.gateway.describe(),
+                "model_info": pipeline.gateway.describe() if pipeline else {},
                 "model_warnings": [
-                    str(e.get("message")) for e in pipeline.gateway.events],
+                    str(e.get("message")) for e in (pipeline.gateway.events if pipeline else [])],
             }, indent=2) + "\n", encoding="utf-8")
         raise
     rendered_result = json.dumps(result, indent=2)

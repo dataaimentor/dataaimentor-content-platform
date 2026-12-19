@@ -75,20 +75,53 @@ def main() -> None:
         ]
         results = []
         registry = ContentRegistry(sm)
+        # Publish half of loop-until-publish (owner 19 Dec): retry with
+        # backoff, routed to ops/publisher_agent, until Instagram
+        # confirms. Duplicate-safe: never retry an item the queue
+        # already marks published; uncertain Meta containers reconcile
+        # inside execute_single_publish via creation_id.
+        import os as _os
+        import time as _time
+        from content_platform.core.autonomous_loop import (
+            LoopPolicy, route_failure)
+        _policy = LoopPolicy.from_env()
         for item in generated:
-            results.append(execute_single_publish(
-                content_id=item["content_id"],
-                publication_mode="immediate",
-                queue=queue,
-                history=history,
-                events=events,
-                lock_manager=locks,
-                meta_adapter=meta_adapter,
-                zapier_adapter=zapier_adapter,
-                default_provider=pub_cfg.get("default_provider", "meta"),
-                auto_publish=True,
-                registry=registry,
-            ))
+            result = None
+            for pub_attempt in range(1, _policy.publish_retries + 1):
+                queued = queue.get_item(item["content_id"]) or {}
+                if queued.get("publishing_status") == "published":
+                    result = {"status": "ok", "content_id": item["content_id"],
+                              "permalink": queued.get("permalink"),
+                              "already_published": True}
+                    break
+                try:
+                    result = execute_single_publish(
+                        content_id=item["content_id"],
+                        publication_mode="immediate",
+                        queue=queue,
+                        history=history,
+                        events=events,
+                        lock_manager=locks,
+                        meta_adapter=meta_adapter,
+                        zapier_adapter=zapier_adapter,
+                        default_provider=pub_cfg.get("default_provider", "meta"),
+                        auto_publish=True,
+                        registry=registry,
+                    )
+                except Exception as exc:  # noqa: BLE001 - loop, don't die
+                    result = {"status": "error", "content_id": item["content_id"],
+                              "error": str(exc)}
+                if result.get("status") == "ok":
+                    break
+                route = route_failure("publish", str(result.get("error") or result))
+                print(f"::warning title=Publish loop::attempt {pub_attempt}/"
+                      f"{_policy.publish_retries} route={route['department']}/"
+                      f"{route['manager']} repair={route['repair_ladder'][min(pub_attempt - 1, len(route['repair_ladder']) - 1)]}"
+                      f" :: {str(result.get('error') or result)[:240]}",
+                      file=sys.stderr, flush=True)
+                if pub_attempt < _policy.publish_retries:
+                    _time.sleep(_policy.backoff(pub_attempt))
+            results.append(result)
         summary = {"mode": "immediate", "generated_count": len(generated), "results": results}
         print(json.dumps(summary, indent=2))
         if not generated:
