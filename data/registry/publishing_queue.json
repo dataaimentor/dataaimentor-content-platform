@@ -2165,6 +2165,44 @@
       "error_details": null,
       "created_at": "2026-12-18T22:46:59.132182+00:00",
       "updated_at": "2026-12-18T22:48:31.027536+00:00"
+    },
+    {
+      "content_id": "cnt-141d1d3a88",
+      "idempotency_key": "pub-cnt-141d1d3a88-923a05df",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "📘 Comment CLICKSTREAM and I'll DM you the free 9-page Clickstream Pipeline System Design Question Guide PDF.\n\nDesign a clickstream pipeline in 60 seconds.\n\n📌 Clickstream Pipeline System Design Question\nExplain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.\n\n🔖 Save this for your next interview or code review, and share it with one engineer who needs it.\n➕ Follow @dataaimentor for one Data & AI lesson a day, in under a minute.\n\n#dataengineerinterview #sqlinterview #dataengineering #dataaimentor",
+      "hashtags": [
+        "#dataengineerinterview",
+        "#sqlinterview",
+        "#dataengineering",
+        "#dataaimentor"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_0_1d09caa6ba.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_1_a93af7b576.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-19T16:32:19.959128+00:00",
+      "qa_score": 4.0,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-19T16:32:19.959128+00:00",
+      "updated_at": "2026-12-19T16:32:19.959128+00:00"
     }
   ]
 }

@@ -776,6 +776,14 @@
       "learning_objective": "Explain Too Many Indexes Slowing through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "be2bd443a5b4677a",
       "recorded_at": "2026-12-19T15:50:52.783164+00:00"
+    },
+    {
+      "content_id": "cnt-141d1d3a88",
+      "topic": "Clickstream Pipeline System Design Question",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "0b2e87f90d89be3c",
+      "recorded_at": "2026-12-19T16:28:42.068899+00:00"
     }
   ]
 }

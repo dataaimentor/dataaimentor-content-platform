@@ -51,6 +51,24 @@
    "combo_id": "u199597344",
    "position": 56,
    "content_id": "cnt-5fd1553c4d"
+  },
+  {
+   "hue": 15,
+   "scheme": "triadic",
+   "format": "trap",
+   "font": "caveat-plex",
+   "layout": "left-hero",
+   "mascot": "ring",
+   "cta": "split-cta",
+   "pace": 1.08,
+   "anim": 8,
+   "sticker_pack": "lottie-burst",
+   "theme": "light-paper",
+   "topic": "Clickstream Pipeline System Design Question",
+   "archetype": "mistake_vs_correct",
+   "combo_id": "u855030999",
+   "position": 57,
+   "content_id": "cnt-141d1d3a88"
   }
  ]
 }

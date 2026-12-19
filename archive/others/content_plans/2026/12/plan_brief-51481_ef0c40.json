@@ -1,0 +1,65 @@
+{
+  "plan_id": "plan_brief-51481_ef0c40",
+  "topic": "Clickstream Pipeline System Design Question",
+  "brief_id": "brief-51481",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Design a clickstream pipeline in 60 seconds.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Clickstream Pipeline System Design Question.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Clickstream Pipeline System Design: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Clickstream Pipeline System Design: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Clickstream Pipeline System Design",
+        "body": "Proving Clickstream Pipeline System Design before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ],
+    "comment_question": "What would you add to this design?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Clickstream Pipeline System Design Question'",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

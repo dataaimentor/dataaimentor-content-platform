@@ -1,0 +1,205 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 557 >>
+stream
+BT /F2 20 Tf 56 756 Td (Clickstream Pipeline System Design Question Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment CLICKSTREAM on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 1 of 9) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 573 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Clickstream Pipeline System Design Question) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 2 of 9) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 430 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Design a clickstream pipeline in 60 seconds.) Tj ET
+BT /F1 11 Tf 56 684 Td (Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name) Tj ET
+BT /F1 11 Tf 56 668 Td (the edge case to test first.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 3 of 9) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 709 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Clickstream Pipeline System Design Question) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Clickstream Pipeline System Design comes down to inputs, state and outputs.) Tj ET
+BT /F1 11 Tf 56 684 Td (Test each check on one real input before trusting it in production.) Tj ET
+BT /F1 11 Tf 56 652 Td (- Clickstream Pipeline System Design: inputs, state and outputs) Tj ET
+BT /F1 11 Tf 56 620 Td (- Clickstream Pipeline System Design: the edge case that breaks first) Tj ET
+BT /F1 11 Tf 56 588 Td (- Proving Clickstream Pipeline System Design before you ship it) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 4 of 9) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 922 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Run each Clickstream Pipeline System Design check on one real input and compare the result) Tj ET
+BT /F1 11 Tf 56 700 Td (before shipping.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(checklist\):) Tj ET
+BT /F1 11 Tf 56 636 Td (# Clickstream Pipeline System Design Question: run these checks on one real input) Tj ET
+BT /F1 11 Tf 56 604 Td (check: Clickstream Pipeline System Design: inputs, state and outputs) Tj ET
+BT /F1 11 Tf 56 572 Td (check: Clickstream Pipeline System Design: the edge case that breaks first) Tj ET
+BT /F1 11 Tf 56 540 Td (check: Proving Clickstream Pipeline System Design before you ship it) Tj ET
+BT /F1 11 Tf 56 508 Td (Expected output: Each Clickstream Pipeline System Design check passes.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 5 of 9) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1126 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Inputs, state and outputs) Tj ET
+BT /F1 11 Tf 56 652 Td (- Inputs, state and outputs: Clickstream Pipeline System Design Question, explained step by) Tj ET
+BT /F1 11 Tf 56 636 Td (step) Tj ET
+BT /F1 11 Tf 56 604 Td (- Fix 2 unlocked: Now open: The edge case that breaks first) Tj ET
+BT /F1 11 Tf 56 572 Td (- The edge case that breaks first: Clickstream Pipeline System Design Question, explained) Tj ET
+BT /F1 11 Tf 56 556 Td (step by step) Tj ET
+BT /F1 11 Tf 56 524 Td (- Fix 3 unlocked: Now open: Proving Clickstream Pipeline System Design) Tj ET
+BT /F1 11 Tf 56 492 Td (- Proving Clickstream Pipeline System Design: Here is how it works in practice) Tj ET
+BT /F1 11 Tf 56 460 Td (- All unlocked: Explain Clickstream Pipeline System Design through its inputs, state and) Tj ET
+BT /F1 11 Tf 56 444 Td (outputs) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 6 of 9) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 455 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Shipping Clickstream Pipeline System Design without testing its edge case on real input.) Tj ET
+BT /F1 11 Tf 56 684 Td (- Copying a Clickstream Pipeline System Design snippet without checking its version and) Tj ET
+BT /F1 11 Tf 56 668 Td (defaults.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 7 of 9) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 1152 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain Clickstream Pipeline System Design: inputs, state and outputs without) Tj ET
+BT /F1 11 Tf 56 700 Td (looking it up.) Tj ET
+BT /F1 11 Tf 56 668 Td (- [ ] I can explain Clickstream Pipeline System Design: the edge case that breaks first) Tj ET
+BT /F1 11 Tf 56 652 Td (without looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] I can explain Proving Clickstream Pipeline System Design before you ship it without) Tj ET
+BT /F1 11 Tf 56 604 Td (looking it up.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] Explain Clickstream Pipeline System Design through its inputs, state and outputs, and) Tj ET
+BT /F1 11 Tf 56 556 Td (name the edge case to test first.) Tj ET
+BT /F1 11 Tf 56 524 Td (- [ ] I have checked: Check the Clickstream Pipeline System Design version and defaults your) Tj ET
+BT /F1 11 Tf 56 508 Td (system actually runs.) Tj ET
+BT /F1 11 Tf 56 476 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 8 of 9) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1263 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Clickstream Pipeline System Design Question to a new teammate in two minutes.) Tj ET
+BT /F1 11 Tf 56 700 Td (What do you say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does Clickstream Pipeline System Design: inputs, state and outputs behave under) Tj ET
+BT /F1 11 Tf 56 652 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does Clickstream Pipeline System Design: the edge case that breaks first behave under) Tj ET
+BT /F1 11 Tf 56 604 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: How does Proving Clickstream Pipeline System Design before you ship it behave under) Tj ET
+BT /F1 11 Tf 56 556 Td (production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Q: A teammate hits this in review: "Shipping Clickstream Pipeline System Design without) Tj ET
+BT /F1 11 Tf 56 508 Td (testing its edge case on real input." How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 476 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment CLICKSTREAM - page 9 of 9) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 21 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 9 >>
+endobj
+22 0 obj
+<< /Type /Catalog /Pages 21 0 R >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000762 00000 n 
+0000000899 00000 n 
+0000001523 00000 n 
+0000001660 00000 n 
+0000002141 00000 n 
+0000002278 00000 n 
+0000003038 00000 n 
+0000003176 00000 n 
+0000004150 00000 n 
+0000004289 00000 n 
+0000005468 00000 n 
+0000005607 00000 n 
+0000006114 00000 n 
+0000006253 00000 n 
+0000007458 00000 n 
+0000007597 00000 n 
+0000008913 00000 n 
+0000009052 00000 n 
+0000009164 00000 n 
+trailer
+<< /Size 23 /Root 22 0 R >>
+startxref
+9215
+%%EOF

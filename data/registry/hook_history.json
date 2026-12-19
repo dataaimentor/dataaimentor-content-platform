@@ -77,6 +77,13 @@
       "hook": "Your pipeline passed. Your data didn't.",
       "hook_pattern": "statement",
       "at": "2026-12-18T22:46:59+00:00"
+    },
+    {
+      "content_id": "cnt-141d1d3a88",
+      "topic": "Clickstream Pipeline System Design Question",
+      "hook": "Design a clickstream pipeline in 60 seconds.",
+      "hook_pattern": "statement",
+      "at": "2026-12-19T16:32:19+00:00"
     }
   ]
 }

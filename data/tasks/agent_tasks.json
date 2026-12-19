@@ -18359,6 +18359,296 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-e4ee2443aec5",
+      "idempotency_key": "research_agent:research_topic:c7114450",
+      "created_at": "2026-12-19T16:26:38.216214+00:00",
+      "updated_at": "2026-12-19T16:27:41.343415+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Clickstream Pipeline System Design Question",
+        "category": "Data Engineering Interviews"
+      },
+      "output_ref": {
+        "brief_id": "brief-51481",
+        "topic": "Clickstream Pipeline System Design Question",
+        "category": "Data Engineering Interviews",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Clickstream Pipeline System Design: inputs, state and outputs",
+          "Clickstream Pipeline System Design: the edge case that breaks first",
+          "Proving Clickstream Pipeline System Design before you ship it"
+        ],
+        "technical_explanation": "Clickstream Pipeline System Design comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Clickstream Pipeline System Design Question: run these checks on one real input\ncheck: Clickstream Pipeline System Design: inputs, state and outputs\ncheck: Clickstream Pipeline System Design: the edge case that breaks first\ncheck: Proving Clickstream Pipeline System Design before you ship it",
+          "explanation": "Run each Clickstream Pipeline System Design check on one real input and compare the result before shipping.",
+          "expected_output": "Each Clickstream Pipeline System Design check passes."
+        },
+        "common_mistakes": [
+          "Shipping Clickstream Pipeline System Design without testing its edge case on real input.",
+          "Copying a Clickstream Pipeline System Design snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Clickstream Pipeline System Design Question (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-19"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Clickstream Pipeline System Design on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Clickstream Pipeline System Design version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-19"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-558ad6ef0c40",
+      "idempotency_key": "content_strategy_agent:plan_content:dc0ebedb",
+      "created_at": "2026-12-19T16:27:41.371224+00:00",
+      "updated_at": "2026-12-19T16:28:42.040966+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-51481",
+          "topic": "Clickstream Pipeline System Design Question",
+          "category": "Data Engineering Interviews",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Clickstream Pipeline System Design: inputs, state and outputs",
+            "Clickstream Pipeline System Design: the edge case that breaks first",
+            "Proving Clickstream Pipeline System Design before you ship it"
+          ],
+          "technical_explanation": "Clickstream Pipeline System Design comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Clickstream Pipeline System Design Question: run these checks on one real input\ncheck: Clickstream Pipeline System Design: inputs, state and outputs\ncheck: Clickstream Pipeline System Design: the edge case that breaks first\ncheck: Proving Clickstream Pipeline System Design before you ship it",
+            "explanation": "Run each Clickstream Pipeline System Design check on one real input and compare the result before shipping.",
+            "expected_output": "Each Clickstream Pipeline System Design check passes."
+          },
+          "common_mistakes": [
+            "Shipping Clickstream Pipeline System Design without testing its edge case on real input.",
+            "Copying a Clickstream Pipeline System Design snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Clickstream Pipeline System Design on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Clickstream Pipeline System Design version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-19"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Clickstream Pipeline System Design Question wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Clickstream Pipeline System Design Question.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Clickstream Pipeline System Design: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Clickstream Pipeline System Design: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Clickstream Pipeline System Design",
+            "body": "Proving Clickstream Pipeline System Design before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-405d01f7afd8",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:14eee882",
+      "created_at": "2026-12-19T16:32:20.003635+00:00",
+      "updated_at": "2026-12-19T16:33:13.233122+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 6,
+            "successes": 0,
+            "failures": 6,
+            "rate_limits": 6,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mock-reasoning": {
+            "provider": "mock",
+            "calls": 2,
+            "successes": 2,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.77,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.39
+          },
+          "mock-qa": {
+            "provider": "mock",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 0.07,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 0.07
+          }
+        }
+      },
+      "output_ref": {
+        "status": "healthy",
+        "recommended_action": "none",
+        "notes": "MOCK reliability check: no real model evaluated provider health."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ]
 }

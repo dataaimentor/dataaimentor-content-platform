@@ -32,6 +32,14 @@
       "pages": 10,
       "content_id": "cnt-5fd1553c4d",
       "date": "2026-12-18"
+    },
+    {
+      "keyword": "CLICKSTREAM",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-clickstream.pdf",
+      "title": "Clickstream Pipeline System Design Question Guide",
+      "pages": 9,
+      "content_id": "cnt-141d1d3a88",
+      "date": "2026-12-19"
     }
   ]
 }
