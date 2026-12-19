@@ -56,14 +56,13 @@ class InferenceGateway:
     # After it, remaining real candidates are skipped and mock (last in
     # every chain) answers immediately -- loud, never a silent hang.
     call_budget_seconds = float(os.environ.get("MODEL_CALL_BUDGET_SECONDS", "150"))
-    max_tokens_cap = 16384
+    # Never escalate a reply ceiling past 8192: beyond that a truncating
+    # (especially free) model is failing, not nearly succeeding -- fail
+    # over to the next provider instead of paying for a longer truncation
+    # (19 Dec run #93 escalated 4096 -> 8192 -> 16384 in one inference).
+    max_tokens_cap = 8192
     _sleep = staticmethod(time.sleep)
     _clock = staticmethod(time.monotonic)
-    # Cap tightened to 8192 (overrides the 16384 above): never escalate a
-    # reply ceiling past 8192 -- beyond that a truncating (especially
-    # free) model is failing, not nearly succeeding; fail over instead of
-    # paying for a longer truncation (run #93: 4096 -> 8192 -> 16384).
-    max_tokens_cap = 8192
     # At most ONE truncation retry per candidate per inference, then the
     # next provider in the chain gets its turn (loud truncation_failover).
     max_truncation_retries = 1
