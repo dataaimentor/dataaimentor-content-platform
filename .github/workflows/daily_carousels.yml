@@ -48,7 +48,7 @@ jobs:
           # Empty by default, which keeps the registry's mock aliases (the setup that
           # posted every day until 12 Dec). Set the repository variable
           # INSTAGRAM_CONTENT_MODEL=openrouter-qwen-2.5-free to switch Instagram to Qwen.
-          CONTENT_MODEL: ${{ vars.INSTAGRAM_CONTENT_MODEL }}
+          CONTENT_MODEL: ${{ vars.INSTAGRAM_CONTENT_MODEL || 'google/gemini-3.8-flash' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
