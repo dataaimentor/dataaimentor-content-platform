@@ -1,5 +1,19 @@
 {
   "comments": {
+    "18117986204165620": {
+      "attempts": 1,
+      "gate_started_at": "2026-12-20T09:02:11Z",
+      "guide": "reel-costtrap",
+      "keyword": "COSTTRAP",
+      "media_id": "18137673292839880",
+      "message_id": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3Njk1NjE4MTMxMDozNDAyODIzNjY4NDE3MTAzMDEyNDQyNjA1NjAwNzk0ODkzOTU3ODg6MzMxNjI3Njk0NzI4NDY3MDExMTk2NTYwNTY2MjYwODU4ODgZD",
+      "pages": 10,
+      "pdf_url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-costtrap.pdf",
+      "recipient_id": "1194436799677251",
+      "status": "pending_access",
+      "title": "Cloud Data Warehouse Cost Traps Guide",
+      "updated_at": "2026-12-20T09:02:15Z"
+    },
     "18350026816258475": {
       "attempts": 1,
       "guide": "apache-spark",
