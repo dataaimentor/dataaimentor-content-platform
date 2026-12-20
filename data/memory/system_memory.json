@@ -1,15 +1,6 @@
 {
   "events": [
     {
-      "timestamp": "2026-12-03T10:10:54.319833+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-82868dc03623",
-        "agent": "content_strategy_agent"
-      }
-    },
-    {
       "timestamp": "2026-12-03T10:10:54.334940+00:00",
       "event_type": "task_finished",
       "source": "orchestrator",
@@ -5493,6 +5484,16 @@
         "used_mock": false,
         "used_model_fallback": true,
         "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+      }
+    },
+    {
+      "timestamp": "2026-12-20T12:02:34.841992+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-ee4e65da90",
+        "provider": "meta",
+        "event_id": "pub-ev-8661ce31def9"
       }
     }
   ],
