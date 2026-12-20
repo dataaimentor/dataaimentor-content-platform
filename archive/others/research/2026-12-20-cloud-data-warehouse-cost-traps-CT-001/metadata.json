@@ -1,0 +1,32 @@
+{
+  "content_id": "CDW-CT-001",
+  "title": "Cloud Data Warehouse Cost Traps",
+  "content_format": "research",
+  "topic": "Cloud Data Warehouse Cost Traps",
+  "category": "Cloud Architecture",
+  "created_at": "2026-12-20T03:03:17.562219+00:00",
+  "updated_at": "2026-12-20T03:03:17.562219+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "openrouter/free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-20f444f2a070"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-20-cloud-data-warehouse-cost-traps-CT-001/research.md",
+      "size_bytes": 771,
+      "sha256": "215eff6e4e6362a865e3a3d8d3ae6e42cfd86bc780c58fa1d23cbad010be632d"
+    }
+  ]
+}

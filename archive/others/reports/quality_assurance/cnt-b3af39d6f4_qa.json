@@ -1,0 +1,36 @@
+{
+  "content_id": "cnt-b3af39d6f4",
+  "format": "reel",
+  "approved": true,
+  "score": 7.0,
+  "report": {
+    "overall_score": 7,
+    "technical_correctness_score": 6,
+    "educational_clarity_score": 8,
+    "evidence_quality_score": 7,
+    "critical_blockers": [
+      "Scene body for Fix 2 ('Auto-scale storage') describes compute‑focused actions (auto‑suspend, resize policies) while the headline and checklist frame it as storage‑related, creating a conceptual mismatch. In Redshift, storage scales automatically; the cost‑saving levers described are compute‑cluster auto‑suspension and resize policies.",
+      "Table row [\"1\", \"Assuming flat‑rate\", \"Spot idle compute\"] is vague and could mislead learners about the actual trap. The phrasing \"assuming flat‑rate\" does not clearly map to the intended cost‑trap explanation.",
+      "Terminal CLI lines (`redshift modify --cluster mycluster`, `aws glue get-query-results --query-id abc123`) are placeholders/simplified syntax. They are not production‑ready and should be explicitly labeled as illustrative or corrected to accurate AWS CLI format."
+    ],
+    "suggested_corrections": [
+      "Revise the Fix 2 mechanism body to: \"Enable auto‑suspend after inactivity and adjust resize policies for compute clusters to match query load. Storage scales automatically; the focus is on controlling compute‑related charges.\"",
+      "Reframe table row 1 to explicitly describe the trap, e.g., [\"1\", \"Running compute 24/7 without auto‑suspend\", \"Spot idle compute\"]",
+      "Replace placeholder CLI commands with accurate Redshift examples (e.g., `aws redshift modify-cluster --cluster-identifier mycluster --auto-suspend-duration 300`) or add a note that these are illustrative pseudocode."
+    ],
+    "approval_recommendation": "approve_with_revisions",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Scene body for Fix 2 ('Auto-scale storage') describes compute‑focused actions (auto‑suspend, resize policies) while the headline and checklist frame it as storage‑related, creating a conceptual mismatch. In Redshift, storage scales automatically; the cost‑saving levers described are compute‑cluster auto‑suspension and resize policies.",
+      "Table row [\"1\", \"Assuming flat‑rate\", \"Spot idle compute\"] is vague and could mislead learners about the actual trap. The phrasing \"assuming flat‑rate\" does not clearly map to the intended cost‑trap explanation.",
+      "Terminal CLI lines (`redshift modify --cluster mycluster`, `aws glue get-query-results --query-id abc123`) are placeholders/simplified syntax. They are not production‑ready and should be explicitly labeled as illustrative or corrected to accurate AWS CLI format.",
+      "QA score 7.0 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

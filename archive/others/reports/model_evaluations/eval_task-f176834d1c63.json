@@ -1,0 +1,65 @@
+{
+  "task_id": "task-f176834d1c63",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 16113.64,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 16113.64
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 1,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 48726.76,
+      "last_error": "ProviderError",
+      "success_rate": 0.5,
+      "avg_latency_ms": 24363.38
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 4,
+      "successes": 0,
+      "failures": 4,
+      "rate_limits": 4,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 2,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 59807.31,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 29903.65
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Prioritize openrouter-qwen-2.5-free for reliable free-tier requests despite higher latency. Use openrouter-nemotron-lightning-free as secondary option. Avoid openrouter-gemma-26b-free until rate limits reset. Do not use github-gpt-4o-mini due to consistent ProviderErrors. Implement fallback rotation between working free models.",
+    "notes": "Model health analysis: github-gpt-4o-mini: 0% success, 2/2 failures (ProviderError), unusable. openrouter-qwen-2.5-free: 100% success, 1/1 call, latency ~16s, viable free fallback. openrouter-nemotron-nano-free: 50% success, 1/2 failures (ProviderError), high latency ~24s, unstable. openrouter-gemma-26b-free: 0% success, 2/2 failures due to RateLimitError (2 rate_limits), requires cooldown. openrouter-nemotron-lightning-free: 100% success, 1/1 call, latency ~40s, viable but slow free option. Overall: 2 models broken, 2 slow but working, 1 unstable. Recommend rotating qwen-2.5-free and nemotron-lightning-free for free-tier workloads."
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "version": 1,
   "hooks": [
     {
       "content_id": "cnt-03bbdbf014",
@@ -90,7 +91,13 @@
       "hook": "Design a clickstream pipeline in 60 seconds.",
       "hook_pattern": "statement",
       "at": "2026-12-19T16:33:00+00:00"
+    },
+    {
+      "content_id": "cnt-b3af39d6f4",
+      "topic": "Cloud Data Warehouse Cost Traps",
+      "hook": "Your cloud bill grows while you sleep.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-20T03:06:58+00:00"
     }
-  ],
-  "version": 1
+  ]
 }

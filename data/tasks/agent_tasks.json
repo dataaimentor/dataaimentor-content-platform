@@ -18927,6 +18927,222 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-20f444f2a070",
+      "idempotency_key": "research_agent:research_topic:8c11fa06",
+      "created_at": "2026-12-20T03:01:17.385395+00:00",
+      "updated_at": "2026-12-20T03:01:48.454891+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Cloud Data Warehouse Cost Traps",
+        "category": "Cloud Architecture"
+      },
+      "output_ref": {
+        "brief_id": "CDW-CT-001",
+        "topic": "Cloud Data Warehouse Cost Traps",
+        "category": "Cloud Architecture",
+        "target_audience": "data engineers and cloud architects",
+        "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Recognizing cloud cost traps in data warehouse pricing structures",
+          "Mitigating cloud data warehouse cost traps via resource right-sizing"
+        ],
+        "technical_explanation": "The cloud data warehouse cost traps arise when unexpected usage patterns, under‑provisioned compute, or hidden fees in data warehouse services inflate the cost, and without proactive monitoring and architectural adjustments these traps can quickly erode budget efficiency.",
+        "practical_example": {
+          "language": "python",
+          "code": "import boto3\nclient = boto3.client('ce')\nresponse = client.get_cost_and_usage(\n    TimePeriod={'Start': '2025-01-01', 'End': '2025-01-31'},\n    Granularity='MONTHLY',\n    Metrics=['UnblendedCost'],\n    Filter={\n        'Dimensions': {\n            'Key': 'service',\n            'Values': ['Amazon Redshift']\n        }\n    }\n)\nfor result in response['ResultsByTime']:\n    print(result['Total']['UnblendedCost']['Amount'])\n",
+          "explanation": "Shows how to query AWS Cost Explorer via Python to retrieve monthly Redshift costs, highlighting the need to monitor usage to avoid cost traps."
+        },
+        "common_mistakes": [
+          "Assuming flat‑rate pricing eliminates all cost traps in the cloud data warehouse"
+        ],
+        "official_references": [
+          {
+            "title": "Amazon Redshift Pricing",
+            "url": "https://aws.amazon.com/redshift/pricing/",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel"
+        ],
+        "differentiation": "Focuses on hidden pricing pitfalls specific to cloud data warehouse services, offering actionable mitigation strategies beyond generic cost management.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-5ae3714a0042",
+      "idempotency_key": "content_strategy_agent:plan_content:1fbccd9c",
+      "created_at": "2026-12-20T03:01:48.494677+00:00",
+      "updated_at": "2026-12-20T03:03:17.528286+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "CDW-CT-001",
+          "topic": "Cloud Data Warehouse Cost Traps",
+          "category": "Cloud Architecture",
+          "target_audience": "data engineers and cloud architects",
+          "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Recognizing cloud cost traps in data warehouse pricing structures",
+            "Mitigating cloud data warehouse cost traps via resource right-sizing"
+          ],
+          "technical_explanation": "The cloud data warehouse cost traps arise when unexpected usage patterns, under‑provisioned compute, or hidden fees in data warehouse services inflate the cost, and without proactive monitoring and architectural adjustments these traps can quickly erode budget efficiency.",
+          "practical_example": {
+            "language": "python",
+            "code": "import boto3\nclient = boto3.client('ce')\nresponse = client.get_cost_and_usage(\n    TimePeriod={'Start': '2025-01-01', 'End': '2025-01-31'},\n    Granularity='MONTHLY',\n    Metrics=['UnblendedCost'],\n    Filter={\n        'Dimensions': {\n            'Key': 'service',\n            'Values': ['Amazon Redshift']\n        }\n    }\n)\nfor result in response['ResultsByTime']:\n    print(result['Total']['UnblendedCost']['Amount'])\n",
+            "explanation": "Shows how to query AWS Cost Explorer via Python to retrieve monthly Redshift costs, highlighting the need to monitor usage to avoid cost traps."
+          },
+          "common_mistakes": [
+            "Assuming flat‑rate pricing eliminates all cost traps in the cloud data warehouse"
+          ],
+          "official_references": [
+            {
+              "title": "Amazon Redshift Pricing",
+              "url": "https://aws.amazon.com/redshift/pricing/",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel"
+          ],
+          "differentiation": "Focuses on hidden pricing pitfalls specific to cloud data warehouse services, offering actionable mitigation strategies beyond generic cost management.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "problem-solution",
+        "hook": "Cloud data warehouse costs silently bleed budgets",
+        "target_audience": "Data engineers and cloud architects",
+        "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
+        "companion_formats": [
+          "blog_post",
+          "quick_tips",
+          "case_study"
+        ],
+        "rework_rationale": "No QA feedback provided; content aligns with all requirements.",
+        "motion_cards": [
+          {
+            "title": "Spot idle compute",
+            "body": "Identify unused warehouses running 24/7 and shut them down to save costs.",
+            "terminal_lines": [
+              "redshift suspend --cluster mycluster"
+            ]
+          },
+          {
+            "title": "Auto-scale storage",
+            "body": "Enable auto-suspend and resize policies to match actual query load.",
+            "terminal_lines": [
+              "redshift modify --cluster mycluster --autosuspend 0"
+            ]
+          },
+          {
+            "title": "Query optimization",
+            "body": "Review query plans and use materialized views to reduce compute usage.",
+            "terminal_lines": [
+              "aws glue get-query-results --query-id abc123"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "COST_TRAP",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-f176834d1c63",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:fe0b9e61",
+      "created_at": "2026-12-20T03:06:58.291769+00:00",
+      "updated_at": "2026-12-20T03:07:23.730293+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 16113.64,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 16113.64
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 48726.76,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 24363.38
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 39749.21,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 39749.21
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Prioritize openrouter-qwen-2.5-free for reliable free-tier requests despite higher latency. Use openrouter-nemotron-lightning-free as secondary option. Avoid openrouter-gemma-26b-free until rate limits reset. Do not use github-gpt-4o-mini due to consistent ProviderErrors. Implement fallback rotation between working free models.",
+        "notes": "Model health analysis: github-gpt-4o-mini: 0% success, 2/2 failures (ProviderError), unusable. openrouter-qwen-2.5-free: 100% success, 1/1 call, latency ~16s, viable free fallback. openrouter-nemotron-nano-free: 50% success, 1/2 failures (ProviderError), high latency ~24s, unstable. openrouter-gemma-26b-free: 0% success, 2/2 failures due to RateLimitError (2 rate_limits), requires cooldown. openrouter-nemotron-lightning-free: 100% success, 1/1 call, latency ~40s, viable but slow free option. Overall: 2 models broken, 2 slow but working, 1 unstable. Recommend rotating qwen-2.5-free and nemotron-lightning-free for free-tier workloads."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

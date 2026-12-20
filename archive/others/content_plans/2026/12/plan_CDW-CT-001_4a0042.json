@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_CDW-CT-001_4a0042",
+  "topic": "Cloud Data Warehouse Cost Traps",
+  "brief_id": "CDW-CT-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "problem-solution",
+    "hook": "Your cloud bill grows while you sleep.",
+    "target_audience": "Data engineers and cloud architects",
+    "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
+    "companion_formats": [
+      "blog_post",
+      "quick_tips",
+      "case_study"
+    ],
+    "rework_rationale": "No QA feedback provided; content aligns with all requirements.",
+    "motion_cards": [
+      {
+        "title": "Spot idle compute",
+        "body": "Identify unused warehouses running 24/7 and shut them down to save costs.",
+        "terminal_lines": [
+          "redshift suspend --cluster mycluster"
+        ]
+      },
+      {
+        "title": "Auto-scale storage",
+        "body": "Enable auto-suspend and resize policies to match actual query load.",
+        "terminal_lines": [
+          "redshift modify --cluster mycluster --autosuspend 0"
+        ]
+      },
+      {
+        "title": "Query optimization",
+        "body": "Review query plans and use materialized views to reduce compute usage.",
+        "terminal_lines": [
+          "aws glue get-query-results --query-id abc123"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "COST_TRAP",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "What was your most expensive query mistake?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

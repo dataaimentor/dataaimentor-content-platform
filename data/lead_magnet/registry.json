@@ -1,4 +1,5 @@
 {
+  "version": "1.0",
   "entries": [
     {
       "pages": 11,
@@ -47,7 +48,14 @@
       "pages": 9,
       "content_id": "cnt-8700bf7a8c",
       "date": "2026-12-19"
+    },
+    {
+      "keyword": "COSTTRAP",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-costtrap.pdf",
+      "title": "Cloud Data Warehouse Cost Traps Guide",
+      "pages": 10,
+      "content_id": "cnt-b3af39d6f4",
+      "date": "2026-12-20"
     }
-  ],
-  "version": "1.0"
+  ]
 }

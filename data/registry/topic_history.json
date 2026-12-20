@@ -791,6 +791,14 @@
       "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "0b2e87f90d89be3c",
       "recorded_at": "2026-12-19T16:28:51.389616+00:00"
+    },
+    {
+      "content_id": "cnt-b3af39d6f4",
+      "topic": "Cloud Data Warehouse Cost Traps",
+      "category": "Cloud Architecture",
+      "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
+      "concept_fingerprint": "e673400037bcf1a2",
+      "recorded_at": "2026-12-20T03:03:17.569837+00:00"
     }
   ],
   "version": "1.0"
