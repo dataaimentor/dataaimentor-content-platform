@@ -19143,6 +19143,255 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-7428e7b765bf",
+      "idempotency_key": "research_agent:research_topic:e8999ca7",
+      "created_at": "2026-12-20T11:54:06.308699+00:00",
+      "updated_at": "2026-12-20T11:55:49.101685+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Tumbling vs Sliding Windows in Streaming",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "TW-001",
+        "topic": "Tumbling vs Sliding Windows in Streaming",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers and streaming developers",
+        "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "tumbling windows",
+          "sliding windows",
+          "streaming windows"
+        ],
+        "technical_explanation": "In streaming data processing, tumbling windows emit fixed-size, non-overlapping intervals, while sliding windows allow overlapping intervals that slide by a specified step, enabling more flexible aggregation of streaming data.",
+        "practical_example": {
+          "language": "python",
+          "code": "from pyflink.datastream import StreamExecutionEnvironment\nfrom pyflink.datastream.window import TumblingProcessingTimeService, SlidingProcessingTimeService\n\nenv = StreamExecutionEnvironment.get_execution_environment()\nstream = env.add_source(\"source\", \"kafka\", \"localhost:9092\", \"topic\")\n\n# 5‑second tumbling window\ntumbling = stream.map(lambda x: x).window(TumblingProcessingTimeService(5))\n\n# 5‑second sliding window with 2‑second slide\nsliding = stream.map(lambda x: x).window(SlidingProcessingTimeService(5, 2))\n\ntumbling.print()\nsliding.print()\n\nenv.execute()",
+          "explanation": "Shows how to define a 5‑second tumbling window and a 5‑second sliding window with a 2‑second slide in a Python streaming pipeline."
+        },
+        "common_mistakes": [
+          "Assuming tumbling windows can capture overlapping events, which they cannot."
+        ],
+        "official_references": [
+          {
+            "title": "Apache Flink Windows Documentation",
+            "url": "https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Spark Structured Streaming Guide – Window Operations",
+            "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Kafka Streams Quickstart",
+            "url": "https://kafka.apache.org/documentation/streams/quickstart",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel"
+        ],
+        "differentiation": "Provides concrete code snippets and decision criteria to choose the right windowing strategy for real‑time analytics pipelines.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e70130f18742",
+      "idempotency_key": "content_strategy_agent:plan_content:5845a242",
+      "created_at": "2026-12-20T11:55:49.131220+00:00",
+      "updated_at": "2026-12-20T11:56:22.541921+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "TW-001",
+          "topic": "Tumbling vs Sliding Windows in Streaming",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers and streaming developers",
+          "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "tumbling windows",
+            "sliding windows",
+            "streaming windows"
+          ],
+          "technical_explanation": "In streaming data processing, tumbling windows emit fixed-size, non-overlapping intervals, while sliding windows allow overlapping intervals that slide by a specified step, enabling more flexible aggregation of streaming data.",
+          "practical_example": {
+            "language": "python",
+            "code": "from pyflink.datastream import StreamExecutionEnvironment\nfrom pyflink.datastream.window import TumblingProcessingTimeService, SlidingProcessingTimeService\n\nenv = StreamExecutionEnvironment.get_execution_environment()\nstream = env.add_source(\"source\", \"kafka\", \"localhost:9092\", \"topic\")\n\n# 5‑second tumbling window\ntumbling = stream.map(lambda x: x).window(TumblingProcessingTimeService(5))\n\n# 5‑second sliding window with 2‑second slide\nsliding = stream.map(lambda x: x).window(SlidingProcessingTimeService(5, 2))\n\ntumbling.print()\nsliding.print()\n\nenv.execute()",
+            "explanation": "Shows how to define a 5‑second tumbling window and a 5‑second sliding window with a 2‑second slide in a Python streaming pipeline."
+          },
+          "common_mistakes": [
+            "Assuming tumbling windows can capture overlapping events, which they cannot."
+          ],
+          "official_references": [
+            {
+              "title": "Apache Flink Windows Documentation",
+              "url": "https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Spark Structured Streaming Guide – Window Operations",
+              "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Kafka Streams Quickstart",
+              "url": "https://kafka.apache.org/documentation/streams/quickstart",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel"
+          ],
+          "differentiation": "Provides concrete code snippets and decision criteria to choose the right windowing strategy for real‑time analytics pipelines.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Data Engineer",
+        "hook": "Sliding WINDOW waste more resources than TUMBLING",
+        "target_audience": "Intermediate data engineers",
+        "learning_objective": "Understand differences between tumbling and sliding windows and apply them in streaming data pipelines.",
+        "companion_formats": [
+          "short video",
+          "blog post",
+          "cheat sheet"
+        ],
+        "rework_rationale": "No feedback provided; content meets all requirements.",
+        "motion_cards": [
+          {
+            "title": "Define Tumbling Window",
+            "body": "Set window size and slide interval to zero for fixed tumbling.",
+            "terminal_lines": [
+              "CREATE STREAM events WINDOW TUMBLING (5 MINUTES)"
+            ]
+          },
+          {
+            "title": "Apply Sliding Window",
+            "body": "Set slide interval >0 to overlap windows.",
+            "terminal_lines": [
+              "CREATE STREAM events WINDOW SLIDING (5,1)"
+            ]
+          },
+          {
+            "title": "Avoid Common Pitfall",
+            "body": "Don't mix tumbling and sliding without clear purpose.",
+            "terminal_lines": [
+              "SELECT * FROM stream WINDOW SLIDING (5MIN,1MIN)"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "WINDOW",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-6559c3c36e6b",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:b1d79d5a",
+      "created_at": "2026-12-20T12:00:18.278005+00:00",
+      "updated_at": "2026-12-20T12:00:51.868893+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 2,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 68582.41,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 34291.21
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 67071.71,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 67071.71
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Switch to openrouter-nemotron-nano-free as primary fallback due to 100% success rate; use openrouter-nemotron-lightning-free as secondary. Implement retry with exponential backoff for rate-limited models. Investigate provider errors for github_models and openrouter baseline failures. Do not switch to paid APIs without approval.",
+        "notes": "5/7 models report 0% success rate. openrouter-gemma-26b-free hit 2 rate_limits causing all failures. openrouter-nemotron-nano-free and openrouter-nemotron-lightning-free are the only successful free tiers but have high latency (~34s and ~67s avg). All ProviderError entries for github-gpt-4o-mini, openrouter-qwen-2.5-free, and openrouter-nemotron-ultra-free suggest possible provider-wide issues or misconfiguration. Circuit breakers and retry logic advised before further diagnostics."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

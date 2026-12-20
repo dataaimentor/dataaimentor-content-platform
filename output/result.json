@@ -1,89 +1,109 @@
 {
   "brief": {
-    "brief_id": "brief-51481",
-    "topic": "Clickstream Pipeline System Design Question",
-    "category": "Data Engineering Interviews",
-    "target_audience": "Data and AI engineers preparing for interviews and production work",
-    "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+    "brief_id": "TW-001",
+    "topic": "Tumbling vs Sliding Windows in Streaming",
+    "category": "Data Engineering",
+    "target_audience": "Data engineers and streaming developers",
+    "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
     "difficulty": "intermediate",
     "key_concepts": [
-      "Clickstream Pipeline System Design: inputs, state and outputs",
-      "Clickstream Pipeline System Design: the edge case that breaks first",
-      "Proving Clickstream Pipeline System Design before you ship it"
+      "tumbling windows",
+      "sliding windows",
+      "streaming windows"
     ],
-    "technical_explanation": "Clickstream Pipeline System Design comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+    "technical_explanation": "In streaming data processing, tumbling windows emit fixed-size, non-overlapping intervals, while sliding windows allow overlapping intervals that slide by a specified step, enabling more flexible aggregation of streaming data.",
     "practical_example": {
-      "language": "checklist",
-      "code": "# Clickstream Pipeline System Design Question: run these checks on one real input\ncheck: Clickstream Pipeline System Design: inputs, state and outputs\ncheck: Clickstream Pipeline System Design: the edge case that breaks first\ncheck: Proving Clickstream Pipeline System Design before you ship it",
-      "explanation": "Run each Clickstream Pipeline System Design check on one real input and compare the result before shipping.",
-      "expected_output": "Each Clickstream Pipeline System Design check passes."
+      "language": "python",
+      "code": "from pyflink.datastream import StreamExecutionEnvironment\nfrom pyflink.datastream.window import TumblingProcessingTimeService, SlidingProcessingTimeService\n\nenv = StreamExecutionEnvironment.get_execution_environment()\nstream = env.add_source(\"source\", \"kafka\", \"localhost:9092\", \"topic\")\n\n# 5\u2011second tumbling window\ntumbling = stream.map(lambda x: x).window(TumblingProcessingTimeService(5))\n\n# 5\u2011second sliding window with 2\u2011second slide\nsliding = stream.map(lambda x: x).window(SlidingProcessingTimeService(5, 2))\n\ntumbling.print()\nsliding.print()\n\nenv.execute()",
+      "explanation": "Shows how to define a 5\u2011second tumbling window and a 5\u2011second sliding window with a 2\u2011second slide in a Python streaming pipeline."
     },
     "common_mistakes": [
-      "Shipping Clickstream Pipeline System Design without testing its edge case on real input.",
-      "Copying a Clickstream Pipeline System Design snippet without checking its version and defaults."
+      "Assuming tumbling windows can capture overlapping events, which they cannot."
     ],
-    "official_references": [],
+    "official_references": [
+      {
+        "title": "Apache Flink Windows Documentation",
+        "url": "https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/",
+        "checked_at": "2025-11-03"
+      },
+      {
+        "title": "Spark Structured Streaming Guide \u2013 Window Operations",
+        "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations",
+        "checked_at": "2025-11-03"
+      },
+      {
+        "title": "Kafka Streams Quickstart",
+        "url": "https://kafka.apache.org/documentation/streams/quickstart",
+        "checked_at": "2025-11-03"
+      }
+    ],
     "recommended_formats": [
-      "reel",
-      "carousel",
-      "guide"
+      "guide",
+      "carousel"
     ],
-    "differentiation": "Built around the exact checks that decide Clickstream Pipeline System Design on real input.",
-    "confidence_level": "low",
-    "version_caveats": [
-      "Check the Clickstream Pipeline System Design version and defaults your system actually runs."
-    ],
-    "checked_at": "2026-12-19"
+    "differentiation": "Provides concrete code snippets and decision criteria to choose the right windowing strategy for real\u2011time analytics pipelines.",
+    "confidence_level": "high",
+    "version_caveats": [],
+    "checked_at": "2025-11-03"
   },
   "strategy": {
     "recommended_format": "reel",
-    "archetype": "mistake_vs_correct",
-    "hook": "Design a clickstream pipeline in 60 seconds.",
-    "target_audience": "Data and AI engineers preparing for interviews and production work",
-    "learning_objective": "Explain Clickstream Pipeline System Design through its inputs, state and outputs, and name the edge case to test first.",
+    "archetype": "Data Engineer",
+    "hook": "Tumbling or sliding window? Your counts differ.",
+    "target_audience": "Intermediate data engineers",
+    "learning_objective": "Understand differences between tumbling and sliding windows and apply them in streaming data pipelines.",
     "companion_formats": [
-      "carousel",
-      "guide"
+      "short video",
+      "blog post",
+      "cheat sheet"
     ],
-    "rationale": "Topic-specific checks for Clickstream Pipeline System Design Question.",
+    "rework_rationale": "No feedback provided; content meets all requirements.",
     "motion_cards": [
       {
-        "title": "Inputs, state and outputs",
-        "body": "Clickstream Pipeline System Design: inputs, state and outputs. Test it on one real input and compare the output.",
-        "kind": "concept"
+        "title": "Define Tumbling Window",
+        "body": "Set window size and slide interval to zero for fixed tumbling.",
+        "terminal_lines": [
+          "CREATE STREAM events WINDOW TUMBLING (5 MINUTES)"
+        ]
       },
       {
-        "title": "The edge case that breaks first",
-        "body": "Clickstream Pipeline System Design: the edge case that breaks first. Test it on one real input and compare the output.",
-        "kind": "concept"
+        "title": "Apply Sliding Window",
+        "body": "Set slide interval >0 to overlap windows.",
+        "terminal_lines": [
+          "CREATE STREAM events WINDOW SLIDING (5,1)"
+        ]
       },
       {
-        "title": "Proving Clickstream Pipeline System Design",
-        "body": "Proving Clickstream Pipeline System Design before you ship it. Test it on one real input and compare the output.",
-        "kind": "concept"
+        "title": "Avoid Common Pitfall",
+        "body": "Don't mix tumbling and sliding without clear purpose.",
+        "terminal_lines": [
+          "SELECT * FROM stream WINDOW SLIDING (5MIN,1MIN)"
+        ]
       }
     ],
-    "comment_question": "What would you add to this design?"
+    "lead_magnet_keyword": "WINDOW",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "Which window type do you use most?"
   },
   "items": [
     {
-      "content_id": "cnt-141d1d3a88",
+      "content_id": "cnt-ee4e65da90",
       "format": "reel",
       "approved": true,
-      "qa_score": 4.0,
+      "qa_score": 7.0,
       "qa_attempts": 1,
       "queue_status": "approved",
       "media_paths": [
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_0_1d09caa6ba.mp4",
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-141d1d3a88/reel_1_a93af7b576.jpg"
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_0_242010c2ae.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_1_7e83736d0e.jpg"
       ],
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-19-clickstream-pipeline-system-design-questio-1d3a88",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-20-tumbling-vs-sliding-windows-in-streaming-65da90",
       "lead_magnet": {
-        "guide_id": "reel-clickstream",
-        "keyword": "CLICKSTREAM",
-        "title": "Clickstream Pipeline System Design Question Guide",
-        "pages": 9,
-        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-clickstream.pdf"
+        "guide_id": "reel-window",
+        "keyword": "WINDOW",
+        "title": "Tumbling vs Sliding Windows in Streaming Guide",
+        "pages": 10,
+        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-window.pdf"
       }
     }
   ],
@@ -498,12 +518,12 @@
           "openrouter-nemotron-ultra-free",
           "mock-reasoning"
         ],
-        "provider": "mock",
-        "model_id": "mock-reasoning-v1",
+        "provider": "openrouter",
+        "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "requested_provider": "mock",
         "requested_model_id": "mock-reasoning-v1",
-        "used_fallback": true,
-        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+        "used_fallback": false,
+        "fallback_reason": null
       },
       "default_qa": {
         "agent": "technical_qa_agent",
@@ -520,12 +540,12 @@
           "openrouter-glm-free",
           "mock-qa"
         ],
-        "provider": "mock",
-        "model_id": "mock-qa-v1",
+        "provider": "openrouter",
+        "model_id": "nvidia/nemotron-3.5-lightning:free",
         "requested_provider": "mock",
         "requested_model_id": "mock-qa-v1",
         "used_fallback": true,
-        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
       },
       "default_fast": {
         "agent": "reliability_agent",
@@ -542,12 +562,12 @@
           "openrouter-glm-free",
           "mock-fast"
         ],
-        "provider": "mock",
-        "model_id": "mock-fast-v1",
+        "provider": "openrouter",
+        "model_id": "nvidia/nemotron-3.5-lightning:free",
         "requested_provider": "mock",
         "requested_model_id": "mock-fast-v1",
         "used_fallback": true,
-        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
       }
     },
     "events": [
@@ -642,6 +662,28 @@
         "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
       },
       {
+        "type": "inference_budget_exceeded",
+        "alias": "default_reasoning",
+        "agent": "research_agent",
+        "chain": [
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "openrouter",
+        "actual_model_id": "openrouter/free",
+        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
+        "message": "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job"
+      },
+      {
         "type": "fallback",
         "alias": "default_reasoning",
         "agent": "research_agent",
@@ -662,8 +704,8 @@
         "requested_model_id": "mock-reasoning-v1",
         "actual_provider": "openrouter",
         "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
+        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
+        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
       },
       {
         "type": "fallback",
@@ -686,176 +728,8 @@
         "requested_model_id": "mock-reasoning-v1",
         "actual_provider": "openrouter",
         "actual_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-31b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "z-ai/glm-5.3:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-26b-a4b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-26b-a4b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-lightning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-super-vl:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "liquid/lfm-3-1.7b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "mock",
-        "actual_model_id": "mock-reasoning-v1",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-reasoning-v1 instead -- MOCK CONTENT, not a real model"
+        "reason": "openrouter HTTP error 400: Provider returned error",
+        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter HTTP error 400: Provider returned error); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead"
       },
       {
         "type": "missing_api_key_skip",
@@ -922,246 +796,6 @@
         "actual_model_id": "groq-llama-3.3-70b",
         "reason": "GROQ_API_KEY not set in environment",
         "message": "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-31b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "z-ai/glm-5.3:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-26b-a4b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-26b-a4b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-lightning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-super-vl:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "liquid/lfm-3-1.7b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "github_models",
-        "actual_model_id": "gpt-4o-mini",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "openrouter/free",
-        "reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "mock",
-        "actual_model_id": "mock-reasoning-v1",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-reasoning-v1 instead -- MOCK CONTENT, not a real model"
       },
       {
         "type": "missing_api_key_skip",
@@ -1250,224 +884,8 @@
         "requested_model_id": "mock-qa-v1",
         "actual_provider": "openrouter",
         "actual_model_id": "nvidia/nemotron-3.5-lightning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-super-vl:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "liquid/lfm-3-1.7b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "github_models",
-        "actual_model_id": "gpt-4o-mini",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "openrouter/free",
-        "reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-31b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "z-ai/glm-5.3:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "mock",
-        "actual_model_id": "mock-qa-v1",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-qa-v1 instead -- MOCK CONTENT, not a real model"
+        "reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
       },
       {
         "type": "missing_api_key_skip",
@@ -1556,290 +974,38 @@
         "requested_model_id": "mock-fast-v1",
         "actual_provider": "openrouter",
         "actual_model_id": "nvidia/nemotron-3.5-lightning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-super-vl:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "liquid/lfm-3-1.7b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "github_models",
-        "actual_model_id": "gpt-4o-mini",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "openrouter/free",
-        "reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "google/gemma-4-31b-it:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "z-ai/glm-5.3:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_fast",
-        "agent": "reliability_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-fast"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-fast-v1",
-        "actual_provider": "mock",
-        "actual_model_id": "mock-fast-v1",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-fast-v1 instead -- MOCK CONTENT, not a real model"
+        "reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+        "message": "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
       }
     ],
-    "used_mock": true,
+    "used_mock": false,
     "used_fallback": true
   },
   "model_warnings": [
-    "Research brief is NOT from the requested real model: actual=mock/mock-reasoning-v1 requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
-    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Clickstream Pipeline System Design Question'",
-    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-26b-a4b-it:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-reasoning-v1 instead -- MOCK CONTENT, not a real model",
+    "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job",
+    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
+    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter HTTP error 400: Provider returned error); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-26b-a4b-it:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-reasoning-v1 instead -- MOCK CONTENT, not a real model",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-qa-v1 instead -- MOCK CONTENT, not a real model",
+    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3.5-super-vl:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/liquid/lfm-3-1.7b:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using github_models/gpt-4o-mini instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/google/gemma-4-31b-it:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using openrouter/z-ai/glm-5.3:free instead",
-    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit); using mock/mock-fast-v1 instead -- MOCK CONTENT, not a real model"
+    "FALLBACK for default_fast: requested mock/mock-fast-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
   ],
   "reliability": {
-    "status": "healthy",
-    "recommended_action": "none",
-    "notes": "MOCK reliability check: no real model evaluated provider health."
+    "status": "degraded",
+    "recommended_action": "Switch to openrouter-nemotron-nano-free as primary fallback due to 100% success rate; use openrouter-nemotron-lightning-free as secondary. Implement retry with exponential backoff for rate-limited models. Investigate provider errors for github_models and openrouter baseline failures. Do not switch to paid APIs without approval.",
+    "notes": "5/7 models report 0% success rate. openrouter-gemma-26b-free hit 2 rate_limits causing all failures. openrouter-nemotron-nano-free and openrouter-nemotron-lightning-free are the only successful free tiers but have high latency (~34s and ~67s avg). All ProviderError entries for github-gpt-4o-mini, openrouter-qwen-2.5-free, and openrouter-nemotron-ultra-free suggest possible provider-wide issues or misconfiguration. Circuit breakers and retry logic advised before further diagnostics."
   },
   "loop_ledger": {
     "attempts": 0,

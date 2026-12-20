@@ -98,6 +98,13 @@
       "hook": "Your cloud bill grows while you sleep.",
       "hook_pattern": "mistake",
       "at": "2026-12-20T03:06:58+00:00"
+    },
+    {
+      "content_id": "cnt-ee4e65da90",
+      "topic": "Tumbling vs Sliding Windows in Streaming",
+      "hook": "Tumbling or sliding window? Your counts differ.",
+      "hook_pattern": "statement",
+      "at": "2026-12-20T12:00:18+00:00"
     }
   ]
 }

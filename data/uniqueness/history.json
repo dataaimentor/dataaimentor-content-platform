@@ -105,6 +105,24 @@
    "combo_id": "u800050803",
    "position": 58,
    "content_id": "cnt-b3af39d6f4"
+  },
+  {
+   "hue": 1,
+   "scheme": "triadic",
+   "format": "trap",
+   "font": "poppins-jetbrains",
+   "layout": "offset-right",
+   "mascot": "bot",
+   "cta": "split-cta",
+   "pace": 1.16,
+   "anim": 0,
+   "sticker_pack": "lottie-burst",
+   "theme": "light-paper",
+   "topic": "Tumbling vs Sliding Windows in Streaming",
+   "archetype": "Data Engineer",
+   "combo_id": "u817635865",
+   "position": 59,
+   "content_id": "cnt-ee4e65da90"
   }
  ]
 }

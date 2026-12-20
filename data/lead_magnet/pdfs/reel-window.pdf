@@ -1,0 +1,220 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 545 >>
+stream
+BT /F2 20 Tf 56 756 Td (Tumbling vs Sliding Windows in Streaming Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment WINDOW on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 612 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Tumbling vs Sliding Windows in Streaming) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 424 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Tumbling or sliding window? Your counts differ.) Tj ET
+BT /F1 11 Tf 56 684 Td (Understand the differences between tumbling and sliding windows and how to apply them in) Tj ET
+BT /F1 11 Tf 56 668 Td (streaming data pipelines.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 675 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Tumbling vs Sliding Windows in Streaming) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (In streaming data processing, tumbling windows emit fixed-size, non-overlapping intervals,) Tj ET
+BT /F1 11 Tf 56 700 Td (while sliding windows allow overlapping intervals that slide by a specified step, enabling) Tj ET
+BT /F1 11 Tf 56 684 Td (more flexible aggregation of streaming data.) Tj ET
+BT /F1 11 Tf 56 652 Td (- tumbling windows) Tj ET
+BT /F1 11 Tf 56 620 Td (- sliding windows) Tj ET
+BT /F1 11 Tf 56 588 Td (- streaming windows) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1365 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Shows how to define a 5second tumbling window and a 5second sliding window with a 2second) Tj ET
+BT /F1 11 Tf 56 700 Td (slide in a Python streaming pipeline.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 636 Td (from pyflink.datastream import StreamExecutionEnvironment) Tj ET
+BT /F1 11 Tf 56 604 Td (from pyflink.datastream.window import TumblingProcessingTimeService,) Tj ET
+BT /F1 11 Tf 56 588 Td (SlidingProcessingTimeService) Tj ET
+BT /F1 11 Tf 56 556 Td (env = StreamExecutionEnvironment.get_execution_environment\(\)) Tj ET
+BT /F1 11 Tf 56 524 Td (stream = env.add_source\("source", "kafka", "localhost:9092", "topic"\)) Tj ET
+BT /F1 11 Tf 56 492 Td (# 5second tumbling window) Tj ET
+BT /F1 11 Tf 56 460 Td (tumbling = stream.map\(lambda x: x\).window\(TumblingProcessingTimeService\(5\)\)) Tj ET
+BT /F1 11 Tf 56 428 Td (# 5second sliding window with 2second slide) Tj ET
+BT /F1 11 Tf 56 396 Td (sliding = stream.map\(lambda x: x\).window\(SlidingProcessingTimeService\(5, 2\)\)) Tj ET
+BT /F1 11 Tf 56 364 Td (tumbling.print\(\)) Tj ET
+BT /F1 11 Tf 56 332 Td (sliding.print\(\)) Tj ET
+BT /F1 11 Tf 56 300 Td (env.execute\(\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 946 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Define Tumbling Window) Tj ET
+BT /F1 11 Tf 56 652 Td (- Define Tumbling Window: Here is how it works in practice) Tj ET
+BT /F1 11 Tf 56 620 Td (- Fix 2 unlocked: Now open: Apply Sliding Window) Tj ET
+BT /F1 11 Tf 56 588 Td (- Apply Sliding Window: Set slide interval >0 to overlap windows) Tj ET
+BT /F1 11 Tf 56 556 Td (- Fix 3 unlocked: Now open: Avoid Common Pitfall) Tj ET
+BT /F1 11 Tf 56 524 Td (- Avoid Common Pitfall: Don't mix tumbling and sliding without clear purpose) Tj ET
+BT /F1 11 Tf 56 492 Td (- All unlocked: Understand the differences between tumbling and sliding windows and how to) Tj ET
+BT /F1 11 Tf 56 476 Td (apply) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 279 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Assuming tumbling windows can capture overlapping events, which they cannot.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 732 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain tumbling windows without looking it up.) Tj ET
+BT /F1 11 Tf 56 684 Td (- [ ] I can explain sliding windows without looking it up.) Tj ET
+BT /F1 11 Tf 56 652 Td (- [ ] I can explain streaming windows without looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] Understand the differences between tumbling and sliding windows and how to apply them) Tj ET
+BT /F1 11 Tf 56 604 Td (in streaming data pipelines.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1010 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Tumbling vs Sliding Windows in Streaming to a new teammate in two minutes. What) Tj ET
+BT /F1 11 Tf 56 700 Td (do you say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does tumbling windows behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 636 Td (Q: How does sliding windows behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 604 Td (Q: How does streaming windows behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: A teammate hits this in review: "Assuming tumbling windows can capture overlapping) Tj ET
+BT /F1 11 Tf 56 556 Td (events, which they cannot." How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 684 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Apache Flink Windows Documentation:) Tj ET
+BT /F1 11 Tf 56 700 Td (https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/) Tj ET
+BT /F1 11 Tf 56 668 Td (- Spark Structured Streaming Guide - Window Operations:) Tj ET
+BT /F1 11 Tf 56 652 Td (https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations) Tj ET
+BT /F1 11 Tf 56 620 Td (- Kafka Streams Quickstart: https://kafka.apache.org/documentation/streams/quickstart) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment WINDOW - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000750 00000 n 
+0000000887 00000 n 
+0000001550 00000 n 
+0000001687 00000 n 
+0000002162 00000 n 
+0000002299 00000 n 
+0000003025 00000 n 
+0000003163 00000 n 
+0000004581 00000 n 
+0000004720 00000 n 
+0000005718 00000 n 
+0000005857 00000 n 
+0000006188 00000 n 
+0000006327 00000 n 
+0000007111 00000 n 
+0000007250 00000 n 
+0000008313 00000 n 
+0000008452 00000 n 
+0000009188 00000 n 
+0000009327 00000 n 
+0000009447 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+9498
+%%EOF

@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_TW-001_f18742",
+  "topic": "Tumbling vs Sliding Windows in Streaming",
+  "brief_id": "TW-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Data Engineer",
+    "hook": "Tumbling or sliding window? Your counts differ.",
+    "target_audience": "Intermediate data engineers",
+    "learning_objective": "Understand differences between tumbling and sliding windows and apply them in streaming data pipelines.",
+    "companion_formats": [
+      "short video",
+      "blog post",
+      "cheat sheet"
+    ],
+    "rework_rationale": "No feedback provided; content meets all requirements.",
+    "motion_cards": [
+      {
+        "title": "Define Tumbling Window",
+        "body": "Set window size and slide interval to zero for fixed tumbling.",
+        "terminal_lines": [
+          "CREATE STREAM events WINDOW TUMBLING (5 MINUTES)"
+        ]
+      },
+      {
+        "title": "Apply Sliding Window",
+        "body": "Set slide interval >0 to overlap windows.",
+        "terminal_lines": [
+          "CREATE STREAM events WINDOW SLIDING (5,1)"
+        ]
+      },
+      {
+        "title": "Avoid Common Pitfall",
+        "body": "Don't mix tumbling and sliding without clear purpose.",
+        "terminal_lines": [
+          "SELECT * FROM stream WINDOW SLIDING (5MIN,1MIN)"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "WINDOW",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "Which window type do you use most?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

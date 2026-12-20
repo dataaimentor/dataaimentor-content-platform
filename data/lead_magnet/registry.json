@@ -56,6 +56,14 @@
       "pages": 10,
       "content_id": "cnt-b3af39d6f4",
       "date": "2026-12-20"
+    },
+    {
+      "keyword": "WINDOW",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-window.pdf",
+      "title": "Tumbling vs Sliding Windows in Streaming Guide",
+      "pages": 10,
+      "content_id": "cnt-ee4e65da90",
+      "date": "2026-12-20"
     }
   ]
 }

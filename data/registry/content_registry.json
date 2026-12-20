@@ -6432,6 +6432,92 @@
       "created_at": "2026-12-20T03:03:17.569837+00:00",
       "updated_at": "2026-12-20T03:08:38.296611+00:00",
       "published_at": "2026-12-20T03:08:30+0000"
+    },
+    {
+      "content_id": "cnt-ee4e65da90",
+      "content_title": "Tumbling vs Sliding Windows in Streaming",
+      "topic": "Tumbling vs Sliding Windows in Streaming",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
+      "concept_fingerprint": "2ba033f6a2bd1981",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Apache Flink Windows Documentation",
+          "url": "https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "Spark Structured Streaming Guide – Window Operations",
+          "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "Kafka Streams Quickstart",
+          "url": "https://kafka.apache.org/documentation/streams/quickstart",
+          "checked_at": "2025-11-03"
+        }
+      ],
+      "qa_score": 7.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 7.0,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 7,
+            "technical_correctness_score": 6,
+            "educational_clarity_score": 7,
+            "evidence_quality_score": 8,
+            "critical_blockers": [
+              "Invalid SQL window syntax: `CREATE STREAM events WINDOW SLIDING (5,1)` is not valid ksqlDB/Flink/Spark syntax. Windowing clauses belong in SELECT/GROUP BY statements (e.g., `SELECT * FROM events WINDOW SLIDING (5, 1) EMIT CHANGES;` or Flink SQL `WINDOW SLIDING(size, advance)` within a TABLE AS SELECT).",
+              "Truncated narration throughout the JSON (e.g., \"how to apply them in s!\", \"...[truncated]\") directly undermines the learning objective and reduces instructional completeness.",
+              "Reel-format heavy reliance on song/visual metaphors risks oversimplifying window semantics (overlap vs. non-overlap, timestamp assignment, watermark interaction) without explicit technical annotations."
+            ],
+            "suggested_corrections": [
+              "Replace the terminal code line with a correct, runnable example: `SELECT * FROM events WINDOW SLIDING (5, 1) EMIT CHANGES;` (ksqlDB) or `CREATE TABLE windowed AS SELECT tumble(ts, INTERVAL '5' MINUTE) FROM events GROUP BY tumble(ts)` (Flink SQL).",
+              "Complete all truncated narration lines to fully state the learning objective: \"Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.\"",
+              "Add a brief technical sidebar or anchor note distinguishing: Tumbling = fixed size, non-overlapping, advances by window size. Sliding = fixed size, overlapping, advances by slide interval (where slide ≤ size). Include a 1-row example table for each.",
+              "Explicitly cite one concrete gotcha: slide interval = 0 produces infinite overlapping windows; slide interval = window size collapses to tumbling behavior."
+            ],
+            "approval_recommendation": "Conditional approval. The conceptual content and reference list are solid, but the invalid SQL snippet and truncated learning text must be corrected before release. Revised version scores ≥8 across all technical metrics.",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested mock/mock-qa-v1); deterministic checks still ran",
+              "Invalid SQL window syntax: `CREATE STREAM events WINDOW SLIDING (5,1)` is not valid ksqlDB/Flink/Spark syntax. Windowing clauses belong in SELECT/GROUP BY statements (e.g., `SELECT * FROM events WINDOW SLIDING (5, 1) EMIT CHANGES;` or Flink SQL `WINDOW SLIDING(size, advance)` within a TABLE AS SELECT).",
+              "Truncated narration throughout the JSON (e.g., \"how to apply them in s!\", \"...[truncated]\") directly undermines the learning objective and reduces instructional completeness.",
+              "Reel-format heavy reliance on song/visual metaphors risks oversimplifying window semantics (overlap vs. non-overlap, timestamp assignment, watermark interaction) without explicit technical annotations.",
+              "QA score 7.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_0_242010c2ae.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_1_7e83736d0e.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-20T11:56:22.570508+00:00",
+      "updated_at": "2026-12-20T12:00:18.233062+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"

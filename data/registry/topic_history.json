@@ -799,6 +799,14 @@
       "learning_objective": "Identify and mitigate hidden cost traps in cloud data warehouse services to protect budgets.",
       "concept_fingerprint": "e673400037bcf1a2",
       "recorded_at": "2026-12-20T03:03:17.569837+00:00"
+    },
+    {
+      "content_id": "cnt-ee4e65da90",
+      "topic": "Tumbling vs Sliding Windows in Streaming",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
+      "concept_fingerprint": "2ba033f6a2bd1981",
+      "recorded_at": "2026-12-20T11:56:22.570508+00:00"
     }
   ],
   "version": "1.0"
