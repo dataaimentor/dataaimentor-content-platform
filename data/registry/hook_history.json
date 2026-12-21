@@ -105,6 +105,13 @@
       "hook": "Tumbling or sliding window? Your counts differ.",
       "hook_pattern": "statement",
       "at": "2026-12-20T12:00:18+00:00"
+    },
+    {
+      "content_id": "cnt-ea8e62d48e",
+      "topic": "Why Your LLM Bill Keeps Growing",
+      "hook": "Why your LLM bill keeps growing.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-21T03:22:08+00:00"
     }
   ]
 }

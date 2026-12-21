@@ -1,0 +1,79 @@
+{
+  "plan_id": "plan_llm-bill-growth-2024-06-01_1ccc33",
+  "topic": "Why Your LLM Bill Keeps Growing",
+  "brief_id": "llm-bill-growth-2024-06-01",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "Why your LLM bill keeps growing.",
+    "hook_type": "bold_claim",
+    "target_audience": "Intermediate LLM engineers and product owners managing production LLM spend.",
+    "learning_objective": "Explain token-based metering and usage patterns that cause LLM bills to increase over time and how to monitor them.",
+    "companion_formats": [
+      "LinkedIn carousel",
+      "Notion cost-audit checklist",
+      "Email audit workflow"
+    ],
+    "rework_rationale": "No QA feedback supplied; strategy proceeds as originally briefed.",
+    "motion_cards": [
+      {
+        "title": "Hidden context creep",
+        "body": "Every reply re-sends prior messages, multiplying token use silently.",
+        "terminal_lines": [
+          "tail -f logs/llm.jsonl",
+          "jq '.prompt_tokens' usage.log",
+          "awk '{sum+=$1} END {print sum}' tokens.csv"
+        ]
+      },
+      {
+        "title": "Set token ceilings",
+        "body": "Cap max_output_tokens and enforce per-request limits in your gateway.",
+        "terminal_lines": [
+          "export MAX_OUTPUT_TOKENS=512",
+          "sed -i 's/max_tokens.*/max_tokens: 512/' config.yaml",
+          "grep max_tokens config.yaml"
+        ]
+      },
+      {
+        "title": "Monitor daily spend",
+        "body": "Tag requests by user and route logs to a cost dashboard.",
+        "terminal_lines": [
+          "export LLM_TAG=user_42",
+          "python track_usage.py --tag user_42",
+          "cat usage.log | grep user_42"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "TOKENS",
+    "comment_question": "What's your biggest LLM cost today?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+  ]
+}

@@ -1,0 +1,226 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 536 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why Your LLM Bill Keeps Growing Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment TOKENS on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 603 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Why Your LLM Bill Keeps Growing) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 416 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Why your LLM bill keeps growing.) Tj ET
+BT /F1 11 Tf 56 684 Td (Explain the token-based metering and usage patterns that cause an LLM bill to increase over) Tj ET
+BT /F1 11 Tf 56 668 Td (time and how to monitor them.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1189 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Why Your LLM Bill Keeps Growing) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (This brief explains why your llm bill keeps growing: providers typically meter every input) Tj ET
+BT /F1 11 Tf 56 700 Td (and output token, so longer prompts, larger context windows, and more frequent inference) Tj ET
+BT /F1 11 Tf 56 684 Td (calls raise consumption.) Tj ET
+BT /F1 11 Tf 56 652 Td (As usage scales, chained model calls, retries, and premium model tiers add per-request costs) Tj ET
+BT /F1 11 Tf 56 636 Td (that accumulate without token budgets, caching, or usage alerts, turning small individual) Tj ET
+BT /F1 11 Tf 56 620 Td (requests into a steadily increasing monthly bill.) Tj ET
+BT /F1 11 Tf 56 588 Td (- why your llm bill keeps growing: metered token usage for prompts and completions scales) Tj ET
+BT /F1 11 Tf 56 572 Td (with conversation length and request frequency) Tj ET
+BT /F1 11 Tf 56 540 Td (- model selection, context window size, and hidden retry or chaining costs compound your llm) Tj ET
+BT /F1 11 Tf 56 524 Td (bill over time) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1227 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Shows how input and output token volume multiplied by request frequency produces a recurring) Tj ET
+BT /F1 11 Tf 56 700 Td (monthly cost that grows as usage scales.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 636 Td (# Estimate monthly LLM cost from token usage) Tj ET
+BT /F1 11 Tf 56 604 Td (input_tokens_per_request = 500) Tj ET
+BT /F1 11 Tf 56 572 Td (output_tokens_per_request = 300) Tj ET
+BT /F1 11 Tf 56 540 Td (requests_per_day = 1000) Tj ET
+BT /F1 11 Tf 56 508 Td (days_per_month = 30) Tj ET
+BT /F1 11 Tf 56 476 Td (price_per_1k_input = 0.0015) Tj ET
+BT /F1 11 Tf 56 444 Td (price_per_1k_output = 0.002) Tj ET
+BT /F1 11 Tf 56 412 Td (daily_tokens = \(input_tokens_per_request + output_tokens_per_request\) * requests_per_day) Tj ET
+BT /F1 11 Tf 56 380 Td (monthly_cost = \(daily_tokens * days_per_month / 1000\) * \(\(price_per_1k_input +) Tj ET
+BT /F1 11 Tf 56 364 Td (price_per_1k_output\) / 2\)) Tj ET
+BT /F1 11 Tf 56 332 Td (print\(f"Estimated monthly cost: ${monthly_cost:.2f}"\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 999 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Hidden context creep) Tj ET
+BT /F1 11 Tf 56 652 Td (- Hidden context creep: Every reply re-sends prior messages, multiplying token use silently) Tj ET
+BT /F1 11 Tf 56 620 Td (- Fix 2 unlocked: Now open: Set token ceilings) Tj ET
+BT /F1 11 Tf 56 588 Td (- Set token ceilings: Cap max_output_tokens and enforce per-request limits in your gateway) Tj ET
+BT /F1 11 Tf 56 556 Td (- Fix 3 unlocked: Now open: Monitor daily spend) Tj ET
+BT /F1 11 Tf 56 524 Td (- Monitor daily spend: Tag requests by user and route logs to a cost dashboard) Tj ET
+BT /F1 11 Tf 56 492 Td (- All unlocked: Explain the token-based metering and usage patterns that cause an LLM bill) Tj ET
+BT /F1 11 Tf 56 476 Td (to) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 381 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Ignoring output token costs and counting only input tokens) Tj ET
+BT /F1 11 Tf 56 684 Td (- Failing to set token limits or usage alerts, so runaway conversations inflate the bill) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 917 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain why your llm bill keeps growing: metered token usage for prompts and) Tj ET
+BT /F1 11 Tf 56 700 Td (completions scales with conversation length and request frequency without looking it up.) Tj ET
+BT /F1 11 Tf 56 668 Td (- [ ] I can explain model selection, context window size, and hidden retry or chaining costs) Tj ET
+BT /F1 11 Tf 56 652 Td (compound your llm bill over time without looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] Explain the token-based metering and usage patterns that cause an LLM bill to increase) Tj ET
+BT /F1 11 Tf 56 604 Td (over time and how to monitor them.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1165 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Why Your LLM Bill Keeps Growing to a new teammate in two minutes. What do you say) Tj ET
+BT /F1 11 Tf 56 700 Td (first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does why your llm bill keeps growing: metered token usage for prompts and completions) Tj ET
+BT /F1 11 Tf 56 652 Td (scales with conversation length and request frequency behave under production load, and how) Tj ET
+BT /F1 11 Tf 56 636 Td (would you prove it?) Tj ET
+BT /F1 11 Tf 56 604 Td (Q: How does model selection, context window size, and hidden retry or chaining costs) Tj ET
+BT /F1 11 Tf 56 588 Td (compound your llm bill over time behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 556 Td (Q: A teammate hits this in review: "Ignoring output token costs and counting only input) Tj ET
+BT /F1 11 Tf 56 540 Td (tokens" How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 508 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 524 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- OpenAI API pricing: https://openai.com/api/pricing/) Tj ET
+BT /F1 11 Tf 56 684 Td (- Azure OpenAI Service pricing:) Tj ET
+BT /F1 11 Tf 56 668 Td (https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/) Tj ET
+BT /F1 11 Tf 56 636 Td (- Amazon Bedrock pricing: https://aws.amazon.com/bedrock/pricing/) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment TOKENS - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000741 00000 n 
+0000000878 00000 n 
+0000001532 00000 n 
+0000001669 00000 n 
+0000002136 00000 n 
+0000002273 00000 n 
+0000003514 00000 n 
+0000003652 00000 n 
+0000004932 00000 n 
+0000005071 00000 n 
+0000006122 00000 n 
+0000006261 00000 n 
+0000006694 00000 n 
+0000006833 00000 n 
+0000007802 00000 n 
+0000007941 00000 n 
+0000009159 00000 n 
+0000009298 00000 n 
+0000009874 00000 n 
+0000010013 00000 n 
+0000010133 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+10184
+%%EOF

@@ -807,6 +807,14 @@
       "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
       "concept_fingerprint": "2ba033f6a2bd1981",
       "recorded_at": "2026-12-20T11:56:22.570508+00:00"
+    },
+    {
+      "content_id": "cnt-ea8e62d48e",
+      "topic": "Why Your LLM Bill Keeps Growing",
+      "category": "LLM Engineering",
+      "learning_objective": "Explain the token-based metering and usage patterns that cause an LLM bill to increase over time and how to monitor them.",
+      "concept_fingerprint": "3818f64576ffa864",
+      "recorded_at": "2026-12-21T03:18:17.180270+00:00"
     }
   ],
   "version": "1.0"

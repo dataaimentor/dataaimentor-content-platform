@@ -727,6 +727,11 @@
       "plan_id": "plan_TW-001_f18742",
       "created_at": "2026-12-20T11:56:22.568719+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_TW-001_f18742.json"
+    },
+    {
+      "plan_id": "plan_llm-bill-growth-2024-06-01_1ccc33",
+      "created_at": "2026-12-21T03:18:17.177943+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_llm-bill-growth-2024-06-01_1ccc33.json"
     }
   ],
   "research": [
@@ -1227,6 +1232,12 @@
       "title": "Tumbling vs Sliding Windows in Streaming",
       "created_at": "2026-12-20T11:56:22.566087+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-20-tumbling-vs-sliding-windows-in-streaming-TW-001"
+    },
+    {
+      "content_id": "llm-bill-growth-2024-06-01",
+      "title": "Why Your LLM Bill Keeps Growing",
+      "created_at": "2026-12-21T03:18:17.174455+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-21-why-your-llm-bill-keeps-growing--06-01"
     }
   ],
   "carousels": [
@@ -2405,8 +2416,26 @@
         "cover.jpg",
         "audio.m4a"
       ]
+    },
+    {
+      "content_id": "cnt-ea8e62d48e",
+      "title": "Why Your LLM Bill Keeps Growing",
+      "created_at": "2026-12-21T03:22:08.557678+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.3,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-21-why-your-llm-bill-keeps-growing-62d48e",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ]
     }
   ],
-  "updated_at": "2026-12-20T12:00:18.272329+00:00",
+  "updated_at": "2026-12-21T03:22:08.581434+00:00",
   "version": "1.0"
 }

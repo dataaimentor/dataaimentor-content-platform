@@ -1583,6 +1583,22 @@
       "size_bytes": 76224,
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_1_7e83736d0e.jpg",
       "stored_at": "2026-12-20T12:00:18.226009+00:00"
+    },
+    {
+      "content_id": "cnt-ea8e62d48e",
+      "role": "reel_0",
+      "sha256": "b71dc0f8b669a88bbbe78b751abbd6945bc73b5e9515f3aea028a53c3a4b0568",
+      "size_bytes": 23864541,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ea8e62d48e/reel_0_b71dc0f8b6.mp4",
+      "stored_at": "2026-12-21T03:22:08.534786+00:00"
+    },
+    {
+      "content_id": "cnt-ea8e62d48e",
+      "role": "reel_1",
+      "sha256": "d60b85901bb59cb4a1b35bf4bfd2782ec9040abd578c52698a3dc43b18fe4953",
+      "size_bytes": 112643,
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ea8e62d48e/reel_1_d60b85901b.jpg",
+      "stored_at": "2026-12-21T03:22:08.537339+00:00"
     }
   ],
   "version": "1.0"

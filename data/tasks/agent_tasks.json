@@ -19392,6 +19392,285 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-bb8156c31915",
+      "idempotency_key": "research_agent:research_topic:2856ec84",
+      "created_at": "2026-12-21T03:14:16.297902+00:00",
+      "updated_at": "2026-12-21T03:15:15.575839+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Why Your LLM Bill Keeps Growing",
+        "category": "LLM Engineering"
+      },
+      "output_ref": {
+        "brief_id": "llm-bill-growth-2024-06-01",
+        "topic": "Why Your LLM Bill Keeps Growing",
+        "category": "LLM Engineering",
+        "target_audience": "LLM engineers, AI product managers, and FinOps owners responsible for generative AI infrastructure costs",
+        "learning_objective": "Explain the token-based metering and usage patterns that cause an LLM bill to increase over time and how to monitor them.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "why your llm bill keeps growing: metered token usage for prompts and completions scales with conversation length and request frequency",
+          "model selection, context window size, and hidden retry or chaining costs compound your llm bill over time"
+        ],
+        "technical_explanation": "This brief explains why your llm bill keeps growing: providers typically meter every input and output token, so longer prompts, larger context windows, and more frequent inference calls raise consumption. As usage scales, chained model calls, retries, and premium model tiers add per-request costs that accumulate without token budgets, caching, or usage alerts, turning small individual requests into a steadily increasing monthly bill.",
+        "practical_example": {
+          "language": "python",
+          "code": "# Estimate monthly LLM cost from token usage\ninput_tokens_per_request = 500\noutput_tokens_per_request = 300\nrequests_per_day = 1000\ndays_per_month = 30\nprice_per_1k_input = 0.0015\nprice_per_1k_output = 0.002\ndaily_tokens = (input_tokens_per_request + output_tokens_per_request) * requests_per_day\nmonthly_cost = (daily_tokens * days_per_month / 1000) * ((price_per_1k_input + price_per_1k_output) / 2)\nprint(f\"Estimated monthly cost: ${monthly_cost:.2f}\")",
+          "explanation": "Shows how input and output token volume multiplied by request frequency produces a recurring monthly cost that grows as usage scales."
+        },
+        "common_mistakes": [
+          "Ignoring output token costs and counting only input tokens",
+          "Failing to set token limits or usage alerts, so runaway conversations inflate the bill"
+        ],
+        "official_references": [
+          {
+            "title": "OpenAI API pricing",
+            "url": "https://openai.com/api/pricing/",
+            "checked_at": "2024-06-01"
+          },
+          {
+            "title": "Azure OpenAI Service pricing",
+            "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+            "checked_at": "2024-06-01"
+          },
+          {
+            "title": "Amazon Bedrock pricing",
+            "url": "https://aws.amazon.com/bedrock/pricing/",
+            "checked_at": "2024-06-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on operational cost drivers such as token volume, context growth, and chained calls rather than model benchmarking, helping teams spot billing leaks before they scale.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2024-06-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-51d0031ccc33",
+      "idempotency_key": "content_strategy_agent:plan_content:4b6f2fa4",
+      "created_at": "2026-12-21T03:15:15.612786+00:00",
+      "updated_at": "2026-12-21T03:18:17.145785+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "llm-bill-growth-2024-06-01",
+          "topic": "Why Your LLM Bill Keeps Growing",
+          "category": "LLM Engineering",
+          "target_audience": "LLM engineers, AI product managers, and FinOps owners responsible for generative AI infrastructure costs",
+          "learning_objective": "Explain the token-based metering and usage patterns that cause an LLM bill to increase over time and how to monitor them.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "why your llm bill keeps growing: metered token usage for prompts and completions scales with conversation length and request frequency",
+            "model selection, context window size, and hidden retry or chaining costs compound your llm bill over time"
+          ],
+          "technical_explanation": "This brief explains why your llm bill keeps growing: providers typically meter every input and output token, so longer prompts, larger context windows, and more frequent inference calls raise consumption. As usage scales, chained model calls, retries, and premium model tiers add per-request costs that accumulate without token budgets, caching, or usage alerts, turning small individual requests into a steadily increasing monthly bill.",
+          "practical_example": {
+            "language": "python",
+            "code": "# Estimate monthly LLM cost from token usage\ninput_tokens_per_request = 500\noutput_tokens_per_request = 300\nrequests_per_day = 1000\ndays_per_month = 30\nprice_per_1k_input = 0.0015\nprice_per_1k_output = 0.002\ndaily_tokens = (input_tokens_per_request + output_tokens_per_request) * requests_per_day\nmonthly_cost = (daily_tokens * days_per_month / 1000) * ((price_per_1k_input + price_per_1k_output) / 2)\nprint(f\"Estimated monthly cost: ${monthly_cost:.2f}\")",
+            "explanation": "Shows how input and output token volume multiplied by request frequency produces a recurring monthly cost that grows as usage scales."
+          },
+          "common_mistakes": [
+            "Ignoring output token costs and counting only input tokens",
+            "Failing to set token limits or usage alerts, so runaway conversations inflate the bill"
+          ],
+          "official_references": [
+            {
+              "title": "OpenAI API pricing",
+              "url": "https://openai.com/api/pricing/",
+              "checked_at": "2024-06-01"
+            },
+            {
+              "title": "Azure OpenAI Service pricing",
+              "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+              "checked_at": "2024-06-01"
+            },
+            {
+              "title": "Amazon Bedrock pricing",
+              "url": "https://aws.amazon.com/bedrock/pricing/",
+              "checked_at": "2024-06-01"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on operational cost drivers such as token volume, context growth, and chained calls rather than model benchmarking, helping teams spot billing leaks before they scale.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2024-06-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Your LLM bill is lying to you",
+        "hook_type": "bold_claim",
+        "target_audience": "Intermediate LLM engineers and product owners managing production LLM spend.",
+        "learning_objective": "Explain token-based metering and usage patterns that cause LLM bills to increase over time and how to monitor them.",
+        "companion_formats": [
+          "LinkedIn carousel",
+          "Notion cost-audit checklist",
+          "Email audit workflow"
+        ],
+        "rework_rationale": "No QA feedback supplied; strategy proceeds as originally briefed.",
+        "motion_cards": [
+          {
+            "title": "Hidden context creep",
+            "body": "Every reply re-sends prior messages, multiplying token use silently.",
+            "terminal_lines": [
+              "tail -f logs/llm.jsonl",
+              "jq '.prompt_tokens' usage.log",
+              "awk '{sum+=$1} END {print sum}' tokens.csv"
+            ]
+          },
+          {
+            "title": "Set token ceilings",
+            "body": "Cap max_output_tokens and enforce per-request limits in your gateway.",
+            "terminal_lines": [
+              "export MAX_OUTPUT_TOKENS=512",
+              "sed -i 's/max_tokens.*/max_tokens: 512/' config.yaml",
+              "grep max_tokens config.yaml"
+            ]
+          },
+          {
+            "title": "Monitor daily spend",
+            "body": "Tag requests by user and route logs to a cost dashboard.",
+            "terminal_lines": [
+              "export LLM_TAG=user_42",
+              "python track_usage.py --tag user_42",
+              "cat usage.log | grep user_42"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "TOKENS"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-3cf97211e331",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:39c280ac",
+      "created_at": "2026-12-21T03:22:08.588138+00:00",
+      "updated_at": "2026-12-21T03:22:33.971948+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 44395.57,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 44395.57
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 4,
+            "successes": 0,
+            "failures": 4,
+            "rate_limits": 4,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 34782.91,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 17391.46
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 55002.02,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 55002.02
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Prioritize openrouter-qwen-2.5-free and openrouter-nemotron-super-vl-free for critical queries with circuit breakers and retry logic. Use openrouter-nemotron-lightning-free as a lower-latency fallback with exponential backoff. Implement rate-limit aware model rotation and request throttling. Avoid overloaded models (gemma, gemma-26b) currently experiencing sustained rate limits.",
+        "notes": "Health analysis: github-gpt-4o-mini: 0% success, ProviderError (2/2 failures). openrouter-qwen-2.5-free: 100% success but high latency (~44s). openrouter-nemotron-super-vl-free: 100% success but very high latency (~55s). openrouter-nemotron-lightning-free: 50% success, ~17s avg latency, 1 ProviderError. openrouter-gemma-free: 0% success, 2/2 rate limits. openrouter-gemma-26b-free: 0% success, 4/4 rate limits. openrouter-nemotron-nano-free: 0% success, ProviderError. Only 2 free models maintain 100% success rates, but latency exceeds 44s. Rate limits are the primary blocker across most openrouter free tiers. No paid API recommendations without explicit approval. Suggest implementing fallback chains, backoff strategies, and load shedding for rate-limited providers."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

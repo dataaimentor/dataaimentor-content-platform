@@ -123,6 +123,24 @@
    "combo_id": "u817635865",
    "position": 59,
    "content_id": "cnt-ee4e65da90"
+  },
+  {
+   "hue": 18,
+   "scheme": "complementary",
+   "format": "list",
+   "font": "archivo-jetbrains",
+   "layout": "full-bleed",
+   "mascot": "spark",
+   "cta": "keyword-pill",
+   "pace": 0.92,
+   "anim": 3,
+   "sticker_pack": "emoji-pop",
+   "theme": "dark",
+   "topic": "Why Your LLM Bill Keeps Growing",
+   "archetype": "numbered_fix_tutorial",
+   "combo_id": "u189579786",
+   "position": 60,
+   "content_id": "cnt-ea8e62d48e"
   }
  ]
 }

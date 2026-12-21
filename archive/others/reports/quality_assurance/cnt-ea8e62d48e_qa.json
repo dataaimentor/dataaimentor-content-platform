@@ -1,0 +1,36 @@
+{
+  "content_id": "cnt-ea8e62d48e",
+  "format": "reel",
+  "approved": true,
+  "score": 8.3,
+  "report": {
+    "overall_score": 8.3,
+    "technical_correctness_score": 8.5,
+    "educational_clarity_score": 8,
+    "evidence_quality_score": 9,
+    "critical_blockers": [
+      "Terminal commands (export MAX_OUTPUT_TOKENS=512, sed .../config.yaml) are presented as generic fixes without platform context (OpenAI vs Azure vs AWS), risking misimplementation by learners who may treat them as exact instructions.",
+      "Table rows in the 'Hidden context creep' mechanism scene have ambiguous column headers (['fix', 'the trap', 'the fix']) and inconsistent formatting, making the relationship between issue, description, and resolution unclear.",
+      "Narration focuses on token ceilings but does not explicitly distinguish between input token metering (prompt history, grows with conversation length) and output token metering (completion, capped by max_output_tokens), which are priced differently and managed separately."
+    ],
+    "suggested_corrections": [
+      "Replace the generic terminal commands with platform-specific, illustrative examples: e.g., OpenAI Python client `max_tokens=512` in `create()`, Azure OpenAI `deployment_name` + `max_output_tokens` config, or AWS Bedrock `inferenceConfig.maxTokens`. Add a footnote that environment variables alone do not enforce API-level caps.",
+      "Restructure the mechanism table to use clear column headers (`Issue`, `Description`, `Resolution`) and consistent rows: e.g., Row 1: Hidden context creep / Prior messages re-sent in every reply / Set token ceilings + trim history; Row 2: No output cap / Unbounded completions / Enforce max_output_tokens in gateway; Row 3: No usage tracking / Costs scale silently / Tag requests + route logs to cost dashboard.",
+      "Add a brief on-screen subtitle or narration line clarifying that input tokens accumulate from conversation history and output tokens are capped per-request, and that both contribute to the monthly bill. This reinforces the token-based metering concept central to the learning objective.",
+      "Explicitly recommend gateway/proxy-level enforcement (e.g., Kong, Envoy, or cloud gateway features) for `Set token ceilings` in production, rather than relying solely on per-call CLI/config edits, to align with the 'intermediate' difficulty level and real-world deployment patterns."
+    ],
+    "approval_recommendation": "Conditional approval - content is technically sound and educationally clear, but the three listed items should be corrected before final publication to prevent learner confusion or misimplementation of cost-control patterns.",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Terminal commands (export MAX_OUTPUT_TOKENS=512, sed .../config.yaml) are presented as generic fixes without platform context (OpenAI vs Azure vs AWS), risking misimplementation by learners who may treat them as exact instructions.",
+      "Table rows in the 'Hidden context creep' mechanism scene have ambiguous column headers (['fix', 'the trap', 'the fix']) and inconsistent formatting, making the relationship between issue, description, and resolution unclear.",
+      "Narration focuses on token ceilings but does not explicitly distinguish between input token metering (prompt history, grows with conversation length) and output token metering (completion, capped by max_output_tokens), which are priced differently and managed separately."
+    ]
+  }
+}
