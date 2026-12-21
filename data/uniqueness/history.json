@@ -141,6 +141,24 @@
    "combo_id": "u189579786",
    "position": 60,
    "content_id": "cnt-ea8e62d48e"
+  },
+  {
+   "hue": 9,
+   "scheme": "complementary",
+   "format": "cinematic",
+   "font": "sora-plex",
+   "layout": "left-hero",
+   "mascot": "ring",
+   "cta": "dm-card",
+   "pace": 1.08,
+   "anim": 5,
+   "sticker_pack": "lottie-burst",
+   "theme": "light-paper",
+   "topic": "Python Logging Instead of Print in Pipelines",
+   "archetype": "tutorial",
+   "combo_id": "u840030057",
+   "position": 61,
+   "content_id": "cnt-51d033a820"
   }
  ]
 }

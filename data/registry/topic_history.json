@@ -815,6 +815,14 @@
       "learning_objective": "Explain the token-based metering and usage patterns that cause an LLM bill to increase over time and how to monitor them.",
       "concept_fingerprint": "3818f64576ffa864",
       "recorded_at": "2026-12-21T03:18:17.180270+00:00"
+    },
+    {
+      "content_id": "cnt-51d033a820",
+      "topic": "Python Logging Instead of Print in Pipelines",
+      "category": "Python",
+      "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
+      "concept_fingerprint": "1e0758fb1d994cd8",
+      "recorded_at": "2026-12-21T12:07:28.330429+00:00"
     }
   ],
   "version": "1.0"

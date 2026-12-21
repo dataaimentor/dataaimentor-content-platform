@@ -1,0 +1,27 @@
+{
+  "content_id": "cnt-51d033a820",
+  "format": "reel",
+  "approved": true,
+  "score": 8.5,
+  "report": {
+    "overall_score": 8.5,
+    "technical_correctness_score": 9,
+    "educational_clarity_score": 8,
+    "evidence_quality_score": 9,
+    "critical_blockers": [],
+    "suggested_corrections": [
+      "For true pipeline-compatible structured logs, consider demonstrating JSON formatting or a library like `structlog`/`loguru` alongside basic `logging` calls",
+      "Recommend using module-specific loggers via `logging.getLogger(__name__)` in addition to or instead of the root logger for better modularity in pipeline codebases"
+    ],
+    "approval_recommendation": "approved",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested mock/mock-qa-v1); deterministic checks still ran"
+    ]
+  }
+}

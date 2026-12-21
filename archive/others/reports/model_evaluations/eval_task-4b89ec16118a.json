@@ -1,0 +1,65 @@
+{
+  "task_id": "task-4b89ec16118a",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 41770.34,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 41770.34
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 47724.54,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 47724.54
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 4,
+      "successes": 0,
+      "failures": 4,
+      "rate_limits": 4,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 2,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 69723.38,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 34861.69
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Route all immediate requests to openrouter-qwen-2.5-free or openrouter-nemotron-lightning-free, which report 100% success rates. For openrouter-gemma-26b-free, apply exponential backoff and retry as 2 rate_limits are currently blocking requests. Investigate github-gpt-4o-mini provider connectivity before reuse. Do not switch to paid APIs without explicit approval.",
+    "notes": "Model health analysis:\n- github-gpt-4o-mini: 0/2 successes, ProviderError, 0% success rate. Provider likely misconfigured or unavailable. Mark as unhealthy.\n- openrouter-gemma-26b-free: 0/2 successes, 2 rate_limits, RateLimitError. Requires backoff/retry cycle before safe reuse.\n- openrouter-qwen-2.5-free: 1/1 success, 41.7s latency, fully healthy.\n- openrouter-nemotron-nano-free: 1/1 success, 47.7s latency, fully healthy.\n- openrouter-nemotron-lightning-free: 1/1 success, 36.6s latency, fully healthy.\nAll free-tier openrouter models except gemma-26b are operational. Recommend qwen-2.5-free or nemotron-lightning-free as primary fallbacks."
+  }
+}

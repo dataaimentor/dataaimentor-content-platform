@@ -732,6 +732,11 @@
       "plan_id": "plan_llm-bill-growth-2024-06-01_1ccc33",
       "created_at": "2026-12-21T03:18:17.177943+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_llm-bill-growth-2024-06-01_1ccc33.json"
+    },
+    {
+      "plan_id": "plan_research_brief_001_9f2473",
+      "created_at": "2026-12-21T12:07:28.327999+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_research_brief_001_9f2473.json"
     }
   ],
   "research": [
@@ -1238,6 +1243,12 @@
       "title": "Why Your LLM Bill Keeps Growing",
       "created_at": "2026-12-21T03:18:17.174455+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-21-why-your-llm-bill-keeps-growing--06-01"
+    },
+    {
+      "content_id": "research_brief_001",
+      "title": "Python Logging Instead of Print in Pipelines",
+      "created_at": "2026-12-21T12:07:28.324714+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-21-python-logging-instead-of-print-in-pipelin-ef_001"
     }
   ],
   "carousels": [
@@ -2434,8 +2445,26 @@
         "cover.jpg",
         "audio.m4a"
       ]
+    },
+    {
+      "content_id": "cnt-51d033a820",
+      "title": "Python Logging Instead of Print in Pipelines",
+      "created_at": "2026-12-21T12:11:46.869546+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "passed",
+      "quality_score": 8.5,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-21-python-logging-instead-of-print-in-pipelin-33a820",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ]
     }
   ],
-  "updated_at": "2026-12-21T03:22:08.581434+00:00",
+  "updated_at": "2026-12-21T12:11:46.891289+00:00",
   "version": "1.0"
 }

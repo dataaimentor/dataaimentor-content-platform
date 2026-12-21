@@ -72,6 +72,14 @@
       "pages": 10,
       "content_id": "cnt-ea8e62d48e",
       "date": "2026-12-21"
+    },
+    {
+      "keyword": "LOGGING",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-logging.pdf",
+      "title": "Python Logging Instead of Print in Pipelines Guide",
+      "pages": 10,
+      "content_id": "cnt-51d033a820",
+      "date": "2026-12-21"
     }
   ]
 }

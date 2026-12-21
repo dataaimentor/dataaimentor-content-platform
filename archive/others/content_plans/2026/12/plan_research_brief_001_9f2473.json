@@ -1,0 +1,74 @@
+{
+  "plan_id": "plan_research_brief_001_9f2473",
+  "topic": "Python Logging Instead of Print in Pipelines",
+  "brief_id": "research_brief_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "tutorial",
+    "hook": "print() is not monitoring.",
+    "target_audience": "Python engineers building data pipelines",
+    "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
+    "companion_formats": [
+      "blog_post",
+      "quick_start_guide",
+      "code_snippet_collection"
+    ],
+    "rework_rationale": "No QA feedback; content meets all specified constraints.",
+    "motion_cards": [
+      {
+        "title": "Import logging",
+        "body": "Add import statement for logging module",
+        "terminal_lines": [
+          "import logging"
+        ]
+      },
+      {
+        "title": "Configure logger",
+        "body": "Set up basicConfig with appropriate level",
+        "terminal_lines": [
+          "logging.basicConfig(level=logging.INFO)"
+        ]
+      },
+      {
+        "title": "Use structured logs",
+        "body": "Replace print with logger calls for info, warning, error",
+        "terminal_lines": [
+          "logger.info('step started')",
+          "logger.warning('low data')",
+          "logger.error('failed')"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "LOGGING",
+    "hook_type": "unpopular_opinion",
+    "comment_question": "Be honest: print or logging?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

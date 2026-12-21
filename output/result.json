@@ -1,109 +1,104 @@
 {
   "brief": {
-    "brief_id": "TW-001",
-    "topic": "Tumbling vs Sliding Windows in Streaming",
-    "category": "Data Engineering",
-    "target_audience": "Data engineers and streaming developers",
-    "learning_objective": "Understand the differences between tumbling and sliding windows and how to apply them in streaming data pipelines.",
+    "brief_id": "research_brief_001",
+    "topic": "Python Logging Instead of Print in Pipelines",
+    "category": "Python",
+    "target_audience": "Python developers building or maintaining data/ML pipelines",
+    "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
     "difficulty": "intermediate",
     "key_concepts": [
-      "tumbling windows",
-      "sliding windows",
-      "streaming windows"
+      "python logging pipeline",
+      "instead of print",
+      "pipeline log parsing"
     ],
-    "technical_explanation": "In streaming data processing, tumbling windows emit fixed-size, non-overlapping intervals, while sliding windows allow overlapping intervals that slide by a specified step, enabling more flexible aggregation of streaming data.",
+    "technical_explanation": "In Python pipeline scripts, developers often rely on print statements for debugging, but this practice clutters stdout and breaks pipeline log aggregation. The logging module provides a portable, configurable alternative that supports log levels, formatting, and output to files or syslog. Instead of print, use logging.info() or logging.debug() to inject structured messages that pipelines can parse reliably. This python approach ensures that diagnostic output does not interfere with data flow while maintaining traceability across distributed pipeline stages.",
     "practical_example": {
       "language": "python",
-      "code": "from pyflink.datastream import StreamExecutionEnvironment\nfrom pyflink.datastream.window import TumblingProcessingTimeService, SlidingProcessingTimeService\n\nenv = StreamExecutionEnvironment.get_execution_environment()\nstream = env.add_source(\"source\", \"kafka\", \"localhost:9092\", \"topic\")\n\n# 5\u2011second tumbling window\ntumbling = stream.map(lambda x: x).window(TumblingProcessingTimeService(5))\n\n# 5\u2011second sliding window with 2\u2011second slide\nsliding = stream.map(lambda x: x).window(SlidingProcessingTimeService(5, 2))\n\ntumbling.print()\nsliding.print()\n\nenv.execute()",
-      "explanation": "Shows how to define a 5\u2011second tumbling window and a 5\u2011second sliding window with a 2\u2011second slide in a Python streaming pipeline."
+      "code": "import logging\nlogging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')\nlogging.info('Pipeline step completed')",
+      "explanation": "Shows how to replace a print statement with the logging module in a Python pipeline script."
     },
     "common_mistakes": [
-      "Assuming tumbling windows can capture overlapping events, which they cannot."
+      "using print instead of logging in pipeline scripts",
+      "forgetting to configure logging format",
+      "mixing print and logging causing inconsistent log formats"
     ],
     "official_references": [
       {
-        "title": "Apache Flink Windows Documentation",
-        "url": "https://nightlies.apache.org/flink/flink-docs-master/docs/streaming/operators/windows/",
-        "checked_at": "2025-11-03"
-      },
-      {
-        "title": "Spark Structured Streaming Guide \u2013 Window Operations",
-        "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations",
-        "checked_at": "2025-11-03"
-      },
-      {
-        "title": "Kafka Streams Quickstart",
-        "url": "https://kafka.apache.org/documentation/streams/quickstart",
-        "checked_at": "2025-11-03"
+        "title": "Python Logging HOW-TO \u2014 Python Documentation",
+        "url": "https://docs.python.org/3/howto/logging.html",
+        "checked_at": "2025-01-29"
       }
     ],
     "recommended_formats": [
-      "guide",
-      "carousel"
+      "reel",
+      "carousel",
+      "guide"
     ],
-    "differentiation": "Provides concrete code snippets and decision criteria to choose the right windowing strategy for real\u2011time analytics pipelines.",
+    "differentiation": "Tailors the logging transition specifically to pipeline contexts, where print output disrupts data stream parsing and log aggregation",
     "confidence_level": "high",
     "version_caveats": [],
-    "checked_at": "2025-11-03"
+    "checked_at": "2025-01-29"
   },
   "strategy": {
     "recommended_format": "reel",
-    "archetype": "Data Engineer",
-    "hook": "Tumbling or sliding window? Your counts differ.",
-    "target_audience": "Intermediate data engineers",
-    "learning_objective": "Understand differences between tumbling and sliding windows and apply them in streaming data pipelines.",
+    "archetype": "tutorial",
+    "hook": "print() is not monitoring.",
+    "target_audience": "Python engineers building data pipelines",
+    "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
     "companion_formats": [
-      "short video",
-      "blog post",
-      "cheat sheet"
+      "blog_post",
+      "quick_start_guide",
+      "code_snippet_collection"
     ],
-    "rework_rationale": "No feedback provided; content meets all requirements.",
+    "rework_rationale": "No QA feedback; content meets all specified constraints.",
     "motion_cards": [
       {
-        "title": "Define Tumbling Window",
-        "body": "Set window size and slide interval to zero for fixed tumbling.",
+        "title": "Import logging",
+        "body": "Add import statement for logging module",
         "terminal_lines": [
-          "CREATE STREAM events WINDOW TUMBLING (5 MINUTES)"
+          "import logging"
         ]
       },
       {
-        "title": "Apply Sliding Window",
-        "body": "Set slide interval >0 to overlap windows.",
+        "title": "Configure logger",
+        "body": "Set up basicConfig with appropriate level",
         "terminal_lines": [
-          "CREATE STREAM events WINDOW SLIDING (5,1)"
+          "logging.basicConfig(level=logging.INFO)"
         ]
       },
       {
-        "title": "Avoid Common Pitfall",
-        "body": "Don't mix tumbling and sliding without clear purpose.",
+        "title": "Use structured logs",
+        "body": "Replace print with logger calls for info, warning, error",
         "terminal_lines": [
-          "SELECT * FROM stream WINDOW SLIDING (5MIN,1MIN)"
+          "logger.info('step started')",
+          "logger.warning('low data')",
+          "logger.error('failed')"
         ]
       }
     ],
-    "lead_magnet_keyword": "WINDOW",
+    "lead_magnet_keyword": "LOGGING",
     "hook_type": "unpopular_opinion",
-    "comment_question": "Which window type do you use most?"
+    "comment_question": "Be honest: print or logging?"
   },
   "items": [
     {
-      "content_id": "cnt-ee4e65da90",
+      "content_id": "cnt-51d033a820",
       "format": "reel",
       "approved": true,
-      "qa_score": 7.0,
+      "qa_score": 8.5,
       "qa_attempts": 1,
       "queue_status": "approved",
       "media_paths": [
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_0_242010c2ae.mp4",
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ee4e65da90/reel_1_7e83736d0e.jpg"
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_0_ef6b246db1.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_1_92408923d8.jpg"
       ],
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-20-tumbling-vs-sliding-windows-in-streaming-65da90",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-21-python-logging-instead-of-print-in-pipelin-33a820",
       "lead_magnet": {
-        "guide_id": "reel-window",
-        "keyword": "WINDOW",
-        "title": "Tumbling vs Sliding Windows in Streaming Guide",
+        "guide_id": "reel-logging",
+        "keyword": "LOGGING",
+        "title": "Python Logging Instead of Print in Pipelines Guide",
         "pages": 10,
-        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-window.pdf"
+        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-logging.pdf"
       }
     }
   ],
@@ -662,76 +657,6 @@
         "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
       },
       {
-        "type": "inference_budget_exceeded",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "actual_provider": "openrouter",
-        "actual_model_id": "openrouter/free",
-        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
-        "message": "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
-      },
-      {
-        "type": "fallback",
-        "alias": "default_reasoning",
-        "agent": "research_agent",
-        "chain": [
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "mock-reasoning"
-        ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-reasoning-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "reason": "openrouter HTTP error 400: Provider returned error",
-        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter HTTP error 400: Provider returned error); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead"
-      },
-      {
         "type": "missing_api_key_skip",
         "alias": "default_reasoning",
         "agent": "content_strategy_agent",
@@ -982,14 +907,11 @@
     "used_fallback": true
   },
   "model_warnings": [
-    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
-    "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
-    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (openrouter HTTP error 400: Provider returned error); using openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free instead",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
@@ -1004,8 +926,8 @@
   ],
   "reliability": {
     "status": "degraded",
-    "recommended_action": "Switch to openrouter-nemotron-nano-free as primary fallback due to 100% success rate; use openrouter-nemotron-lightning-free as secondary. Implement retry with exponential backoff for rate-limited models. Investigate provider errors for github_models and openrouter baseline failures. Do not switch to paid APIs without approval.",
-    "notes": "5/7 models report 0% success rate. openrouter-gemma-26b-free hit 2 rate_limits causing all failures. openrouter-nemotron-nano-free and openrouter-nemotron-lightning-free are the only successful free tiers but have high latency (~34s and ~67s avg). All ProviderError entries for github-gpt-4o-mini, openrouter-qwen-2.5-free, and openrouter-nemotron-ultra-free suggest possible provider-wide issues or misconfiguration. Circuit breakers and retry logic advised before further diagnostics."
+    "recommended_action": "Route all immediate requests to openrouter-qwen-2.5-free or openrouter-nemotron-lightning-free, which report 100% success rates. For openrouter-gemma-26b-free, apply exponential backoff and retry as 2 rate_limits are currently blocking requests. Investigate github-gpt-4o-mini provider connectivity before reuse. Do not switch to paid APIs without explicit approval.",
+    "notes": "Model health analysis:\n- github-gpt-4o-mini: 0/2 successes, ProviderError, 0% success rate. Provider likely misconfigured or unavailable. Mark as unhealthy.\n- openrouter-gemma-26b-free: 0/2 successes, 2 rate_limits, RateLimitError. Requires backoff/retry cycle before safe reuse.\n- openrouter-qwen-2.5-free: 1/1 success, 41.7s latency, fully healthy.\n- openrouter-nemotron-nano-free: 1/1 success, 47.7s latency, fully healthy.\n- openrouter-nemotron-lightning-free: 1/1 success, 36.6s latency, fully healthy.\nAll free-tier openrouter models except gemma-26b are operational. Recommend qwen-2.5-free or nemotron-lightning-free as primary fallbacks."
   },
   "loop_ledger": {
     "attempts": 0,

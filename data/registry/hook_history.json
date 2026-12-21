@@ -112,6 +112,13 @@
       "hook": "Why your LLM bill keeps growing.",
       "hook_pattern": "mistake",
       "at": "2026-12-21T03:22:08+00:00"
+    },
+    {
+      "content_id": "cnt-51d033a820",
+      "topic": "Python Logging Instead of Print in Pipelines",
+      "hook": "print() is not monitoring.",
+      "hook_pattern": "contrarian",
+      "at": "2026-12-21T12:11:46+00:00"
     }
   ]
 }

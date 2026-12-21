@@ -6603,6 +6603,72 @@
       "created_at": "2026-12-21T03:18:17.180270+00:00",
       "updated_at": "2026-12-21T03:24:12.141452+00:00",
       "published_at": "2026-12-21T03:24:04+0000"
+    },
+    {
+      "content_id": "cnt-51d033a820",
+      "content_title": "Python Logging Instead of Print in Pipelines",
+      "topic": "Python Logging Instead of Print in Pipelines",
+      "category": "Python",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
+      "concept_fingerprint": "1e0758fb1d994cd8",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "Python Logging HOW-TO — Python Documentation",
+          "url": "https://docs.python.org/3/howto/logging.html",
+          "checked_at": "2025-01-29"
+        }
+      ],
+      "qa_score": 8.5,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 8.5,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 8.5,
+            "technical_correctness_score": 9,
+            "educational_clarity_score": 8,
+            "evidence_quality_score": 9,
+            "critical_blockers": [],
+            "suggested_corrections": [
+              "For true pipeline-compatible structured logs, consider demonstrating JSON formatting or a library like `structlog`/`loguru` alongside basic `logging` calls",
+              "Recommend using module-specific loggers via `logging.getLogger(__name__)` in addition to or instead of the root logger for better modularity in pipeline codebases"
+            ],
+            "approval_recommendation": "approved",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested mock/mock-qa-v1); deterministic checks still ran"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_0_ef6b246db1.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_1_92408923d8.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-21T12:07:28.330429+00:00",
+      "updated_at": "2026-12-21T12:11:46.856059+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"
