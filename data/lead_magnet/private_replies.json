@@ -2,17 +2,23 @@
   "comments": {
     "18113564423346682": {
       "attempts": 1,
+      "delivered_at": "2026-12-21T07:52:10Z",
+      "fallback_used": false,
+      "follow_check": "following",
+      "follow_checks": 1,
       "gate_started_at": "2026-12-21T06:24:41Z",
       "guide": "reel-contracts",
       "keyword": "CONTRACTS",
+      "last_inbound_at": "2026-12-21T06:49:49Z",
+      "last_inbound_message_id": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3Njk1NjE4MTMxMDozNDAyODIzNjY4NDE3MTAzMDEyNDQyNjA1NjAwNzk0ODkzOTU3ODg6MzMxNjQyMTY2ODc1NTkzMDY3NDEzNjg1MjU1MzM3NDEwNTYZD",
       "media_id": "17954261847084494",
       "message_id": "bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3Njk1NjE4MTMxMDozNDAyODIzNjY4NDE3MTAzMDEyNDQyNjA1NjAwNzk0ODkzOTU3ODg6MzMxNjQxODkxNDU5MDI4NTM5MTg0Njg1NjE1OTE4NjEyNDgZD",
       "pages": 30,
       "pdf_url": "https://dataaimentor.github.io/guides/reel-contracts.pdf",
       "recipient_id": "1194436799677251",
-      "status": "pending_access",
+      "status": "delivered",
       "title": "Data Contracts & Testing Frameworks Guide",
-      "updated_at": "2026-12-21T06:24:56Z"
+      "updated_at": "2026-12-21T07:52:21Z"
     },
     "18117986204165620": {
       "attempts": 1,
