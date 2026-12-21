@@ -6530,7 +6530,7 @@
       "difficulty": "intermediate",
       "learning_objective": "Explain the token-based metering and usage patterns that cause an LLM bill to increase over time and how to monitor them.",
       "concept_fingerprint": "3818f64576ffa864",
-      "status": "approved",
+      "status": "published",
       "sources": [
         {
           "title": "OpenAI API pricing",
@@ -6593,7 +6593,7 @@
           "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-ea8e62d48e/reel_1_d60b85901b.jpg"
         ]
       },
-      "instagram_media_id": null,
+      "instagram_media_id": "18115394618224536",
       "associated_guide_id": null,
       "associated_pdf_filename": null,
       "associated_pdf_path": null,
@@ -6601,8 +6601,8 @@
       "lead_magnet_enabled": false,
       "comment_trigger_enabled": false,
       "created_at": "2026-12-21T03:18:17.180270+00:00",
-      "updated_at": "2026-12-21T03:22:08.545388+00:00",
-      "published_at": null
+      "updated_at": "2026-12-21T03:24:12.141452+00:00",
+      "published_at": "2026-12-21T03:24:04+0000"
     }
   ],
   "version": "1.0"

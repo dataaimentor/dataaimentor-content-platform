@@ -423,6 +423,22 @@
       "final_status": "published",
       "error_details": null,
       "retry_reconciliation_history": []
+    },
+    {
+      "publication_event_id": "pub-ev-b1b5f1975a09",
+      "content_id": "cnt-ea8e62d48e",
+      "source_content_id": null,
+      "format": "reel",
+      "publication_mode": "immediate",
+      "scheduled_timestamp": null,
+      "actual_execution_timestamp": "2026-12-21T03:22:45.713461+00:00",
+      "provider": "meta",
+      "creation_id": "17917993062565207",
+      "instagram_media_id": "18115394618224536",
+      "permalink": "https://www.instagram.com/reel/DhMgQ1ERu40/",
+      "final_status": "published",
+      "error_details": null,
+      "retry_reconciliation_history": []
     }
   ],
   "version": "1.0"
