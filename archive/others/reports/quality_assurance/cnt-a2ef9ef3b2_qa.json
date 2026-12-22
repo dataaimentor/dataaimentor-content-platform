@@ -1,0 +1,43 @@
+{
+  "content_id": "cnt-a2ef9ef3b2",
+  "format": "reel",
+  "approved": true,
+  "score": 6.0,
+  "report": {
+    "overall_score": 6,
+    "technical_correctness_score": 7,
+    "educational_clarity_score": 6,
+    "evidence_quality_score": 4,
+    "critical_blockers": [
+      "Incomplete code snippet (`df =`) presented as terminal output; invalid as-is",
+      "No actual benchmark data, measurements, or citations to support performance claims (e.g., 'Load Speed Test' is a checklist item, not a result)",
+      "Oversimplified '3 fixes' narrative frames ETL trade-offs as scripted unlocks rather than technical comparisons",
+      "Lacks explicit contrast between Polars lazy API (`scan_csv` + `.collect()`) and Pandas eager API in the context of ETL pipeline design",
+      "'Result Write' claim that Polars parquet API is 'faster' is unspecified; performance depends on data size, schema, hardware, and compression settings"
+    ],
+    "suggested_corrections": [
+      "Replace `df =` with a complete, valid example such as `df = pl.read_csv('data.csv')` for Polars or `df = pd.read_csv('data.csv')` for Pandas",
+      "Add actual benchmark data or remove vague speed claims; if including a 'Load Speed Test', provide measured times, file sizes, or link to an authoritative comparison",
+      "Explicitly describe Polars' lazy API as `pl.scan_csv(...).collect()` and contrast with Pandas' eager `pd.read_csv(...)` to highlight ETL implications (memory usage, compute timing)",
+      "Reframe the '3 fixes' structure to reflect real ETL trade-offs (e.g., lazy evaluation for pipeline efficiency, columnar memory layout for speed, parquet/iceberg for I/O) rather than a scripted unlock sequence",
+      "Add citations or links to specific Polars and Pandas docs sections (e.g., Polars lazy API docs, Pandas I/O docs) to back stated features",
+      "Clarify that 'Result Write' performance is format- and hardware-dependent; include a note on compression, schema evolution, and streaming writes if relevant"
+    ],
+    "approval_recommendation": "requires_significant_revision",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Incomplete code snippet (`df =`) presented as terminal output; invalid as-is",
+      "No actual benchmark data, measurements, or citations to support performance claims (e.g., 'Load Speed Test' is a checklist item, not a result)",
+      "Oversimplified '3 fixes' narrative frames ETL trade-offs as scripted unlocks rather than technical comparisons",
+      "Lacks explicit contrast between Polars lazy API (`scan_csv` + `.collect()`) and Pandas eager API in the context of ETL pipeline design",
+      "'Result Write' claim that Polars parquet API is 'faster' is unspecified; performance depends on data size, schema, hardware, and compression settings",
+      "QA score 6.0 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "content_id": "brief_001",
+  "title": "Polars vs Pandas for ETL Jobs",
+  "content_format": "research",
+  "topic": "Polars vs Pandas for ETL Jobs",
+  "category": "Python",
+  "created_at": "2026-12-22T03:15:32.473627+00:00",
+  "updated_at": "2026-12-22T03:15:32.473627+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "openrouter/free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-84006e2dac4b"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-22-polars-vs-pandas-for-etl-jobs-ef_001/research.md",
+      "size_bytes": 716,
+      "sha256": "12b05ee3e6d9be49cea876d9aa489a6be2a50ab992ecbfe89c1c8aa2cd04b342"
+    }
+  ]
+}

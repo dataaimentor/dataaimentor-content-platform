@@ -1,0 +1,211 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 534 >>
+stream
+BT /F2 20 Tf 56 756 Td (Polars vs Pandas for ETL Jobs Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment POLARS on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 601 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Polars vs Pandas for ETL Jobs) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 355 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Still using pandas for every ETL job?) Tj ET
+BT /F1 11 Tf 56 684 Td (Understand the performance and API differences between polars and pandas for etl jobs.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 691 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Polars vs Pandas for ETL Jobs) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (polars and pandas are two leading Python libraries for data manipulation; polars leverages a) Tj ET
+BT /F1 11 Tf 56 700 Td (Rustbased, columnar engine that can accelerate etl jobs, while pandas offers a familiar API) Tj ET
+BT /F1 11 Tf 56 684 Td (and extensive ecosystem support for etl jobs in production environments.) Tj ET
+BT /F1 11 Tf 56 652 Td (- polars accelerated execution for etl jobs) Tj ET
+BT /F1 11 Tf 56 620 Td (- pandas ecosystem support for etl jobs) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 915 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (The snippet shows a simple etl job: reading CSV, filtering, grouping, and aggregating with) Tj ET
+BT /F1 11 Tf 56 700 Td (both polars and pandas, illustrating their comparable workflows.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 636 Td (import polars as pl) Tj ET
+BT /F1 11 Tf 56 604 Td (import pandas as pd) Tj ET
+BT /F1 11 Tf 56 572 Td (df_pl = pl.read_csv\('data.csv'\)) Tj ET
+BT /F1 11 Tf 56 540 Td (result_pl = df_pl.filter\(pl.col\('value'\) > 10\).group_by\('category'\).agg\(pl.mean\('value'\)\)) Tj ET
+BT /F1 11 Tf 56 508 Td (df_pd = pd.read_csv\('data.csv'\)) Tj ET
+BT /F1 11 Tf 56 476 Td (result_pd = df_pd[df_pd['value'] > 10].groupby\('category'\)['value'].mean\(\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 915 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Load Speed Test) Tj ET
+BT /F1 11 Tf 56 652 Td (- Load Speed Test: Compare CSV load times between polars and pandas) Tj ET
+BT /F1 11 Tf 56 620 Td (- Fix 2 unlocked: Now open: API Simplify) Tj ET
+BT /F1 11 Tf 56 588 Td (- API Simplify: Polars uses lazy API for massive ETL pipelines) Tj ET
+BT /F1 11 Tf 56 556 Td (- Fix 3 unlocked: Now open: Result Write) Tj ET
+BT /F1 11 Tf 56 524 Td (- Result Write: Write results faster with polars' parquet API) Tj ET
+BT /F1 11 Tf 56 492 Td (- All unlocked: Understand the performance and API differences between polars and pandas for) Tj ET
+BT /F1 11 Tf 56 476 Td (etl) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 352 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Assuming pandas is always faster; in reality polars can outperform for large etl jobs due) Tj ET
+BT /F1 11 Tf 56 700 Td (to its columnar Rust engine.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 812 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain polars accelerated execution for etl jobs without looking it up.) Tj ET
+BT /F1 11 Tf 56 684 Td (- [ ] I can explain pandas ecosystem support for etl jobs without looking it up.) Tj ET
+BT /F1 11 Tf 56 652 Td (- [ ] Understand the performance and API differences between polars and pandas for etl jobs.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] I have checked: Polars 0.19+ introduced breaking changes to the lazy API; pandas 2.0+) Tj ET
+BT /F1 11 Tf 56 604 Td (deprecates several functions.) Tj ET
+BT /F1 11 Tf 56 572 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1031 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Polars vs Pandas for ETL Jobs to a new teammate in two minutes. What do you say) Tj ET
+BT /F1 11 Tf 56 700 Td (first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does polars accelerated execution for etl jobs behave under production load, and how) Tj ET
+BT /F1 11 Tf 56 652 Td (would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does pandas ecosystem support for etl jobs behave under production load, and how) Tj ET
+BT /F1 11 Tf 56 604 Td (would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: A teammate hits this in review: "Assuming pandas is always faster; in reality polars can) Tj ET
+BT /F1 11 Tf 56 556 Td (outperform for large etl jobs due to its columnar Rust engine." How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 325 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Polars Documentation: https://pola.rs/docs) Tj ET
+BT /F1 11 Tf 56 684 Td (- Pandas Documentation: https://pandas.pydata.org/docs) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment POLARS - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000739 00000 n 
+0000000876 00000 n 
+0000001528 00000 n 
+0000001665 00000 n 
+0000002071 00000 n 
+0000002208 00000 n 
+0000002950 00000 n 
+0000003088 00000 n 
+0000004055 00000 n 
+0000004194 00000 n 
+0000005161 00000 n 
+0000005300 00000 n 
+0000005704 00000 n 
+0000005843 00000 n 
+0000006707 00000 n 
+0000006846 00000 n 
+0000007930 00000 n 
+0000008069 00000 n 
+0000008446 00000 n 
+0000008585 00000 n 
+0000008705 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+8756
+%%EOF

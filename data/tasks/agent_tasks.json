@@ -19897,6 +19897,239 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-84006e2dac4b",
+      "idempotency_key": "research_agent:research_topic:76f158f1",
+      "created_at": "2026-12-22T03:13:57.712819+00:00",
+      "updated_at": "2026-12-22T03:15:03.459051+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Polars vs Pandas for ETL Jobs",
+        "category": "Python"
+      },
+      "output_ref": {
+        "brief_id": "brief_001",
+        "topic": "Polars vs Pandas for ETL Jobs",
+        "category": "Python",
+        "target_audience": "data engineers and analysts",
+        "learning_objective": "Understand the performance and API differences between polars and pandas for etl jobs.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "polars accelerated execution for etl jobs",
+          "pandas ecosystem support for etl jobs"
+        ],
+        "technical_explanation": "polars and pandas are two leading Python libraries for data manipulation; polars leverages a Rust‑based, columnar engine that can accelerate etl jobs, while pandas offers a familiar API and extensive ecosystem support for etl jobs in production environments.",
+        "practical_example": {
+          "language": "python",
+          "code": "import polars as pl\nimport pandas as pd\n\ndf_pl = pl.read_csv('data.csv')\nresult_pl = df_pl.filter(pl.col('value') > 10).group_by('category').agg(pl.mean('value'))\n\ndf_pd = pd.read_csv('data.csv')\nresult_pd = df_pd[df_pd['value'] > 10].groupby('category')['value'].mean()",
+          "explanation": "The snippet shows a simple etl job: reading CSV, filtering, grouping, and aggregating with both polars and pandas, illustrating their comparable workflows."
+        },
+        "common_mistakes": [
+          "Assuming pandas is always faster; in reality polars can outperform for large etl jobs due to its columnar Rust engine."
+        ],
+        "official_references": [
+          {
+            "title": "Polars Documentation",
+            "url": "https://pola.rs/docs",
+            "checked_at": "2025-09-25"
+          },
+          {
+            "title": "Pandas Documentation",
+            "url": "https://pandas.pydata.org/docs",
+            "checked_at": "2025-09-25"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel",
+          "reel"
+        ],
+        "differentiation": "Provides a direct performance and API comparison for etl jobs, helping engineers decide between speed and ecosystem maturity.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "Polars 0.19+ introduced breaking changes to the lazy API; pandas 2.0+ deprecates several functions."
+        ],
+        "checked_at": "2025-09-25"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-5ecd99549c43",
+      "idempotency_key": "content_strategy_agent:plan_content:904c44f0",
+      "created_at": "2026-12-22T03:15:03.489649+00:00",
+      "updated_at": "2026-12-22T03:15:32.445347+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief_001",
+          "topic": "Polars vs Pandas for ETL Jobs",
+          "category": "Python",
+          "target_audience": "data engineers and analysts",
+          "learning_objective": "Understand the performance and API differences between polars and pandas for etl jobs.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "polars accelerated execution for etl jobs",
+            "pandas ecosystem support for etl jobs"
+          ],
+          "technical_explanation": "polars and pandas are two leading Python libraries for data manipulation; polars leverages a Rust‑based, columnar engine that can accelerate etl jobs, while pandas offers a familiar API and extensive ecosystem support for etl jobs in production environments.",
+          "practical_example": {
+            "language": "python",
+            "code": "import polars as pl\nimport pandas as pd\n\ndf_pl = pl.read_csv('data.csv')\nresult_pl = df_pl.filter(pl.col('value') > 10).group_by('category').agg(pl.mean('value'))\n\ndf_pd = pd.read_csv('data.csv')\nresult_pd = df_pd[df_pd['value'] > 10].groupby('category')['value'].mean()",
+            "explanation": "The snippet shows a simple etl job: reading CSV, filtering, grouping, and aggregating with both polars and pandas, illustrating their comparable workflows."
+          },
+          "common_mistakes": [
+            "Assuming pandas is always faster; in reality polars can outperform for large etl jobs due to its columnar Rust engine."
+          ],
+          "official_references": [
+            {
+              "title": "Polars Documentation",
+              "url": "https://pola.rs/docs",
+              "checked_at": "2025-09-25"
+            },
+            {
+              "title": "Pandas Documentation",
+              "url": "https://pandas.pydata.org/docs",
+              "checked_at": "2025-09-25"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel",
+            "reel"
+          ],
+          "differentiation": "Provides a direct performance and API comparison for etl jobs, helping engineers decide between speed and ecosystem maturity.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "Polars 0.19+ introduced breaking changes to the lazy API; pandas 2.0+ deprecates several functions."
+          ],
+          "checked_at": "2025-09-25"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "data_comparison",
+        "hook": "Polars Beats Pandas in ETL Speed",
+        "target_audience": "intermediate Python developers",
+        "learning_objective": "Understand performance and API differences between polars and pandas for ETL jobs.",
+        "companion_formats": [
+          "shorts",
+          "blog_post",
+          "cheat_sheet"
+        ],
+        "rework_rationale": "No rework needed; content aligns with requirements.",
+        "motion_cards": [
+          {
+            "title": "Load Speed Test",
+            "body": "Compare CSV load times between polars and pandas.",
+            "terminal_lines": [
+              "import polars as pl; df = pl.read_csv('data.csv')"
+            ]
+          },
+          {
+            "title": "API Simplify",
+            "body": "Polars uses lazy API for massive ETL pipelines.",
+            "terminal_lines": [
+              "df = pl.scan_csv('data.csv').filter(pl.col('a')>0)"
+            ]
+          },
+          {
+            "title": "Result Write",
+            "body": "Write results faster with polars' parquet API.",
+            "terminal_lines": [
+              "df.write_parquet('out.parquet')",
+              "df.write_json('out.json')"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "POLARS",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-419e2db55616",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:08d26870",
+      "created_at": "2026-12-22T03:19:03.629683+00:00",
+      "updated_at": "2026-12-22T03:19:20.583553+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 31172.91,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 15586.45
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 28891.97,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 28891.97
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 24351.48,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 24351.48
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Route traffic to openrouter-nemotron-nano-free or openrouter-nemotron-lightning-free. Both show 100% success rate, zero rate limits, and are currently healthy. Avoid openrouter-gemma-26b-free (rate limited) and github-gpt-4o-mini (provider errors). Retry openrouter-qwen-2.5-free with exponential backoff if immediate fallback is needed, but note its 50% success rate and ProviderError history.",
+        "notes": "Model health analysis:\n- openrouter-gemma-26b-free: 2 rate limits encountered, 0/2 successes. Currently exhausted; requires cooldown or skip.\n- github-gpt-4o-mini: 0/2 successes, last error ProviderError. Provider appears unavailable; do not rely.\n- openrouter-qwen-2.5-free: 1/2 successes, success_rate 0.5, last error ProviderError. Functional with retries but less reliable than nemotron variants.\n- openrouter-nemotron-nano-free: 1/1 success, 0 rate limits, success_rate 1.0. Top recommended fallback.\n- openrouter-nemotron-lightning-free: 1/1 success, 0 rate limits, success_rate 1.0. Top recommended fallback.\nNo paid API recommendations provided. All suggestions use currently available free-tier models."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

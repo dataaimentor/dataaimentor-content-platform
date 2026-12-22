@@ -737,6 +737,11 @@
       "plan_id": "plan_research_brief_001_9f2473",
       "created_at": "2026-12-21T12:07:28.327999+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_research_brief_001_9f2473.json"
+    },
+    {
+      "plan_id": "plan_brief_001_549c43",
+      "created_at": "2026-12-22T03:15:32.477135+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_brief_001_549c43.json"
     }
   ],
   "research": [
@@ -1249,6 +1254,12 @@
       "title": "Python Logging Instead of Print in Pipelines",
       "created_at": "2026-12-21T12:07:28.324714+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-21-python-logging-instead-of-print-in-pipelin-ef_001"
+    },
+    {
+      "content_id": "brief_001",
+      "title": "Polars vs Pandas for ETL Jobs",
+      "created_at": "2026-12-22T03:15:32.473627+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-22-polars-vs-pandas-for-etl-jobs-ef_001"
     }
   ],
   "carousels": [
@@ -2463,8 +2474,26 @@
         "cover.jpg",
         "audio.m4a"
       ]
+    },
+    {
+      "content_id": "cnt-a2ef9ef3b2",
+      "title": "Polars vs Pandas for ETL Jobs",
+      "created_at": "2026-12-22T03:19:03.599121+00:00",
+      "approval_status": "awaiting_approval",
+      "quality_status": "review",
+      "quality_score": 6.0,
+      "associated_guide_id": null,
+      "associated_pdf_url": null,
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-22-polars-vs-pandas-for-etl-jobs-9ef3b2",
+      "assets": [
+        "script.md",
+        "caption.md",
+        "video.mp4",
+        "cover.jpg",
+        "audio.m4a"
+      ]
     }
   ],
-  "updated_at": "2026-12-21T12:11:46.891289+00:00",
+  "updated_at": "2026-12-22T03:19:03.622210+00:00",
   "version": "1.0"
 }

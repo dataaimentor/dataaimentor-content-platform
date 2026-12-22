@@ -1,0 +1,73 @@
+{
+  "plan_id": "plan_brief_001_549c43",
+  "topic": "Polars vs Pandas for ETL Jobs",
+  "brief_id": "brief_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "data_comparison",
+    "hook": "Still using pandas for every ETL job?",
+    "target_audience": "intermediate Python developers",
+    "learning_objective": "Understand performance and API differences between polars and pandas for ETL jobs.",
+    "companion_formats": [
+      "shorts",
+      "blog_post",
+      "cheat_sheet"
+    ],
+    "rework_rationale": "No rework needed; content aligns with requirements.",
+    "motion_cards": [
+      {
+        "title": "Load Speed Test",
+        "body": "Compare CSV load times between polars and pandas.",
+        "terminal_lines": [
+          "import polars as pl; df = pl.read_csv('data.csv')"
+        ]
+      },
+      {
+        "title": "API Simplify",
+        "body": "Polars uses lazy API for massive ETL pipelines.",
+        "terminal_lines": [
+          "df = pl.scan_csv('data.csv').filter(pl.col('a')>0)"
+        ]
+      },
+      {
+        "title": "Result Write",
+        "body": "Write results faster with polars' parquet API.",
+        "terminal_lines": [
+          "df.write_parquet('out.parquet')",
+          "df.write_json('out.json')"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "POLARS",
+    "hook_type": "bold_claim",
+    "comment_question": "Have you tried Polars yet?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

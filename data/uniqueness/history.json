@@ -159,6 +159,24 @@
    "combo_id": "u840030057",
    "position": 61,
    "content_id": "cnt-51d033a820"
+  },
+  {
+   "hue": 2,
+   "scheme": "analogous",
+   "format": "list",
+   "font": "manrope-jetbrains",
+   "layout": "full-bleed",
+   "mascot": "orb",
+   "cta": "dm-card",
+   "pace": 0.92,
+   "anim": 7,
+   "sticker_pack": "die-cut-icons",
+   "theme": "dark",
+   "topic": "Polars vs Pandas for ETL Jobs",
+   "archetype": "data_comparison",
+   "combo_id": "u440815322",
+   "position": 62,
+   "content_id": "cnt-a2ef9ef3b2"
   }
  ]
 }
