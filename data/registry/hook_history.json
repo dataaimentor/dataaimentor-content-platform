@@ -126,6 +126,13 @@
       "hook": "Still using pandas for every ETL job?",
       "hook_pattern": "question",
       "at": "2026-12-22T03:19:03+00:00"
+    },
+    {
+      "content_id": "cnt-decaeb2d7d",
+      "topic": "Natural Keys vs Surrogate Keys in Warehouses",
+      "hook": "Natural keys will break your warehouse.",
+      "hook_pattern": "mistake",
+      "at": "2026-12-22T12:11:13+00:00"
     }
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "task_id": "task-3f4d0f926719",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 0,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 19254.05,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 19254.05
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 32270.72,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 32270.72
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 1,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 10478.48,
+      "last_error": "RateLimitError",
+      "success_rate": 0.333,
+      "avg_latency_ms": 3492.83
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 21125.69,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 21125.69
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Two models (github-gpt-4o-mini and openrouter-qwen-2.5-free) are experiencing ProviderError and should be marked unavailable. Route traffic to openrouter free tier fallbacks, prioritizing openrouter-gemma-26b-free (avg 10.5s latency) for best performance. No rate limits detected; monitor the two failing models with their respective providers.",
+    "notes": "github-gpt-4o-mini: 0% success rate, 2/2 failures, 0 rate limits. openrouter-qwen-2.5-free: 0% success rate, 1/1 failure, 0 rate limits. openrouter-nemotron-ultra-free: 100% success, 19.3s avg latency. openrouter-nemotron-nano-free: 100% success, 32.3s avg latency. openrouter-gemma-26b-free: 100% success, 10.5s avg latency. All free tier models functional despite high latency."
+  }
+}

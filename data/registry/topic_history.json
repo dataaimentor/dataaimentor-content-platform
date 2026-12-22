@@ -831,6 +831,14 @@
       "learning_objective": "Understand the performance and API differences between polars and pandas for etl jobs.",
       "concept_fingerprint": "a3b77ecbd30b15ad",
       "recorded_at": "2026-12-22T03:15:32.479431+00:00"
+    },
+    {
+      "content_id": "cnt-decaeb2d7d",
+      "topic": "Natural Keys vs Surrogate Keys in Warehouses",
+      "category": "Data Warehousing",
+      "learning_objective": "Understand when to choose natural keys versus surrogate keys in a data warehouse and the trade‑offs for integrity, performance, and maintainability.",
+      "concept_fingerprint": "5dcf1b5747416090",
+      "recorded_at": "2026-12-22T12:07:38.018866+00:00"
     }
   ],
   "version": "1.0"

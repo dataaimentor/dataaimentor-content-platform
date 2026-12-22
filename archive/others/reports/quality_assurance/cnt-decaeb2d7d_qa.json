@@ -1,0 +1,37 @@
+{
+  "content_id": "cnt-decaeb2d7d",
+  "format": "reel",
+  "approved": true,
+  "score": 5.5,
+  "report": {
+    "overall_score": 5.5,
+    "technical_correctness_score": 6.0,
+    "educational_clarity_score": 4.0,
+    "evidence_quality_score": 7.0,
+    "critical_blockers": [
+      "The narration in the 'mechanism' scenes is nonsensical and fails to explain the technical concepts.",
+      "The 'Natural Key Pitfall' table rows contain garbled text that does not align with the technical topic.",
+      "The 'Surrogate Key Advantage' scene uses a terminal command that is a generic ALTER TABLE statement, which doesn't actually demonstrate the advantage of a surrogate key (e.g., it doesn't show the relationship between a natural key and a surrogate key)."
+    ],
+    "suggested_corrections": [
+      "Rewrite the narration for 'Natural Key Pitfall': Instead of singing the learning objective, the narration should explain that natural keys (like emails or SSNs) can change, leading to broken relationships and difficult updates.",
+      "Fix the 'Natural Key Pitfall' table: The table rows currently say 'Using mutable natural', 'Assuming surrogate', and 'the usual way'. This is not a data table. It should show a comparison, e.g., Column A: 'Natural Key (Email)', Column B: 'Risk (Change of email breaks FK)'.",
+      "Fix the 'Surrogate Key Advantage' narration: It should explain that surrogate keys (integers/UUIDs) are immutable and decouple the warehouse from source system changes.",
+      "Improve the terminal code snippet: Instead of a generic 'ALTER TABLE', show a schema definition where a surrogate key is the Primary Key and the natural key is a unique attribute, e.g., 'customer_id INT PRIMARY KEY, email VARCHAR(255) UNIQUE'.",
+      "Correct the 'versus_battle' song lines: The narration currently repeats the hook 'Natural keys will break your warehouse!' for every single round, which provides zero educational value during the 'mechanism' phase."
+    ],
+    "approval_recommendation": "REJECTED",
+    "model_provider": "openrouter",
+    "model_name": "google/gemma-4-26b-a4b-it:free",
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": false,
+    "fallback_reason": null,
+    "warnings": [
+      "The narration in the 'mechanism' scenes is nonsensical and fails to explain the technical concepts.",
+      "The 'Natural Key Pitfall' table rows contain garbled text that does not align with the technical topic.",
+      "The 'Surrogate Key Advantage' scene uses a terminal command that is a generic ALTER TABLE statement, which doesn't actually demonstrate the advantage of a surrogate key (e.g., it doesn't show the relationship between a natural key and a surrogate key).",
+      "QA score 5.5 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

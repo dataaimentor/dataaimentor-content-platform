@@ -1,0 +1,240 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 543 >>
+stream
+BT /F2 20 Tf 56 756 Td (Natural Keys vs Surrogate Keys in Warehouses Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment KEY on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 613 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: Natural Keys vs Surrogate Keys in Warehouses) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 446 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Natural keys will break your warehouse.) Tj ET
+BT /F1 11 Tf 56 684 Td (Understand when to choose natural keys versus surrogate keys in a data warehouse and the) Tj ET
+BT /F1 11 Tf 56 668 Td (tradeoffs for integrity, performance, and maintainability.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1493 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: Natural Keys vs Surrogate Keys in Warehouses) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (In data warehouses, a natural key is a businessmeaningful attribute \(e.g., an email address) Tj ET
+BT /F1 11 Tf 56 700 Td (or product code\) that uniquely identifies a row, while a surrogate key is an artificial,) Tj ET
+BT /F1 11 Tf 56 684 Td (systemgenerated identifier such as an integer sequence or UUID.) Tj ET
+BT /F1 11 Tf 56 652 Td (Natural keys can simplify traceability to source systems but risk instability when business) Tj ET
+BT /F1 11 Tf 56 636 Td (rules change, causing costly cascade updates across fact tables.) Tj ET
+BT /F1 11 Tf 56 604 Td (Surrogate keys provide immutable, compact identifiers that improve join performance and) Tj ET
+BT /F1 11 Tf 56 588 Td (simplify slowly changing dimension \(SCD\) management, at the cost of an extra lookup to map) Tj ET
+BT /F1 11 Tf 56 572 Td (back to the natural key.) Tj ET
+BT /F1 11 Tf 56 540 Td (Choosing between them depends on key volatility, source system reliability, and the) Tj ET
+BT /F1 11 Tf 56 524 Td (warehouse's performance requirements.) Tj ET
+BT /F1 11 Tf 56 492 Td (- natural keys) Tj ET
+BT /F1 11 Tf 56 460 Td (- surrogate keys) Tj ET
+BT /F1 11 Tf 56 428 Td (- warehouse key design) Tj ET
+BT /F1 11 Tf 56 396 Td (- key stability) Tj ET
+BT /F1 11 Tf 56 364 Td (- join performance) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1670 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (The script shows a source table that only has a natural key \(customer_email\). A surrogate) Tj ET
+BT /F1 11 Tf 56 700 Td (key \(customer_sk\) is added as an immutable integer, illustrating how warehouses typically) Tj ET
+BT /F1 11 Tf 56 684 Td (materialize dimensions with surrogate keys while retaining the natural key for business) Tj ET
+BT /F1 11 Tf 56 668 Td (reference.) Tj ET
+BT /F1 11 Tf 56 636 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 604 Td (import pandas as pd) Tj ET
+BT /F1 11 Tf 56 572 Td (import uuid) Tj ET
+BT /F1 11 Tf 56 540 Td (# Source data with a natural key \(customer_email\)) Tj ET
+BT /F1 11 Tf 56 508 Td (source = pd.DataFrame\({) Tj ET
+BT /F1 11 Tf 56 476 Td ('customer_email': ['alice@example.com', 'bob@example.com'],) Tj ET
+BT /F1 11 Tf 56 444 Td ('first_name': ['Alice', 'Bob'],) Tj ET
+BT /F1 11 Tf 56 412 Td ('last_name': ['Smith', 'Jones']) Tj ET
+BT /F1 11 Tf 56 380 Td (}\)) Tj ET
+BT /F1 11 Tf 56 348 Td (# Create dimension table with surrogate key) Tj ET
+BT /F1 11 Tf 56 316 Td (dim_customer = source.copy\(\)) Tj ET
+BT /F1 11 Tf 56 284 Td (dim_customer['customer_sk'] = range\(1, len\(dim_customer\) + 1\) # integer surrogate key) Tj ET
+BT /F1 11 Tf 56 252 Td (# Alternatively, use UUIDs:) Tj ET
+BT /F1 11 Tf 56 220 Td (# dim_customer['customer_sk'] = [str\(uuid.uuid4\(\)\) for _ in range\(len\(dim_customer\)\)]) Tj ET
+BT /F1 11 Tf 56 188 Td (print\(dim_customer[['customer_sk', 'customer_email', 'first_name', 'last_name']]\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 985 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Natural Key Pitfall) Tj ET
+BT /F1 11 Tf 56 652 Td (- Natural Key Pitfall: Using natural keys can cause duplicate values and costly updates) Tj ET
+BT /F1 11 Tf 56 620 Td (- Fix 2 unlocked: Now open: Surrogate Key Advantage) Tj ET
+BT /F1 11 Tf 56 588 Td (- Surrogate Key Advantage: Surrogate keys guarantee uniqueness and simplify joins) Tj ET
+BT /F1 11 Tf 56 556 Td (- Fix 3 unlocked: Now open: Maintainability Tip) Tj ET
+BT /F1 11 Tf 56 524 Td (- Maintainability Tip: Document key strategy to avoid future schema churn) Tj ET
+BT /F1 11 Tf 56 492 Td (- All unlocked: Understand when to choose natural keys versus surrogate keys in a data) Tj ET
+BT /F1 11 Tf 56 476 Td (warehouse) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 496 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Using mutable natural keys as primary keys, leading to expensive cascade updates in fact) Tj ET
+BT /F1 11 Tf 56 700 Td (tables.) Tj ET
+BT /F1 11 Tf 56 668 Td (- Assuming surrogate keys remove the need for naturalkey validation and deduplication in the) Tj ET
+BT /F1 11 Tf 56 652 Td (ETL pipeline.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 939 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain natural keys without looking it up.) Tj ET
+BT /F1 11 Tf 56 684 Td (- [ ] I can explain surrogate keys without looking it up.) Tj ET
+BT /F1 11 Tf 56 652 Td (- [ ] I can explain warehouse key design without looking it up.) Tj ET
+BT /F1 11 Tf 56 620 Td (- [ ] I can explain key stability without looking it up.) Tj ET
+BT /F1 11 Tf 56 588 Td (- [ ] I can explain join performance without looking it up.) Tj ET
+BT /F1 11 Tf 56 556 Td (- [ ] Understand when to choose natural keys versus surrogate keys in a data warehouse and) Tj ET
+BT /F1 11 Tf 56 540 Td (the tradeoffs for integrity, performance, and maintainability.) Tj ET
+BT /F1 11 Tf 56 508 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1144 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain Natural Keys vs Surrogate Keys in Warehouses to a new teammate in two minutes.) Tj ET
+BT /F1 11 Tf 56 700 Td (What do you say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does natural keys behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 636 Td (Q: How does surrogate keys behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 604 Td (Q: How does warehouse key design behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: How does key stability behave under production load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 540 Td (Q: A teammate hits this in review: "Using mutable natural keys as primary keys, leading to) Tj ET
+BT /F1 11 Tf 56 524 Td (expensive cascade updates in fact tables." How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 492 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 812 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling:) Tj ET
+BT /F1 11 Tf 56 700 Td (https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) Tj ET
+BT /F1 11 Tf 56 668 Td (- Surrogate Keys in Azure Synapse Analytics:) Tj ET
+BT /F1 11 Tf 56 652 Td (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-tables-surrogate-key) Tj ET
+BT /F1 11 Tf 56 620 Td (- Using Surrogate Keys in Snowflake:) Tj ET
+BT /F1 11 Tf 56 604 Td (https://docs.snowflake.com/en/user-guide/tables-surrogate-keys) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment KEY - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000748 00000 n 
+0000000885 00000 n 
+0000001549 00000 n 
+0000001686 00000 n 
+0000002183 00000 n 
+0000002320 00000 n 
+0000003865 00000 n 
+0000004003 00000 n 
+0000005726 00000 n 
+0000005865 00000 n 
+0000006902 00000 n 
+0000007041 00000 n 
+0000007589 00000 n 
+0000007728 00000 n 
+0000008719 00000 n 
+0000008858 00000 n 
+0000010055 00000 n 
+0000010194 00000 n 
+0000011058 00000 n 
+0000011197 00000 n 
+0000011317 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+11368
+%%EOF

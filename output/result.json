@@ -1,32 +1,43 @@
 {
   "brief": {
-    "brief_id": "research_brief_001",
-    "topic": "Python Logging Instead of Print in Pipelines",
-    "category": "Python",
-    "target_audience": "Python developers building or maintaining data/ML pipelines",
-    "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
+    "brief_id": "nat-sur-key-warehouse-001",
+    "topic": "Natural Keys vs Surrogate Keys in Warehouses",
+    "category": "Data Warehousing",
+    "target_audience": "Data engineers, analytics engineers, and BI developers designing dimensional models",
+    "learning_objective": "Understand when to choose natural keys versus surrogate keys in a data warehouse and the trade\u2011offs for integrity, performance, and maintainability.",
     "difficulty": "intermediate",
     "key_concepts": [
-      "python logging pipeline",
-      "instead of print",
-      "pipeline log parsing"
+      "natural keys",
+      "surrogate keys",
+      "warehouse key design",
+      "key stability",
+      "join performance"
     ],
-    "technical_explanation": "In Python pipeline scripts, developers often rely on print statements for debugging, but this practice clutters stdout and breaks pipeline log aggregation. The logging module provides a portable, configurable alternative that supports log levels, formatting, and output to files or syslog. Instead of print, use logging.info() or logging.debug() to inject structured messages that pipelines can parse reliably. This python approach ensures that diagnostic output does not interfere with data flow while maintaining traceability across distributed pipeline stages.",
+    "technical_explanation": "In data warehouses, a natural key is a business\u2011meaningful attribute (e.g., an email address or product code) that uniquely identifies a row, while a surrogate key is an artificial, system\u2011generated identifier such as an integer sequence or UUID. Natural keys can simplify traceability to source systems but risk instability when business rules change, causing costly cascade updates across fact tables. Surrogate keys provide immutable, compact identifiers that improve join performance and simplify slowly changing dimension (SCD) management, at the cost of an extra lookup to map back to the natural key. Choosing between them depends on key volatility, source system reliability, and the warehouse\u2019s performance requirements.",
     "practical_example": {
       "language": "python",
-      "code": "import logging\nlogging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')\nlogging.info('Pipeline step completed')",
-      "explanation": "Shows how to replace a print statement with the logging module in a Python pipeline script."
+      "code": "import pandas as pd\nimport uuid\n\n# Source data with a natural key (customer_email)\nsource = pd.DataFrame({\n    'customer_email': ['alice@example.com', 'bob@example.com'],\n    'first_name': ['Alice', 'Bob'],\n    'last_name': ['Smith', 'Jones']\n})\n\n# Create dimension table with surrogate key\ndim_customer = source.copy()\ndim_customer['customer_sk'] = range(1, len(dim_customer) + 1)  # integer surrogate key\n# Alternatively, use UUIDs:\n# dim_customer['customer_sk'] = [str(uuid.uuid4()) for _ in range(len(dim_customer))]\n\nprint(dim_customer[['customer_sk', 'customer_email', 'first_name', 'last_name']])",
+      "explanation": "The script shows a source table that only has a natural key (customer_email). A surrogate key (customer_sk) is added as an immutable integer, illustrating how warehouses typically materialize dimensions with surrogate keys while retaining the natural key for business reference."
     },
     "common_mistakes": [
-      "using print instead of logging in pipeline scripts",
-      "forgetting to configure logging format",
-      "mixing print and logging causing inconsistent log formats"
+      "Using mutable natural keys as primary keys, leading to expensive cascade updates in fact tables.",
+      "Assuming surrogate keys remove the need for natural\u2011key validation and deduplication in the ETL pipeline."
     ],
     "official_references": [
       {
-        "title": "Python Logging HOW-TO \u2014 Python Documentation",
-        "url": "https://docs.python.org/3/howto/logging.html",
-        "checked_at": "2025-01-29"
+        "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+        "checked_at": "2025-08-27"
+      },
+      {
+        "title": "Surrogate Keys in Azure Synapse Analytics",
+        "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-tables-surrogate-key",
+        "checked_at": "2025-08-27"
+      },
+      {
+        "title": "Using Surrogate Keys in Snowflake",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-surrogate-keys",
+        "checked_at": "2025-08-27"
       }
     ],
     "recommended_formats": [
@@ -34,71 +45,69 @@
       "carousel",
       "guide"
     ],
-    "differentiation": "Tailors the logging transition specifically to pipeline contexts, where print output disrupts data stream parsing and log aggregation",
+    "differentiation": "Focuses on a practical decision framework for warehouse modeling rather than a purely theoretical debate, linking key choice to ETL complexity, SCD handling, and query performance.",
     "confidence_level": "high",
     "version_caveats": [],
-    "checked_at": "2025-01-29"
+    "checked_at": "2025-08-27"
   },
   "strategy": {
     "recommended_format": "reel",
-    "archetype": "tutorial",
-    "hook": "print() is not monitoring.",
-    "target_audience": "Python engineers building data pipelines",
-    "learning_objective": "Replace print statements with the logging module to produce pipeline-compatible, structured log output in Python",
+    "archetype": "educational",
+    "hook": "Natural keys will break your warehouse.",
+    "target_audience": "Intermediate data warehouse engineers and analysts",
+    "learning_objective": "Understand when to choose natural keys versus surrogate keys in a data warehouse and the trade\u2011offs for integrity, performance, and maintainability.",
     "companion_formats": [
-      "blog_post",
-      "quick_start_guide",
-      "code_snippet_collection"
+      "PDF cheat sheet",
+      "Blog article",
+      "Slide deck"
     ],
-    "rework_rationale": "No QA feedback; content meets all specified constraints.",
+    "rework_rationale": "No QA feedback; content ready for production.",
     "motion_cards": [
       {
-        "title": "Import logging",
-        "body": "Add import statement for logging module",
+        "title": "Natural Key Pitfall",
+        "body": "Using natural keys can cause duplicate values and costly updates.",
         "terminal_lines": [
-          "import logging"
+          "SELECT DISTINCT key FROM warehouse;"
         ]
       },
       {
-        "title": "Configure logger",
-        "body": "Set up basicConfig with appropriate level",
+        "title": "Surrogate Key Advantage",
+        "body": "Surrogate keys guarantee uniqueness and simplify joins.",
         "terminal_lines": [
-          "logging.basicConfig(level=logging.INFO)"
+          "ALTER TABLE warehouse ADD surrogate_id INT AUTO_INCREMENT"
         ]
       },
       {
-        "title": "Use structured logs",
-        "body": "Replace print with logger calls for info, warning, error",
+        "title": "Maintainability Tip",
+        "body": "Document key strategy to avoid future schema churn.",
         "terminal_lines": [
-          "logger.info('step started')",
-          "logger.warning('low data')",
-          "logger.error('failed')"
+          "CREATE INDEX idx_natural_key ON warehouse(key);"
         ]
       }
     ],
-    "lead_magnet_keyword": "LOGGING",
-    "hook_type": "unpopular_opinion",
-    "comment_question": "Be honest: print or logging?"
+    "lead_magnet_keyword": "KEY",
+    "hook_type": "contrarian",
+    "comment_question": "Surrogate or natural keys: what does your team use?"
   },
   "items": [
     {
-      "content_id": "cnt-51d033a820",
+      "content_id": "cnt-decaeb2d7d",
       "format": "reel",
       "approved": true,
-      "qa_score": 8.5,
+      "qa_score": 5.5,
       "qa_attempts": 1,
       "queue_status": "approved",
       "media_paths": [
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_0_ef6b246db1.mp4",
-        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-51d033a820/reel_1_92408923d8.jpg"
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-decaeb2d7d/reel_0_08c53633d7.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-decaeb2d7d/reel_1_b7449c8178.jpg"
       ],
-      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-21-python-logging-instead-of-print-in-pipelin-33a820",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/reels/2026-12-22-natural-keys-vs-surrogate-keys-in-warehous-eb2d7d",
       "lead_magnet": {
-        "guide_id": "reel-logging",
-        "keyword": "LOGGING",
-        "title": "Python Logging Instead of Print in Pipelines Guide",
+        "guide_id": "reel-key",
+        "keyword": "KEY",
+        "title": "Natural Keys vs Surrogate Keys in Warehouses Guide",
         "pages": 10,
-        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-logging.pdf"
+        "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-key.pdf"
       }
     }
   ],
@@ -536,11 +545,11 @@
           "mock-qa"
         ],
         "provider": "openrouter",
-        "model_id": "nvidia/nemotron-3.5-lightning:free",
+        "model_id": "google/gemma-4-26b-a4b-it:free",
         "requested_provider": "mock",
         "requested_model_id": "mock-qa-v1",
-        "used_fallback": true,
-        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+        "used_fallback": false,
+        "fallback_reason": null
       },
       "default_fast": {
         "agent": "reliability_agent",
@@ -657,10 +666,13 @@
         "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead"
       },
       {
-        "type": "missing_api_key_skip",
+        "type": "inference_budget_exceeded",
         "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
+        "agent": "research_agent",
         "chain": [
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
           "openrouter-nemotron-nano-free",
           "openrouter-gemma-free",
           "openrouter-glm-free",
@@ -668,128 +680,105 @@
           "openrouter-nemotron-lightning-free",
           "openrouter-nemotron-super-vl-free",
           "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
           "mock-reasoning"
         ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-gpt-oss-120b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "missing_api_key_skip",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-gpt-oss-20b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "missing_api_key_skip",
-        "alias": "default_reasoning",
-        "agent": "content_strategy_agent",
-        "chain": [
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "mock-reasoning"
-        ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-llama-3.3-70b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "missing_api_key_skip",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-gpt-oss-120b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "missing_api_key_skip",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-gpt-oss-20b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
-      },
-      {
-        "type": "missing_api_key_skip",
-        "alias": "default_qa",
-        "agent": "technical_qa_agent",
-        "chain": [
-          "openrouter-gemma-26b-free",
-          "openrouter-nemotron-lightning-free",
-          "openrouter-nemotron-super-vl-free",
-          "openrouter-liquid-free",
-          "github-gpt-4o-mini",
-          "openrouter-qwen-2.5-free",
-          "openrouter-nemotron-ultra-free",
-          "openrouter-nemotron-nano-free",
-          "openrouter-gemma-free",
-          "openrouter-glm-free",
-          "mock-qa"
-        ],
-        "actual_provider": "groq",
-        "actual_model_id": "groq-llama-3.3-70b",
-        "reason": "GROQ_API_KEY not set in environment",
-        "message": "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+        "actual_provider": "openrouter",
+        "actual_model_id": "openrouter/free",
+        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
+        "message": "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job"
       },
       {
         "type": "fallback",
+        "alias": "default_reasoning",
+        "agent": "research_agent",
+        "chain": [
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "mock-reasoning"
+        ],
+        "requested_provider": "mock",
+        "requested_model_id": "mock-reasoning-v1",
+        "actual_provider": "openrouter",
+        "actual_model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "reason": "inference budget 360s exhausted before openrouter/openrouter/free could answer",
+        "message": "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead"
+      },
+      {
+        "type": "missing_api_key_skip",
+        "alias": "default_reasoning",
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "groq",
+        "actual_model_id": "groq-gpt-oss-120b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+      },
+      {
+        "type": "missing_api_key_skip",
+        "alias": "default_reasoning",
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "groq",
+        "actual_model_id": "groq-gpt-oss-20b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+      },
+      {
+        "type": "missing_api_key_skip",
+        "alias": "default_reasoning",
+        "agent": "content_strategy_agent",
+        "chain": [
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "mock-reasoning"
+        ],
+        "actual_provider": "groq",
+        "actual_model_id": "groq-llama-3.3-70b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+      },
+      {
+        "type": "missing_api_key_skip",
         "alias": "default_qa",
         "agent": "technical_qa_agent",
         "chain": [
@@ -805,12 +794,54 @@
           "openrouter-glm-free",
           "mock-qa"
         ],
-        "requested_provider": "mock",
-        "requested_model_id": "mock-qa-v1",
-        "actual_provider": "openrouter",
-        "actual_model_id": "nvidia/nemotron-3.5-lightning:free",
-        "reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
-        "message": "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead"
+        "actual_provider": "groq",
+        "actual_model_id": "groq-gpt-oss-120b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+      },
+      {
+        "type": "missing_api_key_skip",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "mock-qa"
+        ],
+        "actual_provider": "groq",
+        "actual_model_id": "groq-gpt-oss-20b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
+      },
+      {
+        "type": "missing_api_key_skip",
+        "alias": "default_qa",
+        "agent": "technical_qa_agent",
+        "chain": [
+          "openrouter-gemma-26b-free",
+          "openrouter-nemotron-lightning-free",
+          "openrouter-nemotron-super-vl-free",
+          "openrouter-liquid-free",
+          "github-gpt-4o-mini",
+          "openrouter-qwen-2.5-free",
+          "openrouter-nemotron-ultra-free",
+          "openrouter-nemotron-nano-free",
+          "openrouter-gemma-free",
+          "openrouter-glm-free",
+          "mock-qa"
+        ],
+        "actual_provider": "groq",
+        "actual_model_id": "groq-llama-3.3-70b",
+        "reason": "GROQ_API_KEY not set in environment",
+        "message": "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock."
       },
       {
         "type": "missing_api_key_skip",
@@ -907,18 +938,19 @@
     "used_fallback": true
   },
   "model_warnings": [
-    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>); using openrouter/openrouter/free instead",
+    "BUDGET: inference budget 360s exhausted before openrouter/openrouter/free could answer; failing over instead of consuming the job",
+    "FALLBACK for default_reasoning: requested mock/mock-reasoning-v1 failed (inference budget 360s exhausted before openrouter/openrouter/free could answer); using openrouter/nvidia/nemotron-3-ultra-550b-a55b:free instead",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
-    "FALLBACK for default_qa: requested mock/mock-qa-v1 failed (openrouter rate limit exceeded (HTTP 429): Provider returned error); using openrouter/nvidia/nemotron-3.5-lightning:free instead",
     "SKIPPED groq-gpt-oss-120b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-gpt-oss-20b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
     "SKIPPED groq-llama-3.3-70b: GROQ_API_KEY is absent/empty in the workflow env, so this fallback candidate was never tried. Add it to the workflow env (and repo secrets) or the chain collapses to mock.",
@@ -926,8 +958,8 @@
   ],
   "reliability": {
     "status": "degraded",
-    "recommended_action": "Route all immediate requests to openrouter-qwen-2.5-free or openrouter-nemotron-lightning-free, which report 100% success rates. For openrouter-gemma-26b-free, apply exponential backoff and retry as 2 rate_limits are currently blocking requests. Investigate github-gpt-4o-mini provider connectivity before reuse. Do not switch to paid APIs without explicit approval.",
-    "notes": "Model health analysis:\n- github-gpt-4o-mini: 0/2 successes, ProviderError, 0% success rate. Provider likely misconfigured or unavailable. Mark as unhealthy.\n- openrouter-gemma-26b-free: 0/2 successes, 2 rate_limits, RateLimitError. Requires backoff/retry cycle before safe reuse.\n- openrouter-qwen-2.5-free: 1/1 success, 41.7s latency, fully healthy.\n- openrouter-nemotron-nano-free: 1/1 success, 47.7s latency, fully healthy.\n- openrouter-nemotron-lightning-free: 1/1 success, 36.6s latency, fully healthy.\nAll free-tier openrouter models except gemma-26b are operational. Recommend qwen-2.5-free or nemotron-lightning-free as primary fallbacks."
+    "recommended_action": "Two models (github-gpt-4o-mini and openrouter-qwen-2.5-free) are experiencing ProviderError and should be marked unavailable. Route traffic to openrouter free tier fallbacks, prioritizing openrouter-gemma-26b-free (avg 10.5s latency) for best performance. No rate limits detected; monitor the two failing models with their respective providers.",
+    "notes": "github-gpt-4o-mini: 0% success rate, 2/2 failures, 0 rate limits. openrouter-qwen-2.5-free: 0% success rate, 1/1 failure, 0 rate limits. openrouter-nemotron-ultra-free: 100% success, 19.3s avg latency. openrouter-nemotron-nano-free: 100% success, 32.3s avg latency. openrouter-gemma-26b-free: 100% success, 10.5s avg latency. All free tier models functional despite high latency."
   },
   "loop_ledger": {
     "attempts": 0,

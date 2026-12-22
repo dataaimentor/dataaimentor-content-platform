@@ -88,6 +88,14 @@
       "pages": 10,
       "content_id": "cnt-a2ef9ef3b2",
       "date": "2026-12-22"
+    },
+    {
+      "keyword": "KEY",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-key.pdf",
+      "title": "Natural Keys vs Surrogate Keys in Warehouses Guide",
+      "pages": 10,
+      "content_id": "cnt-decaeb2d7d",
+      "date": "2026-12-22"
     }
   ]
 }

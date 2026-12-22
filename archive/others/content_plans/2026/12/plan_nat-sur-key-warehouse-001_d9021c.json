@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_nat-sur-key-warehouse-001_d9021c",
+  "topic": "Natural Keys vs Surrogate Keys in Warehouses",
+  "brief_id": "nat-sur-key-warehouse-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "educational",
+    "hook": "Natural keys will break your warehouse.",
+    "target_audience": "Intermediate data warehouse engineers and analysts",
+    "learning_objective": "Understand when to choose natural keys versus surrogate keys in a data warehouse and the trade‑offs for integrity, performance, and maintainability.",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "Blog article",
+      "Slide deck"
+    ],
+    "rework_rationale": "No QA feedback; content ready for production.",
+    "motion_cards": [
+      {
+        "title": "Natural Key Pitfall",
+        "body": "Using natural keys can cause duplicate values and costly updates.",
+        "terminal_lines": [
+          "SELECT DISTINCT key FROM warehouse;"
+        ]
+      },
+      {
+        "title": "Surrogate Key Advantage",
+        "body": "Surrogate keys guarantee uniqueness and simplify joins.",
+        "terminal_lines": [
+          "ALTER TABLE warehouse ADD surrogate_id INT AUTO_INCREMENT"
+        ]
+      },
+      {
+        "title": "Maintainability Tip",
+        "body": "Document key strategy to avoid future schema churn.",
+        "terminal_lines": [
+          "CREATE INDEX idx_natural_key ON warehouse(key);"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "KEY",
+    "hook_type": "contrarian",
+    "comment_question": "Surrogate or natural keys: what does your team use?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

@@ -177,6 +177,24 @@
    "combo_id": "u440815322",
    "position": 62,
    "content_id": "cnt-a2ef9ef3b2"
+  },
+  {
+   "hue": 6,
+   "scheme": "complementary",
+   "format": "split",
+   "font": "archivo-jetbrains",
+   "layout": "bottom-third",
+   "mascot": "none",
+   "cta": "keyword-pill",
+   "pace": 0.92,
+   "anim": 11,
+   "sticker_pack": "ransom-tiles",
+   "theme": "light-pastel",
+   "topic": "Natural Keys vs Surrogate Keys in Warehouses",
+   "archetype": "educational",
+   "combo_id": "u1041198774",
+   "position": 63,
+   "content_id": "cnt-decaeb2d7d"
   }
  ]
 }
