@@ -378,28 +378,76 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     return sections
 
 
-# --- Branded PDF builder (stdlib only) ---
-# Design: A4, brand purple #6D28D9 + coral #FF6B57 on off-white, D logo mark,
-# cover, TOC, section bands, indented bullets/checklists, dark code blocks,
-# shaded tables/callouts, footer + page numbers, Gumroad/follow closing page.
+# --- Branded PDF builder (stdlib + Pillow for logo) ---
+# Design reference: @thepracticai carousel cheatsheets (analysed 2026-12-24 via
+# Instagram connector: 12,080 followers, 129 posts; 20-slide "Production
+# Cheatsheet" carousels = cover + contents (31 topics / 6 parts), then one
+# pattern per page with diagram, real-world scenario + metrics, code and
+# pros/cons table; comparison table + outro). We copy the STRUCTURE, never
+# their content/art. Every PDF gets a different theme (palette + layout)
+# rotated deterministically by keyword, and the REAL Data AI Mentor logo
+# (assets/logo.png) is embedded as an image XObject on cover, contents,
+# every section header, footer and closing page -- never a drawn letter.
+# Agent brief: prompts/pdf_designer.md + skills/pdf-generation/SKILL.md.
 
-_PURPLE=(0.43,0.16,0.85); _CORAL=(1.0,0.42,0.34); _INK=(0.07,0.09,0.16)
-_MUTED=(0.36,0.41,0.50); _BG=(0.98,0.97,0.94); _CARD=(0.96,0.94,1.0)
-_DARK=(0.06,0.07,0.14); _WHITE=(1,1,1); _LINE=(0.85,0.83,0.92)
+import hashlib as _hashlib
+import io as _io
+import zlib as _zlib
+
+# name, primary, accent, ink, bg, card, dark, cover_style
+_PDF_THEMES = [
+    ("violet-coral", (0.43,0.16,0.85), (1.0,0.42,0.34), (0.07,0.09,0.16), (0.98,0.97,0.94), (0.96,0.94,1.0), (0.06,0.07,0.14), "band"),
+    ("navy-teal",    (0.04,0.16,0.36), (0.0,0.72,0.66), (0.05,0.10,0.18), (0.97,0.98,0.98), (0.90,0.96,0.96), (0.03,0.08,0.16), "sidebar"),
+    ("ink-amber",    (0.10,0.10,0.12), (0.98,0.65,0.08), (0.10,0.10,0.12), (0.99,0.98,0.95), (0.98,0.95,0.88), (0.08,0.08,0.10), "dark"),
+    ("forest-lime",  (0.05,0.32,0.22), (0.62,0.85,0.20), (0.06,0.14,0.10), (0.97,0.99,0.96), (0.91,0.97,0.90), (0.04,0.14,0.10), "band"),
+    ("crimson-sky",  (0.62,0.08,0.20), (0.15,0.55,0.95), (0.12,0.07,0.12), (0.99,0.97,0.97), (0.97,0.92,0.94), (0.14,0.05,0.10), "sidebar"),
+    ("indigo-mint",  (0.16,0.18,0.62), (0.20,0.85,0.62), (0.07,0.09,0.20), (0.96,0.97,1.0), (0.90,0.93,1.0), (0.05,0.06,0.20), "dark"),
+]
+_WHITE=(1,1,1); _MUTED=(0.36,0.41,0.50)
 GUMROAD_URL="https://dataaimentor.gumroad.com/"
 FOLLOW_LINE="Follow @dataaimentor on Instagram, Facebook and Threads. Follow @dataainews on Instagram for daily Data AI news."
 
+def pdf_theme(keyword, title=""):
+    """Deterministic per-PDF design: different palette/layout each Reel."""
+    h=int(_hashlib.sha256(f"{keyword}|{title}".encode()).hexdigest()[:8],16)
+    return _PDF_THEMES[h % len(_PDF_THEMES)]
+
 def _c(col): return "%.3f %.3f %.3f"%(col)
-def _txt(parts,x,y,s,font="F1",size=11,col=_INK):
+def _txt(parts,x,y,s,font="F1",size=11,col=(0,0,0)):
     parts.append(f"BT /{font} {size} Tf {_c(col)} rg {x:.0f} {y:.0f} Td ({_esc(_ascii(str(s)))}) Tj ET")
 def _rect(parts,x,y,w,h,col):
     parts.append(f"{_c(col)} rg {x:.0f} {y:.0f} {w:.0f} {h:.0f} re f")
-def _logo(parts,x,y,s=34):
-    _rect(parts,x,y,s,s,_PURPLE); _rect(parts,x+s-8,y,8,s,_CORAL)
-    _txt(parts,x+9,y+10,"D","F2",20,_WHITE)
+def _logo_img(parts,x,y,s):
+    """Draw embedded real logo (XObject /Im1) in an s x s box at (x,y)."""
+    parts.append(f"q {s:.0f} 0 0 {s:.0f} {x:.0f} {y:.0f} cm /Im1 Do Q")
+
+def _logo_xobjects():
+    """(image_obj, smask_obj) bytes for assets/logo.png, or (None,None)."""
+    for cand in (Path(__file__).resolve().parents[3]/"assets"/"logo.png",
+                 Path("assets/logo.png")):
+        if cand.exists():
+            try:
+                from PIL import Image
+                im=Image.open(cand).convert("RGBA")
+                im.thumbnail((420,420))
+                rgb=_zlib.compress(im.convert("RGB").tobytes())
+                alpha=_zlib.compress(im.getchannel("A").tobytes())
+                w,h=im.size
+                smask=(b"<< /Type /XObject /Subtype /Image /Width %d /Height %d "
+                       b"/ColorSpace /DeviceGray /BitsPerComponent 8 "
+                       b"/Filter /FlateDecode /Length %d >>\nstream\n"%(w,h,len(alpha))
+                       +alpha+b"\nendstream")
+                img=(b"<< /Type /XObject /Subtype /Image /Width %d /Height %d "
+                     b"/ColorSpace /DeviceRGB /BitsPerComponent 8 "
+                     b"/Filter /FlateDecode /SMask 0 0 R /Length %d >>\nstream\n"%(w,h,len(rgb))
+                     +rgb+b"\nendstream")
+                return img,smask
+            except Exception:
+                return None,None
+    return None,None
 
 def _blocks(sections):
-    """Yield (kind,text) blocks; kind: h2,p,bullet,check,code,callout,table_row"""
+    """Yield (kind,text) blocks; kind: h2,p,bullet,check,code,callout,table"""
     for heading,lines in sections:
         yield ("h2",heading)
         code=[]
@@ -418,100 +466,134 @@ def _blocks(sections):
         if code: yield ("code","\n".join(code))
 
 def build_pdf(title,keyword,sections):
+    name,PRI,ACC,INK,BG,CARD,DARK,style=pdf_theme(keyword,title)
     W,H=595,842; M=52; CW=W-2*M
-    pages=[]  # list of parts
+    pages=[]
     def new_page():
-        p=[]; _rect(p,0,0,W,H,_BG); pages.append(p); return p
-    # COVER
-    p=new_page(); _rect(p,0,H-300,W,300,_PURPLE); _rect(p,0,H-312,W,12,_CORAL)
-    _logo(p,M,H-96,44); _txt(p,M+58,H-72,"DATA AI MENTOR","F2",13,_WHITE)
-    _txt(p,M+58,H-90,"@dataaimentor  -  Data + AI, daily","F1",10,(0.85,0.80,1.0))
-    y=H-160
-    for ln in _wrap(title,34)[:4]:
-        _txt(p,M,y,ln,"F2",27,_WHITE); y-=34
-    _rect(p,M,y-6,86+len(keyword)*8,26,_CORAL); _txt(p,M+12,y+2,f"Comment {keyword}","F2",12,_WHITE)
-    y=H-370
-    _txt(p,M,y,"Inside this guide","F2",15,_PURPLE); y-=26
-    for heading,_ in sections[:8]:
-        _rect(p,M,y-4,7,7,_CORAL); _txt(p,M+16,y,heading[:72],"F1",11.5,_INK); y-=22
-    y-=14; _rect(p,M,y-52,CW,64,_CARD)
-    for i,ln in enumerate(_wrap("A specific, practical guide built from the Reel: concept, worked example, mistakes, production checklist and interview questions.",78)):
-        _txt(p,M+16,y-8-i*16,ln,"F1",10.5,_INK)
-    _txt(p,M,64,"Check out the latest books and Interview guides from Data AI Mentor:","F2",10,_PURPLE)
-    _txt(p,M,48,GUMROAD_URL,"F1",10,_CORAL)
-    # TOC
-    p=new_page(); _logo(p,M,H-84,30); _txt(p,M+42,H-66,"Contents","F2",22,_PURPLE)
-    _rect(p,M,H-100,CW,3,_CORAL); y=H-140
-    for i,(heading,_) in enumerate(sections):
-        _rect(p,M,y-6,26,24,_CARD); _txt(p,M+8,y,f"{i+1}","F2",12,_PURPLE)
-        _txt(p,M+40,y,heading[:70],"F1",12,_INK); y-=38
-        if y<110: p=new_page(); y=H-90
+        p=[]; _rect(p,0,0,W,H,BG); pages.append(p); return p
+    def header(p,label):
+        _logo_img(p,M,H-64,40)
+        _txt(p,M+50,H-40,"DATA AI MENTOR","F2",11,PRI)
+        _txt(p,M+50,H-56,label,"F1",9,_MUTED)
+        _rect(p,M,H-76,CW,3,ACC)
+    # COVER -- cheatsheet style: big logo, eyebrow, promise, contents teaser
+    p=new_page()
+    if style=="dark":
+        _rect(p,0,0,W,H,DARK)
+    elif style=="sidebar":
+        _rect(p,0,0,190,H,PRI); _rect(p,190,0,10,H,ACC)
+    else:
+        _rect(p,0,H-330,W,330,PRI); _rect(p,0,H-342,W,12,ACC)
+    _logo_img(p,M,H-190,140)
+    tx=M+158 if style!="sidebar" else 222
+    cover_ink=_WHITE if style in ("dark","band") else INK
+    _txt(p,tx,H-92,"DATA AI MENTOR","F2",15,cover_ink)
+    _txt(p,tx,H-112,"@dataaimentor","F1",11,ACC)
+    _txt(p,tx,H-132,"Data | AI | Cloud | Career","F1",10,cover_ink)
+    cx=222 if style=="sidebar" else M
+    _txt(p,cx,H-232,"THE PRODUCTION CHEATSHEET","F2",11,ACC)
+    y=H-268
+    for ln in _wrap(title,19 if style=="sidebar" else 30)[:4]:
+        _txt(p,cx,y,ln,"F2",25 if style=="sidebar" else 29,cover_ink); y-=36
+    _rect(p,cx,y-8,96+len(keyword)*9,28,ACC)
+    _txt(p,cx+12,y,f"Comment {keyword}","F2",12,_WHITE)
+    y=H-470
+    body_ink=_WHITE if style=="dark" else INK
+    _txt(p,cx,y,"Inside this guide","F2",15,ACC if style=="dark" else PRI); y-=28
+    for i,(heading,_) in enumerate(sections[:8],1):
+        _rect(p,cx,y-5,24,22,CARD); _txt(p,cx+7,y,f"{i}","F2",11,PRI)
+        _txt(p,cx+36,y,heading[:52 if style=="sidebar" else 64],"F1",11.5,body_ink); y-=30
+    _rect(p,cx,86,W-cx-M,52,CARD); _rect(p,cx,86,5,52,ACC)
+    _txt(p,cx+16,118,"Books and Interview guides","F2",11,PRI)
+    _txt(p,cx+16,100,GUMROAD_URL,"F1",10.5,INK)
+    _txt(p,cx,58,f"Theme: {name}  -  Follow @dataaimentor","F1",8.5,_MUTED)
+    # CONTENTS
+    p=new_page(); header(p,"Contents - parts and topics")
+    y=H-130
+    for i,(heading,_) in enumerate(sections,1):
+        _rect(p,M,y-7,28,26,CARD); _txt(p,M+9,y,f"{i}","F2",12,PRI)
+        _txt(p,M+42,y,heading[:68],"F1",12,INK); y-=42
+        if y<120: p=new_page(); header(p,"Contents (continued)"); y=H-130
     _txt(p,M,64,FOLLOW_LINE[:96],"F1",8.5,_MUTED)
-    # CONTENT with pagination
-    p=new_page(); y=H-78; sec_no=0
+    # CONTENT: one pattern per section, diagram flow + scenario + code + table
+    p=new_page(); y=H-110; sec_no=0
     def footer(pg,idx,total):
-        _rect(pg,0,0,W,34,_PURPLE)
-        _txt(pg,M,14,f"Data AI Mentor  -  Comment {keyword}","F1",8.5,_WHITE)
-        _txt(pg,W-M-70,14,f"Page {idx} of {total}","F1",8.5,_WHITE)
+        _rect(pg,0,0,W,38,PRI)
+        _logo_img(pg,M,5,28)
+        _txt(pg,M+36,15,f"Data AI Mentor  -  Comment {keyword}","F1",8.5,_WHITE)
+        _txt(pg,W-M-76,15,f"Page {idx} of {total}","F1",8.5,_WHITE)
     def need(h):
         nonlocal p,y
         if y-h<64:
-            p=new_page(); y=H-78
+            p=new_page(); header(p,f"Comment {keyword}"); y=H-110
     for kind,text in _blocks(sections):
         if kind=="h2":
             sec_no+=1
-            if sec_no>1:
-                p=new_page(); y=H-78
-            _rect(p,0,y-34,W,58,_PURPLE); _rect(p,0,y-40,W,6,_CORAL)
-            _txt(p,M,y-16,f"{sec_no:02d}","F2",13,_CORAL)
-            for i,ln in enumerate(_wrap(text,52)[:2]):
-                _txt(p,M+44,y-16-i*20,ln,"F2",16,_WHITE)
-            y-=78
+            if sec_no>1: p=new_page()
+            header(p,f"Part {sec_no} of {len(sections)}")
+            y=H-110
+            _rect(p,M,y-52,CW,64,PRI); _rect(p,M,y-58,CW,6,ACC)
+            _txt(p,M+14,y-30,f"{sec_no:02d}","F2",20,ACC)
+            for i,ln in enumerate(_wrap(text,44)[:2]):
+                _txt(p,M+62,y-24-i*20,ln,"F2",15,_WHITE)
+            y-=92
+            # flow diagram: Concept -> Example -> Mistakes -> Checklist
+            steps=["Concept","Example","Mistakes","Checklist"]
+            bw=(CW-30)//4
+            for i,s in enumerate(steps):
+                x=M+i*(bw+10)
+                _rect(p,x,y-30,bw,34,CARD); _rect(p,x,y+4,bw,4,ACC if i==0 else PRI)
+                _txt(p,x+10,y-18,s,"F2",10,PRI)
+                if i<3: _txt(p,x+bw-2,y-18,">","F2",12,ACC)
+            y-=58
         elif kind=="code":
             lines=text.splitlines() or [""]
             for i in range(0,len(lines),26):
-                chunk=lines[i:i+26]; h=len(chunk)*14+28; need(h)
-                _rect(p,M,y-h+16,CW,h,_DARK); _rect(p,M,y-h+16,5,h,_CORAL)
-                _txt(p,M+14,y+2,"CODE","F2",8,(0.65,0.60,1.0))
+                chunk=lines[i:i+26]; h=len(chunk)*14+30; need(h)
+                _rect(p,M,y-h+16,CW,h,DARK); _rect(p,M,y-h+16,5,h,ACC)
+                _txt(p,M+14,y+2,"CODE","F2",8,ACC)
                 cy=y-16
                 for ln in chunk:
                     _txt(p,M+14,cy,ln[:88],"F3",9,(0.88,0.92,1.0)); cy-=14
                 y-=h+14
         elif kind=="table":
             cells=[c.strip() for c in text.strip("|").split("|")]
-            need(34); colw=CW/max(len(cells),1)
-            _rect(p,M,y-20,CW,30,_CARD)
+            need(36); colw=CW/max(len(cells),1)
+            _rect(p,M,y-22,CW,32,CARD)
             for i,c in enumerate(cells):
-                _txt(p,M+8+i*colw,y-9,c[:34],"F1",9.5,_INK)
-            y-=38
+                _txt(p,M+8+i*colw,y-10,c[:32],"F1",9.5,INK)
+            y-=40
         elif kind in ("bullet","check","callout","p"):
             indent=22 if kind in ("bullet","check") else 0
-            width=76 if kind in ("bullet","check") else 84
+            width=74 if kind in ("bullet","check") else 82
             wrapped=_wrap(text,width)
             h=len(wrapped)*16+12
-            if kind=="callout": h+=16
+            if kind=="callout": h+=18
             need(h)
             if kind=="callout":
-                _rect(p,M,y-h+18,CW,h,_CARD); _rect(p,M,y-h+18,5,h,_CORAL)
-            if kind=="bullet": _rect(p,M+2,y-4,7,7,_CORAL)
+                _rect(p,M,y-h+18,CW,h,CARD); _rect(p,M,y-h+18,5,h,ACC)
+                _txt(p,M+14,y+8,"SCENARIO","F2",8,PRI)
+            if kind=="bullet": _rect(p,M+2,y-4,7,7,ACC)
             if kind=="check":
-                _rect(p,M,y-5,11,11,_WHITE); _txt(p,M+1,y-4,"[ ]","F3",7,_PURPLE)
-            cy=y
+                _rect(p,M,y-5,11,11,_WHITE); _txt(p,M+1,y-4,"[ ]","F3",7,PRI)
+            cy=y-6 if kind=="callout" else y
             for ln in wrapped:
-                _txt(p,M+indent+(10 if kind=="callout" else 0),cy,ln,
-                     "F2" if kind=="callout" else "F1",11,_INK); cy-=16
+                _txt(p,M+indent+(14 if kind=="callout" else 0),cy,ln,
+                     "F2" if kind=="callout" else "F1",11,INK); cy-=16
             y-=h+4
     # CLOSING
-    p=new_page(); _rect(p,0,H-240,W,240,_PURPLE); _logo(p,M,H-96,44)
-    _txt(p,M+58,H-72,"DATA AI MENTOR","F2",13,_WHITE)
-    _txt(p,M,H-160,"Keep learning, daily.","F2",24,_WHITE)
-    y=H-300
-    for ln in _wrap(FOLLOW_LINE,80):
-        _txt(p,M,y,ln,"F1",12,_INK); y-=20
-    y-=16; _rect(p,M,y-58,CW,74,_CARD)
-    _txt(p,M+16,y-6,"Books and Interview guides","F2",13,_PURPLE)
-    _txt(p,M+16,y-28,"Check out the latest books and Interview guides from Data AI Mentor:","F1",10.5,_INK)
-    _txt(p,M+16,y-46,GUMROAD_URL,"F2",11,_CORAL)
+    p=new_page(); _rect(p,0,H-300,W,300,PRI); _rect(p,0,H-312,W,12,ACC)
+    _logo_img(p,M,H-180,130)
+    _txt(p,M+146,H-96,"DATA AI MENTOR","F2",15,_WHITE)
+    _txt(p,M+146,H-118,"@dataaimentor","F1",11,ACC)
+    _txt(p,M,H-240,"Keep learning, daily.","F2",25,_WHITE)
+    y=H-380
+    for ln in _wrap(FOLLOW_LINE,78):
+        _txt(p,M,y,ln,"F1",12,INK); y-=22
+    y-=14; _rect(p,M,y-62,CW,80,CARD); _rect(p,M,y-62,5,80,ACC)
+    _txt(p,M+16,y-8,"Books and Interview guides","F2",13,PRI)
+    _txt(p,M+16,y-30,"Check out the latest books and Interview guides from Data AI Mentor:","F1",10.5,INK)
+    _txt(p,M+16,y-50,GUMROAD_URL,"F2",11,ACC)
     _txt(p,M,64,f"Comment {keyword} on the Reel to get this PDF in your DMs.","F1",10,_MUTED)
     total=len(pages)
     for i,pg in enumerate(pages):
@@ -522,12 +604,19 @@ def build_pdf(title,keyword,sections):
     f1=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
     f2=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
     f3=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>")
+    img,smask=_logo_xobjects()
+    img_id=None
+    if img:
+        smask_id=add(smask)
+        img_id=add(img.replace(b"/SMask 0 0 R",b"/SMask %d 0 R"%smask_id))
+    xobj=b" /XObject << /Im1 %d 0 R >>"%img_id if img_id else b""
     page_ids=[]
     for pg in pages:
         stream="\n".join(pg).encode("ascii","ignore")
         cid=add(b"<< /Length %d >>\nstream\n"%len(stream)+stream+b"\nendstream")
         page_ids.append(add(b"<< /Type /Page /Parent 0 0 R /MediaBox [0 0 595 842] "
-            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R /F3 %d 0 R >> >> /Contents %d 0 R >>"%(f1,f2,f3,cid)))
+            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R /F3 %d 0 R >>"% (f1,f2,f3)
+            +xobj+b" >> /Contents %d 0 R >>"%cid))
     kids=b" ".join(b"%d 0 R"%i for i in page_ids)
     pages_id=add(b"<< /Type /Pages /Kids ["+kids+b"] /Count %d >>"%len(page_ids))
     objects=[o.replace(b"/Parent 0 0 R",b"/Parent %d 0 R"%pages_id) for o in objects]
