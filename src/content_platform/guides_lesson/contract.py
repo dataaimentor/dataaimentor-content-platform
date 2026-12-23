@@ -1,0 +1,136 @@
+"""Guides-framework lesson contract (content-platform reimplementation).
+
+Guides repo is read-only reference; this is original code copying its
+*framework*: typed scenes, hard text budgets, cover-hook first frame,
+diagram/code/compare visuals, recap last. No guides code/assets used.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+RENDERER_ID = "guides-lesson-pillow-ffmpeg-v1"
+CANVAS = (1080, 1920)
+SAFE = {"top": 210, "bottom": 360, "left": 64, "right": 64}
+CAPTION_BAND = (1208, 1372)
+COVER_STYLES = ("question", "negative", "warning", "number", "versus")
+SCENE_TYPES = ("hook", "code", "flow", "compare", "scenario", "stat",
+               "terminal", "points", "recap")
+# hard char limits: overflow is a contract violation, never shrink-to-fit
+LIMITS = {"headline": 42, "body": 90, "label": 28, "code_line": 44,
+          "narration": 180, "cover": 48}
+GENERIC_HOOK = re.compile(
+    r"^(why|what is|how to|introduction to|understanding|learn|master)\b"
+    r"|matters in production|explained|overview|deep dive", re.I)
+CONCRETE = re.compile(r"\d|never|stop|wrong|break|fail|lose|slow|cheap|"
+                      r"expensive|vs\.?|before|after|mistake|trap|kills?", re.I)
+
+
+@dataclass
+class Scene:
+    type: str
+    headline: str
+    narration: str
+    body: str = ""
+    items: list[str] = field(default_factory=list)   # points/flow/compare rows
+    code: list[str] = field(default_factory=list)    # code/terminal lines
+    stat: str = ""
+    stat_label: str = ""
+
+
+@dataclass
+class LessonSpec:
+    topic: str
+    keyword: str
+    hook: str
+    cover_style: str
+    scenes: list[Scene]
+    hook_pattern: str = "mistake"
+    archetype: str = "guides_lesson"
+    layout: str = "guides_lesson_v1"
+    renderer: str = RENDERER_ID
+
+    @property
+    def narration_words(self) -> int:
+        return sum(len(s.narration.split()) for s in self.scenes)
+
+    def tags(self) -> dict[str, str]:
+        return {"hook_pattern": self.hook_pattern, "archetype": self.archetype,
+                "layout": self.layout, "cover_style": self.cover_style,
+                "renderer": self.renderer, "format": "guides_lesson"}
+
+
+def validate(spec: LessonSpec) -> list[str]:
+    """Return blockers; empty = pass. Fail-closed, no silent repair."""
+    b: list[str] = []
+    if spec.cover_style not in COVER_STYLES:
+        b.append(f"cover_style {spec.cover_style!r} not in {COVER_STYLES}")
+    if len(spec.hook) > LIMITS["cover"]:
+        b.append(f"hook {len(spec.hook)} chars > {LIMITS['cover']}")
+    if GENERIC_HOOK.search(spec.hook.strip()):
+        b.append(f"generic hook banned: {spec.hook!r}")
+    if not CONCRETE.search(spec.hook):
+        b.append("hook lacks concrete mistake/number/receipt signal")
+    if spec.keyword.upper() in spec.hook.upper():
+        b.append("keyword must not compete in opening hook")
+    if not 5 <= len(spec.scenes) <= 9:
+        b.append(f"scene count {len(spec.scenes)} outside 5-9")
+    if spec.scenes and spec.scenes[0].type != "hook":
+        b.append("scene 1 must be hook with visual payoff")
+    if spec.scenes and spec.scenes[-1].type != "recap":
+        b.append("last scene must be recap")
+    if not 85 <= spec.narration_words <= 140:
+        b.append(f"narration {spec.narration_words} words outside 85-140")
+    for i, s in enumerate(spec.scenes):
+        if s.type not in SCENE_TYPES:
+            b.append(f"scene {i} type {s.type!r} unknown")
+        for name, val in (("headline", s.headline), ("body", s.body),
+                          ("narration", s.narration)):
+            if len(val) > LIMITS[name]:
+                b.append(f"scene {i} {name} {len(val)} > {LIMITS[name]}")
+        for it in s.items:
+            if len(it) > LIMITS["label"] + 22:
+                b.append(f"scene {i} item too long: {it!r}")
+        for line in s.code:
+            if len(line) > LIMITS["code_line"]:
+                b.append(f"scene {i} code line too long: {line!r}")
+        if s.type in ("code", "terminal") and not s.code:
+            b.append(f"scene {i} {s.type} needs code lines")
+        if s.type in ("flow", "compare", "points") and len(s.items) < 2:
+            b.append(f"scene {i} {s.type} needs >=2 items")
+        if s.type == "stat" and not s.stat:
+            b.append(f"scene {i} stat needs stat value")
+    # spoken keyword: recap/end only, never opening narration
+    if spec.scenes and spec.keyword.upper() in spec.scenes[0].narration.upper():
+        b.append("keyword in opening narration competes with hook")
+    if spec.scenes and spec.keyword.upper() not in spec.scenes[-1].narration.upper():
+        b.append("recap narration must speak keyword CTA")
+    blob = " ".join(s.headline + s.body for s in spec.scenes).upper()
+    if "3 FIXES" in blob or "LOCKED" in blob:
+        b.append("banned scaffolding: 3 FIXES / LOCKED")
+    return b
+
+
+def _lum(rgb: tuple[int, int, int]) -> float:
+    def f(c: int) -> float:
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def contrast(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
+    a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
+    return round((a + 0.05) / (b + 0.05), 2)
+
+
+def from_dict(d: dict[str, Any]) -> LessonSpec:
+    scenes = [Scene(type=s["type"], headline=s["headline"],
+                    narration=s["narration"], body=s.get("body", ""),
+                    items=list(s.get("items", [])), code=list(s.get("code", [])),
+                    stat=s.get("stat", ""), stat_label=s.get("stat_label", ""))
+              for s in d["scenes"]]
+    return LessonSpec(topic=d["topic"], keyword=d["keyword"], hook=d["hook"],
+                      cover_style=d.get("cover_style", "negative"), scenes=scenes,
+                      hook_pattern=d.get("hook_pattern", "mistake"))
