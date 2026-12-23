@@ -1,7 +1,7 @@
 {
-  "daily_reels_target": 1,
+  "daily_reels_target": 2,
   "planning_horizon_days": 30,
-  "total_planned_reels": 30,
+  "total_planned_reels": 60,
   "pillars": [
     "Data Engineering",
     "AI Engineering"
@@ -43,14 +43,14 @@
     "motion_tutorial",
     "motion_tutorial",
     "motion_tutorial",
+    "motion_tutorial",
+    "motion_tutorial",
+    "motion_tutorial",
     "mistake_vs_correct",
     "myth_vs_fact",
     "real_world_scenario",
     "tool_comparison",
     "interview_question",
-    "concept_explanation",
-    "step_by_step_tutorial",
-    "architecture_explanation",
     "practical_code_demo"
   ],
   "deduplication": {
@@ -86,7 +86,7 @@
       "saves_plus_shares_per_1000_views_min": 25
     },
     "rules": [
-      "One Reel per day from this repo during the test; do not stack a second slot against guide lessons from other repos.",
+      "Two Reel slots per day from this repo (08:00 standard + 17:00 song); do not stack against guide lessons from other repos.",
       "Lead with a contrast, mistake, myth or production pain point, not a lesson title.",
       "One comment ask per caption: the PDF keyword. Do not add a second generic comment question.",
       "Every Reel ends on a saveable checklist/decision frame and a specific follow reason.",

@@ -402,9 +402,11 @@ class ReelGenerator:
         sanitize_scene_bodies({"scenes": scenes, "topic": topic}, topic)
         # By construction at generation: 816px layout band + outro CTA.
         from content_platform.core.autonomous_loop import (
-            ensure_outro_cta, shrink_repair_spec)
-        _spec = {"scenes": scenes, "keyword": kw, "topic": topic}
+            ensure_opening_cta, ensure_outro_cta, shrink_repair_spec)
+        _spec = {"scenes": scenes, "keyword": kw, "topic": topic,
+                 "hook": hook}
         shrink_repair_spec(_spec, 1)
+        ensure_opening_cta(_spec, kw)
         ensure_outro_cta(_spec, kw)
         scenes = _spec["scenes"]
         voiceover = " ".join(s["narration"] for s in scenes)

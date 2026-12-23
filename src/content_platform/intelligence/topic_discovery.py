@@ -99,10 +99,17 @@ class TopicDiscovery:
         existing_items: list[dict[str, Any]],
         limit: int = 10,
         pillar: str | None = None,
+        exclude_topics: list[str] | None = None,
     ) -> list[dict[str, str]]:
-        """Return up to `limit` non-duplicate candidate topics."""
+        """Return up to `limit` non-duplicate candidate topics.
+
+        `exclude_topics` are treated as already used (similarity dedup
+        included) — e.g. topics whose keyword/PDF is already registered
+        within cooldown, or topics claimed by a parallel slot.
+        """
         results: list[dict[str, str]] = []
-        seen = list(existing_items)
+        seen = list(existing_items) + [
+            {"topic": t} for t in (exclude_topics or []) if str(t).strip()]
 
         for candidate in TOPIC_BANK:
             if pillar and candidate["pillar"] != pillar:
@@ -124,15 +131,29 @@ class TopicDiscovery:
         existing_items: list[dict[str, Any]],
         pillar: str | None = None,
         cooldown_days: int = 30,
+        offset: int = 0,
+        exclude_topics: list[str] | None = None,
     ) -> dict[str, str] | None:
         """Return the next topic to post, so a daily run never stops for lack of topics.
 
         A fresh, non-duplicate topic is preferred. When the bank is used up, the topic last
         posted longest ago is reused, preferring one older than ``cooldown_days``.
+
+        `offset` is the per-slot parallel-run guard (21 Dec review:
+        CLICKSTREAM x2 when standard+song ran in parallel and both
+        deterministically picked candidate[0] from identical registry
+        state). Standard slot uses offset=0, song slot offset=1, so
+        simultaneous runs diverge with no shared-state race. Sequential
+        runs waste nothing: if the morning topic is already archived,
+        the song slot takes candidate[1] and candidate[0] is simply
+        picked by the next standard run — order swaps, none skipped.
         """
-        fresh = self.discover_topics(existing_items, limit=1, pillar=pillar)
+        offset = max(0, int(offset))
+        fresh = self.discover_topics(
+            existing_items, limit=offset + 1, pillar=pillar,
+            exclude_topics=exclude_topics)
         if fresh:
-            return fresh[0]
+            return fresh[min(offset, len(fresh) - 1)]
 
         last_used: dict[str, datetime] = {}
         for item in existing_items:
@@ -141,14 +162,19 @@ class TopicDiscovery:
             if key and stamp and (key not in last_used or stamp > last_used[key]):
                 last_used[key] = stamp
 
-        candidates = [t for t in TOPIC_BANK if not pillar or t["pillar"] == pillar]
+        excluded = {str(t).strip().casefold()
+                    for t in (exclude_topics or []) if str(t).strip()}
+        candidates = [t for t in TOPIC_BANK
+                      if (not pillar or t["pillar"] == pillar)
+                      and t["topic"].casefold() not in excluded]
         if not candidates:
             return None
         oldest = datetime.min.replace(tzinfo=timezone.utc)
         candidates.sort(key=lambda t: last_used.get(t["topic"].casefold(), oldest))
         cutoff = datetime.now(timezone.utc) - timedelta(days=cooldown_days)
         rested = [t for t in candidates if last_used.get(t["topic"].casefold(), oldest) <= cutoff]
-        return dict((rested or candidates)[0])
+        pool = rested or candidates
+        return dict(pool[min(offset, len(pool) - 1)])
 
 
 def _parse_time(value: Any) -> datetime | None:

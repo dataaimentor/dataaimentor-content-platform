@@ -57,7 +57,8 @@ def test_content_registry_register_and_update(tmp_path: Path) -> None:
 def test_30_day_30_reel_plan_generation() -> None:
     cfg = load_platform_config()
     planner = ContentPlanner(cfg.strategy)
-    plan = planner.generate_plan()
+    # 2 reels/day since 21 Dec review: 15 days x 2 = 30-reel plan.
+    plan = planner.generate_plan(days=15)
 
     assert len(plan) == 30
     topics = [p["topic"] for p in plan]

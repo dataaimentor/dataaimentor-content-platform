@@ -240,24 +240,43 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
         blockers.append("visual hook: missing hook headline (first scene)")
     else:
         words = hook.split()
-        if len(words) > 10:
-            blockers.append(f"visual hook: {len(words)} words (>10) — not a "
+        if len(words) > 8:
+            blockers.append(f"visual hook: {len(words)} words (>8) — not a "
                             "2-second hook, loop to hook_agent")
         if _GENERIC_HOOK.search(hook):
             blockers.append(f"visual hook: generic title {hook!r} — needs "
                             "curiosity/contrarian/pain claim")
     if keyword and scenes:
+        # Headline + narration ONLY. Including scenes[0].keyword/pill
+        # made this check tautological (21 Dec review: COSTTRAP shipped
+        # with no spoken keyword and QA passed it).
         opening = " ".join(
             str(scenes[0].get(k) or "") for k in
-            ("headline", "body", "narration", "keyword", "pill")).upper()
-        poster = spec.get("poster") or {}
-        opening += " " + str(poster.get("keyword") or poster.get("pill") or "").upper()
+            ("headline", "narration")).upper()
         if keyword not in opening:
             blockers.append(f"visual hook: keyword {keyword} not on-screen/"
                             "spoken in first scene (first 3s rule)")
+        narration = str(scenes[0].get("narration") or "").upper()
+        if keyword not in narration:
+            blockers.append(f"visual hook: keyword {keyword} not spoken in "
+                            "scene-1 narration (first 3s rule)")
 
-    # --- poster (cover, 1s) ---
+    # --- poster (cover flash, <=0.4s; >0.5s eats the hook window) ---
     poster = spec.get("poster")
+    poster_secs = None
+    if isinstance(poster, dict):
+        for key in ("duration_sec", "durationSec", "poster_duration_sec"):
+            if isinstance(poster.get(key), (int, float)):
+                poster_secs = float(poster[key]); break
+        if poster_secs is None and isinstance(
+                poster.get("duration_frames"), (int, float)):
+            poster_secs = float(poster["duration_frames"]) / 30.0
+    if poster_secs is None and isinstance(
+            spec.get("poster_duration_sec"), (int, float)):
+        poster_secs = float(spec["poster_duration_sec"])
+    if poster_secs is not None and poster_secs > 0.5:
+        blockers.append(f"visual poster: {poster_secs:.2f}s overlay (>0.5s) "
+                        "covers the hook scene — cap at 0.4s")
     if isinstance(poster, dict) and poster:
         if not (poster.get("hook") or poster.get("headline")):
             blockers.append("visual poster: cover has no hook headline")
@@ -436,6 +455,53 @@ def guarantee_non_duplicate_bodies(spec: dict[str, Any]) -> dict[str, Any]:
         spec.setdefault("qa_repairs", []).extend(repairs)
     return spec
 
+def ensure_opening_cta(spec: dict[str, Any], keyword: str | None = None) -> dict[str, Any]:
+    """Guarantee scene-1 narration: hook claim first, keyword spoken early.
+
+    Deterministic post-step mirroring ensure_outro_cta, applied after
+    every spec path (generator, MotionStudio/model override, song) so
+    model output cannot drop the spoken keyword (COSTTRAP, 20 Dec:
+    scene-1 narration was only the claim, no keyword in first 3s).
+    Idempotent: narration already carrying the keyword within the
+    first ~10 words (<=8-word claim + "Comment KW") is untouched, so
+    song chorus lines that already name the keyword pass through.
+    """
+    kw = str(keyword or spec.get("keyword") or "").strip().upper()
+    scenes = [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]
+    if not scenes:
+        return spec
+    first = scenes[0]
+    hook = str(spec.get("hook") or first.get("headline") or "").strip()
+    if kw:
+        first["keyword"] = kw
+        narration = str(first.get("narration") or "").strip()
+        words_upper = [w.strip(".,!?;:").upper() for w in narration.split()]
+        kw_at = words_upper.index(kw) if kw in words_upper else -1
+        is_song = bool(first.get("song_line") or spec.get("song")
+                       or spec.get("format") == "song_reel")
+        if kw_at < 0 or (kw_at > 10 and not is_song):
+            # Claim = first narration sentence when short, else the hook
+            # headline; never more than 8 words before the keyword ask.
+            first_sentence = re.split(r"(?<=[.!?])\s+", narration)[0].strip()
+            claim_src = (first_sentence
+                         if 0 < len(first_sentence.split()) <= 8
+                         else hook or first_sentence)
+            claim = _clip_words(claim_src, 8, 64).rstrip(".!?")
+            claim = (claim[:1].upper() + claim[1:]) if claim else "Watch this"
+            first["narration"] = f"{claim}. Comment {kw} for the free PDF."
+            # Voice must fit the scene: ~2.6 words/s, cap 7s.
+            need = round(len(first["narration"].split()) / 2.6, 1)
+            current = first.get("duration_sec") or first.get("durationSec")
+            if not isinstance(current, (int, float)) or current < need:
+                first["duration_sec"] = min(7.0, max(3.2, need))
+            spec.setdefault("qa_repairs", []).append(
+                "opening: spoken keyword guaranteed in scene-1 narration")
+    poster = {"headline": hook, "keyword": kw, "duration_sec": 0.4}
+    if spec.get("poster") != poster:
+        spec["poster"] = poster
+    return spec
+
+
 def ensure_outro_cta(spec: dict[str, Any], keyword: str | None = None) -> dict[str, Any]:
     """Guarantee spoken outro: Comment KEYWORD + Follow @dataaimentor."""
     kw = str(keyword or spec.get("keyword") or "").strip().upper()
@@ -557,6 +623,7 @@ def shrink_repair_spec(spec: dict[str, Any], attempt: int = 2) -> dict[str, Any]
                 scene["body"] = new_body; repairs.append(f"{beat}: body deduped/shrunk")
     if repairs:
         spec.setdefault("qa_repairs", []).extend(repairs)
+    ensure_opening_cta(spec)
     ensure_outro_cta(spec)
     guarantee_non_duplicate_bodies(spec)
     return spec

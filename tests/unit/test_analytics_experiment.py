@@ -85,16 +85,18 @@ def test_analytics_report_tracks_conversion_per_1000_views(tmp_path: Path) -> No
 def test_strategy_config_matches_one_reel_per_day_experiment() -> None:
     strategy = json.loads((ROOT / "config" / "content_strategy.json").read_text(encoding="utf-8"))
     settings = json.loads((ROOT / "config" / "settings.json").read_text(encoding="utf-8"))
-    assert strategy["daily_reels_target"] == 1
-    assert strategy["total_planned_reels"] == 30
-    # Growth sprint (18 Dec 2026): motion_tutorial is the majority archetype,
-    # contrast archetypes remain in rotation behind it.
-    assert strategy["reel_archetypes"][:3] == ["motion_tutorial"] * 3
-    assert strategy["reel_archetypes"][3:6] == [
+    # 21 Dec review: two live slots/day (08:00 standard + 17:00 song);
+    # motion_tutorial raised to 6/12, lesson-title archetypes removed.
+    assert strategy["daily_reels_target"] == 2
+    assert strategy["total_planned_reels"] == 60
+    assert strategy["reel_archetypes"][:6] == ["motion_tutorial"] * 6
+    assert strategy["reel_archetypes"][6:9] == [
         "mistake_vs_correct",
         "myth_vs_fact",
         "real_world_scenario",
     ]
+    assert "concept_explanation" not in strategy["reel_archetypes"]
+    assert "architecture_explanation" not in strategy["reel_archetypes"]
     assert strategy["growth_sprint"]["motion_share"] == 0.75
     assert strategy["analytics_experiment"]["baseline"]["profile_visits"] == 132
     assert settings["publishing"]["schedule"]["slots_ist"] == ["08:00"]

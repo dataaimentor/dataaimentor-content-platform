@@ -947,35 +947,33 @@ const Mascot: React.FC<{kind: string}> = ({kind}) => {
   return <div style={{...base, ...shape}}>{kind === "ring" ? "" : "D"}</div>;
 };
 
-/* First 1s poster frame (hook poster / cover) and last 2s outro.
-   Poster overlays the opening second; outro overlays the final two
-   seconds of the CTA scene — total duration unchanged, audio untouched. */
+/* First 0.4s poster frame (hook poster / cover) and last 2s outro.
+   21 Dec review: median 3s skip 89.6% — a 1s static poster over the
+   hook scene was eating the retention window. Poster now flashes for
+   12 frames max so the animated hook scene owns frame 1 onward;
+   outro overlays the final two seconds of the CTA scene — total
+   duration unchanged, audio untouched. */
 const Poster: React.FC<{scene: Scene; handle: string}> = ({scene, handle}) => {
   const P = usePal(); const F = useFonts();
   const frame = useCurrentFrame();
-  const out = ease((frame - 22) / 8);
+  const out = ease((frame - 6) / 6);
   return (
     <AbsoluteFill style={{zIndex: 60, opacity: 1 - out,
       background: `linear-gradient(170deg, ${P.base2}, ${P.base} 65%)`}}>
       <Background accent={P.primary} />
       {/* Centred in the balanced column (x=64..1016, centre 540):
-          strong hook headline big + keyword pill, first 1s cover. */}
+          full hook headline big + keyword pill, 0.4s cover flash.
+          No presenter/logo — brand marks are not the hook. */}
       <div style={{position: "absolute", top: SAFE.topUi + 20, left: SAFE.left,
         width: SAFE.contentWidth, height: SAFE.bottomDangerY - SAFE.topUi - 20,
         display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", gap: 34, overflow: "hidden"}}>
-        <div style={{display: "flex", alignItems: "flex-end", gap: 32,
-          transform: `translateY(${Math.sin(frame * 0.12) * 8}px) scale(${0.9 + spring({frame, fps: FPS, config: {damping: 12, stiffness: 160}}) * 0.1})`}}>
-          <Presenter size={260} />
-          <img src={logo} style={{width: 150, height: 150, borderRadius: 46,
-            objectFit: "cover", boxShadow: `0 30px 100px ${P.primary}55`}} />
-        </div>
         <div style={{fontFamily: F.headline, fontWeight: 900, textAlign: "center",
-          fontSize: Math.min(132, fitFontSize(words(scene.headline, 7), SAFE.contentWidth, 132, 0.34)),
+          fontSize: Math.min(132, fitFontSize(words(scene.headline, 10), SAFE.contentWidth, 132, 0.34)),
           lineHeight: 1.08, color: P.ink, textTransform: "uppercase",
           maxWidth: SAFE.contentWidth,
           transform: `scale(${0.94 + spring({frame, fps: FPS, config: {damping: 13, stiffness: 170}}) * 0.06})`}}>
-          {words(scene.headline, 7)}</div>
+          {words(scene.headline, 10)}</div>
         {scene.keyword ? (
           <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 44,
             color: P.onPrimary, background: P.secondary, borderRadius: 999,
@@ -1140,7 +1138,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
           );
         })}
         {scenes.length ? (
-          <Sequence from={0} durationInFrames={Math.min(FPS, totalFrames)} name="poster">
+          <Sequence from={0} durationInFrames={Math.min(12, totalFrames)} name="poster">
             <Poster scene={scenes[0]} handle={handle} />
           </Sequence>) : null}
         {totalFrames > FPS * 2 ? (
