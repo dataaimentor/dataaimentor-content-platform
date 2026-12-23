@@ -329,6 +329,16 @@ def generate_standup(
         "state_sources": {"analytics_history": analytics, "ops_alerts": alerts},
         "tts_script": tts_script,
     }
+    try:
+        from .threads import standup_thread_summary
+        ch = channel if hasattr(channel, "read_channel") else None
+        if ch is None:
+            from .channel import AgentChannel
+            ch = AgentChannel()
+        standup["task_threads"] = standup_thread_summary(ch)
+    except Exception as exc:  # never break standup on thread summary
+        standup["task_threads"] = {"open": [], "closed_count": 0,
+                                   "markdown": f"threads unavailable: {exc}"}
     standup["markdown"] = render_markdown(standup)
     return standup
 
@@ -411,6 +421,9 @@ def render_markdown(standup: dict[str, Any]) -> str:
                          f"{_short(d['body'])} (raised by @{d.get('author')})")
     else:
         lines.append("None. Non-critical blockers stay with owners/monitors.")
+    tt = standup.get("task_threads") or {}
+    if tt.get("markdown"):
+        lines += ["", "## Task threads", tt["markdown"]]
     src = standup.get("state_sources") or {}
     lines += ["", "## State sources", ""]
     for name, info in src.items():

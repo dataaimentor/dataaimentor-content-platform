@@ -71,6 +71,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <option>blocker</option><option>decision</option><option>strategy</option><option>standup</option><option>action</option></select>
 <select id="author"><option value="">All members</option></select>
 <select id="dept"><option value="">All departments</option></select>
+<select id="threadSel"><option value="">🧵 All threads</option></select>
 <button class="ghost" id="refresh">↻ Refresh <span id="newBadge" class="pill action" hidden></span></button><span class="note" id="refreshNote"></span></div>
 <div id="messages"><div class="empty">Loading channel…</div></div></div>
 <div class="box"><h3>👑 CEO MEMBER — give input / directive</h3>
@@ -103,7 +104,7 @@ const ROSTER=[["ceo","executive","ceo"],["fact_check","management","manager"],["
 const DEPT=Object.fromEntries(ROSTER.map(x=>[x.id,x.department]));
 const $=id=>document.getElementById(id);
 const PARAMS=new URLSearchParams(location.search);
-const IS_PAGES=location.hostname.endsWith("github.io");
+const IS_PAGES=location.hostname.endsWith("github.io")||PARAMS.get("static")==="1";
 // Private host not live yet: Pages stays READ-ONLY channel (regression fix).
 // Do NOT lock until private URL is live verified.
 if(IS_PAGES){document.getElementById("privateBanner").hidden=false;
@@ -133,7 +134,7 @@ function msgHTML(m,thread){
  </div></div>`}
 function render(){
  if(!state)return;const q=$("q").value.toLowerCase(),t=$("type").value,a=$("author").value;
- const d=$("dept").value;let msgs=state.messages.filter(m=>(!t||m.type===t)&&(!a||m.author===a)&&(!d||(m.meta?.department||DEPT[m.author])===d)&&
+ const d=$("dept").value,th=$("threadSel")?.value||"";let msgs=state.messages.filter(m=>(!th||m.thread_id===th)&&(!t||m.type===t)&&(!a||m.author===a)&&(!d||(m.meta?.department||DEPT[m.author])===d)&&
   (!q||m.body.toLowerCase().includes(q)||m.author.includes(q)));
  msgs=[...msgs].sort((x,y)=>String(y.ts).localeCompare(String(x.ts)));
  // Show EVERY message latest-first. Thread replies whose root is a board/seed
@@ -157,6 +158,8 @@ function render(){
   const o=document.createElement("option");o.value=x.id;o.textContent="@"+x.id;sel.append(o)});
  const dsel=$("dept");if(dsel.options.length<2)[...new Set(ROSTER.map(x=>x.department))].forEach(dd=>{
   const o=document.createElement("option");o.value=dd;o.textContent=dd;dsel.append(o)});
+ const tsel=$("threadSel");const threads={};state.messages.forEach(m=>{if(m.type==="task"&&m.meta?.thread)threads[m.thread_id]=(m.meta.title||m.body).slice(0,60)});
+ const cur=tsel.value;tsel.innerHTML='<option value="">🧵 All threads ('+Object.keys(threads).length+')</option>'+Object.entries(threads).map(([id,t])=>`<option value="${esc(id)}">🧵 ${esc(t)}</option>`).join("");tsel.value=cur;
  const reps=state.reports||[];
  $("reportList").innerHTML=reps.length?reps.map(r=>`<div class="report">
   <span class="pill ${r.kind==="standup"?"standup":"decision"}">${esc(r.kind)}</span>
@@ -167,10 +170,22 @@ function render(){
  if(st.length)$("standupBox").innerHTML="Latest minutes: "+st.slice(0,5).map(r=>
   `<a href="${API}/api/file?path=${encodeURIComponent(r.path)}" target="_blank">${esc(r.name)}</a>`).join("<br>");
 }
+async function fetchChannelText(){
+ // No custom headers: Cache-Control header triggers CORS preflight on
+ // raw.githubusercontent.com -> "Failed to fetch". Cache-bust via query.
+ const urls=["https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/agent_channel/channel.jsonl",
+  "channel.jsonl","./channel.jsonl"];
+ let lastErr=null;
+ for(const base of urls){for(let i=0;i<3;i++){try{
+   const r=await fetch(base+"?t="+Date.now(),{cache:"no-store"});
+   if(!r.ok)throw Error(base.split("/").pop()+" HTTP "+r.status);
+   const txt=await r.text();if(txt.trim())return txt;
+   throw Error(base+" empty");
+  }catch(e){lastErr=e;await new Promise(res=>setTimeout(res,400*(i+1)))}}}
+ throw Error("channel fetch failed: "+(lastErr?.message||lastErr));}
 async function loadStatic(){
- const url="https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/agent_channel/channel.jsonl";
- const r=await fetch(url+"?t="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!r.ok)throw Error("no channel file yet");
- const msgs=(await r.text()).trim().split("\n").filter(Boolean).map(l=>JSON.parse(l));
+ const msgs=(await fetchChannelText()).trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean);
+ if(!msgs.length)throw Error("channel file parsed 0 messages");
  return {messages:msgs,agents:ROSTER,open_tasks:msgs.filter(m=>m.type==="task"&&m.status==="open"),
   open_blockers:msgs.filter(m=>m.type==="blocker"&&m.status==="open"),reports:[],github_runs:[],
   config:{public_readonly:true,ceo_posting_enabled:false}};}
@@ -209,8 +224,9 @@ async function refresh(force=false,manual=false){
   const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   if(note)note.textContent="last updated "+t;
   if(manual)toast(fresh>0?"\u2705 Refreshed: "+fresh+" new message(s), "+lastMsgCount+" total":"\u2705 Refreshed \u00b7 "+lastMsgCount+" messages \u00b7 "+t);
- }catch(e){if(note)note.textContent="refresh failed";
-  if(manual)toast("\u274c Refresh failed: "+e.message)}
+ }catch(e){if(note)note.textContent="refresh failed: "+e.message;
+  if(!state?.messages?.length)$("messages").innerHTML='<div class="empty">❌ Channel load failed: '+esc(e.message)+'<br>Retrying automatically every 30s. Tap Refresh.</div>';
+  toast("\u274c Refresh failed: "+e.message)}
  finally{if(btn){btn.disabled=false;btn.firstChild.textContent="\u21bb Refresh "}}}
 async function loadRunsStatic(){
  try{const r=await fetch("https://api.github.com/repos/dataaimentor/dataaimentor-content-platform/actions/runs?per_page=8");
@@ -350,7 +366,7 @@ if($("send"))$("send").onclick=async()=>{
  if(r.ok){const d=await r.json();$("composer").value="";replyThread=null;$("replyNote").textContent="";
   alert("Posted as CEO. Directives routed: "+d.directives.map(x=>"@"+x.owner).join(", ")+(d.github?.issue?" · GitHub issue #"+d.github.issue.number:"")+(d.github?.commit_error?" · commit error: "+d.github.commit_error:""));refresh(true)}
  else alert("Post failed ("+r.status+"): "+plain(await r.text()));};
-["q","type","author","dept"].forEach(id=>$(id).addEventListener("input",render));
+["q","type","author","dept","threadSel"].forEach(id=>$(id).addEventListener("input",render));
 $("refresh").onclick=()=>refresh(true,true);
 if(!IS_PAGES)fetch(API+"/api/me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{$("who").textContent="signed in @"+(d.login||"")}).catch(()=>{});
 refresh();setInterval(()=>refresh(false),30000);
