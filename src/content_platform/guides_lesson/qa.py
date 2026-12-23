@@ -67,3 +67,11 @@ def qa_video(video: Path, out: Path, duration: float) -> dict:
     blockers += audio_blockers(video)
     return {"frames": [str(f) for f in frames], "times": times, "blockers": blockers,
             "approved": not blockers}
+
+
+def copyright_gate(reel_meta: dict, channel=None, max_rounds: int = 3) -> dict:
+    """Copyright QA for a guides-lesson reel. Never kills the reel:
+    issues go back to the owning agent via the common channel to
+    rectify, then re-QA; only unresolved escalates to CEO."""
+    from content_platform.copyright_qa.rectify import rectify_loop
+    return rectify_loop(reel_meta, channel=channel, max_rounds=max_rounds)

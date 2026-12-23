@@ -150,6 +150,16 @@ TOOLS = [
      "description": "Parse CEO speech/chat into directives, assign owner+deadline in channel (overrides agent plans)",
      "inputSchema": {"type": "object", "properties": {
          "text": {"type": "string"}}, "required": ["text"]}},
+    {"name": "research_tool",
+     "description": "Internet research/download MCP: web_search/fetch_url/download_asset/extract_text/research_brief/share_research/latest_briefs/fetch_rss (free sources, SSRF+robots guarded, provenance recorded, briefs shared to common channel)",
+     "inputSchema": {"type": "object", "properties": {
+         "tool": {"type": "string"}, "arguments": {"type": "object"}},
+         "required": ["tool"]}},
+    {"name": "copyright_tool",
+     "description": "Copyright QA MCP: copyright_check/copyright_rectify (licence allowlist, exact-phrase web search, similarity, trademark, music provenance; issues rectified by owner agent via channel, never kill reel)",
+     "inputSchema": {"type": "object", "properties": {
+         "tool": {"type": "string"}, "arguments": {"type": "object"}},
+         "required": ["tool"]}},
     {"name": "autonomy_cycle",
      "description": "Detect failures/analytics drops, create owned channel tasks, gated fix loop, learn outcomes (no Muse inference)",
      "inputSchema": {"type": "object", "properties": {
@@ -303,6 +313,14 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
             from content_platform.autonomy import meet_bot
             return meet_bot.call_tool(str(args.get("tool", "")),
                                       args.get("arguments") or {})
+        if name == "research_tool":
+            from content_platform.research import tools as research_tools
+            return research_tools.call_tool(str(args.get("tool", "")),
+                                            args.get("arguments") or {})
+        if name == "copyright_tool":
+            from content_platform.copyright_qa import tools as copyright_tools
+            return copyright_tools.call_tool(str(args.get("tool", "")),
+                                             args.get("arguments") or {})
         if name == "autonomy_cycle":
             from content_platform.autonomy.loop import run_autonomy_cycle
             return run_autonomy_cycle(dry_run=bool(args.get("dry_run", True)))
