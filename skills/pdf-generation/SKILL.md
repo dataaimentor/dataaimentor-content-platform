@@ -27,3 +27,12 @@ The gated asset must be genuinely useful.
 - Exactly 20 agents: 8 departments x maker+critic + 4 monitors, MCP blackboard, pair consensus, monitor arbitrates.
 - Respective PDF per reel, topic-specific, real page count, registry+file committed before publish, DM URL live.
 - Failure = guaranteed topic-specific fallback PDF, never catalog-only, never blocks slot.
+
+## Design (CEO directive 2026-12-24)
+- Reference: @thepracticai carousel cheatsheets — cover + contents, one
+  pattern per page, diagram + scenario/metrics + code + pros/cons table,
+  comparison table, outro. Structure only, never copy content/art.
+- Real `assets/logo.png` embedded large on cover, header, footer, closing.
+  Drawn letter logo is banned.
+- Different palette/layout every PDF: 6 rotating themes in `pdf_theme()`.
+- Full brief: `prompts/pdf_designer.md`. Visual QA rendered pages required.
