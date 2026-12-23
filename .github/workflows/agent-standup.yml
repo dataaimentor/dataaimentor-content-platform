@@ -1,0 +1,53 @@
+name: agent-standup
+
+on:
+  schedule:
+    - cron: "47 2 * * *"   # 08:17 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-standup
+  cancel-in-progress: false
+
+jobs:
+  standup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate standup (dry-run scripts only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p data/standup
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          {
+            echo "# Agent standup — $TODAY (IST)"
+            echo
+            echo "## Dry-run checks"
+            echo '```'
+            python scripts/crosspost_guides.py --dry-run || echo "crosspost dry-run FAILED ($?)"
+            echo '```'
+            echo '```'
+            python scripts/fb_comment_dm.py --dry-run || echo "fb-dm dry-run FAILED ($?)"
+            echo '```'
+            echo "## Open issues"
+            gh issue list --limit 20 || true
+            echo "## Recent workflow runs"
+            gh run list --limit 15 || true
+          } > "data/standup/$TODAY.md"
+          cat "data/standup/$TODAY.md"
+      - name: Commit standup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/standup/
+          git diff --cached --quiet || git commit -m "chore(standup): daily agent standup [skip ci]"
+          git push
