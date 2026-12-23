@@ -1,1 +1,51 @@
-{"cadence":"twice weekly Mon+Thu 09:30 IST + after outlier alert","flags":{"efficiency_outlier_followers_per_post_min":20,"low_posts_high_followers":{"followers_min":700,"media_max":60}},"own":"dataaimentor","source":"meta_business_discovery","watchlist":["thepromptshub","datawithkrishna","ultra.skills","techinseconds_daily","wdf_ai","reach.ai_","abhi_techhub","githubprojects","frontend_champs","sanskarr.tiwari","makstudiohq","surya_kethepalli","balasagar.webdesigner","elevatedecodes"]}
+{
+  "cadence": "twice weekly Mon+Thu 09:30 IST + after outlier alert",
+  "flags": {
+    "efficiency_outlier_followers_per_post_min": 20,
+    "low_posts_high_followers": {
+      "followers_min": 700,
+      "media_max": 60
+    }
+  },
+  "own": "dataaimentor",
+  "source": "meta_business_discovery",
+  "tiers": {
+    "tier1": [
+      "deeptibuilds",
+      "machinelearning.plus",
+      "harshita.decodes",
+      "thedatagirl07",
+      "ananyaj.ai"
+    ],
+    "tier2": [
+      "aiwithanju",
+      "meghana.ai",
+      "techwith.ram"
+    ]
+  },
+  "watchlist": [
+    "thepromptshub",
+    "datawithkrishna",
+    "ultra.skills",
+    "techinseconds_daily",
+    "wdf_ai",
+    "reach.ai_",
+    "abhi_techhub",
+    "githubprojects",
+    "frontend_champs",
+    "sanskarr.tiwari",
+    "makstudiohq",
+    "surya_kethepalli",
+    "balasagar.webdesigner",
+    "elevatedecodes",
+    "deeptibuilds",
+    "machinelearning.plus",
+    "harshita.decodes",
+    "thedatagirl07",
+    "ananyaj.ai",
+    "aiwithanju",
+    "meghana.ai",
+    "techwith.ram"
+  ],
+  "watchlist_source_note": "tier1/tier2 added 2026-12-24 IST from CEO following analysis (113 accounts); existing handles kept"
+}
