@@ -266,7 +266,7 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     concept_lines: list[str] = []
     if explanation:
         concept_lines += [s.strip() for s in re.split(r"(?<=[.!?])\s+", explanation) if s.strip()]
-    concept_lines += [f"- {c}" for c in concepts]
+    concept_lines += [f"- {c}: see the deep-dive section for contract, checks and proof." for c in concepts]
     if concept_lines:
         sections.append((f"The concept: {topic}", concept_lines))
     if example.get("code") or example.get("explanation"):
@@ -310,6 +310,66 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
         questions.append(f"Q: A teammate hits this in review: \"{mistakes[0]}\" How do you catch and fix it?")
     questions.append("Prepare one concrete production story per answer; specifics beat definitions.")
     sections.append(("Interview questions", questions))
+    # Deep-dive expansion: specific to this Reel's concepts, no invented stats.
+    for c in concepts[:6]:
+        sections.append((f"Deep dive: {c}", [
+            f"What it is: {c} is a core building block of {topic}. State it in one sentence, then name its inputs, outputs and owner in your system.",
+            f"Why it matters: when {c} is wrong, the failure shows up downstream as wrong numbers, late data or silent data loss - usually far from the cause.",
+            f"How to apply it: start from the worked example in this guide, isolate {c}, change one input at a time and record what changes.",
+            f"- Define the contract for {c}: schema, freshness, null handling and who gets paged when it breaks.",
+            f"- Add one automated check that fails loudly when {c} drifts, instead of a dashboard nobody opens.",
+            f"- Log the inputs and row counts around {c} so a bad run can be replayed and compared.",
+            f"Prove it: write the smallest test that would have caught the last {c} incident, run it in CI, and keep the output with the change.",
+            f"Q: How would you explain {c} to a stakeholder who only cares about the final number?",
+        ]))
+    if concepts:
+        rows=["Concept | First check | Failure sign"]
+        rows += [f"{c[:38]} | Contract + row counts | Silent drift or late data" for c in concepts[:6]]
+        sections.append(("At a glance", rows))
+    sections.append(("Worked example, line by line", [
+        "Read the example top to bottom and say what each line guarantees before you run it.",
+        "- Inputs: name every table, column and assumption the example depends on.",
+        "- Transformation: trace one normal row and one edge-case row through every step.",
+        "- Output: compare against the expected output exactly, including row count and ordering.",
+        "- Change one input, predict first, then run. Prediction is where learning happens.",
+        f"Q: Which single line in the example would break {topic} first under real production data?",
+    ]))
+    sections.append(("Debugging playbook", [
+        "- Reproduce with the smallest input that still fails; shrink before you fix.",
+        "- Check row counts in and out of every step; silent drops hide between steps.",
+        "- Inspect nulls, duplicates and ordering assumptions before blaming the engine.",
+        "- Compare against the last known-good run: inputs, code version and config.",
+        "- Fix one cause, re-run the failing fixture, then run the full checklist in this guide.",
+        f"Q: A stakeholder says the {topic} numbers look wrong. What are your first three checks, in order?",
+    ]))
+    if concepts:
+        rows=["Decision | Ask first | Record"]
+        rows += [f"{c[:34]} | What breaks if wrong? | Contract + test" for c in concepts[:6]]
+        sections.append(("Design decisions", rows))
+    sections.append(("Exercises with hints", [
+        f"- Exercise 1: rebuild the worked example from memory. Hint: start from the output shape.",
+        f"- Exercise 2: create an edge case for {topic} and predict the result before running. Hint: ties, nulls and duplicates.",
+        "- Exercise 3: write one automated check that fails on your edge case. Hint: assert row counts and one exact value.",
+        "- Exercise 4: explain the topic in a two-minute voice note. Hint: problem, mechanism, proof.",
+        "- Exercise 5: review a teammate-style solution and find one silent failure. Hint: check the cutoff and ordering.",
+    ]))
+    sections.append(("Revision summary", [
+        f"- {topic}: know the mechanism, not just the syntax.",
+        "- Ties, nulls, duplicates and ordering are where production bugs live.",
+        "- Every claim needs a fixture, a check and a recorded output.",
+        "- If you cannot explain it simply, you do not own it yet - use the glossary and deep dives.",
+    ]))
+    sections.append(("7-day practice plan", [
+        f"- Day 1: re-read the concept section and explain {topic} out loud in two minutes.",
+        "- Day 2: run the worked example exactly as written; save the output.",
+        "- Day 3: change one input, predict the result first, then verify.",
+        "- Day 4: break it on purpose using one mistake from this guide; fix it and note the signal that revealed it.",
+        "- Day 5: add one automated check and one log line you would want during an incident.",
+        "- Day 6: answer the interview questions with a concrete production story each.",
+        "- Day 7: teach it to someone else or write a short post; teaching exposes the gaps.",
+    ]))
+    if concepts:
+        sections.append(("Glossary", [f"- {c}: key concept in {topic}; see its deep-dive section in this guide." for c in concepts[:8]]))
     if refs:
         sections.append(("References", [
             f"- {r.get('title', r.get('url', ''))}: {r.get('url', '')}" if isinstance(r, dict) else f"- {r}"
@@ -318,67 +378,167 @@ def pdf_sections(spec: dict[str, Any], brief: dict[str, Any] | None = None) -> l
     return sections
 
 
-def build_pdf(title: str, keyword: str, sections: list[tuple[str, list[str]]]) -> bytes:
-    """Render sections to a plain-text-stream PDF; returns bytes (page count via count)."""
-    pages: list[tuple[str, list[str]]] = [
-        (title, ["A per-Reel guide from Data AI Mentor (@dataaimentor).", "",
-                 f"Comment {keyword} on the Reel and this PDF is sent to your DMs.", "",
-                 "Inside: the concept, a worked example, mistakes to avoid,",
-                 "a production checklist and interview questions."]),
-        ("Contents", [f"{i + 3}. {heading}" for i, (heading, _) in enumerate(sections)]),
-    ]
-    lines_per_page = 38
-    for heading, raw_lines in sections:
-        wrapped: list[str] = []
-        for raw in raw_lines:
-            wrapped += _wrap(raw)
-            wrapped.append("")
-        for i in range(0, max(len(wrapped), 1), lines_per_page):
-            chunk = wrapped[i:i + lines_per_page]
-            pages.append((heading if i == 0 else f"{heading} (continued)", chunk))
+# --- Branded PDF builder (stdlib only) ---
+# Design: A4, brand purple #6D28D9 + coral #FF6B57 on off-white, D logo mark,
+# cover, TOC, section bands, indented bullets/checklists, dark code blocks,
+# shaded tables/callouts, footer + page numbers, Gumroad/follow closing page.
 
-    objects: list[bytes] = []
+_PURPLE=(0.43,0.16,0.85); _CORAL=(1.0,0.42,0.34); _INK=(0.07,0.09,0.16)
+_MUTED=(0.36,0.41,0.50); _BG=(0.98,0.97,0.94); _CARD=(0.96,0.94,1.0)
+_DARK=(0.06,0.07,0.14); _WHITE=(1,1,1); _LINE=(0.85,0.83,0.92)
+GUMROAD_URL="https://dataaimentor.gumroad.com/"
+FOLLOW_LINE="Follow @dataaimentor on Instagram, Facebook and Threads. Follow @dataainews on Instagram for daily Data AI news."
 
-    def add(body: bytes) -> int:
-        objects.append(body)
-        return len(objects)
+def _c(col): return "%.3f %.3f %.3f"%(col)
+def _txt(parts,x,y,s,font="F1",size=11,col=_INK):
+    parts.append(f"BT /{font} {size} Tf {_c(col)} rg {x:.0f} {y:.0f} Td ({_esc(_ascii(str(s)))}) Tj ET")
+def _rect(parts,x,y,w,h,col):
+    parts.append(f"{_c(col)} rg {x:.0f} {y:.0f} {w:.0f} {h:.0f} re f")
+def _logo(parts,x,y,s=34):
+    _rect(parts,x,y,s,s,_PURPLE); _rect(parts,x+s-8,y,8,s,_CORAL)
+    _txt(parts,x+9,y+10,"D","F2",20,_WHITE)
 
-    font_id = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
-    bold_id = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
-    page_ids = []
-    for idx, (heading, lines) in enumerate(pages):
-        parts = [f"BT /F2 20 Tf 56 756 Td ({_esc(_ascii(heading)[:64])}) Tj ET",
-                 "0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg"]
-        y = 716
-        for ln in lines:
-            if ln:
-                parts.append(f"BT /F1 11 Tf 56 {y} Td ({_esc(ln)}) Tj ET")
-            y -= 16
-        footer = f"Data AI Mentor - comment {keyword} - page {idx + 1} of {len(pages)}"
-        parts.append(f"BT /F1 9 Tf 56 40 Td ({_esc(footer)}) Tj ET")
-        stream = "\n".join(parts).encode("ascii")
-        content_id = add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
-        page_ids.append(add(
-            b"<< /Type /Page /Parent 0 0 R /MediaBox [0 0 612 792] "
-            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R >> >> /Contents %d 0 R >>"
-            % (font_id, bold_id, content_id)
-        ))
-    kids = b" ".join(b"%d 0 R" % pid for pid in page_ids)
-    pages_id = add(b"<< /Type /Pages /Kids [" + kids + b"] /Count %d >>" % len(page_ids))
-    objects = [obj.replace(b"/Parent 0 0 R", b"/Parent %d 0 R" % pages_id) for obj in objects]
-    catalog_id = add(b"<< /Type /Catalog /Pages %d 0 R >>" % pages_id)
+def _blocks(sections):
+    """Yield (kind,text) blocks; kind: h2,p,bullet,check,code,callout,table_row"""
+    for heading,lines in sections:
+        yield ("h2",heading)
+        code=[]
+        for raw in lines:
+            raw=str(raw).rstrip()
+            if raw.startswith("    ") and raw.strip():
+                code.append(raw[4:]); continue
+            if code:
+                yield ("code","\n".join(code)); code=[]
+            if not raw.strip(): continue
+            if raw.startswith("- [ ]"): yield ("check",raw[5:].strip())
+            elif raw.startswith("- "): yield ("bullet",raw[2:].strip())
+            elif raw.startswith("Q:"): yield ("callout",raw.strip())
+            elif "|" in raw and raw.count("|")>=2: yield ("table",raw.strip())
+            else: yield ("p",raw.strip())
+        if code: yield ("code","\n".join(code))
 
-    out = bytearray(b"%PDF-1.4\n")
-    offsets = []
-    for i, obj in enumerate(objects, start=1):
-        offsets.append(len(out))
-        out += b"%d 0 obj\n" % i + obj + b"\nendobj\n"
-    xref = len(out)
-    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
-    for off in offsets:
-        out += b"%010d 00000 n \n" % off
-    out += b"trailer\n<< /Size %d /Root %d 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (
-        len(objects) + 1, catalog_id, xref)
+def build_pdf(title,keyword,sections):
+    W,H=595,842; M=52; CW=W-2*M
+    pages=[]  # list of parts
+    def new_page():
+        p=[]; _rect(p,0,0,W,H,_BG); pages.append(p); return p
+    # COVER
+    p=new_page(); _rect(p,0,H-300,W,300,_PURPLE); _rect(p,0,H-312,W,12,_CORAL)
+    _logo(p,M,H-96,44); _txt(p,M+58,H-72,"DATA AI MENTOR","F2",13,_WHITE)
+    _txt(p,M+58,H-90,"@dataaimentor  -  Data + AI, daily","F1",10,(0.85,0.80,1.0))
+    y=H-160
+    for ln in _wrap(title,34)[:4]:
+        _txt(p,M,y,ln,"F2",27,_WHITE); y-=34
+    _rect(p,M,y-6,86+len(keyword)*8,26,_CORAL); _txt(p,M+12,y+2,f"Comment {keyword}","F2",12,_WHITE)
+    y=H-370
+    _txt(p,M,y,"Inside this guide","F2",15,_PURPLE); y-=26
+    for heading,_ in sections[:8]:
+        _rect(p,M,y-4,7,7,_CORAL); _txt(p,M+16,y,heading[:72],"F1",11.5,_INK); y-=22
+    y-=14; _rect(p,M,y-52,CW,64,_CARD)
+    for i,ln in enumerate(_wrap("A specific, practical guide built from the Reel: concept, worked example, mistakes, production checklist and interview questions.",78)):
+        _txt(p,M+16,y-8-i*16,ln,"F1",10.5,_INK)
+    _txt(p,M,64,"Check out the latest books and Interview guides from Data AI Mentor:","F2",10,_PURPLE)
+    _txt(p,M,48,GUMROAD_URL,"F1",10,_CORAL)
+    # TOC
+    p=new_page(); _logo(p,M,H-84,30); _txt(p,M+42,H-66,"Contents","F2",22,_PURPLE)
+    _rect(p,M,H-100,CW,3,_CORAL); y=H-140
+    for i,(heading,_) in enumerate(sections):
+        _rect(p,M,y-6,26,24,_CARD); _txt(p,M+8,y,f"{i+1}","F2",12,_PURPLE)
+        _txt(p,M+40,y,heading[:70],"F1",12,_INK); y-=38
+        if y<110: p=new_page(); y=H-90
+    _txt(p,M,64,FOLLOW_LINE[:96],"F1",8.5,_MUTED)
+    # CONTENT with pagination
+    p=new_page(); y=H-78; sec_no=0
+    def footer(pg,idx,total):
+        _rect(pg,0,0,W,34,_PURPLE)
+        _txt(pg,M,14,f"Data AI Mentor  -  Comment {keyword}","F1",8.5,_WHITE)
+        _txt(pg,W-M-70,14,f"Page {idx} of {total}","F1",8.5,_WHITE)
+    def need(h):
+        nonlocal p,y
+        if y-h<64:
+            p=new_page(); y=H-78
+    for kind,text in _blocks(sections):
+        if kind=="h2":
+            sec_no+=1
+            if sec_no>1:
+                p=new_page(); y=H-78
+            _rect(p,0,y-34,W,58,_PURPLE); _rect(p,0,y-40,W,6,_CORAL)
+            _txt(p,M,y-16,f"{sec_no:02d}","F2",13,_CORAL)
+            for i,ln in enumerate(_wrap(text,52)[:2]):
+                _txt(p,M+44,y-16-i*20,ln,"F2",16,_WHITE)
+            y-=78
+        elif kind=="code":
+            lines=text.splitlines() or [""]
+            for i in range(0,len(lines),26):
+                chunk=lines[i:i+26]; h=len(chunk)*14+28; need(h)
+                _rect(p,M,y-h+16,CW,h,_DARK); _rect(p,M,y-h+16,5,h,_CORAL)
+                _txt(p,M+14,y+2,"CODE","F2",8,(0.65,0.60,1.0))
+                cy=y-16
+                for ln in chunk:
+                    _txt(p,M+14,cy,ln[:88],"F3",9,(0.88,0.92,1.0)); cy-=14
+                y-=h+14
+        elif kind=="table":
+            cells=[c.strip() for c in text.strip("|").split("|")]
+            need(34); colw=CW/max(len(cells),1)
+            _rect(p,M,y-20,CW,30,_CARD)
+            for i,c in enumerate(cells):
+                _txt(p,M+8+i*colw,y-9,c[:34],"F1",9.5,_INK)
+            y-=38
+        elif kind in ("bullet","check","callout","p"):
+            indent=22 if kind in ("bullet","check") else 0
+            width=76 if kind in ("bullet","check") else 84
+            wrapped=_wrap(text,width)
+            h=len(wrapped)*16+12
+            if kind=="callout": h+=16
+            need(h)
+            if kind=="callout":
+                _rect(p,M,y-h+18,CW,h,_CARD); _rect(p,M,y-h+18,5,h,_CORAL)
+            if kind=="bullet": _rect(p,M+2,y-4,7,7,_CORAL)
+            if kind=="check":
+                _rect(p,M,y-5,11,11,_WHITE); _txt(p,M+1,y-4,"[ ]","F3",7,_PURPLE)
+            cy=y
+            for ln in wrapped:
+                _txt(p,M+indent+(10 if kind=="callout" else 0),cy,ln,
+                     "F2" if kind=="callout" else "F1",11,_INK); cy-=16
+            y-=h+4
+    # CLOSING
+    p=new_page(); _rect(p,0,H-240,W,240,_PURPLE); _logo(p,M,H-96,44)
+    _txt(p,M+58,H-72,"DATA AI MENTOR","F2",13,_WHITE)
+    _txt(p,M,H-160,"Keep learning, daily.","F2",24,_WHITE)
+    y=H-300
+    for ln in _wrap(FOLLOW_LINE,80):
+        _txt(p,M,y,ln,"F1",12,_INK); y-=20
+    y-=16; _rect(p,M,y-58,CW,74,_CARD)
+    _txt(p,M+16,y-6,"Books and Interview guides","F2",13,_PURPLE)
+    _txt(p,M+16,y-28,"Check out the latest books and Interview guides from Data AI Mentor:","F1",10.5,_INK)
+    _txt(p,M+16,y-46,GUMROAD_URL,"F2",11,_CORAL)
+    _txt(p,M,64,f"Comment {keyword} on the Reel to get this PDF in your DMs.","F1",10,_MUTED)
+    total=len(pages)
+    for i,pg in enumerate(pages):
+        if i>0: footer(pg,i+1,total)
+    objects=[]
+    def add(body):
+        objects.append(body); return len(objects)
+    f1=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    f2=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
+    f3=add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>")
+    page_ids=[]
+    for pg in pages:
+        stream="\n".join(pg).encode("ascii","ignore")
+        cid=add(b"<< /Length %d >>\nstream\n"%len(stream)+stream+b"\nendstream")
+        page_ids.append(add(b"<< /Type /Page /Parent 0 0 R /MediaBox [0 0 595 842] "
+            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R /F3 %d 0 R >> >> /Contents %d 0 R >>"%(f1,f2,f3,cid)))
+    kids=b" ".join(b"%d 0 R"%i for i in page_ids)
+    pages_id=add(b"<< /Type /Pages /Kids ["+kids+b"] /Count %d >>"%len(page_ids))
+    objects=[o.replace(b"/Parent 0 0 R",b"/Parent %d 0 R"%pages_id) for o in objects]
+    catalog=add(b"<< /Type /Catalog /Pages %d 0 R >>"%pages_id)
+    out=bytearray(b"%PDF-1.4\n"); offsets=[]
+    for i,obj in enumerate(objects,1):
+        offsets.append(len(out)); out+=b"%d 0 obj\n"%i+obj+b"\nendobj\n"
+    xref=len(out)
+    out+=b"xref\n0 %d\n0000000000 65535 f \n"%(len(objects)+1)
+    for off in offsets: out+=b"%010d 00000 n \n"%off
+    out+=b"trailer\n<< /Size %d /Root %d 0 R >>\nstartxref\n%d\n%%%%EOF\n"%(len(objects)+1,catalog,xref)
     return bytes(out)
 
 
@@ -455,7 +615,7 @@ def dm_text(offer: dict[str, Any]) -> str:
     return (
         f"Here's the free {page_part}{offer['title']} PDF you asked for 📘\n\n"
         f"{offer['url']}\n\n"
-        "Save it for later, and follow @dataaimentor for a new Data & AI lesson every day."
+        "Save it for later. Follow @dataaimentor on Instagram, Facebook and Threads, and @dataainews on Instagram for daily Data AI news.\n\nBooks and Interview guides: https://dataaimentor.gumroad.com/"
     )
 
 
