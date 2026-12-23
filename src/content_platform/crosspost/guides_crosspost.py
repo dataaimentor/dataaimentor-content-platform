@@ -16,6 +16,7 @@ from pathlib import Path
 GUIDES_RAW = "https://raw.githubusercontent.com/dataaimentor/guides/main"
 GUIDES_API = "https://api.github.com/repos/dataaimentor/guides"
 KEYWORD_LINE = re.compile(r"^📘 Comment ([A-Z0-9]+) and I'll DM you.*\n?", re.M)
+from content_platform.promo import GUMROAD_LINE, FOLLOW_ALL_THREE, PINNED_COMMENT_TEXT, PIN_COMMENT_API
 
 def _get(url, token=None):
     req = urllib.request.Request(url, headers={"User-Agent": "dataaimentor-crosspost",
@@ -46,20 +47,74 @@ def release_caption(tag):
     except Exception: return None
 
 def adapt_caption(caption, keyword, platform):
-    """Keyword-DM is Instagram-only: never promise a DM here, never link the
-    PDF directly (that bypasses the follow-gate). Drive to Instagram instead."""
+    """Keyword first line, Gumroad + follow-all-three footer on every post.
+
+    Never link the PDF directly (follow-gate bypass). Facebook DM exists
+    (Messenger private reply); Threads has no DM API, so its CTA drives the
+    keyword comment to Instagram/Facebook. Threads 500-char cap: CTA and
+    footer are kept whole, the body is truncated to fit.
+    """
     body = KEYWORD_LINE.sub("", caption or "").strip()
-    if keyword and platform == "facebook":  # FB private-reply DM exists
+    # Dedupe promo lines if the source caption already carries them.
+    body = "\n".join(l for l in body.splitlines()
+                     if "dataaimentor.gumroad.com" not in l
+                     and "on Instagram, Facebook and Threads" not in l).strip()
+    if keyword and platform == "facebook":
         cta = f"📘 Comment {keyword} and I'll DM you the free PDF"
-    elif keyword:  # Threads: no DM API, drive to IG/FB keyword comment
-        cta = (f"📘 Free PDF: comment {keyword} on this Reel on Instagram "
-               f"or Facebook @dataaimentor and I'll DM it to you.")
+    elif keyword:
+        cta = (f"📘 Free PDF: comment {keyword} on Instagram or Facebook "
+               f"@dataaimentor and I'll DM it to you.")
     else:
         cta = "Follow @dataaimentor for daily Data + AI lessons."
-    text = f"{cta}\n\n{body}" if body else cta
-    if platform == "threads" and len(text) > 500:  # Threads hard cap
-        text = text[:497].rstrip() + "…"
+    footer = f"{FOLLOW_ALL_THREE}\n{GUMROAD_LINE}"
+    if platform == "threads":
+        budget = 500 - len(cta) - len(footer) - 4  # two blank-line joins
+        if len(body) > budget:
+            body = body[:max(budget - 1, 0)].rstrip() + "…" if budget > 1 else ""
+        parts = [cta] + ([body] if body else []) + [footer]
+        return "\n\n".join(parts)[:500]
+    # Facebook: footer before the hashtag line when one is present.
+    lines = body.splitlines()
+    tag_at = next((i for i, l in enumerate(lines)
+                   if l.strip().startswith("#")), None)
+    if tag_at is None:
+        text = f"{cta}\n\n{body}\n\n{footer}" if body else f"{cta}\n\n{footer}"
+    else:
+        head = "\n".join(lines[:tag_at]).strip()
+        tags = "\n".join(lines[tag_at:]).strip()
+        text = f"{cta}\n\n{head}\n\n{footer}\n\n{tags}"
     return text
+
+def post_pinned_gumroad_comment(platform, post_id, token, user_id=None,
+                                version="v27.0"):
+    """Post the Gumroad comment/reply; pinning itself has no official API.
+
+    Returns pin_status="manual_required" honestly instead of pretending the
+    comment is pinned. Facebook: comment as Page on the Reel.
+    Threads: reply container to own post. Instagram: comment on media
+    (for content-platform posts; guides IG posts are not touched here).
+    """
+    info = PIN_COMMENT_API[platform]
+    if platform == "facebook":
+        out = _post(f"https://graph.facebook.com/{version}/{post_id}/comments",
+                    {"message": PINNED_COMMENT_TEXT, "access_token": token})
+        cid = out.get("id")
+    elif platform == "threads":
+        base = "https://graph.threads.net/v1.0"
+        c = _post(f"{base}/{user_id}/threads",
+                  {"media_type": "TEXT", "text": PINNED_COMMENT_TEXT,
+                   "reply_to_id": post_id, "access_token": token})
+        out = _post(f"{base}/{user_id}/threads_publish",
+                    {"creation_id": c["id"], "access_token": token})
+        cid = out.get("id")
+    elif platform == "instagram":
+        out = _post(f"https://graph.facebook.com/{version}/{post_id}/comments",
+                    {"message": PINNED_COMMENT_TEXT, "access_token": token})
+        cid = out.get("id")
+    else:
+        raise ValueError(platform)
+    return {"comment_id": cid, "pin_status": "manual_required",
+            "can_pin_via_api": info["can_pin_via_api"], "note": info["note"]}
 
 class Registry:
     """Dedupe: one entry per (tag, platform); claim before publish so a
@@ -128,6 +183,18 @@ def run(registry_path="data/crosspost/registry.json", dry_run=True, limit=2):
                 results.append((tag, platform, "claimed-elsewhere")); continue
             try:
                 res = fn(mp4, text, os.getenv(env[0]), os.getenv(env[1]))
+                res.update({"tag": tag, "keyword": keyword,
+                            "pdf_url": (f"https://dataaimentor.github.io/guides/"
+                                        f"reel-{keyword.lower()}.pdf"
+                                        if keyword else None)})
+                try:  # Gumroad first comment; pin is manual (no API)
+                    res["pinned_comment"] = post_pinned_gumroad_comment(
+                        platform, res["id"], os.getenv(env[1]),
+                        user_id=os.getenv(env[0]))
+                except Exception as e:
+                    res["pinned_comment"] = {"status": "failed",
+                                             "error": str(e)[:200],
+                                             "pin_status": "manual_required"}
             except Exception as e:  # keep claim: no silent retry/duplicate
                 res = {"status": "failed", "error": str(e)[:300]}
             reg.record(tag, platform, res); results.append((tag, platform, res))

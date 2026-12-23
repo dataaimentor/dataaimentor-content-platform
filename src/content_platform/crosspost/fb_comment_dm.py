@@ -1,27 +1,58 @@
-"""Facebook Page comment-keyword -> Messenger DM, follow-gated. Dry-run default.
+"""Facebook Page comment-keyword -> Messenger PDF, follow-gated. Dry-run default.
 
-Flow (mirrors Instagram gate, adapted to Meta Page rules):
-1. Poller (15-min cron) or Page `feed` webhook finds keyword comments on
-   cross-posted Reels (video ids from data/crosspost/registry.json).
+Flow (user, 23 Dec 2026: PDF via Messenger, ask follow on all three):
+1. Poller (15-min) or Page `feed` webhook finds keyword comments on
+   cross-posted guides Reels (registry records keyword + pdf_url per Reel).
 2. ONE private reply per comment, within 7 days, can_reply_privately=true:
-   POST /{page-id}/messages recipient={comment_id} "Send me the access"
-   button, NO PDF link. Needs pages_messaging + MESSAGING task Page token.
-3. User tap/reply opens 24h window. Follow check: Graph API has NO reliable
+   POST /{page-id}/messages recipient={comment_id}, NO PDF link. Text asks
+   to follow @dataaimentor on Instagram, Facebook and Threads, then reply
+   "I'm following ✅". Needs pages_messaging + MESSAGING-task Page token.
+3. User reply/tap opens the 24h Messenger window. Graph API has NO reliable
    per-user Page-follow lookup with a Page token (only aggregate
-   followers_count; /{user}/likes needs that user's token+user_likes).
-   So gate = ask to follow Page + tap "I'm following ✅", loop once,
-   then deliver (same ask-once fallback as IG when status is hidden).
-4. PDF link sent in-window only after that tap. Dedupe by comment_id in
-   data/crosspost/fb_dm_state.json; never re-send a private reply.
-Permissions: pages_show_list, pages_read_engagement, pages_manage_posts,
-pages_messaging, pages_manage_metadata (webhook), pages_read_user_content.
-Advanced Access/App Review needed to message non-app-role users.
-Threads: NO DM/private-reply API exists - keyword replies there only get a
-public reply pointing to Instagram/Facebook. Do not promise Threads DMs.
+   followers_count), so the gate is the follow ask + tap, looped once:
+   a non-confirming reply re-asks once, then delivers (ask-once fallback,
+   same as Instagram when follow status is hidden) so nobody is stranded.
+4. PDF + Gumroad line sent in-window only after the tap/fallback.
+Dedupe by comment_id in data/crosspost/fb_dm_state.json; a private reply is
+never re-sent. Permissions: pages_show_list, pages_read_engagement,
+pages_manage_posts, pages_messaging, pages_manage_metadata (webhook),
+pages_read_user_content. Advanced Access/App Review to message non-role users.
+Threads: NO DM/private-reply API - never promise Threads DMs.
 """
 from __future__ import annotations
-import json, os, urllib.request, urllib.parse
+import json, os, re, urllib.request, urllib.parse
 from pathlib import Path
+from content_platform.promo import GUMROAD_LINE, FOLLOW_ALL_THREE
+
+PRIVATE_REPLY_TEXT = (
+    "Hey! I'll send your free PDF here 📘\n"
+    "First follow @dataaimentor on Instagram, Facebook and Threads for "
+    "regular Data + AI updates, then reply: I'm following ✅")
+REASK_TEXT = (
+    "Almost there! Follow @dataaimentor on Instagram, Facebook and "
+    "Threads, then reply: I'm following ✅ and I'll send the PDF.")
+FOLLOWING_RE = re.compile(r"i'?m following|following ✅|done|followed", re.I)
+
+def pdf_message(pdf_url):
+    return (f"Here's your free PDF 📘 {pdf_url}\n\n{FOLLOW_ALL_THREE}\n"
+            f"{GUMROAD_LINE}")
+
+def advance(entry, inbound_text):
+    """Pure gate state machine. Returns (new_status, reply_text_or_None).
+
+    awaiting-follow-tap + confirming reply -> deliver.
+    awaiting + other reply -> re-ask once (awaiting-reask).
+    awaiting-reask + any reply -> deliver (ask-once fallback).
+    delivered/failed -> ignore.
+    """
+    status = entry.get("status")
+    if status == "awaiting-follow-tap":
+        if FOLLOWING_RE.search(inbound_text or ""):
+            return "delivered", pdf_message(entry["pdf_url"])
+        return "awaiting-reask", REASK_TEXT
+    if status == "awaiting-reask":
+        return "delivered", pdf_message(entry["pdf_url"])
+    return status, None
 
 def _req(method, url, data=None):
     body = urllib.parse.urlencode(data).encode() if data else None
@@ -29,49 +60,96 @@ def _req(method, url, data=None):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read() or b"{}")
 
-def keyword_comments(page_id, video_id, token, version="v27.0"):
+def keyword_comments(video_id, token, version="v27.0"):
     url = (f"https://graph.facebook.com/{version}/{video_id}/comments"
            f"?fields=id,message,from,created_time,can_reply_privately"
            f"&access_token={token}")
     return _req("GET", url).get("data", [])
 
-def private_reply(page_id, comment_id, text, token, version="v27.0"):
+def _send(page_id, recipient, text, token, version="v27.0"):
     return _req("POST", f"https://graph.facebook.com/{version}/{page_id}/messages",
-                {"recipient": json.dumps({"comment_id": comment_id}),
+                {"recipient": json.dumps(recipient),
                  "message": json.dumps({"text": text}), "access_token": token})
 
-def send_pdf(page_id, psid, pdf_url, token, version="v27.0"):
-    """Only inside the 24h window opened by the user's tap/reply."""
-    return _req("POST", f"https://graph.facebook.com/{version}/{page_id}/messages",
-                {"recipient": json.dumps({"id": psid}),
-                 "message": json.dumps({"text": f"Here's your free PDF 📘 {pdf_url}"}),
-                 "access_token": token})
+def private_reply(page_id, comment_id, token, version="v27.0"):
+    """Step 2: one private reply, no PDF link."""
+    return _send(page_id, {"comment_id": comment_id}, PRIVATE_REPLY_TEXT,
+                 token, version)
 
-def run(state_path="data/crosspost/fb_dm_state.json", dry_run=True):
+def send_in_window(page_id, psid, text, token, version="v27.0"):
+    """Steps 3-4: only inside the 24h window the user's reply opened."""
+    return _send(page_id, {"id": psid}, text, token, version)
+
+def recent_inbound(page_id, token, version="v27.0"):
+    """Latest inbound Messenger texts: [(psid, text)] from Page conversations."""
+    url = (f"https://graph.facebook.com/{version}/{page_id}/conversations"
+           f"?fields=participants,messages.limit(5){{message,from,created_time}}"
+           f"&access_token={token}")
+    out = []
+    for conv in _req("GET", url).get("data", []):
+        for m in (conv.get("messages") or {}).get("data", []):
+            frm = (m.get("from") or {}).get("id")
+            if frm and frm != page_id and m.get("message"):
+                out.append((frm, m["message"]))
+                break  # newest inbound per conversation only
+    return out
+
+def _save(state_path, state):
+    Path(state_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(state_path).write_text(json.dumps(state, indent=2))
+
+def run(state_path="data/crosspost/fb_dm_state.json",
+        registry_path="data/crosspost/registry.json", dry_run=True):
     page, token = os.getenv("FB_PAGE_ID"), os.getenv("FB_PAGE_ACCESS_TOKEN")
     if dry_run or not (page and token):
         return ["dry-run/no-secrets: FB comment-DM poller idle"]
     state = json.loads(Path(state_path).read_text()) if Path(state_path).exists() else {}
-    registry = json.loads(Path("data/crosspost/registry.json").read_text()) \
-        if Path("data/crosspost/registry.json").exists() else {}
+    registry = json.loads(Path(registry_path).read_text()) \
+        if Path(registry_path).exists() else {}
     out = []
+    # Step 1-2: keyword comments -> private reply (claim before send).
     for key, rec in registry.items():
         if not key.endswith(":facebook") or rec.get("status") != "published":
             continue
-        for c in keyword_comments(page, rec["id"], token):
+        keyword = (rec.get("keyword") or "").upper()
+        if not keyword:
+            continue
+        for c in keyword_comments(rec["id"], token):
             cid = c["id"]
             if cid in state or not c.get("can_reply_privately"):
                 continue
-            state[cid] = {"status": "private-reply-claimed"}  # claim first
-            Path(state_path).parent.mkdir(parents=True, exist_ok=True)
-            Path(state_path).write_text(json.dumps(state, indent=2))
+            if keyword not in (c.get("message") or "").upper():
+                continue
+            state[cid] = {"status": "private-reply-claimed",
+                          "keyword": keyword, "pdf_url": rec.get("pdf_url"),
+                          "psid": (c.get("from") or {}).get("id")}
+            _save(state_path, state)
             try:
-                private_reply(page, cid,
-                    "Tap below and I'll send your free PDF 📘 "
-                    "First follow this Page, then reply: I'm following ✅", token)
-                state[cid] = {"status": "awaiting-follow-tap"}
+                private_reply(page, cid, token)
+                state[cid]["status"] = "awaiting-follow-tap"
             except Exception as e:
-                state[cid] = {"status": "failed", "error": str(e)[:200]}
-            Path(state_path).write_text(json.dumps(state, indent=2))
+                state[cid] = {**state[cid], "status": "failed",
+                              "error": str(e)[:200]}
+            _save(state_path, state)
             out.append((cid, state[cid]["status"]))
+    # Steps 3-4: inbound replies advance the gate; PDF only after tap.
+    by_psid = {e["psid"]: cid for cid, e in state.items()
+               if e.get("psid") and e.get("status", "").startswith("awaiting")}
+    for psid, text in recent_inbound(page, token):
+        cid = by_psid.get(psid)
+        if not cid:
+            continue
+        entry = state[cid]
+        if entry.get("last_inbound") == text:
+            continue  # same message seen last poll; do not re-advance
+        new_status, reply = advance(entry, text)
+        entry["last_inbound"] = text
+        if reply:
+            try:
+                send_in_window(page, psid, reply, token)
+                entry["status"] = new_status
+            except Exception as e:
+                entry["status"] = "failed"; entry["error"] = str(e)[:200]
+        _save(state_path, state)
+        out.append((cid, entry["status"]))
     return out

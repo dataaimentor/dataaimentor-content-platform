@@ -8,7 +8,14 @@ from content_platform.intelligence.growth_playbook import hashtags_for, playbook
 from content_platform.lead_magnet.catalog import LeadMagnetCatalog
 from content_platform.lead_magnet.per_reel import caption_cta as per_reel_caption_cta
 
-FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a minute."
+FOLLOW_CTA = ("Follow @dataaimentor on Instagram, Facebook and Threads "
+              "for regular Data + AI updates. Follow @dataainews on Instagram "
+              "for daily Data AI news.")
+try:
+    from content_platform.promo import GUMROAD_LINE
+except ImportError:  # promo module ships with the cross-post overlay
+    GUMROAD_LINE = ("📚 Check out the latest books and Interview guides "
+                    "from Data AI Mentor: https://dataaimentor.gumroad.com/")
 
 _STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
          "with", "is", "are", "your", "you", "this", "that", "it",
@@ -79,7 +86,7 @@ class CaptionGenerator:
             lines = [cta_line, "", hook, "", f"📌 {topic}"]
             if objective:
                 lines.append(objective)
-        lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
+        lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}", GUMROAD_LINE]
         caption = "\n".join(lines) + "\n\n" + " ".join(hashtags)
         return {
             "caption": caption,
