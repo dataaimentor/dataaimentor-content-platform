@@ -41,7 +41,9 @@ def _hook(topic: str, raw: str) -> str:
 
 
 def build_lesson(spec: dict[str, Any], brief: dict[str, Any],
-                 keyword: str) -> LessonSpec:
+                 keyword: str, hook_pattern: str | None = None,
+                 cover_style: str | None = None,
+                 palette: dict | None = None) -> LessonSpec:
     topic = str(spec.get("topic") or brief.get("topic") or "Data pipelines")
     hook = _hook(topic, str(spec.get("hook") or ""))
     if keyword.upper() in hook.upper():
@@ -89,9 +91,12 @@ def build_lesson(spec: dict[str, Any], brief: dict[str, Any],
                         f"and follow @dataaimentor.",
                         items=["✓ Apply the rule", "✓ Verify the output"]))
     lesson = LessonSpec(topic=topic, keyword=keyword.upper(), hook=hook,
-                        cover_style="negative" if re.search(r"stop|never|wrong|break", hook, re.I)
-                        else "number" if re.search(r"\d", hook) else "warning",
-                        scenes=scenes)
+                        cover_style=cover_style or ("negative" if re.search(r"stop|never|wrong|break", hook, re.I)
+                        else "number" if re.search(r"\d", hook) else "warning"),
+                        scenes=scenes,
+                        hook_pattern=hook_pattern or str(
+                            (spec.get("studio") or {}).get("hook_pattern") or "mistake"),
+                        palette=palette or {})
     # narration budget: trim middle narrations sentence-wise if over,
     # extend with objective sentence if under (deterministic, loud via validate)
     while lesson.narration_words > 140:
