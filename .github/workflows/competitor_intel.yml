@@ -1,0 +1,30 @@
+name: Competitor intel (weekly)
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # Mondays 09:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  competitor-intel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run competitor intel
+        env:
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python scripts/competitor_intel.py --share
+      - name: Commit outputs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/competitor_intel/latest.json data/agent_channel/channel.jsonl
+          git diff --cached --quiet || git commit -m "chore(competitor): weekly intel [skip ci]"
+          git push
