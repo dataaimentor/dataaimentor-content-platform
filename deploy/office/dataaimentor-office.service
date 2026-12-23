@@ -5,9 +5,12 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/dataaimentor-content-platform
+# EDIT: path to your clone (systemd user service, %h = your home).
+WorkingDirectory=%h/dataaimentor-content-platform
 Environment=MEET_LINK=https://meet.google.com/hsx-pwio-jyo
 Environment=DISPLAY=:99
+# Optional: KOKORO_DIR / KOKORO_MODEL / KOKORO_VOICES in this file.
+EnvironmentFile=-%h/.config/dataaimentor-office.env
 ExecStart=/usr/bin/bash deploy/office/entrypoint.sh
 Restart=always
 RestartSec=30

@@ -6,7 +6,7 @@ installed, otherwise a labelled silent WAV so timing/queue logic is testable
 and nobody mistakes silence for speech.
 """
 from __future__ import annotations
-import heapq, itertools, json, math, shutil, struct, subprocess, wave
+import heapq, importlib.util, itertools, json, math, os, shutil, struct, subprocess, wave
 from pathlib import Path
 from typing import Any
 
@@ -39,12 +39,54 @@ class InterruptionQueue:
         return out
     def __len__(self) -> int: return len(self._heap)
 
+def kokoro_paths() -> tuple[Path, Path] | None:
+    """Local Kokoro-82M weights: env override, else models/kokoro/."""
+    model = os.environ.get("KOKORO_MODEL", "")
+    voices = os.environ.get("KOKORO_VOICES", "")
+    if model and voices and Path(model).exists() and Path(voices).exists():
+        return Path(model), Path(voices)
+    base = Path(os.environ.get("KOKORO_DIR", "models/kokoro"))
+    m, v = base / "kokoro-v1.0.onnx", base / "voices-v1.0.bin"
+    if m.exists() and v.exists():
+        return m, v
+    onnx = sorted(base.glob("*.onnx")) if base.is_dir() else []
+    bins = sorted(base.glob("voices*.bin")) if base.is_dir() else []
+    return (onnx[0], bins[0]) if onnx and bins else None
+
+def piper_model() -> Path | None:
+    m = Path(os.environ.get("PIPER_MODEL",
+                            "models/piper/en_US-lessac-medium.onnx"))
+    return m if m.exists() else None
+
 def tts_engine() -> str:
-    if shutil.which("kokoro") or Path("models/kokoro").exists(): return "kokoro"
-    if shutil.which("piper"): return "piper"
+    # Honest detection: an engine counts only if it can actually run.
+    # (Previously a bare models/kokoro dir selected a missing `kokoro`
+    # CLI and synthesize() crashed instead of falling back.)
+    if kokoro_paths() and importlib.util.find_spec("kokoro_onnx"):
+        return "kokoro-onnx"
+    if shutil.which("kokoro"): return "kokoro"
+    if shutil.which("piper") and piper_model(): return "piper"
     if shutil.which("espeak-ng"): return "espeak-ng"
     if shutil.which("espeak"): return "espeak"
     return "none-labelled-silent"
+
+_KOKORO = None
+def _kokoro_onnx_synth(voice: str, text: str, out: Path) -> None:
+    global _KOKORO
+    if _KOKORO is None:
+        from kokoro_onnx import Kokoro
+        model, voices = kokoro_paths()
+        _KOKORO = Kokoro(str(model), str(voices))
+    samples, rate = _KOKORO.create(text, voice=voice, speed=1.0, lang="en-us")
+    try:
+        import numpy as np
+        pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+    except ImportError:  # pure-python fallback, slower but dependency-free
+        pcm = b"".join(struct.pack("<h", int(max(-1, min(1, x)) * 32767))
+                       for x in samples)
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(pcm)
 
 def _silent_wav(path: Path, seconds: float, rate: int = 16000) -> None:
     frames = int(seconds * rate)
@@ -64,20 +106,30 @@ def synthesize(agent: str, text: str, out: str | Path) -> dict[str, Any]:
     out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     engine, voice = tts_engine(), AGENT_VOICES.get(agent, "am_michael")
     seconds = max(1.0, len(text.split()) / 2.5)  # ~150 wpm
-    if engine in {"espeak-ng", "espeak"}:
-        subprocess.run([engine, "-v", "en", "-s", "160", "-w", str(out), text],
-                       check=True, timeout=60, capture_output=True)
-    elif engine == "piper":
-        model = Path("models/piper/en_US-lessac-medium.onnx")
-        subprocess.run(["piper", "--model", str(model), "--output_file", str(out)],
-                       input=text.encode(), check=True, timeout=120, capture_output=True)
-    elif engine == "kokoro":
-        subprocess.run(["kokoro", "--voice", voice, "--output", str(out), text],
-                       check=True, timeout=180, capture_output=True)
-    else:
+    error = ""
+    try:
+        if engine == "kokoro-onnx":
+            _kokoro_onnx_synth(voice, text, out)
+        elif engine in {"espeak-ng", "espeak"}:
+            subprocess.run([engine, "-v", "en", "-s", "160", "-w", str(out), text],
+                           check=True, timeout=60, capture_output=True)
+        elif engine == "piper":
+            subprocess.run(["piper", "--model", str(piper_model()),
+                            "--output_file", str(out)],
+                           input=text.encode(), check=True, timeout=120,
+                           capture_output=True)
+        elif engine == "kokoro":
+            subprocess.run(["kokoro", "--voice", voice, "--output", str(out), text],
+                           check=True, timeout=180, capture_output=True)
+        else:
+            _tone_wav(out, seconds)
+    except Exception as exc:  # never crash a standup on one bad engine
+        error = f"{engine} failed: {exc}"
+        engine = "none-labelled-silent"
         _tone_wav(out, seconds)
     return {"agent": agent, "voice": voice, "engine": engine, "text": text,
             "wav": str(out), "seconds": round(seconds, 1),
+            "error": error,
             "label": "real-tts" if engine != "none-labelled-silent"
                      else "DRY-RUN placeholder tone, install Kokoro/Piper/espeak-ng for speech"}
 

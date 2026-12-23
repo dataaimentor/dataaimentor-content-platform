@@ -1,6 +1,7 @@
 # Private CEO-only agent channel. Copy .env.example to .env (gitignored),
-# fill OAuth + token values there only. Expose via Cloudflare Tunnel or
-# your HTTPS reverse proxy; do not publish the port publicly without TLS.
+# fill OAuth + token values there only. Expose via Cloudflare Tunnel /
+# Tailscale Funnel / your HTTPS reverse proxy; never publish the port
+# publicly without TLS. See docs/VOICE_CHANNEL_HOST_RUNBOOK.md.
 services:
   channel-web:
     build:
@@ -12,5 +13,24 @@ services:
     environment:
       CHANNEL_ALLOWED_GITHUB_USERS: ${CHANNEL_ALLOWED_GITHUB_USERS:-dataaimentor}
       CHANNEL_COOKIE_SECURE: "1"
+      CHANNEL_REQUIRE_OAUTH: "1"
     ports:
       - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8765/healthz')"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+  # Optional free HTTPS exposure (needs YOUR Cloudflare account + domain
+  # for a stable named tunnel; quick-tunnel URLs change and break the
+  # OAuth callback). Put TUNNEL_TOKEN in .env, then:
+  #   docker compose --profile tunnel up -d
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: dataaimentor-channel-tunnel
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    env_file: .env
+    command: tunnel --no-autoupdate run
+    depends_on: [channel-web]

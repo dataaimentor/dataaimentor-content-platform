@@ -11,8 +11,14 @@ def main() -> int:
     ap.add_argument("--channel", default="data/agent_channel/channel.jsonl")
     ap.add_argument("--text", default=""); ap.add_argument("--source", default="meet")
     ap.add_argument("--out", default="data/office/voice")
+    ap.add_argument("--allow-not-ready", action="store_true",
+                    help="health exits 0 even if live voice not ready")
     a = ap.parse_args()
-    if a.cmd == "health": print(json.dumps(healthcheck(), indent=2))
+    if a.cmd == "health":
+        h = healthcheck(); print(json.dumps(h, indent=2))
+        # Nonzero when not ready so Docker/systemd healthchecks are honest
+        # (previously always 0 = always "healthy").
+        return 0 if (h["live_voice_ready"] or a.allow_not_ready) else 2
     elif a.cmd == "org": print(json.dumps(org_chart(), indent=2))
     elif a.cmd == "board": print(json.dumps(task_board(a.channel), indent=2))
     elif a.cmd == "report": print(report(a.channel))
