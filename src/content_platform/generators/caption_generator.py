@@ -10,6 +10,22 @@ from content_platform.lead_magnet.per_reel import caption_cta as per_reel_captio
 
 FOLLOW_CTA = "Follow @dataaimentor for one Data & AI lesson a day, in under a minute."
 
+_STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
+         "with", "is", "are", "your", "you", "this", "that", "it",
+         "how", "why", "what", "when"}
+
+
+def _similar(a: str, b: str) -> bool:
+    """True when two lines restate each other (token containment)."""
+    import re
+    ta = {t for t in re.findall(r"[a-z0-9]+", str(a).lower())
+          if len(t) > 2 and t not in _STOP}
+    tb = {t for t in re.findall(r"[a-z0-9]+", str(b).lower())
+          if len(t) > 2 and t not in _STOP}
+    if not ta or not tb:
+        return False
+    return len(ta & tb) / min(len(ta), len(tb)) >= 0.6
+
 
 class CaptionGenerator:
     """Generates Instagram captions with the PDF comment CTA first, then hook and hashtags.
@@ -52,9 +68,17 @@ class CaptionGenerator:
         # only one visible before "more". It is the caption's only comment ask; `question`
         # stays in the returned dict for on-screen use instead of competing with the keyword.
         cta_line = per_reel_caption_cta(per_reel) if per_reel else LeadMagnetCatalog.caption_cta_for(guide)
-        lines = [cta_line, "", hook, "", f"📌 {topic}"]
-        if objective:
-            lines.append(objective)
+        # Line 2 must not restate the topic (21 Dec review: hook line
+        # duplicated the 📌 topic line, no curiosity gap). When
+        # hook ~= topic, drop the topic line; objective carries detail.
+        if _similar(hook, topic):
+            lines = [cta_line, "", hook]
+            if objective and not _similar(objective, hook):
+                lines += ["", objective]
+        else:
+            lines = [cta_line, "", hook, "", f"📌 {topic}"]
+            if objective:
+                lines.append(objective)
         lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}"]
         caption = "\n".join(lines) + "\n\n" + " ".join(hashtags)
         return {

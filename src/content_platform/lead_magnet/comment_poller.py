@@ -52,6 +52,14 @@ from content_platform.utils.logging import redact_secrets
 
 REPLY_WINDOW = timedelta(days=7)
 MAX_ATTEMPTS = 3
+
+
+def is_already_replied(exc: Exception) -> bool:
+    """Meta: comment already has a private reply (e.g. another
+    automation replied first). That is done, not a retryable failure
+    (19 Dec record burned 3 attempts on exactly this)."""
+    msg = str(exc).lower()
+    return "already has a reply" in msg or "already replied" in msg
 PERMISSION_CODES = AUTH_ERROR_CODES | {3, 230, 551, 10903}
 
 GetJson = Callable[[str], dict[str, Any]]
@@ -408,7 +416,8 @@ class CommentKeywordPoller:
                     continue
                 res.matched += 1
                 prev = self.state.get(cid)
-                if prev.get("status") in ("sent", "expired", fg.DELIVERED, fg.WINDOW_MISSED,
+                if prev.get("status") in ("sent", "expired", "already_replied",
+                                          fg.DELIVERED, fg.WINDOW_MISSED,
                                           fg.PENDING_ACCESS, fg.AWAITING_FOLLOW) \
                         or int(prev.get("attempts", 0)) >= MAX_ATTEMPTS:
                     continue
@@ -444,6 +453,13 @@ class CommentKeywordPoller:
                     res.sent += 1
                     self.sleep_fn(1.0)
                 except MetaMessagingError as exc:
+                    if is_already_replied(exc):
+                        self.state.put(cid, media_id=post["id"], guide=offer["id"],
+                                       status="already_replied",
+                                       attempts=int(prev.get("attempts", 0)) + 1,
+                                       error=str(exc)[:300])
+                        self.log(f"comment {cid} already has a reply; marking done")
+                        continue
                     res.failed += 1
                     self.state.put(cid, media_id=post["id"], guide=offer["id"], status="failed",
                                    attempts=int(prev.get("attempts", 0)) + 1, error=str(exc)[:300])

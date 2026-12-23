@@ -32,6 +32,9 @@ def main() -> None:
     parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
     parser.add_argument("--deep-reel", action="store_true", help="Generate >30s deep explainer Reel")
     parser.add_argument("--song-reel", action="store_true", help="Song Reel: topic explained as a song (17:00 IST slot)")
+    parser.add_argument("--topic-offset", type=int, default=None,
+                        help="Fresh-topic candidate index (default: 1 for song slot, 0 otherwise; "
+                             "parallel runs must use different offsets)")
     parser.add_argument("--result-file", default="", help="Write the complete pipeline result JSON to this path")
     args = parser.parse_args()
 
@@ -40,11 +43,41 @@ def main() -> None:
     category = args.category
     pillar = args.pillar
 
+    # Per-slot topic offset: parallel standard+song runs read identical
+    # registry state, so deterministic candidate[0] collided
+    # (CLICKSTREAM x2, 19 Dec). Song takes candidate[1]; sequential
+    # runs just swap order, no topic is skipped (see next_topic).
+    topic_offset = (args.topic_offset if args.topic_offset is not None
+                    else 1 if args.song_reel else 0)
+    # Keyword-level guard: topics whose per-reel keyword/PDF was
+    # registered within cooldown are excluded even if the content
+    # registry entry is missing.
+    registry_exclude: list[str] = []
+    try:
+        import datetime as _dt
+        _reg_path = cfg.resolve_path("data_dir") / "lead_magnet" / "registry.json"
+        _entries = json.loads(_reg_path.read_text(encoding="utf-8")).get("entries", [])
+        _cooldown = int(cfg.strategy.get("deduplication", {}).get("cooldown_days", 30))
+        _cutoff = _dt.date.today() - _dt.timedelta(days=_cooldown)
+        for _e in _entries:
+            try:
+                _d = _dt.date.fromisoformat(str(_e.get("date") or ""))
+            except ValueError:
+                continue
+            _title = str(_e.get("title") or "").strip()
+            if _d >= _cutoff and _title:
+                registry_exclude.append(
+                    _title[:-6].strip() if _title.endswith(" Guide") else _title)
+    except Exception as _exc:  # noqa: BLE001 - guard must never block the slot
+        print(f"lead-magnet registry exclude skipped: {_exc}")
+
     if args.auto_topic or not topic:
         sm = StateManager(cfg.resolve_path("data_dir"), cfg.resolve_path("schemas_dir"))
         reg = ContentRegistry(sm)
         cooldown = int(cfg.strategy.get("deduplication", {}).get("cooldown_days", 30))
-        picked = TopicDiscovery().next_topic(reg.list_items(), cooldown_days=cooldown)
+        picked = TopicDiscovery().next_topic(
+            reg.list_items(), cooldown_days=cooldown,
+            offset=topic_offset, exclude_topics=registry_exclude)
         if not picked:
             raise RuntimeError("The topic bank is empty.")
         topic = picked["topic"]
@@ -101,7 +134,9 @@ def main() -> None:
             reg = ContentRegistry(sm)
             items = reg.list_items() + [
                 {"topic": t} for t in ctx.get("tried_topics", [])]
-            picked = TopicDiscovery().next_topic(items)
+            picked = TopicDiscovery().next_topic(
+                items, offset=topic_offset,
+                exclude_topics=registry_exclude)
             if picked and picked["topic"] != _state["topic"]:
                 print(f"LOOP repair: alternate topic {picked['topic']!r} "
                       f"(tried {ctx.get('tried_topics')})", flush=True)
