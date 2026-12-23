@@ -53,6 +53,14 @@ def fetch_business_discovery(username: str, limit: int = 25,
            + urllib.parse.urlencode({"fields": fields}))
     data = get(url, token)
     bd = data.get("business_discovery")
+    # Exact-handle guard: Business Discovery can resolve a renamed/nearby
+    # account (e.g. sanskarr.tiwari -> sanskarr.ig, 1M followers). Never
+    # brief a different account than the reference handle requested.
+    got = (bd or {}).get("username", "")
+    if bd and got.lower() != username.lower():
+        raise RuntimeError(
+            f"handle mismatch: requested @{username}, Business Discovery "
+            f"returned @{got}; refusing wrong-account data (renamed?)")
     if not bd:
         raise RuntimeError(f"no business_discovery for @{username}: "
                            f"{str(data)[:200]} (personal/age-gated account?)")

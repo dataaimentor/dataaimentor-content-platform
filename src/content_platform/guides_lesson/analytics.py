@@ -5,7 +5,7 @@ Token never logged/stored. Windsor not required (user 2026-12-24).
 Graph has no per-Reel follows/profile_visits; follows stays None.
 """
 from __future__ import annotations
-import json, os, urllib.parse, urllib.request
+import json, os, re, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
@@ -18,8 +18,12 @@ HOSTS = {"instagram_login": "https://graph.instagram.com",
 
 def _get(url: str, token: str) -> dict:
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as exc:  # surface Graph error body, not bare 400
+        body = exc.read().decode(errors="replace")[:300]
+        raise RuntimeError(f"Graph HTTP {exc.code}: {body}") from exc
 
 def fetch_insights(limit: int = 50, get: Callable[[str, str], dict] = _get,
                    env: dict | None = None) -> list[dict[str, Any]]:
@@ -54,7 +58,14 @@ def normalize(media: dict, vals: dict) -> dict[str, Any]:
     skip = num("reels_skip_rate")
     if skip is not None and skip <= 1:
         skip *= 100
+    cap = (media.get("caption") or "").strip()
+    hook = cap.splitlines()[1] if len(cap.splitlines()) > 1 else cap
+    hp = ("question" if "?" in hook else
+          "number" if re.search(r"\b\d+\b", hook) else
+          "negative" if re.search(r"\b(stop|never|wrong|mistake|break)\b", hook, re.I) else
+          "versus" if re.search(r"\bvs\.?\b|versus", hook, re.I) else "statement")
     return {"media_id": media.get("id"), "permalink": media.get("permalink"),
+            "hook_pattern": hp, "format": "reel", "archetype": "reel",
             "timestamp": media.get("timestamp"), "views": num("views"),
             "reach": num("reach"), "likes": num("likes"),
             "comments": num("comments") or 0, "shares": num("shares"),
@@ -82,14 +93,25 @@ def fetch_account_snapshot(get: Callable[[str, str], dict] = _get,
         snap["media_count"] = node.get("media_count")
     except Exception as exc:
         snap["account_error"] = str(exc)[:200]
-    try:
-        q = urllib.parse.urlencode(
-            {"metric": "profile_views,follower_count", "period": "day"})
-        for i in get(f"{base}/{uid}/insights?{q}", token).get("data", []):
-            vals = i.get("values") or []
-            snap[i["name"]] = vals[-1].get("value") if vals else None
-    except Exception as exc:
-        snap["account_insights_error"] = str(exc)[:200]
+    # Separate calls: follower_count is invalid for <100-follower accounts
+    # and profile_views needs metric_type=total_value on current Graph;
+    # combined call 400s and loses both. Each metric fails independently.
+    for metric, extra in (("profile_views", {"metric_type": "total_value"}),
+                          ("follower_count", {})):
+        try:
+            q = urllib.parse.urlencode(
+                {"metric": metric, "period": "day", **extra})
+            for i in get(f"{base}/{uid}/insights?{q}", token).get("data", []):
+                if isinstance(i.get("total_value"), dict):
+                    snap[i["name"]] = i["total_value"].get("value")
+                else:
+                    vals = i.get("values") or []
+                    snap[i["name"]] = vals[-1].get("value") if vals else None
+        except Exception as exc:
+            snap[f"{metric}_error"] = str(exc)[:200]
+    if "profile_views" not in snap and "follower_count" not in snap:
+        snap["account_insights_error"] = snap.get(
+            "profile_views_error", "account insights unavailable")
     return snap
 
 def merge_history(path: Path, fresh: list[dict], publish_tags: dict[str, dict],
