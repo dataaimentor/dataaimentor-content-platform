@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
 from typing import Any
 
 from content_platform.core.event_manager import EventManager
@@ -48,6 +51,32 @@ def _reconcile_uncertain_meta(
     if code in ("ERROR", "EXPIRED"):
         queue.update_item(item["content_id"], creation_id=None, publishing_status="pending")
     return None
+
+
+def record_publish_tags(item: dict[str, Any], media_id: str | None,
+                        published_at: str | None = None) -> None:
+    """Persist hook/archetype/layout tags for analytics merge. Never raises."""
+    if not media_id:
+        return
+    tags = dict(item.get("publish_tags") or item.get("guides_lesson") or {})
+    tags.setdefault("format", item.get("format", "reel"))
+    tags.update({"content_id": item.get("content_id"),
+                 "keyword": item.get("keyword"), "published_at": published_at})
+    root = Path(os.environ.get("ANALYTICS_REGISTRY_DIR", "data/registry"))
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        tags_path = root / "publish_tags.json"
+        existing = json.loads(tags_path.read_text()) if tags_path.exists() else {}
+        existing[str(media_id)] = tags
+        tags_path.write_text(json.dumps(existing, indent=2))
+        hist_path = root / "analytics_history.json"
+        hist = json.loads(hist_path.read_text()) if hist_path.exists() else {"version": "1.0", "records": []}
+        records = hist.setdefault("records", [])
+        if not any(str(r.get("media_id")) == str(media_id) for r in records if isinstance(r, dict)):
+            records.append({"media_id": str(media_id), **tags})
+        hist_path.write_text(json.dumps(hist, indent=2))
+    except Exception:
+        pass  # publish already confirmed; analytics persistence is best-effort
 
 
 def execute_single_publish(
@@ -113,6 +142,8 @@ def execute_single_publish(
                 if extra_updates:
                     updates.update(extra_updates)
                 queue.update_item(content_id, **updates)
+                record_publish_tags(item, pub_res.get("instagram_media_id"),
+                                    updates.get("published_at"))
                 if registry is not None and pub_res.get("instagram_media_id"):
                     try:
                         registry.set_instagram_media_id(

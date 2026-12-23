@@ -327,38 +327,53 @@ class ContentPipeline:
                     )
                     spec = self._edit_reel(spec, brief, strategy)
                     if song_reel:
-                        from content_platform.song_reel import (
-                            apply_song_mode, validate_song_spec)
-                        spec = apply_song_mode(spec, brief, strategy,
-                                               reel_keyword or "SONG")
-                        problems = validate_song_spec(spec)
-                        if problems and qa_attempt < max_qa_attempts:
-                            # Loop-back to design/editing managers and
-                            # regenerate instead of rendering a spec
-                            # that validation already rejected.
-                            route = route_failure("qa", "; ".join(problems))
-                            print(f"::warning title=Song QA loop-back::"
-                                  f"attempt {qa_attempt} "
-                                  f"route={route['department']}/"
-                                  f"{route['manager']} :: "
-                                  f"{'; '.join(problems)[:300]}", flush=True)
-                            model_warnings.append(
-                                f"Song QA loop-back attempt {qa_attempt}: "
-                                f"{problems}")
-                            continue
-                        if problems:
-                            model_warnings.append(
-                                f"Song QA problems on final attempt "
-                                f"(publishing, never empty slot): {problems}")
-                    # Initial generation too (not just retry): shrink
-                    # to 816px band + guarantee spoken outro CTA.
+                        # Song disabled (weakest format, 95-100% skip):
+                        # 17:00 slot renders guides-lesson, no singing.
+                        print("song disabled: guides-lesson slot, no singing", flush=True)
+                        model_warnings.append("song disabled: guides-lesson slot")
                     spec = shrink_repair_spec(spec, qa_attempt)
-                    # After MotionStudio/model + song overrides: scene-1
-                    # narration must carry hook claim + spoken keyword.
+                    # PRIMARY renderer: guides-framework lesson (PR #85).
+                    from content_platform.guides_lesson.adapter import build_lesson
+                    from content_platform.guides_lesson.qa import qa_video
+                    from content_platform.guides_lesson.renderer import render as _gl_render
+                    lesson = build_lesson(spec, brief, reel_keyword or "GUIDE")
+                    spec["guides_lesson"] = lesson.tags()
+                    spec["format"] = "guides_lesson"
+                    spec["renderer"] = lesson.renderer
+                    spec["hook"] = lesson.hook
+                    spec["keyword"] = lesson.keyword
+                    spec["poster"] = {"headline": lesson.hook,
+                                      "keyword": lesson.keyword, "duration_sec": 1.0}
+                    spec["scenes"] = [
+                        {"scene_type": s.type, "headline": s.headline,
+                         "body": s.body, "narration": s.narration,
+                         "items": s.items, "code": s.code,
+                         "keyword": lesson.keyword if s.type == "recap" else None,
+                         "duration_sec": 5.0}
+                        for s in lesson.scenes]
                     spec = ensure_opening_cta(spec, reel_keyword)
                     spec = ensure_outro_cta(spec, reel_keyword)
-                    rendered = self.reel_renderer.render(spec, attempt_dir)
-                    media_assets = {"video": str(rendered["video"]), "cover": str(rendered["cover"])}
+                    attempt_dir.mkdir(parents=True, exist_ok=True)
+                    script = (" ".join(s.narration for s in lesson.scenes)
+                              + f" Follow @dataaimentor. Comment {lesson.keyword} for the free PDF.")
+                    audio = self.reel_renderer._synthesize_audio(
+                        script, attempt_dir / "voice.mp3",
+                        fallback_duration=max(30.0, len(lesson.scenes) * 5.0))
+                    if not audio.exists() or audio.stat().st_size < 10_000:
+                        raise RuntimeError("guides-lesson voice audio missing/small (fail-closed)")
+                    dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
+                    scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
+                    meta = _gl_render(lesson, attempt_dir, audio,
+                                      scene_seconds=scene_seconds)
+                    qa = qa_video(Path(meta["video"]), attempt_dir / "qa",
+                                  duration=2.0 + scene_seconds * len(lesson.scenes))
+                    spec["guides_qa"] = qa
+                    if qa.get("blockers"):
+                        model_warnings.append(f"guides frame QA: {qa['blockers']}")
+                    rendered = {"video": Path(meta["video"]),
+                                "cover": Path(meta["cover"]), "audio": audio, **meta}
+                    media_assets = {"video": str(rendered["video"]),
+                                    "cover": str(rendered["cover"])}
                     media_paths = [str(rendered["video"]), str(rendered["cover"])]
                 elif fmt == "carousel":
                     slide_paths = self.carousel_renderer.render(spec := self.carousel_gen.generate(cid, brief, keyword=reel_keyword), attempt_dir)
@@ -578,6 +593,14 @@ class ContentPipeline:
                     max_retries=3,
                     priority=80 if deep_reel else (60 if fmt == "carousel" else 50),
                 )
+                if fmt == "reel" and queue_entry is not None:
+                    try:
+                        self.pub_queue.update_item(
+                            cid, publish_tags=spec.get("guides_lesson") or {},
+                            guides_lesson=spec.get("guides_lesson") or {},
+                            keyword=reel_keyword, thumb_offset_ms=250)
+                    except Exception:
+                        pass
             self.registry.update_item(
                 cid,
                 status="approved" if queue_entry else "qa_passed",

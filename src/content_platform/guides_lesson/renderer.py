@@ -1,8 +1,9 @@
 """Deterministic Pillow+FFmpeg guides-lesson renderer.
 
 Single labelled renderer, fail-closed: no voice audio -> raise (never
-tone/silence/slideshow fallback). Cover-hook is frame 0 (<=0.4s hold
-is the hook scene itself, no logo poster). Native visuals per scene
+tone/silence/slideshow fallback). Guides structure exactly: 1.0s
+poster (hook/cover) -> content scenes -> 1.0s logo outro
+(follow + comment KEYWORD for PDF, spoken/on-screen).
 type with easing motion every frame.
 """
 from __future__ import annotations
@@ -15,7 +16,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .contract import CANVAS, CAPTION_BAND, SAFE, LessonSpec, Scene, contrast, validate
+from .contract import (CANVAS, CAPTION_BAND, OUTRO_SECONDS, POSTER_SECONDS,
+                       SAFE, LessonSpec, Scene, contrast, validate)
 
 W, H = CANVAS
 BG = (13, 18, 38); PANEL = (24, 33, 64); INK = (245, 247, 255)
@@ -171,9 +173,50 @@ def _visual(d, scene: Scene, panel, t: float) -> None:
             d.text((ix0 + 104 + slide, ry + max(24, row_h//2 - 30)), it, font=f, fill=INK)
 
 
+def _centre(d, text, y, font, fill):
+    d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=fill)
+
+
+def draw_poster(spec: LessonSpec, t: float = 0.5) -> Image.Image:
+    """1s poster: readable hook/cover, keyword pill, brand. Frame 0."""
+    img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img, "RGBA")
+    x0, x1 = SAFE["left"], W - SAFE["right"]
+    _centre(d, "@dataaimentor", SAFE["top"] + 30, _font(40), MUTED)
+    hf = _font(104); lines = _wrap(d, spec.hook, hf, x1 - x0)
+    if len(lines) > 4:
+        hf = _font(84); lines = _wrap(d, spec.hook, hf, x1 - x0)
+    y = 520
+    for ln in lines:
+        _centre(d, ln, y, hf, INK); y += int(hf.size * 1.15)
+    d.rectangle([W//2 - 90, y + 30, W//2 + 90, y + 46], fill=ACCENT)
+    pill = f"Comment {spec.keyword} for the free PDF"
+    pf = fit_font(d, pill, x1 - x0 - 80, 44, floor=34)
+    pw = d.textlength(pill, font=pf) + 72
+    _rr(d, [(W-pw)/2, y + 110, (W+pw)/2, y + 110 + pf.size + 44], 40, fill=ACCENT)
+    _centre(d, pill, y + 132, pf, (20, 20, 20))
+    _centre(d, spec.topic, CAPTION_BAND[0] + 40, _font(42, bold=False), MUTED)
+    return img
+
+
+def draw_outro(spec: LessonSpec, t: float = 0.5) -> Image.Image:
+    """Final 1s: logo + follow + comment KEYWORD for PDF."""
+    img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img, "RGBA")
+    cx, cy, r = W // 2, 620, 150
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=ACCENT)
+    _centre(d, "D", cy - 82, _font(150), (15, 15, 25))
+    _centre(d, "Data AI Mentor", 840, _font(76), INK)
+    _centre(d, "Follow @dataaimentor", 980, _font(54), GOOD)
+    lines = _wrap(d, f"Comment {spec.keyword} for the free PDF", _font(58), W - 180)
+    y = 1100
+    for ln in lines:
+        _centre(d, ln, y, _font(58), INK); y += 72
+    return img
+
+
+
 def render(spec: LessonSpec, out_dir: Path, audio_path: Path,
            scene_seconds: float = 5.0) -> dict:
-    """Render reel.mp4 + cover.jpg (frame 0.25s). Raises on any defect."""
+    """Render 1s poster + content + 1s outro reel.mp4 + cover.jpg."""
     blockers = validate(spec)
     if blockers:
         raise ValueError("contract blockers: " + "; ".join(blockers))
@@ -183,14 +226,19 @@ def render(spec: LessonSpec, out_dir: Path, audio_path: Path,
     out_dir.mkdir(parents=True, exist_ok=True)
     frames = out_dir / "frames"; frames.mkdir(exist_ok=True)
     total = 0
-    for idx, scene in enumerate(spec.scenes):
+    def _emit(img):
+        nonlocal total
+        img.save(frames / f"{total:05d}.jpg", quality=88); total += 1
+    for f in range(int(POSTER_SECONDS * FPS)):          # 1.0s poster
+        _emit(draw_poster(spec, f / FPS))
+    for idx, scene in enumerate(spec.scenes):          # content
         n = int(scene_seconds * FPS)
         for f in range(n):
-            img = draw_scene(spec, scene, f / max(n - 1, 1), idx)
-            img.save(frames / f"{total:05d}.jpg", quality=88)
-            total += 1
+            _emit(draw_scene(spec, scene, f / max(n - 1, 1), idx))
+    for f in range(int(OUTRO_SECONDS * FPS)):           # 1.0s logo outro
+        _emit(draw_outro(spec, f / FPS))
     cover = out_dir / "cover.jpg"
-    draw_scene(spec, spec.scenes[0], 0.25 / scene_seconds, 0).save(cover, quality=92)
+    draw_poster(spec, 0.25).save(cover, quality=92)
     video = out_dir / "reel.mp4"
     cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
            "-i", str(audio_path), "-c:v", "libx264", "-pix_fmt", "yuv420p",
@@ -200,6 +248,9 @@ def render(spec: LessonSpec, out_dir: Path, audio_path: Path,
     if r.returncode != 0 or not video.exists():
         raise RuntimeError(f"ffmpeg failed: {r.stderr[-800:]}")
     meta = {"renderer": spec.renderer, "cover": str(cover), "video": str(video),
-            "thumb_offset_ms": 250, "share_to_feed": True, **spec.tags()}
+            "thumb_offset_ms": 250, "share_to_feed": True,
+            "poster_seconds": POSTER_SECONDS, "outro_seconds": OUTRO_SECONDS,
+            "duration_seconds": POSTER_SECONDS + OUTRO_SECONDS + scene_seconds * len(spec.scenes),
+            **spec.tags()}
     (out_dir / "render_meta.json").write_text(json.dumps(meta, indent=2))
     return meta

@@ -95,8 +95,8 @@ class ReelGenerator:
     ) -> list[dict[str, Any]]:
         """Motion v2 (reference study, 18 Dec 2026): 32-38s, micro-scenes.
 
-        0-3 hook claim -> promise list locked 0/3 -> per beat: unlock return
-        (2s) + full-screen mechanism panel (4.5s) -> payoff -> acted-out CTA.
+        0-3 hook claim -> per beat mechanism panel -> payoff -> acted-out CTA.
+        (Guides-framework primary path; no locked/unlock scaffolding.)
         Promise count is derived FROM delivered cards, so QA promise-count
         mismatch (run #86) is impossible by construction.
         """
@@ -125,14 +125,14 @@ class ReelGenerator:
             rows.append([str(i + 1), trap, _clip(str(card["title"]), 22)])
         scenes: list[dict[str, Any]] = [
             {"scene_type": "hook", "headline": _clip(hook, 52),
-             "body": f"{n} fixes. Comment {kw} — free PDF.",
-             "narration": f"{hook} Comment {kw} for the free PDF.",
+             "body": "Exact failure, then the fix.",
+             "narration": f"{hook}",
              "duration_sec": _speak_duration(f"{hook} Comment {kw} for the free PDF.", 3.2),
              "emphasis_words": _emphasis(hook), "sfx": "riser", "keyword": kw,
              "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "Watch this"},
-            {"scene_type": "promise", "headline": f"{n} fixes. Locked.",
-             "body": "We unlock them one by one.",
-             "narration": f"Here are the {n} fixes. We unlock them one by one.",
+            {"scene_type": "promise", "headline": "The exact failure",
+             "body": "Watch where it breaks.",
+             "narration": "Here is the exact failure, step by step.",
              "duration_sec": 3.0, "emphasis_words": [str(n)], "sfx": "pop",
              "checklist": checklist, "unlocked": 0, "ghost": ghost, "kicker": "The list"},
         ]
@@ -140,9 +140,9 @@ class ReelGenerator:
             title = _clip(str(card["title"]), 44)
             body = _body(str(card["body"]), 84)  # one claim, minimalist word budget
             scenes.append(
-                {"scene_type": "unlock", "headline": f"Fix {i} unlocked",
+                {"scene_type": "unlock", "headline": f"Fix {i}: {title}",
                  "body": f"Now open: {title}",
-                 "narration": f"Fix {i}: {title}.",
+                 "narration": f"Step {i}: {title}.",
                  "duration_sec": 2.2, "card_index": i,
                  "emphasis_words": [str(i)], "sfx": "ding",
                  "checklist": checklist, "unlocked": i, "active_index": i,
@@ -169,11 +169,11 @@ class ReelGenerator:
                  "checklist": checklist, "unlocked": i, "active_index": i,
                  "ghost": ghost, "kicker": "Proof only"})
         scenes.append(
-            {"scene_type": "payoff", "headline": "All unlocked",
+            {"scene_type": "payoff", "headline": "The rule",
              "body": _body(objective, 84),
              "narration": "That is all of them. Save this before your next interview or on-call.",
              "duration_sec": 4.0, "emphasis_words": [str(n)], "sfx": "ding",
-             "counter": {"from": 0, "to": n, "label": "fixes unlocked", "suffix": f"/{n}"},
+             "counter": {"from": 0, "to": n, "label": "checks passed", "suffix": f"/{n}"},
              "checklist": checklist, "unlocked": n, "ghost": ghost, "kicker": "Payoff"})
         scenes.append(
             {"scene_type": "cta", "headline": f"Comment {kw}",

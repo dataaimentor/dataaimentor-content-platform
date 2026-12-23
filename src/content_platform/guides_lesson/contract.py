@@ -14,6 +14,8 @@ RENDERER_ID = "guides-lesson-pillow-ffmpeg-v1"
 CANVAS = (1080, 1920)
 SAFE = {"top": 210, "bottom": 360, "left": 64, "right": 64}
 CAPTION_BAND = (1208, 1372)
+POSTER_SECONDS = 1.0
+OUTRO_SECONDS = 1.0
 COVER_STYLES = ("question", "negative", "warning", "number", "versus")
 SCENE_TYPES = ("hook", "code", "flow", "compare", "scenario", "stat",
                "terminal", "points", "recap")
@@ -50,6 +52,8 @@ class LessonSpec:
     archetype: str = "guides_lesson"
     layout: str = "guides_lesson_v1"
     renderer: str = RENDERER_ID
+    poster_seconds: float = POSTER_SECONDS
+    outro_seconds: float = OUTRO_SECONDS
 
     @property
     def narration_words(self) -> int:
@@ -58,12 +62,18 @@ class LessonSpec:
     def tags(self) -> dict[str, str]:
         return {"hook_pattern": self.hook_pattern, "archetype": self.archetype,
                 "layout": self.layout, "cover_style": self.cover_style,
-                "renderer": self.renderer, "format": "guides_lesson"}
+                "renderer": self.renderer, "format": "guides_lesson",
+                "poster_seconds": str(self.poster_seconds),
+                "outro_seconds": str(self.outro_seconds)}
 
 
 def validate(spec: LessonSpec) -> list[str]:
     """Return blockers; empty = pass. Fail-closed, no silent repair."""
     b: list[str] = []
+    if spec.poster_seconds != POSTER_SECONDS:
+        b.append(f"poster must be exactly {POSTER_SECONDS}s (guides structure)")
+    if spec.outro_seconds != OUTRO_SECONDS:
+        b.append(f"outro must be exactly {OUTRO_SECONDS}s logo+follow+keyword")
     if spec.cover_style not in COVER_STYLES:
         b.append(f"cover_style {spec.cover_style!r} not in {COVER_STYLES}")
     if len(spec.hook) > LIMITS["cover"]:

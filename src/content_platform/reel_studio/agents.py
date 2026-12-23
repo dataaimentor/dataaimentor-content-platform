@@ -190,24 +190,19 @@ class Agent:
 
 class PerformanceAnalyst(Agent):
     name = "Performance Analyst"
-    role = "Weights hook patterns by how past reels with each pattern performed."
+    role = "Weights hook patterns by real analytics_history performance."
 
     def run(self, ctx: StudioContext) -> None:
-        by_pattern: dict[str, list[float]] = {}
-        for rec in ctx.analytics_records:
-            pattern = rec.get("hook_pattern")
-            reach = rec.get("reach") or (rec.get("metrics") or {}).get("reach")
-            if pattern and isinstance(reach, (int, float)):
-                by_pattern.setdefault(pattern, []).append(float(reach))
-        usable = {p: sum(v) / len(v) for p, v in by_pattern.items() if len(v) >= 3}
-        if len(usable) < 2:
-            ctx.note(self.name, "Not enough measured reels per hook pattern yet; using the Instagram insight weights (problem-first hooks first).")
+        from content_platform.guides_lesson.analytics import killed, pattern_weights
+        records = [r for r in ctx.analytics_records if isinstance(r, dict)]
+        weights = pattern_weights(records)
+        dead = killed(records, "hook_pattern")
+        if not weights:
+            ctx.note(self.name, "No measured analytics_history records yet; static priors only.")
             return
-        mean = sum(usable.values()) / len(usable)
-        for p, avg in usable.items():
-            # Blend measured reach into the prior so one lucky reel can't swing it.
-            ctx.pattern_weights[p] = round(0.5 * ctx.pattern_weights.get(p, 1.0) + 0.5 * (avg / mean), 3)
-        ctx.note(self.name, f"Updated hook weights from {sum(len(v) for v in by_pattern.values())} measured reels.")
+        for pattern, w in weights.items():
+            ctx.pattern_weights[pattern] = 0.05 if pattern in dead else round(w, 3)
+        ctx.note(self.name, f"Hook weights from {len(records)} analytics records; killed={sorted(dead)}.")
 
 
 class TopicGuard(Agent):
