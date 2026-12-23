@@ -12,7 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from content_platform.guides_lesson.analytics import (  # noqa: E402
-    archetype_scores, fetch_insights, killed, merge_history, pattern_weights)
+    archetype_scores, fetch_account_snapshot, fetch_insights, killed,
+    merge_history, pattern_weights)
 
 
 def channel_report(root: Path, records: list[dict], summary: dict) -> None:
@@ -36,7 +37,10 @@ def channel_report(root: Path, records: list[dict], summary: dict) -> None:
             f"Killed formats={summary['killed_formats']} hooks={summary['killed_hooks']} "
             f"pattern_weights={summary['pattern_weights']} "
             f"archetype_scores={summary['archetype_scores']}. "
-            "Note: Graph has no per-Reel follows/profile_visits; use account delta."),
+            f"Account followers={summary.get('account', {}).get('followers_count')} "
+            f"follows_delta={summary.get('account', {}).get('follows_delta')} "
+            f"profile_views={summary.get('account', {}).get('profile_views')}. "
+            "Graph has no per-Reel follows/profile_visits; account delta used."),
     }
     path = root / "data/agent_channel/channel.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -54,12 +58,13 @@ def main() -> int:
         raise RuntimeError(
             "All Graph insights failed; check META_ACCESS_TOKEN "
             "instagram_manage_insights scope: " + str(fresh[0]["insights_error"])[:200])
-    records = merge_history(history, fresh, tags)
+    snapshot = fetch_account_snapshot()
+    records = merge_history(history, fresh, tags, account_snapshot=snapshot)
     summary = {"records": len(records), "source": "meta_graph",
                "killed_formats": sorted(killed(records, "format")),
                "killed_hooks": sorted(killed(records, "hook_pattern")),
                "pattern_weights": pattern_weights(records),
-               "archetype_scores": archetype_scores(records)}
+               "archetype_scores": archetype_scores(records), "account": snapshot}
     channel_report(root, records, summary)
     print(json.dumps(summary, indent=2))
     return 0
