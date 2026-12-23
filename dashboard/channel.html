@@ -67,14 +67,15 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <button class="ghost" id="refresh">↻ Refresh</button></div>
 <div id="messages"><div class="empty">Loading channel…</div></div></div>
 <div class="box"><h3>👑 CEO MEMBER — give input / directive</h3>
-<p class="note">Public page? Give CEO input via GitHub (no token/server): <a href="https://github.com/dataaimentor/dataaimentor-content-platform/issues/new?template=ceo-directive.yml" target="_blank"><b>👑 CEO directive</b></a> — agents poll, route, execute, verify.</p>
-<div class="composer">
+<p><a href="https://github.com/dataaimentor/dataaimentor-content-platform/issues/new?template=ceo-directive.yml" target="_blank"><button type="button">👑 Give CEO directive (GitHub, no token)</button></a></p>
+<p class="note">Agents poll CEO directives, route to owners, execute, verify, report here. No token exists for public page — do not enter any token.</p>
+<div class="composer" id="serverComposer" hidden>
 <div class="row"><input id="token" type="password" placeholder="CEO token (CEO_CHANNEL_TOKEN)" style="flex:1">
 <select id="postType"><option>message</option><option>decision</option><option>strategy</option><option>task</option><option>blocker</option></select></div>
 <textarea id="composer" placeholder="e.g. @hook_agent fix opening hook by tomorrow, priority. @poster… mention agents, they get owned tasks."></textarea>
 <div class="row"><button id="send">Post as CEO + route directive</button>
 <span class="note" id="replyNote"></span></div>
-<p class="note">CEO post writes into the same channel store; directives become owned tasks with deadlines (autonomy/ceo.py). On GitHub Pages this page is read-only review — posting needs the channel server (scripts/channel_web.py) with CEO_CHANNEL_TOKEN set. Token stays in this tab only.</p>
+<p class="note">CEO post writes into the same channel store; directives become owned tasks with deadlines (autonomy/ceo.py). Server mode only (?api=host): token stays in this tab only.</p>
 </div></div>
 </section>
 <aside>
@@ -85,7 +86,8 @@ textarea{width:100%;min-height:74px;resize:vertical}
 </aside></div></main></div>
 <script>
 const $=id=>document.getElementById(id);
-const API=new URLSearchParams(location.search).get("api")||localStorage.getItem("channelApi")||"";
+const API=new URLSearchParams(location.search).get("api")||"";
+if(API)document.getElementById("serverComposer").hidden=false;
 let replyThread=null,state=null;
 const COLORS=["#3158df","#d6534f","#7656dc","#79a83e","#d64b9a","#209b9d","#d49a2d","#242444"];
 const color=s=>COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
