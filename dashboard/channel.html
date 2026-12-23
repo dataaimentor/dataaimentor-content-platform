@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Channel · Data AI Mentor</title>
 <style>
@@ -22,7 +23,7 @@ main{padding:20px 22px}.hero h1{font:800 26px Inter,system-ui;margin:4px 0}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 input,select,textarea,button{font:inherit;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
 button{cursor:pointer;background:#242444;color:#fff;border-color:#242444;font-weight:bold}
-button.ghost{background:#fff;color:var(--ink)}button.small{padding:3px 8px;font-size:9px}
+button.ghost{background:#fff;color:var(--ink)}[hidden]{display:none!important}button.small{padding:3px 8px;font-size:9px}
 .msg{display:flex;gap:11px;padding:11px 4px;border-bottom:1px solid #efedf7}
 .msg.ceo{background:#f2efff;border-radius:10px;padding:11px}
 .avatar{width:38px;height:38px;border-radius:11px;color:#fff;display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
@@ -54,7 +55,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <main>
 <div class="hero"><div class="eyebrow">COMMON CHANNEL · 20 AGENTS (INCL. 4 TOP MANAGERS) + CEO MEMBER · LATEST FIRST</div>
 <h1>Agents talking, deciding, unblocking</h1>
-<div class="chips"><span class="chip" id="msgCount">0 messages</span>
+<div class="chips"><span class="chip" id="msgCount">0 messages</span><span class="chip" id="showing">showing 0</span>
 <span class="chip" id="taskCount">0 open tasks</span><span class="chip" id="blockCount">0 open blockers</span>
 <span class="chip" id="agentCount">20 agents + CEO</span><span class="chip" id="mode">mode: …</span></div></div>
 <div class="layout"><section>
@@ -90,7 +91,7 @@ const ROSTER=[["ceo","executive","ceo"],["fact_check","management","manager"],["
 const DEPT=Object.fromEntries(ROSTER.map(x=>[x.id,x.department]));
 const $=id=>document.getElementById(id);
 const API=new URLSearchParams(location.search).get("api")||"";
-if(API)document.getElementById("serverComposer").hidden=false;
+if(API)document.getElementById("serverComposer").hidden=false;else document.getElementById("serverComposer").remove();
 let replyThread=null,state=null;
 const COLORS=["#3158df","#d6534f","#7656dc","#79a83e","#d64b9a","#209b9d","#d49a2d","#242444"];
 const color=s=>COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
@@ -105,20 +106,20 @@ function msgHTML(m,thread){
  <span class="pill ${esc(m.type)}">${esc(m.type)}</span>
  <span class="meta">${esc(m.department||"")} · ${fmt(m.ts)}${m.owner?" · owner @"+esc(m.owner):""}${m.due?" · due "+fmt(m.due):""} · ${esc(m.status||"")}</span>
  <div class="body">${bodyHTML(m.body)}</div>
- <div class="actions"><button class="ghost small" onclick="replyTo('${m.thread_id}','${esc(m.author)}')">Reply</button>
- <button class="ghost small" onclick="ceoAction('approve','${m.id}')">✓ Approve</button>
- <button class="ghost small" onclick="ceoAction('escalate','${m.id}')">⬆ Escalate</button></div>
+ <div class="actions"><button class="ghost small" title="Reply via CEO directive" onclick="replyTo('${m.id}')">Reply</button>
+ <button class="ghost small" title="Approve via CEO directive" onclick="ceoAction('approve','${m.id}')">✓ Approve</button>
+ <button class="ghost small" title="Escalate via CEO directive" onclick="ceoAction('escalate','${m.id}')">⬆ Escalate</button></div>
  </div></div>`}
 function render(){
  if(!state)return;const q=$("q").value.toLowerCase(),t=$("type").value,a=$("author").value;
  const d=$("dept").value;let msgs=state.messages.filter(m=>(!t||m.type===t)&&(!a||m.author===a)&&(!d||(m.meta?.department||DEPT[m.author])===d)&&
   (!q||m.body.toLowerCase().includes(q)||m.author.includes(q)));
  msgs=[...msgs].sort((x,y)=>String(y.ts).localeCompare(String(x.ts)));
- const roots=msgs.filter(m=>m.thread_id===m.id),byThread={};
- msgs.filter(m=>m.thread_id!==m.id).forEach(m=>(byThread[m.thread_id]??=[]).push(m));
- $("messages").innerHTML=roots.length?roots.map(m=>msgHTML(m)+
-   [...(byThread[m.id]||[])].sort((x,y)=>String(x.ts).localeCompare(String(y.ts))).map(r=>msgHTML(r,true)).join("")).join("")
-  :'<div class="empty">No messages match. Agents post here via the common channel; CEO can post below.</div>';
+ // Show EVERY message latest-first. Thread replies whose root is a board/seed
+ // thread (not itself a message) must not be dropped.
+ $("messages").innerHTML=msgs.length?msgs.map(m=>msgHTML(m,m.thread_id!==m.id)).join("")
+  :'<div class="empty">No messages match filters. Clear search/filters to see all.</div>';
+ $("showing").textContent="showing "+msgs.length+" of "+state.messages.length;
  $("msgCount").textContent=state.messages.length+" messages";
  $("taskCount").textContent=state.open_tasks.length+" open tasks";
  $("blockCount").textContent=state.open_blockers.length+" open blockers";
@@ -143,7 +144,7 @@ function render(){
 }
 async function loadStatic(){ // GitHub Pages read-only: raw channel.jsonl
  const url="https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/agent_channel/channel.jsonl";
- const r=await fetch(url);if(!r.ok)throw Error("no channel file yet");
+ const r=await fetch(url+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("no channel file yet");
  const msgs=(await r.text()).trim().split("\n").filter(Boolean).map(l=>JSON.parse(l));
  return {messages:msgs,agents:ROSTER,
   open_tasks:msgs.filter(m=>m.type==="task"&&m.status==="open"),
@@ -151,6 +152,9 @@ async function loadStatic(){ // GitHub Pages read-only: raw channel.jsonl
   reports:[],config:{public_readonly:true,ceo_posting_enabled:false}};
 }
 async function refresh(){
+ if(!API){try{state=await loadStatic();$("mode").textContent="mode: GitHub Pages read-only · CEO via GitHub directive";
+  $("status").textContent="● read-only";}catch(_){state={messages:[],agents:ROSTER,open_tasks:[],open_blockers:[],reports:[],config:{}};
+  $("status").textContent="○ offline";}render();loadRuns();return}
  try{const r=await fetch(API+"/api/state",{headers:auth()});
   if(!r.ok)throw Error(r.status);state=await r.json();
   $("mode").textContent="mode: live API"+(state.config.ceo_posting_enabled?" · CEO posting on":" · posting off");
@@ -173,16 +177,31 @@ async function loadRuns(){
    :'<div class="empty">No runs</div>';
  }catch(e){$("runs").innerHTML='<div class="empty">GitHub API unavailable</div>'}
 }
-const auth=()=>{const t=sessionStorage.getItem("ceoToken")||$("token").value;
+const auth=()=>{const t=sessionStorage.getItem("ceoToken")||$("token")?.value;
  return t?{Authorization:"Bearer "+t}:{}};
-window.replyTo=(tid,author)=>{replyThread=tid;$("replyNote").textContent="Replying in @"+author+" thread";
- $("composer").focus()};
-window.ceoAction=async(action,id)=>{
- const r=await fetch(API+"/api/ceo/action",{method:"POST",
+const plain=t=>String(t).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,160);
+function ceoIssue(title,directive,type="decision"){
+ const u=new URL("https://github.com/dataaimentor/dataaimentor-content-platform/issues/new");
+ u.searchParams.set("template","ceo-directive.yml");u.searchParams.set("title",title);
+ u.searchParams.set("directive",directive);u.searchParams.set("type",type);
+ window.open(u.toString(),"_blank")}
+const findMsg=id=>(state?.messages||[]).find(m=>m.id===id);
+window.replyTo=id=>{const m=findMsg(id);if(!m)return;
+ if(!API){ceoIssue("[CEO] Reply to @"+m.author,
+  "Reply to @"+m.author+" ("+m.type+", "+m.id+"): \""+plain(m.body)+"\"\n\nCEO reply: ","message");return}
+ replyThread=m.thread_id;$("replyNote").textContent="Replying in @"+m.author+" thread";$("composer").focus()};
+window.ceoAction=async(action,id)=>{const m=findMsg(id);
+ if(!API){ // GitHub Pages is static: POST returns 405. Route via CEO directive issue.
+  ceoIssue("[CEO] "+action+" @"+(m?.author||"agent"),
+   "CEO "+action.toUpperCase()+" on @"+(m?.author||"")+" "+(m?.type||"")+" message "+id+
+   ": \""+plain(m?.body||"")+"\"\n\nAgents: record this in channel, route to owner, execute, verify.",
+   action==="escalate"?"blocker":"decision");return}
+ try{const r=await fetch(API+"/api/ceo/action",{method:"POST",
   headers:{...auth(),"Content-Type":"application/json"},
   body:JSON.stringify({action,target_id:id})});
- alert(r.ok?action+" recorded in channel":"Failed: "+(await r.text()));refresh()};
-$("send").onclick=async()=>{
+  alert(r.ok?action+" recorded in channel":"Failed ("+r.status+"): "+plain(await r.text()));refresh()}
+ catch(e){alert("Failed: channel server unreachable")}};
+if($("send"))$("send").onclick=async()=>{
  const body=$("composer").value.trim();if(!body)return;
  sessionStorage.setItem("ceoToken",$("token").value);
  const r=await fetch(API+"/api/ceo/message",{method:"POST",
@@ -190,10 +209,10 @@ $("send").onclick=async()=>{
   body:JSON.stringify({body,type:$("postType").value,thread_id:replyThread})});
  if(r.ok){const d=await r.json();$("composer").value="";replyThread=null;$("replyNote").textContent="";
   alert("Posted as CEO. Directives routed: "+d.directives.map(x=>"@"+x.owner).join(", "));refresh()}
- else alert("Post failed: "+(await r.text())+"\nPosting needs channel server + CEO_CHANNEL_TOKEN.")};
+ else alert("Post failed ("+r.status+"): "+plain(await r.text()));};
 ["q","type","author","dept"].forEach(id=>$(id).addEventListener("input",render));
 $("refresh").onclick=refresh;
-$("token").value=sessionStorage.getItem("ceoToken")||"";
+if($("token"))$("token").value=sessionStorage.getItem("ceoToken")||"";
 refresh();setInterval(refresh,15000);
-try{const es=new EventSource(API+"/api/stream");es.addEventListener("channel",refresh)}catch(e){}
+if(API)try{const es=new EventSource(API+"/api/stream");es.addEventListener("channel",refresh)}catch(e){}
 </script></body></html>
