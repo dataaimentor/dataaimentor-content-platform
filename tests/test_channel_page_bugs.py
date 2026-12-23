@@ -16,5 +16,5 @@ def test_private_channel_no_public_post_or_data():
     assert "ceoIssue" in h
     assert 'id="token"' not in h
     assert "ceoToken" not in h
-    assert "setInterval(()=>refresh(false),15000)" in h
+    assert "setInterval(()=>refresh(false),30000)" in h
     assert "new EventSource" in h

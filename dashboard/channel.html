@@ -70,7 +70,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <option>blocker</option><option>decision</option><option>strategy</option><option>standup</option><option>action</option></select>
 <select id="author"><option value="">All members</option></select>
 <select id="dept"><option value="">All departments</option></select>
-<button class="ghost" id="refresh">↻ Refresh</button></div>
+<button class="ghost" id="refresh">↻ Refresh <span id="newBadge" class="pill action" hidden></span></button><span class="note" id="refreshNote"></span></div>
 <div id="messages"><div class="empty">Loading channel…</div></div></div>
 <div class="box"><h3>👑 CEO MEMBER — give input / directive</h3>
 <p id="ceoNote" class="note">Private CEO-only channel. Signed in with GitHub as @dataaimentor; posts create a GitHub directive issue + channel commit server-side, route to owners, execute, verify.</p>
@@ -164,17 +164,16 @@ function render(){
 }
 async function loadStatic(){
  const url="https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/agent_channel/channel.jsonl";
- const r=await fetch(url+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("no channel file yet");
+ const r=await fetch(url+"?t="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!r.ok)throw Error("no channel file yet");
  const msgs=(await r.text()).trim().split("\n").filter(Boolean).map(l=>JSON.parse(l));
  return {messages:msgs,agents:ROSTER,open_tasks:msgs.filter(m=>m.type==="task"&&m.status==="open"),
   open_blockers:msgs.filter(m=>m.type==="blocker"&&m.status==="open"),reports:[],github_runs:[],
   config:{public_readonly:true,ceo_posting_enabled:false}};}
-async function refresh(force=false){
+async function refreshInner(force=false){
  if(IS_PAGES){try{state=await loadStatic();
    $("mode").textContent="mode: GitHub Pages read-only · CEO via GitHub directive · private host pending";
    $("fresh").textContent="freshness: raw GitHub channel.jsonl";
-   $("status").textContent="● read-only";}catch(_){state={messages:[],agents:ROSTER,open_tasks:[],open_blockers:[],reports:[],config:{}};
-   $("status").textContent="○ offline";}render();loadRunsStatic();return}
+   $("status").textContent="● read-only";}catch(e){$("status").textContent="○ offline";render();loadRunsStatic();throw e}render();loadRunsStatic();return}
  try{const r=await fetch(API+"/api/state?refresh="+(force?1:0)+"&v="+Date.now(),
    {credentials:"same-origin",cache:"no-store"});
   if(r.status===401){location.href="/auth/github/login";return}
@@ -189,6 +188,25 @@ async function refresh(force=false){
  }catch(e){$("status").textContent="○ offline — retrying";$("fresh").textContent="freshness: unavailable"}
  render();loadRuns();
 }
+let lastMsgCount=null,lastMsgId=null;
+async function refresh(force=false,manual=false){
+ const btn=$("refresh"),note=$("refreshNote");
+ if(manual){if(btn){btn.disabled=true;btn.firstChild.textContent="\u21bb Refreshing\u2026 "}
+  if(note)note.textContent="refreshing\u2026"}
+ const prevCount=lastMsgCount,prevId=lastMsgId;
+ try{await refreshInner(force);
+  const msgs=state?.messages||[];lastMsgCount=msgs.length;
+  lastMsgId=msgs.length?msgs[msgs.length-1].id:null;
+  const fresh=prevCount!=null?Math.max(0,lastMsgCount-prevCount):0;
+  const badge=$("newBadge");
+  if(badge){if(fresh>0&&!manual){badge.hidden=false;badge.textContent="+"+fresh+" new"}
+   else if(manual){badge.hidden=true}}
+  const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  if(note)note.textContent="last updated "+t;
+  if(manual)toast(fresh>0?"\u2705 Refreshed: "+fresh+" new message(s), "+lastMsgCount+" total":"\u2705 Refreshed \u00b7 "+lastMsgCount+" messages \u00b7 "+t);
+ }catch(e){if(note)note.textContent="refresh failed";
+  if(manual)toast("\u274c Refresh failed: "+e.message)}
+ finally{if(btn){btn.disabled=false;btn.firstChild.textContent="\u21bb Refresh "}}}
 async function loadRunsStatic(){
  try{const r=await fetch("https://api.github.com/repos/dataaimentor/dataaimentor-content-platform/actions/runs?per_page=8");
   const d=await r.json();const runs=d.workflow_runs||[];
@@ -326,8 +344,8 @@ if($("send"))$("send").onclick=async()=>{
   alert("Posted as CEO. Directives routed: "+d.directives.map(x=>"@"+x.owner).join(", ")+(d.github?.issue?" · GitHub issue #"+d.github.issue.number:"")+(d.github?.commit_error?" · commit error: "+d.github.commit_error:""));refresh(true)}
  else alert("Post failed ("+r.status+"): "+plain(await r.text()));};
 ["q","type","author","dept"].forEach(id=>$(id).addEventListener("input",render));
-$("refresh").onclick=()=>refresh(true);
+$("refresh").onclick=()=>refresh(true,true);
 if(!IS_PAGES)fetch(API+"/api/me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{$("who").textContent="signed in @"+(d.login||"")}).catch(()=>{});
-refresh();setInterval(()=>refresh(false),15000);
+refresh();setInterval(()=>refresh(false),30000);
 if(!IS_PAGES)try{const es=new EventSource(API+"/api/stream");es.addEventListener("channel",()=>refresh(false))}catch(e){}
 </script><div id="toast" hidden></div></body></html>
