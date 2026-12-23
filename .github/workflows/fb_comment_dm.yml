@@ -38,9 +38,12 @@ jobs:
           python scripts/fb_comment_dm_poll.py
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - name: Commit state
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/crosspost/fb_dm_state.json ]; then git add data/crosspost/fb_dm_state.json; fi
-          git diff --cached --quiet || git commit -m "chore(fb-dm): state [skip ci]"
-          git push
+          if git diff --cached --quiet; then echo "No state change"; exit 0; fi
+          git commit -m "chore(fb-dm): state [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
