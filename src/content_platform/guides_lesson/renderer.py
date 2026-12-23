@@ -1,0 +1,205 @@
+"""Deterministic Pillow+FFmpeg guides-lesson renderer.
+
+Single labelled renderer, fail-closed: no voice audio -> raise (never
+tone/silence/slideshow fallback). Cover-hook is frame 0 (<=0.4s hold
+is the hook scene itself, no logo poster). Native visuals per scene
+type with easing motion every frame.
+"""
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+import textwrap
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from .contract import CANVAS, CAPTION_BAND, SAFE, LessonSpec, Scene, contrast, validate
+
+W, H = CANVAS
+BG = (13, 18, 38); PANEL = (24, 33, 64); INK = (245, 247, 255)
+MUTED = (174, 186, 220); ACCENT = (255, 196, 0); GOOD = (52, 211, 153)
+BAD = (248, 113, 113); CODE_BG = (8, 11, 24)
+FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation"]
+FPS = 24
+
+
+def _font(size: int, bold: bool = True, mono: bool = False) -> ImageFont.FreeTypeFont:
+    names = (["DejaVuSansMono-Bold.ttf", "LiberationMono-Bold.ttf"] if mono
+             else ["DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"] if bold
+             else ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"])
+    for d in FONT_DIRS:
+        for n in names:
+            p = Path(d) / n
+            if p.exists():
+                return ImageFont.truetype(str(p), size)
+    return ImageFont.load_default(size=size)  # type: ignore[arg-type]
+
+
+def fit_font(draw: ImageDraw.ImageDraw, text: str, max_w: int,
+             start: int, floor: int = 44, mono: bool = False) -> ImageFont.FreeTypeFont:
+    """Auto-fit with hard floor; below floor caller must shorten text."""
+    size = start
+    while size > floor:
+        f = _font(size, mono=mono)
+        if draw.textlength(text, font=f) <= max_w:
+            return f
+        size -= 6
+    f = _font(floor, mono=mono)
+    if draw.textlength(text, font=f) > max_w:
+        raise ValueError(f"text does not fit at font floor {floor}: {text!r}")
+    return f
+
+
+def _wrap(draw, text, font, max_w):
+    lines, cur = [], ""
+    for word in text.split():
+        t = f"{cur} {word}".strip()
+        if draw.textlength(t, font=font) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _ease(t: float) -> float:
+    return 1 - (1 - min(max(t, 0), 1)) ** 3
+
+
+def _rr(d, box, r, **kw):
+    d.rounded_rectangle(box, radius=r, **kw)
+
+
+def draw_scene(spec: LessonSpec, scene: Scene, t: float, idx: int) -> Image.Image:
+    """t = progress 0..1 within scene. All important content in safe zone."""
+    assert contrast(INK, BG) >= 4.5 and contrast(INK, PANEL) >= 4.5
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img, "RGBA")
+    # animated background grid (motion, decorative only)
+    off = int(40 * t)
+    for x in range(-80 + off, W, 90):
+        d.line([(x, 0), (x - 300, H)], fill=(255, 255, 255, 14), width=2)
+    x0, x1 = SAFE["left"], W - SAFE["right"]
+    # header: eyebrow + keyword pill (small, rail-clear)
+    d.text((x0, SAFE["top"] + 18), "@dataaimentor", font=_font(36), fill=MUTED)
+    pill = f"Comment {spec.keyword}"
+    pf = _font(32)
+    pw = d.textlength(pill, font=pf) + 44
+    _rr(d, [x1 - pw, SAFE["top"] + 8, x1, SAFE["top"] + 66], 29, fill=ACCENT)
+    d.text((x1 - pw + 22, SAFE["top"] + 20), pill, font=pf, fill=(20, 20, 20))
+    # headline (cover-hook on scene 0)
+    rise = int(46 * (1 - _ease(min(t * 2.2, 1))))
+    hf = _font(92 if idx == 0 else 76)
+    lines = _wrap(d, scene.headline, hf, x1 - x0)
+    if len(lines) > 3:
+        hf = _font(64); lines = _wrap(d, scene.headline, hf, x1 - x0)
+    y = 330 + rise
+    for ln in lines:
+        d.text((x0, y), ln, font=hf, fill=INK); y += int(hf.size * 1.12)
+    d.rectangle([x0, y + 8, x0 + int(180 * _ease(t * 1.6)), y + 20], fill=ACCENT)
+    y += 56
+    if scene.body:
+        bf = _font(44, bold=False)
+        for ln in _wrap(d, scene.body, bf, x1 - x0)[:2]:
+            d.text((x0, y), ln, font=bf, fill=MUTED); y += 56
+        y += 18
+    panel = [x0, y, x1, CAPTION_BAND[0] - 36]
+    _rr(d, panel, 36, fill=PANEL, outline=(70, 86, 140), width=3)
+    _visual(d, scene, panel, max(t, 0.9) if idx == 0 else t)
+    # caption band: narration chunk, <=7 words, safe
+    words = scene.narration.split()
+    chunk = max(1, math.ceil(len(words) / 3))
+    part = min(2, int(t * 3))
+    cap = " ".join(words[part * chunk:(part + 1) * chunk])
+    cf = _font(46)
+    cl = _wrap(d, cap, cf, x1 - x0 - 80)[:2]
+    cy = CAPTION_BAND[0] + 26
+    _rr(d, [x0, CAPTION_BAND[0], x1 - 90, CAPTION_BAND[0] + 44 + 58 * len(cl)], 28,
+        fill=(0, 0, 0, 190))
+    for ln in cl:
+        d.text((x0 + 36, cy), ln, font=cf, fill=INK); cy += 58
+    return img
+
+
+def _visual(d, scene: Scene, panel, t: float) -> None:
+    x0, y0, x1, y1 = panel
+    pad = 44; ix0, ix1 = x0 + pad, x1 - pad
+    if scene.type in ("code", "terminal"):
+        _rr(d, [ix0, y0 + 36, ix1, y1 - 36], 24, fill=CODE_BG)
+        for j, c in enumerate((BAD, ACCENT, GOOD)):
+            d.ellipse([ix0 + 28 + j * 44, y0 + 62, ix0 + 56 + j * 44, y0 + 90], fill=c)
+        shown = max(1, int(len(scene.code) * _ease(t * 1.4)))
+        yy = y0 + 128
+        for line in scene.code[:shown]:
+            f = fit_font(d, line or " ", ix1 - ix0 - 64, 40, floor=30, mono=True)
+            col = GOOD if line.strip().startswith(("#", "--", "✓")) else INK
+            d.text((ix0 + 32, yy), line, font=f, fill=col); yy += max(54, (y1 - y0 - 180) // max(len(scene.code), 1))
+    elif scene.type == "stat":
+        num = scene.stat
+        f = fit_font(d, num, ix1 - ix0, 230, floor=110)
+        tw = d.textlength(num, font=f)
+        scale_y = y0 + 90 + int(30 * (1 - _ease(t * 2)))
+        d.text(((W - tw) / 2, scale_y), num, font=f, fill=ACCENT)
+        lf = _font(46, bold=False)
+        for i, ln in enumerate(_wrap(d, scene.stat_label, lf, ix1 - ix0)[:2]):
+            tw2 = d.textlength(ln, font=lf)
+            d.text(((W - tw2) / 2, y1 - 190 + i * 56), ln, font=lf, fill=MUTED)
+        bw = int((ix1 - ix0) * _ease(t * 1.5))
+        d.rectangle([ix0, y1 - 64, ix0 + bw, y1 - 44], fill=GOOD)
+    elif scene.type in ("flow", "points", "compare", "scenario", "hook", "recap"):
+        items = scene.items or [scene.body or scene.headline]
+        n = len(items)
+        row_h = (y1 - y0 - 72) // max(n, 1)
+        for i, it in enumerate(items):
+            p = _ease(min(max(t * 1.8 - i * 0.18, 0), 1))
+            if p <= 0:
+                continue
+            slide = int(70 * (1 - p))
+            ry = y0 + 40 + i * row_h
+            bad = it.strip().startswith(("✗", "X ", "Before"))
+            good = it.strip().startswith(("✓", "After"))
+            _rr(d, [ix0 + slide, ry, ix1, ry + row_h - 18], 22,
+                fill=(58, 30, 44) if bad else (22, 58, 48) if good else (34, 46, 88))
+            d.ellipse([ix0 + 24 + slide, ry + 22, ix0 + 76 + slide, ry + 74],
+                      fill=BAD if bad else GOOD if good else ACCENT)
+            nf = _font(36)
+            d.text((ix0 + 40 + slide, ry + 28), str(i + 1), font=nf, fill=(15, 15, 25))
+            f = fit_font(d, it, ix1 - ix0 - 150, 52, floor=34)
+            d.text((ix0 + 104 + slide, ry + max(24, row_h//2 - 30)), it, font=f, fill=INK)
+
+
+def render(spec: LessonSpec, out_dir: Path, audio_path: Path,
+           scene_seconds: float = 5.0) -> dict:
+    """Render reel.mp4 + cover.jpg (frame 0.25s). Raises on any defect."""
+    blockers = validate(spec)
+    if blockers:
+        raise ValueError("contract blockers: " + "; ".join(blockers))
+    if not audio_path.exists() or audio_path.stat().st_size < 10_000:
+        raise FileNotFoundError(f"voice audio missing/small: {audio_path} "
+                                "(fail-closed, no tone fallback)")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    frames = out_dir / "frames"; frames.mkdir(exist_ok=True)
+    total = 0
+    for idx, scene in enumerate(spec.scenes):
+        n = int(scene_seconds * FPS)
+        for f in range(n):
+            img = draw_scene(spec, scene, f / max(n - 1, 1), idx)
+            img.save(frames / f"{total:05d}.jpg", quality=88)
+            total += 1
+    cover = out_dir / "cover.jpg"
+    draw_scene(spec, spec.scenes[0], 0.25 / scene_seconds, 0).save(cover, quality=92)
+    video = out_dir / "reel.mp4"
+    cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
+           "-i", str(audio_path), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+           "-r", str(FPS), "-c:a", "aac", "-shortest",
+           "-movflags", "+faststart", str(video)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0 or not video.exists():
+        raise RuntimeError(f"ffmpeg failed: {r.stderr[-800:]}")
+    meta = {"renderer": spec.renderer, "cover": str(cover), "video": str(video),
+            "thumb_offset_ms": 250, "share_to_feed": True, **spec.tags()}
+    (out_dir / "render_meta.json").write_text(json.dumps(meta, indent=2))
+    return meta
