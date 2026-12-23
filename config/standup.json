@@ -1,0 +1,17 @@
+{
+  "standup_time_ist": "16:00-16:30",
+  "daily_from": "2026-12-24",
+  "meet_link": "https://meet.google.com/hsx-pwio-jyo",
+  "meet_link_env": "MEET_LINK",
+  "chair": "ceo",
+  "facilitator_bot": "Data AI Mentor Agents",
+  "channel": "data/agent_channel/channel.jsonl",
+  "minutes_dir": "data/agent_channel/standups",
+  "every_agent_named_turn": [
+    "target",
+    "done",
+    "blocker",
+    "need"
+  ],
+  "ceo_directives_override_agent_plans": true
+}
