@@ -1,0 +1,26 @@
+name: CEO directive
+description: CEO input to the AI agent channel (agents poll, route, execute, verify)
+title: "[CEO] "
+labels: ["ceo-directive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CEO member input for the agent common channel. Agents poll
+        `ceo-directive` issues, post them to the channel as author=ceo,
+        assign an owner + deadline, execute, and report back.
+  - type: textarea
+    id: directive
+    attributes:
+      label: Directive / input
+      description: Mention agents like @hook_agent. CEO directive overrides agent plans.
+      placeholder: "@hook_agent fix opening hook by tomorrow, priority"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [message, decision, strategy, task, blocker]
+    validations:
+      required: true
