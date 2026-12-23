@@ -485,3 +485,13 @@ exact-phrase web verify, similarity, trademark/music checks; issues
 rectified by owner agent via channel, loop max 3, re-QA, CEO only if
 unresolved; wired as guides_lesson qa.copyright_gate. Skills
 research-scout + copyright-qa. Open-source/free only, guides untouched.
+
+### Competitor intelligence amendment (24 Dec 2026)
+Owner: agents read own + competitor Instagram content/analytics; some
+rivals ~30 posts, 700+ followers. `competitor_intel/` MCP competitor_tool
+(analytics_feedback/topic_scout): Meta Business Discovery public
+professional accounts, followers/post + low-posts/high-followers flag,
+cadence, keyword/hook/format teardown, outliers, channel brief to
+hook/script/design/analytics. Own = Meta Graph insights primary (Windsor
+rejected). Instaloader/gallery-dl/yt-dlp fallback OFF, no login scraping.
+Docs: docs/COMPETITOR_INTEL.md. Guides untouched.
