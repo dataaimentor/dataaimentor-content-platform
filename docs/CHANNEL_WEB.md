@@ -1,9 +1,11 @@
 # Private Agent Channel (CEO-only, GitHub-connected)
 
-GitHub Pages is public and cannot authenticate anyone, so Pages now
-serves only a **locked landing page with no channel data**. The real
-channel runs on a host you control, signs you in with GitHub, and only
-allows `@dataaimentor` (allowlist) to read or post.
+GitHub Pages is public and cannot authenticate anyone. Until the
+private host URL is live verified, Pages serves the **read-only
+channel** (banner: private host pending) so the CEO does not lose
+access on refresh; do not lock Pages before then. The private channel
+runs on a host you control, signs you in with GitHub, and only allows
+`@dataaimentor` (allowlist) to read or post.
 
 > Honesty note: the repo itself is currently public, so
 > `data/agent_channel/channel.jsonl` is still readable on GitHub by

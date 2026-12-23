@@ -7,11 +7,14 @@ def test_private_channel_no_public_post_or_data():
     assert "msgs.map(m=>msgHTML" in h  # flat: thread replies not dropped
     assert "roots=msgs.filter" not in h
     assert 'id="showing"' in h
-    # Public Pages: locked landing, no channel data fetch, no POST.
+    # Pages read-only restored until private host live verified: no lock,
+    # raw channel fetch, CEO directive buttons, no POST/token on Pages.
     assert 'location.hostname.endsWith("github.io")' in h
-    assert "raw.githubusercontent" not in h
-    assert "loadStatic" not in h
+    assert "Agent Channel is private" not in h
+    assert "privateBanner" in h and "Private host pending" in h
+    assert "raw.githubusercontent" in h and "loadStatic" in h
+    assert "ceoIssue" in h
     assert 'id="token"' not in h
     assert "ceoToken" not in h
-    assert "setInterval(()=>refresh(false),10000)" in h
+    assert "setInterval(()=>refresh(false),15000)" in h
     assert "new EventSource" in h

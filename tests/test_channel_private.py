@@ -168,11 +168,12 @@ def test_github_live_state_freshness_and_ceo_sync(tmp_path):
     assert any(m == "PUT" and "/contents/" in u for m, u, _ in calls)
 
 
-def test_public_pages_locked_no_data_fetch():
+def test_public_pages_readonly_until_private_live():
     html = (Path(__file__).resolve().parents[1]
             / "dashboard/channel.html").read_text()
     assert 'location.hostname.endsWith("github.io")' in html
-    assert "raw.githubusercontent" not in html
-    assert "loadStatic" not in html
-    assert "setInterval(()=>refresh(false),10000)" in html
+    assert "Agent Channel is private" not in html
+    assert "raw.githubusercontent" in html and "loadStatic" in html
+    assert "privateBanner" in html
+    assert "setInterval(()=>refresh(false),15000)" in html
     assert 'id="fresh"' in html and "STALE" in html
