@@ -31,7 +31,7 @@ except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
 DEFAULT_CHANNEL_PATH = Path("data/agent_channel/channel.jsonl")
-MESSAGE_TYPES = {"message", "task", "blocker", "decision", "standup", "action"}
+MESSAGE_TYPES = {"message", "task", "blocker", "decision", "standup", "action", "strategy"}
 CLOSED_STATUSES = {"done", "resolved", "closed", "cancelled", "canceled"}
 MANAGEMENT_MONITOR = "management_monitor"
 CEO = "ceo"
