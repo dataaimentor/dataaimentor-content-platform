@@ -1,0 +1,30 @@
+name: Analytics ingest (daily)
+
+on:
+  schedule:
+    - cron: "45 3 * * *"   # 09:15 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ingest Instagram analytics
+        env:
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python scripts/ingest_analytics.py
+      - name: Commit history if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/registry/analytics_history.json data/agent_channel/channel.jsonl
+          git diff --cached --quiet || git commit -m "chore(analytics): daily ingest [skip ci]"
+          git push
