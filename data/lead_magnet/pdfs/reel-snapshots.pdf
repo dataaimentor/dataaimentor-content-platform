@@ -1,0 +1,214 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 555 >>
+stream
+BT /F2 20 Tf 56 756 Td (dbt Snapshots vs Incremental Models for SCDs Guide) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (A per-Reel guide from Data AI Mentor \(@dataaimentor\).) Tj ET
+BT /F1 11 Tf 56 684 Td (Comment SNAPSHOTS on the Reel and this PDF is sent to your DMs.) Tj ET
+BT /F1 11 Tf 56 652 Td (Inside: the concept, a worked example, mistakes to avoid,) Tj ET
+BT /F1 11 Tf 56 636 Td (a production checklist and interview questions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 1 of 10) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 619 >>
+stream
+BT /F2 20 Tf 56 756 Td (Contents) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (3. Why this matters) Tj ET
+BT /F1 11 Tf 56 700 Td (4. The concept: dbt Snapshots vs Incremental Models for SCDs) Tj ET
+BT /F1 11 Tf 56 684 Td (5. Worked example) Tj ET
+BT /F1 11 Tf 56 668 Td (6. The Reel, step by step) Tj ET
+BT /F1 11 Tf 56 652 Td (7. Mistakes to avoid) Tj ET
+BT /F1 11 Tf 56 636 Td (8. Production checklist) Tj ET
+BT /F1 11 Tf 56 620 Td (9. Interview questions) Tj ET
+BT /F1 11 Tf 56 604 Td (10. References) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 2 of 10) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 424 >>
+stream
+BT /F2 20 Tf 56 756 Td (Why this matters) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (SNAPSHOTS are slower than incremental for SCDs) Tj ET
+BT /F1 11 Tf 56 684 Td (Understand when to use dbt snapshots versus incremental models to implement slowly changing) Tj ET
+BT /F1 11 Tf 56 668 Td (dimensions \(SCDs\).) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 3 of 10) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 965 >>
+stream
+BT /F2 20 Tf 56 756 Td (The concept: dbt Snapshots vs Incremental Models for SCDs) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (In dbt, snapshots capture pointintime state of rows and are ideal for slowly changing) Tj ET
+BT /F1 11 Tf 56 700 Td (dimensions \(SCDs\) where the source data changes infrequently, while incremental models) Tj ET
+BT /F1 11 Tf 56 684 Td (process new or updated rows on each run, allowing finegrained control over SCD logic using) Tj ET
+BT /F1 11 Tf 56 668 Td (merge statements; choosing between snapshots and incremental models depends on data volume,) Tj ET
+BT /F1 11 Tf 56 652 Td (update frequency, and desired maintainability of SCD transformations.) Tj ET
+BT /F1 11 Tf 56 620 Td (- dbt snapshots for slowly changing dimensions \(SCDs\)) Tj ET
+BT /F1 11 Tf 56 588 Td (- incremental models for SCD type 2 implementations) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 4 of 10) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 780 >>
+stream
+BT /F2 20 Tf 56 756 Td (Worked example) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (The script demonstrates invoking dbt to execute a snapshot model versus an incremental) Tj ET
+BT /F1 11 Tf 56 700 Td (model, highlighting the operational difference when handling SCDs.) Tj ET
+BT /F1 11 Tf 56 668 Td (Worked example \(python\):) Tj ET
+BT /F1 11 Tf 56 636 Td (import dbt.main) Tj ET
+BT /F1 11 Tf 56 604 Td (def run_snapshot\(\):) Tj ET
+BT /F1 11 Tf 56 572 Td (dbt.main\(['run', '--models', 'stg_customers_snapshot']\)) Tj ET
+BT /F1 11 Tf 56 540 Td (def run_incremental\(\):) Tj ET
+BT /F1 11 Tf 56 508 Td (dbt.main\(['run', '--models', 'stg_customers_incremental']\)) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 5 of 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1034 >>
+stream
+BT /F2 20 Tf 56 756 Td (The Reel, step by step) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- 3 fixes. Locked.: We unlock them one by one) Tj ET
+BT /F1 11 Tf 56 684 Td (- Fix 1 unlocked: Now open: Snapshot Speed) Tj ET
+BT /F1 11 Tf 56 652 Td (- Snapshot Speed: Full row capture on each run leads to higher compute costs) Tj ET
+BT /F1 11 Tf 56 620 Td (- Fix 2 unlocked: Now open: Incremental Flexibility) Tj ET
+BT /F1 11 Tf 56 588 Td (- Incremental Flexibility: Processes only changed rows, reducing execution time) Tj ET
+BT /F1 11 Tf 56 556 Td (- Fix 3 unlocked: Now open: Decision Checklist) Tj ET
+BT /F1 11 Tf 56 524 Td (- Decision Checklist: Choose snapshots for simple, lowvolume SCDs; incremental for complex,) Tj ET
+BT /F1 11 Tf 56 508 Td (highvolume) Tj ET
+BT /F1 11 Tf 56 476 Td (- All unlocked: Understand when to use dbt snapshots versus incremental models to implement) Tj ET
+BT /F1 11 Tf 56 460 Td (slowly) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 6 of 10) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 345 >>
+stream
+BT /F2 20 Tf 56 756 Td (Mistakes to avoid) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Using snapshots for highfrequency updates which can cause large snapshot tables and slower) Tj ET
+BT /F1 11 Tf 56 700 Td (query performance) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 7 of 10) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 743 >>
+stream
+BT /F2 20 Tf 56 756 Td (Production checklist) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- [ ] I can explain dbt snapshots for slowly changing dimensions \(SCDs\) without looking it) Tj ET
+BT /F1 11 Tf 56 700 Td (up.) Tj ET
+BT /F1 11 Tf 56 668 Td (- [ ] I can explain incremental models for SCD type 2 implementations without looking it up.) Tj ET
+BT /F1 11 Tf 56 636 Td (- [ ] Understand when to use dbt snapshots versus incremental models to implement slowly) Tj ET
+BT /F1 11 Tf 56 620 Td (changing dimensions \(SCDs\).) Tj ET
+BT /F1 11 Tf 56 588 Td (- [ ] I ran the worked example and changed one input to see what breaks.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 8 of 10) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1063 >>
+stream
+BT /F2 20 Tf 56 756 Td (Interview questions) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (Q: Explain dbt Snapshots vs Incremental Models for SCDs to a new teammate in two minutes.) Tj ET
+BT /F1 11 Tf 56 700 Td (What do you say first?) Tj ET
+BT /F1 11 Tf 56 668 Td (Q: How does dbt snapshots for slowly changing dimensions \(SCDs\) behave under production) Tj ET
+BT /F1 11 Tf 56 652 Td (load, and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 620 Td (Q: How does incremental models for SCD type 2 implementations behave under production load,) Tj ET
+BT /F1 11 Tf 56 604 Td (and how would you prove it?) Tj ET
+BT /F1 11 Tf 56 572 Td (Q: A teammate hits this in review: "Using snapshots for highfrequency updates which can) Tj ET
+BT /F1 11 Tf 56 556 Td (cause large snapshot tables and slower query performance" How do you catch and fix it?) Tj ET
+BT /F1 11 Tf 56 524 Td (Prepare one concrete production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 9 of 10) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 396 >>
+stream
+BT /F2 20 Tf 56 756 Td (References) Tj ET
+0.10 0.62 0.35 rg 56 742 500 3 re f 0 0 0 rg
+BT /F1 11 Tf 56 716 Td (- Snapshots: https://docs.getdbt.com/docs/building-a-dbt-project/snapshots) Tj ET
+BT /F1 11 Tf 56 684 Td (- Incremental Models: https://docs.getdbt.com/docs/building-a-dbt-project/incremental-models) Tj ET
+BT /F1 9 Tf 56 40 Td (Data AI Mentor - comment SNAPSHOTS - page 10 of 10) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 23 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+24 0 obj
+<< /Type /Catalog /Pages 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000760 00000 n 
+0000000897 00000 n 
+0000001567 00000 n 
+0000001704 00000 n 
+0000002179 00000 n 
+0000002316 00000 n 
+0000003332 00000 n 
+0000003470 00000 n 
+0000004302 00000 n 
+0000004441 00000 n 
+0000005528 00000 n 
+0000005667 00000 n 
+0000006064 00000 n 
+0000006203 00000 n 
+0000006998 00000 n 
+0000007137 00000 n 
+0000008253 00000 n 
+0000008392 00000 n 
+0000008840 00000 n 
+0000008979 00000 n 
+0000009099 00000 n 
+trailer
+<< /Size 25 /Root 24 0 R >>
+startxref
+9150
+%%EOF

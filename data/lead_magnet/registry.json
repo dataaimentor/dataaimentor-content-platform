@@ -104,6 +104,14 @@
       "pages": 11,
       "content_id": "cnt-4418a81f4e",
       "date": "2026-12-23"
+    },
+    {
+      "keyword": "SNAPSHOTS",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-snapshots.pdf",
+      "title": "dbt Snapshots vs Incremental Models for SCDs Guide",
+      "pages": 10,
+      "content_id": "cnt-477a0d7931",
+      "date": "2026-12-23"
     }
   ]
 }

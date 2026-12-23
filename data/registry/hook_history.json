@@ -140,6 +140,13 @@
       "hook": "Can you solve this in one query?",
       "hook_pattern": "challenge",
       "at": "2026-12-23T03:19:01+00:00"
+    },
+    {
+      "content_id": "cnt-477a0d7931",
+      "topic": "dbt Snapshots vs Incremental Models for SCDs",
+      "hook": "SNAPSHOTS are slower than incremental for SCDs",
+      "hook_pattern": "mistake",
+      "at": "2026-12-23T12:08:20+00:00"
     }
   ]
 }

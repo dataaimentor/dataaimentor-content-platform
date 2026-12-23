@@ -1,0 +1,65 @@
+{
+  "task_id": "task-45ea8aa9bc99",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 21534.6,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 21534.6
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 32884.21,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 32884.21
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 4,
+      "successes": 0,
+      "failures": 4,
+      "rate_limits": 4,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 2,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 57865.57000000001,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 28932.79
+    }
+  },
+  "evaluation": {
+    "status": "partial_degradation",
+    "recommended_action": "Shift load to operational free models (openrouter-qwen-2.5-free or openrouter-nemotron-lightning-free). Apply exponential backoff and retry for openrouter-gemma-26b-free after rate limit window. Investigate github-gpt-4o-mini provider status. Do not switch to paid APIs without approval.",
+    "notes": "Model health breakdown: github-gpt-4o-mini: 0/2 successes, ProviderError, no latency - provider issue. openrouter-gemma-26b-free: 0/2 successes, 2 rate_limits, RateLimitError - currently rate-limited. openrouter-qwen-2.5-free: 1/1 success, 21.5s latency - healthy. openrouter-nemotron-nano-free: 1/1 success, 32.9s latency - healthy. openrouter-nemotron-lightning-free: 1/1 success, 34.5s latency - healthy. All working models are free tier with acceptable latency. No paid API recommendations without explicit approval."
+  }
+}

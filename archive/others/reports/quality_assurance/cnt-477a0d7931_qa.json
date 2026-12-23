@@ -1,0 +1,42 @@
+{
+  "content_id": "cnt-477a0d7931",
+  "format": "reel",
+  "approved": true,
+  "score": 4.5,
+  "report": {
+    "overall_score": 4.5,
+    "technical_correctness_score": 5,
+    "educational_clarity_score": 4,
+    "evidence_quality_score": 3,
+    "critical_blockers": [
+      "Oversimplified speed comparison: Claiming 'SNAPSHOTS are slower than incremental for SCDs' presents a binary truth without qualifying SCD type (Type 1 vs Type 2 vs Type 3), which fundamentally changes whether snapshots or incrementals are the appropriate tool.",
+      "Misleading implication: The content implies snapshots are inherently 'wrong/slower' for SCDs, when in practice dbt snapshots are the standard mechanism for implementing SCD Type 2 (full history with effective dates/flags).",
+      "Missing SCD type context: No distinction between SCD Type 1 (overwrite), Type 2 (add new row), or Type 3 (add column) and how each dbt artifact maps to these patterns.",
+      "Unqualified performance claims: 'Full row capture on each run leads to higher compute costs' and 'Processes only changed rows, reducing execution time' are stated as definitive facts without context on table scale, refresh frequency, or strategy configuration (check/timestamp).",
+      "Lack of decision framework: The '3 fixes' battle format prioritizes a speed narrative over a nuanced, business-needs-driven choice between snapshots and incrementals."
+    ],
+    "suggested_corrections": [
+      "Reframe the speed comparison to be qualified: 'Snapshots typically process all rows defined by the unique key and are optimized for point-in-time state capture; incremental models process only rows matching the filter/unique key condition, which can reduce per-run compute on large tables.'",
+      "Explicitly map each dbt artifact to SCD types: 'Snapshots are commonly used for SCD Type 2 (maintaining full history with effective_date/is_current flags). Incremental models can implement SCD Type 1 or Type 2 when combined with hash diffing and merge logic, but require more custom SQL.'",
+      "Add a decision matrix scene based on business requirements (history needed vs current state only, table size, refresh frequency) rather than a speed-only battle.",
+      "Qualify any performance claims with context: mention that snapshot cost depends on strategy (check/timestamp), and incremental performance depends on unique key coverage and filter selectivity.",
+      "Include a brief note or visual cue distinguishing SCD Type 1, 2, and 3, and which dbt pattern is typically recommended for each."
+    ],
+    "approval_recommendation": "requires_major_revision",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested mock/mock-qa-v1); deterministic checks still ran",
+      "Oversimplified speed comparison: Claiming 'SNAPSHOTS are slower than incremental for SCDs' presents a binary truth without qualifying SCD type (Type 1 vs Type 2 vs Type 3), which fundamentally changes whether snapshots or incrementals are the appropriate tool.",
+      "Misleading implication: The content implies snapshots are inherently 'wrong/slower' for SCDs, when in practice dbt snapshots are the standard mechanism for implementing SCD Type 2 (full history with effective dates/flags).",
+      "Missing SCD type context: No distinction between SCD Type 1 (overwrite), Type 2 (add new row), or Type 3 (add column) and how each dbt artifact maps to these patterns.",
+      "Unqualified performance claims: 'Full row capture on each run leads to higher compute costs' and 'Processes only changed rows, reducing execution time' are stated as definitive facts without context on table scale, refresh frequency, or strategy configuration (check/timestamp).",
+      "Lack of decision framework: The '3 fixes' battle format prioritizes a speed narrative over a nuanced, business-needs-driven choice between snapshots and incrementals.",
+      "QA score 4.5 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

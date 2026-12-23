@@ -1,0 +1,74 @@
+{
+  "plan_id": "plan_dbt-snapshots-incremental-scds-001_521cbd",
+  "topic": "dbt Snapshots vs Incremental Models for SCDs",
+  "brief_id": "dbt-snapshots-incremental-scds-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Problem/Solution",
+    "hook": "SNAPSHOTS are slower than incremental for SCDs",
+    "target_audience": "Intermediate dbt practitioners",
+    "learning_objective": "Determine when to use dbt snapshots versus incremental models for slowly changing dimensions (SCDs).",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "Blog article",
+      "GitHub gist"
+    ],
+    "rework_rationale": "No QA feedback; content aligns with all specified requirements.",
+    "motion_cards": [
+      {
+        "title": "Snapshot Speed",
+        "body": "Full row capture on each run leads to higher compute costs.",
+        "terminal_lines": [
+          "dbt snapshot --select my_model",
+          "dbt run --models my_model"
+        ]
+      },
+      {
+        "title": "Incremental Flexibility",
+        "body": "Processes only changed rows, reducing execution time.",
+        "terminal_lines": [
+          "dbt run --select my_model",
+          "dbt run --models my_model"
+        ]
+      },
+      {
+        "title": "Decision Checklist",
+        "body": "Choose snapshots for simple, low‑volume SCDs; incremental for complex, high‑volume.",
+        "terminal_lines": [
+          "dbt snapshot --full-refresh",
+          "dbt run --models my_model"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SNAPSHOTS",
+    "hook_type": "unpopular_opinion"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

@@ -213,6 +213,24 @@
    "combo_id": "u909280499",
    "position": 64,
    "content_id": "cnt-4418a81f4e"
+  },
+  {
+   "hue": 17,
+   "scheme": "triadic",
+   "format": "kinetic",
+   "font": "caveat-plex",
+   "layout": "center-stage",
+   "mascot": "spark",
+   "cta": "split-cta",
+   "pace": 1.0,
+   "anim": 2,
+   "sticker_pack": "ransom-tiles",
+   "theme": "light-pastel",
+   "topic": "dbt Snapshots vs Incremental Models for SCDs",
+   "archetype": "Problem/Solution",
+   "combo_id": "u999020801",
+   "position": 65,
+   "content_id": "cnt-477a0d7931"
   }
  ]
 }

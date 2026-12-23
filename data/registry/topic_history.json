@@ -847,6 +847,14 @@
       "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
       "concept_fingerprint": "a3c667fe53f8e2b4",
       "recorded_at": "2026-12-23T03:16:11.976234+00:00"
+    },
+    {
+      "content_id": "cnt-477a0d7931",
+      "topic": "dbt Snapshots vs Incremental Models for SCDs",
+      "category": "dbt",
+      "learning_objective": "Understand when to use dbt snapshots versus incremental models to implement slowly changing dimensions (SCDs).",
+      "concept_fingerprint": "ce964c9667b9debe",
+      "recorded_at": "2026-12-23T12:02:50.377863+00:00"
     }
   ],
   "version": "1.0"

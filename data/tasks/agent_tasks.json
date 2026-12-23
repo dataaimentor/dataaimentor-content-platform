@@ -20672,6 +20672,237 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-4770aa94e54d",
+      "idempotency_key": "research_agent:research_topic:66392fac",
+      "created_at": "2026-12-23T12:01:41.063252+00:00",
+      "updated_at": "2026-12-23T12:02:17.326408+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "dbt Snapshots vs Incremental Models for SCDs",
+        "category": "dbt"
+      },
+      "output_ref": {
+        "brief_id": "dbt-snapshots-incremental-scds-001",
+        "topic": "dbt Snapshots vs Incremental Models for SCDs",
+        "category": "dbt",
+        "target_audience": "data analysts and data engineers working with dbt pipelines",
+        "learning_objective": "Understand when to use dbt snapshots versus incremental models to implement slowly changing dimensions (SCDs).",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "dbt snapshots for slowly changing dimensions (SCDs)",
+          "incremental models for SCD type 2 implementations"
+        ],
+        "technical_explanation": "In dbt, snapshots capture point‑in‑time state of rows and are ideal for slowly changing dimensions (SCDs) where the source data changes infrequently, while incremental models process new or updated rows on each run, allowing fine‑grained control over SCD logic using merge statements; choosing between snapshots and incremental models depends on data volume, update frequency, and desired maintainability of SCD transformations.",
+        "practical_example": {
+          "language": "python",
+          "code": "import dbt.main\n\ndef run_snapshot():\n    dbt.main(['run', '--models', 'stg_customers_snapshot'])\n\ndef run_incremental():\n    dbt.main(['run', '--models', 'stg_customers_incremental'])\n",
+          "explanation": "The script demonstrates invoking dbt to execute a snapshot model versus an incremental model, highlighting the operational difference when handling SCDs."
+        },
+        "common_mistakes": [
+          "Using snapshots for high‑frequency updates which can cause large snapshot tables and slower query performance"
+        ],
+        "official_references": [
+          {
+            "title": "Snapshots",
+            "url": "https://docs.getdbt.com/docs/building-a-dbt-project/snapshots",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Incremental Models",
+            "url": "https://docs.getdbt.com/docs/building-a-dbt-project/incremental-models",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Shows side‑by‑side comparison of snapshot and incremental approaches for SCDs, helping teams decide based on update frequency and data size.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-423d0e521cbd",
+      "idempotency_key": "content_strategy_agent:plan_content:cf4b9080",
+      "created_at": "2026-12-23T12:02:17.368447+00:00",
+      "updated_at": "2026-12-23T12:02:50.336848+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dbt-snapshots-incremental-scds-001",
+          "topic": "dbt Snapshots vs Incremental Models for SCDs",
+          "category": "dbt",
+          "target_audience": "data analysts and data engineers working with dbt pipelines",
+          "learning_objective": "Understand when to use dbt snapshots versus incremental models to implement slowly changing dimensions (SCDs).",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "dbt snapshots for slowly changing dimensions (SCDs)",
+            "incremental models for SCD type 2 implementations"
+          ],
+          "technical_explanation": "In dbt, snapshots capture point‑in‑time state of rows and are ideal for slowly changing dimensions (SCDs) where the source data changes infrequently, while incremental models process new or updated rows on each run, allowing fine‑grained control over SCD logic using merge statements; choosing between snapshots and incremental models depends on data volume, update frequency, and desired maintainability of SCD transformations.",
+          "practical_example": {
+            "language": "python",
+            "code": "import dbt.main\n\ndef run_snapshot():\n    dbt.main(['run', '--models', 'stg_customers_snapshot'])\n\ndef run_incremental():\n    dbt.main(['run', '--models', 'stg_customers_incremental'])\n",
+            "explanation": "The script demonstrates invoking dbt to execute a snapshot model versus an incremental model, highlighting the operational difference when handling SCDs."
+          },
+          "common_mistakes": [
+            "Using snapshots for high‑frequency updates which can cause large snapshot tables and slower query performance"
+          ],
+          "official_references": [
+            {
+              "title": "Snapshots",
+              "url": "https://docs.getdbt.com/docs/building-a-dbt-project/snapshots",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Incremental Models",
+              "url": "https://docs.getdbt.com/docs/building-a-dbt-project/incremental-models",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Shows side‑by‑side comparison of snapshot and incremental approaches for SCDs, helping teams decide based on update frequency and data size.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Problem/Solution",
+        "hook": "SNAPSHOTS are slower than incremental for SCDs",
+        "target_audience": "Intermediate dbt practitioners",
+        "learning_objective": "Determine when to use dbt snapshots versus incremental models for slowly changing dimensions (SCDs).",
+        "companion_formats": [
+          "PDF cheat sheet",
+          "Blog article",
+          "GitHub gist"
+        ],
+        "rework_rationale": "No QA feedback; content aligns with all specified requirements.",
+        "motion_cards": [
+          {
+            "title": "Snapshot Speed",
+            "body": "Full row capture on each run leads to higher compute costs.",
+            "terminal_lines": [
+              "dbt snapshot --select my_model",
+              "dbt run --models my_model"
+            ]
+          },
+          {
+            "title": "Incremental Flexibility",
+            "body": "Processes only changed rows, reducing execution time.",
+            "terminal_lines": [
+              "dbt run --select my_model",
+              "dbt run --models my_model"
+            ]
+          },
+          {
+            "title": "Decision Checklist",
+            "body": "Choose snapshots for simple, low‑volume SCDs; incremental for complex, high‑volume.",
+            "terminal_lines": [
+              "dbt snapshot --full-refresh",
+              "dbt run --models my_model"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SNAPSHOTS",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-45ea8aa9bc99",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:99a5eb72",
+      "created_at": "2026-12-23T12:08:20.511956+00:00",
+      "updated_at": "2026-12-23T12:08:49.201462+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 21534.6,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 21534.6
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 32884.21,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 32884.21
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 34468.3,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 34468.3
+          }
+        }
+      },
+      "output_ref": {
+        "status": "partial_degradation",
+        "recommended_action": "Shift load to operational free models (openrouter-qwen-2.5-free or openrouter-nemotron-lightning-free). Apply exponential backoff and retry for openrouter-gemma-26b-free after rate limit window. Investigate github-gpt-4o-mini provider status. Do not switch to paid APIs without approval.",
+        "notes": "Model health breakdown: github-gpt-4o-mini: 0/2 successes, ProviderError, no latency - provider issue. openrouter-gemma-26b-free: 0/2 successes, 2 rate_limits, RateLimitError - currently rate-limited. openrouter-qwen-2.5-free: 1/1 success, 21.5s latency - healthy. openrouter-nemotron-nano-free: 1/1 success, 32.9s latency - healthy. openrouter-nemotron-lightning-free: 1/1 success, 34.5s latency - healthy. All working models are free tier with acceptable latency. No paid API recommendations without explicit approval."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"
