@@ -64,3 +64,24 @@ def test_fb_gate_reask_once_then_deliver():
     status, reply = dm.advance(e, "ok")
     assert status == "delivered" and "reel-a.pdf" in reply
     assert dm.advance({"status": "delivered", "pdf_url": "u"}, "x") == ("delivered", None)
+
+def test_seeded_optimizing_registry_blocks_duplicate():
+    import json, pathlib
+    reg = json.loads(pathlib.Path("data/crosspost/registry.json").read_text())
+    tag = "reel-2026-12-23-optimizing-spark-job-with-parquet-partit"
+    for platform in ("facebook", "threads"):
+        rec = reg[f"{tag}:{platform}"]
+        assert rec["status"] == "published" and rec["keyword"] == "OPTIMIZING"
+        assert rec["pdf_url"].endswith("reel-optimizing.pdf")
+    assert reg[f"{tag}:facebook"]["id"] == "1184682484270894"
+
+def test_fb_poller_dry_run_idle_without_secrets():
+    import os
+    old = {k: os.environ.pop(k, None) for k in
+           ("FB_PAGE_ID", "FB_PAGE_ACCESS_TOKEN")}
+    try:
+        assert "dry-run" in dm.run(dry_run=True)[0]
+        assert "dry-run" in dm.run(dry_run=False)[0]  # no secrets = idle
+    finally:
+        for k, v in old.items():
+            if v is not None: os.environ[k] = v
