@@ -122,6 +122,38 @@ TOOLS = [
          "connector": {"type": "string"}, "tool": {"type": "string"},
          "arguments": {"type": "object"}},
          "required": ["connector", "tool"]}},
+    {"name": "poster_tool",
+     "description": "Poster design MCP: render_poster/palette_contrast/suggest_palette/font_catalog/icon_catalog/thumbnail_score/ocr_check/asset_search/remove_background/design_poster (maker+critic loop)",
+     "inputSchema": {"type": "object", "properties": {
+         "tool": {"type": "string"}, "arguments": {"type": "object"}},
+         "required": ["tool"]}},
+    {"name": "channel_post",
+     "description": "Post to common agent channel (message/task/blocker/decision)",
+     "inputSchema": {"type": "object", "properties": {
+         "author": {"type": "string"}, "body": {"type": "string"},
+         "type": {"type": "string"}, "mentions": {"type": "array"}},
+         "required": ["author", "body"]}},
+    {"name": "channel_read",
+     "description": "Read common agent channel / open tasks / open blockers",
+     "inputSchema": {"type": "object", "properties": {
+         "limit": {"type": "integer"}, "thread_id": {"type": "string"}}}},
+    {"name": "standup_generate",
+     "description": "Daily 16:00 IST standup: 20 agents target/done/blocker/need, managers, actions, minutes, TTS script, Meet link",
+     "inputSchema": {"type": "object", "properties": {
+         "date": {"type": "string"}, "meet_link": {"type": "string"}}}},
+    {"name": "meet_tool",
+     "description": "Meet facilitator MCP: meet_join/meet_speak/meet_chat_post/meet_chat_read/meet_listen_transcript/meet_present/meet_leave/meet_minutes (dry-run default)",
+     "inputSchema": {"type": "object", "properties": {
+         "tool": {"type": "string"}, "arguments": {"type": "object"}},
+         "required": ["tool"]}},
+    {"name": "ceo_directive",
+     "description": "Parse CEO speech/chat into directives, assign owner+deadline in channel (overrides agent plans)",
+     "inputSchema": {"type": "object", "properties": {
+         "text": {"type": "string"}}, "required": ["text"]}},
+    {"name": "autonomy_cycle",
+     "description": "Detect failures/analytics drops, create owned channel tasks, gated fix loop, learn outcomes (no Muse inference)",
+     "inputSchema": {"type": "object", "properties": {
+         "dry_run": {"type": "boolean"}}}},
 ]
 
 RESOURCES = [
@@ -236,6 +268,44 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
                     str(args.get("connector", ""))) as client:
                 return {"result": client.call_tool(
                     str(args.get("tool", "")), args.get("arguments") or {})}
+        if name == "poster_tool":
+            from content_platform.poster_design import tools as poster_tools
+            from content_platform.poster_design.agents import design_poster
+            tool = str(args.get("tool", ""))
+            if tool == "design_poster":
+                return design_poster(args.get("arguments") or {})
+            return poster_tools.call_tool(tool, args.get("arguments") or {})
+        if name in {"channel_post", "channel_read", "standup_generate",
+                    "ceo_directive"}:
+            from content_platform.agent_channel.channel import AgentChannel
+            channel = AgentChannel(REPO_ROOT / "data/agent_channel/channel.jsonl")
+            if name == "channel_post":
+                return channel.post_message(
+                    str(args.get("author", "")), str(args.get("body", "")),
+                    type=str(args.get("type") or "message"),
+                    mentions=args.get("mentions") or [])
+            if name == "channel_read":
+                return {"messages": channel.read_channel(
+                            limit=int(args.get("limit") or 50),
+                            thread_id=args.get("thread_id")),
+                        "open_tasks": channel.open_tasks(),
+                        "open_blockers": channel.open_blockers()}
+            if name == "standup_generate":
+                from content_platform.agent_channel.standup import generate_standup
+                return generate_standup(args.get("date"), channel,
+                                        meet_link=args.get("meet_link"))
+            from content_platform.autonomy.ceo import (assign_directives,
+                                                       parse_ceo_directives)
+            directives = parse_ceo_directives(str(args.get("text", "")),
+                                              known_agents=set(AGENTS_BY_ID))
+            return {"assigned": assign_directives(channel, directives)}
+        if name == "meet_tool":
+            from content_platform.autonomy import meet_bot
+            return meet_bot.call_tool(str(args.get("tool", "")),
+                                      args.get("arguments") or {})
+        if name == "autonomy_cycle":
+            from content_platform.autonomy.loop import run_autonomy_cycle
+            return run_autonomy_cycle(dry_run=bool(args.get("dry_run", True)))
     except (McpError, ValueError, KeyError) as exc:
         return {"error": str(exc)}
     return {"error": f"unknown tool {name}"}

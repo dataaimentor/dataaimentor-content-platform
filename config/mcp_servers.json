@@ -115,6 +115,28 @@
       "env_keys": [],
       "enabled": true,
       "purpose": "Python MCP for AI agents + external connectors: agent registry, department managers/groups, task dispatch with replica scaling, blackboard, connector proxy"
+    },
+    "poster-design": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_agent_server"
+      ],
+      "env_keys": [],
+      "enabled": true,
+      "purpose": "Poster design MCP tools: render_poster, palette_contrast, suggest_palette, font_catalog, icon_catalog, thumbnail_score, ocr_check, asset_search (Openverse CC), remove_background (rembg optional)"
+    },
+    "agent-standup": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_agent_server"
+      ],
+      "env_keys": [
+        "MEET_LINK"
+      ],
+      "enabled": true,
+      "purpose": "Common channel + daily 16:00 IST standup + Meet facilitator tools: channel_post/read, create_task, claim_task, resolve_blocker, standup_generate, meet_join/speak/chat/listen/present/leave, ceo_directive"
     }
   }
 }
