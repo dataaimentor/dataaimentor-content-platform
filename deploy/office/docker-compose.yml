@@ -1,0 +1,20 @@
+# Free/open-source office voice host. Run on user PC or small Linux server
+# that stays on at 16:00 IST. GitHub Actions cannot hold live Meet voice.
+services:
+  office-voice:
+    build: .
+    container_name: dataaimentor-office-voice
+    restart: unless-stopped
+    environment:
+      MEET_LINK: ${MEET_LINK:-https://meet.google.com/hsx-pwio-jyo}
+      DISPLAY: :99
+      PULSE_SERVER: unix:/run/user/1000/pulse/native
+    volumes:
+      - ../../data:/app/data
+      - /run/user/1000/pulse:/run/user/1000/pulse
+    command: ["bash", "deploy/office/entrypoint.sh"]
+    healthcheck:
+      test: ["CMD", "python3", "scripts/office.py", "health"]
+      interval: 5m
+      timeout: 30s
+      retries: 3

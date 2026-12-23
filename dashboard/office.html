@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Office · Data AI Mentor</title>
+<style>body{font-family:system-ui;margin:0;background:#0f1220;color:#eef}header,main{max-width:1100px;margin:auto;padding:16px}
+a{color:#8fd} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#1a1f38;border-radius:14px;padding:14px} .muted{color:#aab} li{margin:4px 0}</style></head>
+<body><header><h1>🏢 AI Office Ecosystem</h1>
+<p>Standup 16:00–16:30 IST daily · <a href="https://meet.google.com/hsx-pwio-jyo">Join Google Meet</a> ·
+<a href="channel.html">Agent channel</a> · <a href="index.html">ContentOS runs</a> ·
+<a href="https://github.com/dataaimentor/dataaimentor-content-platform/issues/new?template=ceo-directive.yml">👑 CEO directive</a></p>
+<p class="muted">CEO chairs. Agents speak named turns, take directives, execute, verify, report. Open-source/free only.</p></header>
+<main><section class="grid" id="org"></section>
+<h2>Task board / blockers (from channel)</h2><div class="card" id="board">Loading channel…</div>
+<h2>Latest channel</h2><div class="card"><ul id="msgs"></ul></div></main>
+<script>
+const DEPTS={research:["topic_scout","opportunity_scout","fact_check"],script:["hook_agent","scriptwriter","fact_check"],
+design:["visual_director","uniqueness_agent","palette_agent"],editing:["storyboard_agent","motion_agent","palette_agent"],
+voice:["voice_agent","typography_agent","community_agent"],caption_pdf:["caption_cta","pdf_agent","community_agent"],
+qa:["qa_critic","frame_qa_critic","analytics_feedback"],ops:["publisher_agent","archivist_agent","analytics_feedback"]};
+document.getElementById('org').innerHTML=Object.entries(DEPTS).map(([d,a])=>
+`<div class="card"><h3>${d}</h3><p>Maker: @${a[0]}<br>Critic: @${a[1]}<br>Manager: @${a[2]}</p></div>`).join('')
++`<div class="card"><h3>👑 CEO</h3><p>Chairs standup, directives override plans, escalations only critical.</p></div>`;
+async function load(){try{
+ const txt=await (await fetch('../data/agent_channel/channel.jsonl')).text();
+ const msgs=txt.trim().split('\n').filter(Boolean).map(l=>JSON.parse(l));
+ const open=msgs.filter(m=>['task','blocker'].includes(m.type)&&!['done','resolved','closed'].includes(m.status));
+ document.getElementById('board').innerHTML=`Open tasks/blockers: <b>${open.length}</b><ul>`+
+  open.slice(-10).map(m=>`<li>[${m.type}] @${m.owner||m.author}: ${m.body}</li>`).join('')+'</ul>';
+ document.getElementById('msgs').innerHTML=msgs.slice(-20).reverse().map(m=>
+  `<li><b>@${m.author}</b> [${m.type}] ${m.body}</li>`).join('');
+}catch(e){document.getElementById('board').textContent='Channel data not deployed yet; CEO directive link above still works.'}}
+load(); setInterval(load,30000);
+</script></body></html>
