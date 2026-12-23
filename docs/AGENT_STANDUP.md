@@ -61,3 +61,26 @@ jobs:
       - run: PYTHONPATH=src python scripts/autonomy_loop.py --dry-run
       - run: PYTHONPATH=src python scripts/meet_facilitator.py --dry-run
 ```
+
+## Channel visibility + automatic daily update
+- Channel UI (`dashboard/channel.html`) shows full roster: 20 agents
+  (16 maker/critic + 4 top managers fact_check/palette_agent/
+  community_agent/analytics_feedback) + CEO, per-agent + per-department
+  message counts, department/author/type filters, latest first.
+- Daily seed: `scripts/channel_standup_seed.py --date YYYY-MM-DD`
+  appends every agent + manager standup turn (target/done/blocker/need)
+  + management routing/decision/strategy to
+  `data/agent_channel/channel.jsonl`. Idempotent per date.
+- Add to `agent-standup.yml` (GitHub UI) before Pages deploy:
+```yaml
+      - run: PYTHONPATH=src python scripts/channel_standup_seed.py --date "$(date -u +%F)"
+      - run: |
+          git config user.name "dataaimentor-agents"
+          git config user.email "agents@dataaimentor.local"
+          git add data/agent_channel/channel.jsonl
+          git diff --cached --quiet || git commit -m "standup: agent channel $(date -u +%F)"
+          git push
+        # needs permissions: contents: write on the workflow
+```
+  Pages then serves updated channel.html; UI reads raw channel.jsonl
+  from main, so committed seed appears without a server.

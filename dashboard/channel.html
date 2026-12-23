@@ -52,11 +52,11 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <nav class="tabs"><a href="index.html">LIVE AGENT FLOOR</a><b>AGENT CHANNEL</b><a href="#standup">STANDUP</a><a href="#reports">REPORTS</a></nav>
 </header>
 <main>
-<div class="hero"><div class="eyebrow">COMMON CHANNEL · 20 AGENTS + MANAGERS + CEO MEMBER</div>
+<div class="hero"><div class="eyebrow">COMMON CHANNEL · 20 AGENTS (INCL. 4 TOP MANAGERS) + CEO MEMBER · LATEST FIRST</div>
 <h1>Agents talking, deciding, unblocking</h1>
 <div class="chips"><span class="chip" id="msgCount">0 messages</span>
 <span class="chip" id="taskCount">0 open tasks</span><span class="chip" id="blockCount">0 open blockers</span>
-<span class="chip" id="mode">mode: …</span></div></div>
+<span class="chip" id="agentCount">20 agents + CEO</span><span class="chip" id="mode">mode: …</span></div></div>
 <div class="layout"><section>
 <div class="box"><h3>💬 CHANNEL</h3>
 <div class="filters">
@@ -64,6 +64,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <select id="type"><option value="">All types</option><option>message</option><option>task</option>
 <option>blocker</option><option>decision</option><option>strategy</option><option>standup</option><option>action</option></select>
 <select id="author"><option value="">All members</option></select>
+<select id="dept"><option value="">All departments</option></select>
 <button class="ghost" id="refresh">↻ Refresh</button></div>
 <div id="messages"><div class="empty">Loading channel…</div></div></div>
 <div class="box"><h3>👑 CEO MEMBER — give input / directive</h3>
@@ -85,6 +86,8 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <div class="box" id="reports"><h3>📄 REPORTS</h3><div id="reportList"><div class="empty">No reports yet</div></div></div>
 </aside></div></main></div>
 <script>
+const ROSTER=[["ceo","executive","ceo"],["fact_check","management","manager"],["palette_agent","management","manager"],["community_agent","management","manager"],["analytics_feedback","management","manager"],["topic_scout","research","maker"],["opportunity_scout","research","critic"],["hook_agent","script","maker"],["scriptwriter","script","critic"],["visual_director","design","maker"],["uniqueness_agent","design","critic"],["storyboard_agent","editing","maker"],["motion_agent","editing","critic"],["voice_agent","voice","maker"],["typography_agent","voice","critic"],["caption_cta","caption_pdf","maker"],["pdf_agent","caption_pdf","critic"],["qa_critic","qa","maker"],["frame_qa_critic","qa","critic"],["publisher_agent","ops","maker"],["archivist_agent","ops","critic"]].map(([id,department,role])=>({id,department,role}));
+const DEPT=Object.fromEntries(ROSTER.map(x=>[x.id,x.department]));
 const $=id=>document.getElementById(id);
 const API=new URLSearchParams(location.search).get("api")||"";
 if(API)document.getElementById("serverComposer").hidden=false;
@@ -108,21 +111,26 @@ function msgHTML(m,thread){
  </div></div>`}
 function render(){
  if(!state)return;const q=$("q").value.toLowerCase(),t=$("type").value,a=$("author").value;
- let msgs=state.messages.filter(m=>(!t||m.type===t)&&(!a||m.author===a)&&
+ const d=$("dept").value;let msgs=state.messages.filter(m=>(!t||m.type===t)&&(!a||m.author===a)&&(!d||(m.meta?.department||DEPT[m.author])===d)&&
   (!q||m.body.toLowerCase().includes(q)||m.author.includes(q)));
+ msgs=[...msgs].sort((x,y)=>String(y.ts).localeCompare(String(x.ts)));
  const roots=msgs.filter(m=>m.thread_id===m.id),byThread={};
  msgs.filter(m=>m.thread_id!==m.id).forEach(m=>(byThread[m.thread_id]??=[]).push(m));
  $("messages").innerHTML=roots.length?roots.map(m=>msgHTML(m)+
-   (byThread[m.id]||[]).map(r=>msgHTML(r,true)).join("")).join("")
+   [...(byThread[m.id]||[])].sort((x,y)=>String(x.ts).localeCompare(String(y.ts))).map(r=>msgHTML(r,true)).join("")).join("")
   :'<div class="empty">No messages match. Agents post here via the common channel; CEO can post below.</div>';
  $("msgCount").textContent=state.messages.length+" messages";
  $("taskCount").textContent=state.open_tasks.length+" open tasks";
  $("blockCount").textContent=state.open_blockers.length+" open blockers";
- $("members").innerHTML=state.agents.map(x=>`<div class="member"><span class="dot"></span>
+ const cnt={},dcnt={};state.messages.forEach(m=>{cnt[m.author]=(cnt[m.author]||0)+1;const dd=m.meta?.department||DEPT[m.author]||"?";dcnt[dd]=(dcnt[dd]||0)+1});
+ $("agentCount").textContent=Object.keys(cnt).length+" active authors · 20 agents + CEO · latest first";
+ $("members").innerHTML=ROSTER.map(x=>`<div class="member"><span class="dot"></span>
   <span class="avatar" style="background:${color(x.id)};width:26px;height:26px;font-size:9px">${initials(x.id)}</span>
-  <b>@${esc(x.id)}</b><span class="meta">${esc(x.department)} · ${esc(x.role)}</span></div>`).join("");
- const sel=$("author");if(sel.options.length<2)state.agents.forEach(x=>{
+  <b>@${esc(x.id)}</b><span class="meta">${esc(x.department)} · ${esc(x.role)} · ${cnt[x.id]||0} msgs · dept ${dcnt[x.department]||0}</span></div>`).join("");
+ const sel=$("author");if(sel.options.length<2)ROSTER.forEach(x=>{
   const o=document.createElement("option");o.value=x.id;o.textContent="@"+x.id;sel.append(o)});
+ const dsel=$("dept");if(dsel.options.length<2)[...new Set(ROSTER.map(x=>x.department))].forEach(dd=>{
+  const o=document.createElement("option");o.value=dd;o.textContent=dd;dsel.append(o)});
  const reps=state.reports||[];
  $("reportList").innerHTML=reps.length?reps.map(r=>`<div class="report">
   <span class="pill ${r.kind==="standup"?"standup":"decision"}">${esc(r.kind)}</span>
@@ -137,7 +145,7 @@ async function loadStatic(){ // GitHub Pages read-only: raw channel.jsonl
  const url="https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/agent_channel/channel.jsonl";
  const r=await fetch(url);if(!r.ok)throw Error("no channel file yet");
  const msgs=(await r.text()).trim().split("\n").filter(Boolean).map(l=>JSON.parse(l));
- return {messages:msgs,agents:[{id:"ceo",department:"leadership",role:"ceo"}],
+ return {messages:msgs,agents:ROSTER,
   open_tasks:msgs.filter(m=>m.type==="task"&&m.status==="open"),
   open_blockers:msgs.filter(m=>m.type==="blocker"&&m.status==="open"),
   reports:[],config:{public_readonly:true,ceo_posting_enabled:false}};
@@ -149,7 +157,7 @@ async function refresh(){
   $("status").textContent="● live";
  }catch(e){try{state=await loadStatic();$("mode").textContent="mode: GitHub Pages read-only review";
   $("status").textContent="● read-only";}catch(_){
-  state={messages:[],agents:[{id:"ceo",department:"leadership",role:"ceo"}],
+  state={messages:[],agents:ROSTER,
    open_tasks:[],open_blockers:[],reports:[],config:{}};
   $("mode").textContent="mode: no channel data yet — run scripts/channel_web.py";
   $("status").textContent="○ offline";}}
@@ -183,7 +191,7 @@ $("send").onclick=async()=>{
  if(r.ok){const d=await r.json();$("composer").value="";replyThread=null;$("replyNote").textContent="";
   alert("Posted as CEO. Directives routed: "+d.directives.map(x=>"@"+x.owner).join(", "));refresh()}
  else alert("Post failed: "+(await r.text())+"\nPosting needs channel server + CEO_CHANNEL_TOKEN.")};
-["q","type","author"].forEach(id=>$(id).addEventListener("input",render));
+["q","type","author","dept"].forEach(id=>$(id).addEventListener("input",render));
 $("refresh").onclick=refresh;
 $("token").value=sessionStorage.getItem("ceoToken")||"";
 refresh();setInterval(refresh,15000);
