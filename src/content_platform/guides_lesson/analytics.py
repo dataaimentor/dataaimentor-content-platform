@@ -1,14 +1,11 @@
 """Analytics closed loop: ingest Graph insights, kill failing formats.
 
-Env names match existing workflows: META_IG_USER_ID, META_ACCESS_TOKEN,
-META_LOGIN_FLOW, META_API_VERSION. Token never logged/stored.
+Env: META_IG_USER_ID, META_ACCESS_TOKEN, META_LOGIN_FLOW, META_API_VERSION.
+Token never logged/stored. Windsor not required (user 2026-12-24).
+Graph has no per-Reel follows/profile_visits; follows stays None.
 """
 from __future__ import annotations
-
-import json
-import os
-import urllib.parse
-import urllib.request
+import json, os, urllib.parse, urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
@@ -19,12 +16,10 @@ HOSTS = {"instagram_login": "https://graph.instagram.com",
          "facebook_login": "https://graph.facebook.com",
          "unified_login": "https://graph.facebook.com"}
 
-
 def _get(url: str, token: str) -> dict:
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
-
 
 def fetch_insights(limit: int = 50, get: Callable[[str, str], dict] = _get,
                    env: dict | None = None) -> list[dict[str, Any]]:
@@ -34,23 +29,23 @@ def fetch_insights(limit: int = 50, get: Callable[[str, str], dict] = _get,
         raise RuntimeError("META_IG_USER_ID/META_ACCESS_TOKEN not set; "
                            "analytics ingestion cannot run (loud, not silent)")
     base = f"{HOSTS.get(env.get('META_LOGIN_FLOW', 'unified_login'), HOSTS['unified_login'])}/{env.get('META_API_VERSION', 'v27.0')}"
-    q = urllib.parse.urlencode({"fields": "id,caption,permalink,timestamp,media_type",
-                                "limit": limit})
+    q = urllib.parse.urlencode({"fields": "id,caption,permalink,timestamp,media_type,media_product_type", "limit": limit})
     media = get(f"{base}/{uid}/media?{q}", token).get("data", [])
     out = []
     for m in media:
-        if m.get("media_type") not in ("REELS", "VIDEO", None):
+        if m.get("media_type") not in ("REELS", "VIDEO", None) and m.get("media_product_type") != "REELS":
             continue
         mq = urllib.parse.urlencode({"metric": ",".join(METRICS)})
         try:
             ins = get(f"{base}/{m['id']}/insights?{mq}", token).get("data", [])
-        except Exception as exc:  # per-metric scope gaps recorded, not hidden
-            out.append({**m, "insights_error": str(exc)[:200]})
+        except Exception as exc:
+            out.append({"media_id": m.get("id"), "permalink": m.get("permalink"),
+                        "timestamp": m.get("timestamp"),
+                        "insights_error": str(exc)[:200]})
             continue
         vals = {i["name"]: (i.get("values") or [{}])[0].get("value") for i in ins}
         out.append(normalize(m, vals))
     return out
-
 
 def normalize(media: dict, vals: dict) -> dict[str, Any]:
     def num(k):
@@ -60,40 +55,36 @@ def normalize(media: dict, vals: dict) -> dict[str, Any]:
     if skip is not None and skip <= 1:
         skip *= 100
     return {"media_id": media.get("id"), "permalink": media.get("permalink"),
-            "timestamp": media.get("timestamp"),
-            "views": num("views"), "reach": num("reach"),
-            "likes": num("likes"), "comments": num("comments") or 0,
-            "shares": num("shares"), "saves": num("saved"),
-            "avg_watch_ms": num("ig_reels_avg_watch_time"),
-            "skip_rate": skip, "follows": num("follows")}
-
+            "timestamp": media.get("timestamp"), "views": num("views"),
+            "reach": num("reach"), "likes": num("likes"),
+            "comments": num("comments") or 0, "shares": num("shares"),
+            "saves": num("saved"), "avg_watch_ms": num("ig_reels_avg_watch_time"),
+            "skip_rate": skip, "follows": None, "profile_visits": None}
 
 def merge_history(path: Path, fresh: list[dict], publish_tags: dict[str, dict]) -> list[dict]:
-    """Merge by media_id; attach hook/archetype/layout tags recorded at publish."""
-    old = []
-    if path.exists():
-        old = json.loads(path.read_text()).get("records", [])
+    old = json.loads(path.read_text()).get("records", []) if path.exists() else []
     by_id = {r["media_id"]: r for r in old if r.get("media_id")}
     for r in fresh:
-        merged = {**by_id.get(r["media_id"], {}), **r}
-        merged.update(publish_tags.get(str(r["media_id"]), {}))
-        by_id[r["media_id"]] = merged
+        mid = r.get("media_id") or r.get("id")
+        if not mid:
+            continue
+        merged = {**by_id.get(mid, {}), **r, "media_id": mid}
+        merged.update(publish_tags.get(str(mid), {}))
+        by_id[mid] = merged
     records = sorted(by_id.values(), key=lambda r: r.get("timestamp") or "")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"version": "2.0", "records": records}, indent=2))
     return records
 
-
 def is_underperformer(r: dict) -> bool:
+    if r.get("insights_error"):
+        return False
     skip = r.get("skip_rate")
     if skip is not None and skip > 90:
         return True
-    return (r.get("follows") or 0) == 0 and (r.get("comments") or 0) == 0 \
-        and (r.get("views") or 0) >= 50
-
+    return (r.get("comments") or 0) == 0 and (r.get("views") or 0) >= 50 and (skip or 0) > 85
 
 def killed(records: list[dict], key: str, streak: int = 3) -> set[str]:
-    """Auto-kill a format/hook pattern after 3 straight underperformers."""
     groups: dict[str, list[dict]] = {}
     for r in records:
         if r.get(key):
@@ -105,28 +96,26 @@ def killed(records: list[dict], key: str, streak: int = 3) -> set[str]:
             dead.add(name)
     return dead
 
-
 def pattern_weights(records: list[dict]) -> dict[str, float]:
-    """Real-schema weights for PerformanceAnalyst: retention+conversion."""
     dead = killed(records, "hook_pattern")
     agg: dict[str, list[float]] = {}
     for r in records:
         p = r.get("hook_pattern")
-        if not p or p in dead:
+        if not p or p in dead or r.get("insights_error"):
             continue
         views = max(r.get("views") or 1, 1)
         score = ((100 - (r.get("skip_rate") or 90)) / 100
                  + 5 * (r.get("comments") or 0) / views * 100
-                 + 10 * (r.get("follows") or 0) / views * 100)
+                 + 3 * (r.get("saves") or 0) / views * 100
+                 + 3 * (r.get("shares") or 0) / views * 100)
         agg.setdefault(p, []).append(score)
     return {p: round(sum(v) / len(v), 4) for p, v in agg.items() if len(v) >= 2}
-
 
 def archetype_scores(records: list[dict]) -> dict[str, float]:
     dead = killed(records, "archetype") | killed(records, "format")
     scores: dict[str, float] = {}
     for r in records:
         a = r.get("archetype") or r.get("format")
-        if a and a not in dead and (r.get("views") or 0) > 0:
-            scores[a] = scores.get(a, 0.0) + (r.get("comments") or 0) / r["views"] * 1000
+        if a and a not in dead and (r.get("views") or 0) > 0 and not r.get("insights_error"):
+            scores[a] = scores.get(a, 0.0) + ((r.get("comments") or 0) + (r.get("saves") or 0)) / r["views"] * 1000
     return scores
