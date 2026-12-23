@@ -8,3 +8,4 @@ __all__ = ["AGENTS", "DEPARTMENTS", "MANAGERS", "allowed", "call_tool", "org_cha
            "standup_turns", "task_board", "AGENT_VOICES", "InterruptionQueue",
            "standup_voice_dry_run", "synthesize", "tts_engine", "MeetHost",
            "healthcheck", "pulse_setup_commands"]
+from .skill_acquisition import detect_gap, outcome as skill_outcome, propose_skill, vet_candidate
