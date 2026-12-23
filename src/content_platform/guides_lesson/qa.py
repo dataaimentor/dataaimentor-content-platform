@@ -59,11 +59,11 @@ def audio_blockers(video: Path) -> list[str]:
 
 
 def qa_video(video: Path, out: Path, duration: float) -> dict:
-    times = [0.25, 1.5, duration / 2, max(duration - 1.5, 0.5)]
+    times = [0.5, 1.5, duration / 2, max(duration - 0.5, 0.5)]  # poster/content/outro
     frames = extract_frames(video, out, times)
     blockers: list[str] = []
     for f in frames:
         blockers += frame_blockers(f)
     blockers += audio_blockers(video)
-    return {"frames": [str(f) for f in frames], "blockers": blockers,
+    return {"frames": [str(f) for f in frames], "times": times, "blockers": blockers,
             "approved": not blockers}

@@ -395,31 +395,32 @@ class FrameQaCritic:
 
 
 class AnalyticsFeedbackAgent:
-    """Scores archetypes from saved snapshots; feeds the TopicScout."""
+    """Scores archetypes from real analytics_history (guides_lesson schema)."""
 
     def __init__(self, data_dir: Path | None = None) -> None:
         self.data_dir = data_dir
 
-    def archetype_scores(self) -> dict[str, float]:
-        scores: dict[str, float] = {}
+    def _records(self) -> list[dict]:
         if not self.data_dir:
-            return scores
-        for path in sorted(Path(self.data_dir).rglob("*.json"))[-40:]:
+            return []
+        for cand in (Path(self.data_dir) / "registry" / "analytics_history.json",
+                     Path(self.data_dir) / "analytics_history.json",
+                     Path("data/registry/analytics_history.json")):
             try:
-                data = json.loads(path.read_text(encoding="utf-8"))
+                data = json.loads(cand.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            rows = data if isinstance(data, list) else data.get("posts", [])
-            if not isinstance(rows, list):
-                continue
-            for row in rows:
-                if not isinstance(row, dict):
-                    continue
-                archetype = str(row.get("archetype") or "")
-                views = float(row.get("views") or 0)
-                comments = float(row.get("comments") or 0)
-                if archetype and views > 0:
-                    scores[archetype] = scores.get(archetype, 0.0) + comments / views * 1000
+            rows = data.get("records", []) if isinstance(data, dict) else data
+            if isinstance(rows, list):
+                return [r for r in rows if isinstance(r, dict)]
+        return []
+
+    def archetype_scores(self) -> dict[str, float]:
+        from content_platform.guides_lesson.analytics import archetype_scores, killed
+        records = self._records()
+        scores = archetype_scores(records)
+        for dead in killed(records, "archetype"):
+            scores[dead] = -1.0
         return scores
 
 

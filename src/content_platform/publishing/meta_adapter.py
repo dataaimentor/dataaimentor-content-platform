@@ -229,19 +229,24 @@ class MetaPublishingAdapter(BasePublishingAdapter):
         video_url: str,
         caption: str,
         share_to_feed: bool | None = None,
+        cover_url: str | None = None,
+        thumb_offset_ms: int | None = 250,
         on_container_created: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         """Execute full Reel container creation, status polling, publish, and permalink lookup."""
         clean_url = validate_public_https_url(video_url)
         stf = self.share_to_feed if share_to_feed is None else share_to_feed
-        creation_id = self.create_container(
-            {
-                "media_type": "REELS",
-                "video_url": clean_url,
-                "caption": caption,
-                "share_to_feed": "true" if stf else "false",
-            }
-        )
+        params: dict[str, Any] = {
+            "media_type": "REELS",
+            "video_url": clean_url,
+            "caption": caption,
+            "share_to_feed": "true" if stf else "false",
+        }
+        if cover_url:
+            params["cover_url"] = validate_public_https_url(cover_url)
+        elif thumb_offset_ms is not None:
+            params["thumb_offset"] = str(int(thumb_offset_ms))
+        creation_id = self.create_container(params)
         if on_container_created:
             on_container_created(creation_id)
         self.wait_for_container(creation_id)
@@ -355,7 +360,18 @@ class MetaPublishingAdapter(BasePublishingAdapter):
 
         urls = self._resolve_urls(queue_item, fmt)
         if fmt == "reel":
-            return self.publish_reel(urls[0], caption, on_container_created=on_container_created)
+            cover_url = queue_item.get("cover_url")
+            if not cover_url:
+                covers = [p for p in (queue_item.get("media_paths") or [])
+                          if p.lower().endswith((".jpg", ".jpeg", ".png"))]
+                if covers:
+                    cover_url = (covers[0] if covers[0].startswith("https://")
+                                 else self.media_url_resolver.resolve(covers[0])
+                                 if self.media_url_resolver else None)
+            return self.publish_reel(
+                urls[0], caption, share_to_feed=True, cover_url=cover_url,
+                thumb_offset_ms=int(queue_item.get("thumb_offset_ms") or 250),
+                on_container_created=on_container_created)
         if fmt == "carousel":
             return self.publish_carousel(urls, caption, on_container_created=on_container_created)
         if fmt == "image":

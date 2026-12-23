@@ -230,6 +230,7 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
     blockers: list[str] = []
     scenes = [s for s in (spec.get("scenes") or []) if isinstance(s, dict)]
     keyword = str(spec.get("keyword") or "").strip().upper()
+    guides_lesson = bool(spec.get("guides_lesson")) or spec.get("format") == "guides_lesson"
 
     # --- hook: first scene, strong, short, keyword in first 3s ---
     hook = str(spec.get("hook") or "").strip()
@@ -246,7 +247,7 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
         if _GENERIC_HOOK.search(hook):
             blockers.append(f"visual hook: generic title {hook!r} — needs "
                             "curiosity/contrarian/pain claim")
-    if keyword and scenes:
+    if keyword and scenes and not guides_lesson:
         # Headline + narration ONLY. Including scenes[0].keyword/pill
         # made this check tautological (21 Dec review: COSTTRAP shipped
         # with no spoken keyword and QA passed it).
@@ -274,13 +275,13 @@ def strict_visual_blockers(spec: dict[str, Any]) -> list[str]:
     if poster_secs is None and isinstance(
             spec.get("poster_duration_sec"), (int, float)):
         poster_secs = float(spec["poster_duration_sec"])
-    if poster_secs is not None and poster_secs > 0.5:
+    if poster_secs is not None and poster_secs > (1.0 if guides_lesson else 0.5):
         blockers.append(f"visual poster: {poster_secs:.2f}s overlay (>0.5s) "
                         "covers the hook scene — cap at 0.4s")
     if isinstance(poster, dict) and poster:
         if not (poster.get("hook") or poster.get("headline")):
             blockers.append("visual poster: cover has no hook headline")
-        if keyword and keyword not in str(
+        if keyword and not guides_lesson and keyword not in str(
                 poster.get("keyword") or poster.get("pill") or "").upper():
             blockers.append("visual poster: cover missing keyword pill")
 
@@ -467,6 +468,18 @@ def ensure_opening_cta(spec: dict[str, Any], keyword: str | None = None) -> dict
     song chorus lines that already name the keyword pass through.
     """
     kw = str(keyword or spec.get("keyword") or "").strip().upper()
+    if spec.get("guides_lesson") or spec.get("format") == "guides_lesson":
+        # Guides structure: 1s poster, content, 1s logo outro.
+        # Keyword spoken recap/outro only, not opening content.
+        scenes0 = [s for s in spec.get("scenes", []) if isinstance(s, dict)]
+        if scenes0 and kw:
+            import re as _re
+            scenes0[0]["narration"] = _re.sub(
+                rf"\s*Comment {kw} for the free PDF\.?\s*", " ",
+                str(scenes0[0].get("narration") or ""), flags=_re.I).strip()
+        spec["poster"] = {"headline": str(spec.get("hook") or ""), "keyword": kw,
+                          "duration_sec": 1.0}
+        return spec
     scenes = [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]
     if not scenes:
         return spec
@@ -507,7 +520,7 @@ def ensure_outro_cta(spec: dict[str, Any], keyword: str | None = None) -> dict[s
     kw = str(keyword or spec.get("keyword") or "").strip().upper()
     scenes = [x for x in (spec.get("scenes") or []) if isinstance(x, dict)]
     cta = next((x for x in reversed(scenes)
-                if str(x.get("scene_type") or "") in ("cta", "outro")), None)
+                if str(x.get("scene_type") or "") in ("cta", "outro", "recap")), None)
     ask = (f"Comment {kw} and I will DM you the free PDF. "
            "Follow @dataaimentor." if kw else
            "Comment below for the free PDF. Follow @dataaimentor.")
