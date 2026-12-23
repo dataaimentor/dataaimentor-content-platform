@@ -336,7 +336,20 @@ class ContentPipeline:
                     from content_platform.guides_lesson.adapter import build_lesson
                     from content_platform.guides_lesson.qa import qa_video
                     from content_platform.guides_lesson.renderer import render as _gl_render
-                    lesson = build_lesson(spec, brief, reel_keyword or "GUIDE")
+                    # Live wiring (CEO 2026-12-24): analytics weights +
+                    # research-scout briefs consumed, not just built.
+                    from content_platform.guides_lesson import live_wiring as _lw
+                    _root = self.config.root_dir
+                    _channel = _lw.open_channel(_root)
+                    _analytics = _lw.analytics_choice(
+                        _lw.load_analytics_records(_root))
+                    _research = _lw.enrich_brief(
+                        brief, _lw.research_match(
+                            _lw.channel_briefs(_channel), brief.get("topic", topic)))
+                    lesson = build_lesson(
+                        spec, brief, reel_keyword or "GUIDE",
+                        hook_pattern=_analytics.get("hook_pattern"),
+                        cover_style=_analytics.get("cover_style"))
                     spec["guides_lesson"] = lesson.tags()
                     spec["format"] = "guides_lesson"
                     spec["renderer"] = lesson.renderer
@@ -354,8 +367,39 @@ class ContentPipeline:
                     spec = ensure_opening_cta(spec, reel_keyword)
                     spec = ensure_outro_cta(spec, reel_keyword)
                     attempt_dir.mkdir(parents=True, exist_ok=True)
+                    # Poster maker/critic chooses the actual cover; its
+                    # palette drives content+outro (unique, contrast>=4.5).
+                    _poster = _lw.choose_poster(lesson, attempt_dir / "poster.png")
+                    lesson.palette = _poster.get("palette") or {}
+                    spec["guides_lesson"] = lesson.tags()
+                    spec["poster"] = {**spec["poster"], "score": _poster["score"],
+                                      "accepted": _poster["accepted"],
+                                      "style": _poster.get("style"),
+                                      "palette": _poster.get("palette"),
+                                      "source": "poster_maker_critic"}
                     script = (" ".join(s.narration for s in lesson.scenes)
                               + f" Follow @dataaimentor. Comment {lesson.keyword} for the free PDF.")
+                    # Copyright rectify loop BEFORE render/publish.
+                    _copyright = _lw.copyright_preflight(
+                        lesson, script,
+                        f"Comment {lesson.keyword} for the free PDF. {lesson.hook}",
+                        channel=_channel,
+                        sources=brief.get("official_references") or [])
+                    if _copyright.get("rectified_script"):
+                        script = _copyright["rectified_script"]
+                        model_warnings.append(
+                            "copyright rectified script before render")
+                    if _copyright["status"] == "escalated":
+                        model_warnings.append(
+                            "copyright unresolved after rectify loop; "
+                            "escalated to CEO via channel (reel not killed)")
+                    spec["live_wiring"] = {
+                        "analytics": _analytics, "research": _research,
+                        "poster": {k: v for k, v in _poster.items() if k != "path"},
+                        "copyright": {k: v for k, v in _copyright.items()
+                                      if k != "rectified_script"}}
+                    _lw.post_wiring_summary(_channel, lesson.topic,
+                                            spec["live_wiring"])
                     audio = self.reel_renderer._synthesize_audio(
                         script, attempt_dir / "voice.mp3",
                         fallback_duration=max(30.0, len(lesson.scenes) * 5.0))
@@ -364,7 +408,8 @@ class ContentPipeline:
                     dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
                     scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
                     meta = _gl_render(lesson, attempt_dir, audio,
-                                      scene_seconds=scene_seconds)
+                                      scene_seconds=scene_seconds,
+                                      poster_path=_poster["path"])
                     qa = qa_video(Path(meta["video"]), attempt_dir / "qa",
                                   duration=2.0 + scene_seconds * len(lesson.scenes))
                     spec["guides_qa"] = qa
@@ -390,6 +435,12 @@ class ContentPipeline:
                     raise ValueError(f"Unsupported format: {fmt}")
 
                 gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
+                if fmt == "reel" and (spec.get("guides_qa") or {}).get("blockers"):
+                    # Rendered-frame QA defects loop back (final attempt
+                    # warn-publish path below still prevents empty slot).
+                    if qa_attempt < max_qa_attempts:
+                        gate.blockers.extend(spec["guides_qa"]["blockers"])
+                        gate.approved = False
                 # Strict visual QA loop-back (owner 19 Dec: loop until QA
                 # passes): fill/overlap/safe/hook/outro defects loop to the
                 # design+editing managers with exact blockers. Only on the
