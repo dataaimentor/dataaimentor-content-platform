@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Run the agent channel website.
+"""Run the private CEO-only agent channel server.
 
-  CEO_CHANNEL_TOKEN=<secret> CHANNEL_PUBLIC_READONLY=1 \
+Set GITHUB_OAUTH_CLIENT_ID/SECRET, CHANNEL_SESSION_SECRET and
+GITHUB_TOKEN in the environment (docs/CHANNEL_WEB.md), then:
     PYTHONPATH=src python3 scripts/channel_web.py
-Then open http://127.0.0.1:8765/channel.html
+Open http://127.0.0.1:8765/channel.html and sign in with GitHub.
+Only CHANNEL_ALLOWED_GITHUB_USERS (default: dataaimentor) can access.
 """
 import os
 import sys
