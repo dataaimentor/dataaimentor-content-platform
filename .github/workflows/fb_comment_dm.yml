@@ -1,0 +1,45 @@
+name: fb-comment-dm
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 min
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no DMs)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-comment-dm
+  cancel-in-progress: false
+
+jobs:
+  dm:
+    if: ${{ vars.FB_COMMENT_DM_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests
+      - name: Send comment-triggered DMs
+        env:
+          META_PAGE_ID: ${{ vars.META_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+        run: >
+          python scripts/fb_comment_dm.py
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Commit state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fb_dm/state.json
+          git diff --cached --quiet || git commit -m "chore(fb-dm): state [skip ci]"
+          git push
