@@ -193,6 +193,21 @@ class ChannelWeb:
         return bool(self.oauth_client_id and self.oauth_client_secret
                     and self.session_secret)
 
+    def health(self) -> tuple[int, dict[str, Any]]:
+        """Honest health: 503 until CEO can actually sign in.
+        (Previously /healthz returned 200 with no OAuth configured, so
+        Docker reported a locked-out channel as healthy.)"""
+        missing = []
+        if not self.oauth_client_id: missing.append("GITHUB_OAUTH_CLIENT_ID")
+        if not self.oauth_client_secret: missing.append("GITHUB_OAUTH_CLIENT_SECRET")
+        if not self.session_secret: missing.append("CHANNEL_SESSION_SECRET")
+        ok = self.oauth_configured or bool(self.token)
+        return (200 if ok else 503), {
+            "ok": ok, "oauth_configured": self.oauth_configured,
+            "token_fallback": bool(self.token),
+            "github_connected": self.github is not None,
+            "allowed_users": self.allowed_users, "missing": missing}
+
     def session_user(self, cookie_header: str | None) -> str | None:
         for part in (cookie_header or "").split(";"):
             name, _, value = part.strip().partition("=")
@@ -476,7 +491,8 @@ def make_handler(app: ChannelWeb):
             parsed = urlparse(self.path)
             qs = {k: v[0] for k, v in parse_qs(parsed.query).items()}
             if parsed.path == "/healthz":
-                return self._json(200, {"ok": True})
+                code, payload = app.health()
+                return self._json(code, payload)
             if parsed.path == "/auth/github/login":
                 if not app.oauth_configured:
                     return self._json(503, {"error":
@@ -636,6 +652,10 @@ def make_handler(app: ChannelWeb):
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
     app = ChannelWeb()
+    if os.environ.get("CHANNEL_REQUIRE_OAUTH") == "1" and not app.oauth_configured:
+        raise SystemExit("CHANNEL_REQUIRE_OAUTH=1 but OAuth env missing: "
+                         + ", ".join(app.health()[1]["missing"])
+                         + " (docs/CHANNEL_WEB.md)")
     server = ThreadingHTTPServer((host, port), make_handler(app))
     print(f"Private agent channel: http://{host}:{port}/channel.html "
           f"(OAuth {'on' if app.oauth_configured else 'NOT CONFIGURED'}, "

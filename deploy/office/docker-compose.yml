@@ -1,17 +1,24 @@
 # Free/open-source office voice host. Run on user PC or small Linux server
 # that stays on at 16:00 IST. GitHub Actions cannot hold live Meet voice.
+# Build context MUST be repo root (previous `build: .` copied only
+# deploy/office into the image, so scripts/office.py was missing).
 services:
   office-voice:
-    build: .
+    build:
+      context: ../..
+      dockerfile: deploy/office/Dockerfile
     container_name: dataaimentor-office-voice
     restart: unless-stopped
     environment:
       MEET_LINK: ${MEET_LINK:-https://meet.google.com/hsx-pwio-jyo}
       DISPLAY: :99
-      PULSE_SERVER: unix:/run/user/1000/pulse/native
+      KOKORO_DIR: /app/models/kokoro
+      # Container runs its OWN PulseAudio virtual mic/speaker (entrypoint).
+      # Do not mount host /run/user/1000/pulse + PULSE_SERVER unless you
+      # deliberately want host audio routing (UID must match).
     volumes:
       - ../../data:/app/data
-      - /run/user/1000/pulse:/run/user/1000/pulse
+      - ../../models:/app/models:ro
     command: ["bash", "deploy/office/entrypoint.sh"]
     healthcheck:
       test: ["CMD", "python3", "scripts/office.py", "health"]

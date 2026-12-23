@@ -9,30 +9,46 @@ guest admission) -- Actions runs standup generation/channel only.
 Dry-run mode exercises queue/script/chat-sync without joining.
 """
 from __future__ import annotations
-import json, os, shutil, subprocess
+import importlib.util, json, os, shutil, subprocess
 from pathlib import Path
 from typing import Any
-from .voice import InterruptionQueue, synthesize, tts_engine, transcribe
+from .voice import InterruptionQueue, kokoro_paths, synthesize, tts_engine, transcribe
 
 MEET_LINK = os.environ.get("MEET_LINK", "https://meet.google.com/hsx-pwio-jyo")
 
+def _playwright_chromium() -> bool:
+    """Playwright's bundled Chromium is not on PATH; check its cache too."""
+    if any(shutil.which(x) for x in ("chromium", "chromium-browser", "google-chrome")):
+        return True
+    cache = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH",
+                                Path.home() / ".cache" / "ms-playwright"))
+    return cache.is_dir() and any(cache.glob("chromium*/**/chrome*"))
+
 def healthcheck() -> dict[str, Any]:
     checks = {
-        "playwright": shutil.which("playwright") is not None,
-        "chromium": any(shutil.which(x) for x in ("chromium", "chromium-browser", "google-chrome")),
+        "playwright": importlib.util.find_spec("playwright") is not None,
+        "chromium": _playwright_chromium(),
         "pulseaudio": shutil.which("pulseaudio") is not None,
         "pactl": shutil.which("pactl") is not None,
+        "paplay": shutil.which("paplay") is not None,
+        "parec": shutil.which("parec") is not None,
         "ffmpeg": shutil.which("ffmpeg") is not None,
+        "xvfb": shutil.which("Xvfb") is not None,
         "tts_engine": tts_engine(),
+        "kokoro_weights": bool(kokoro_paths()),
         "whisper": bool(shutil.which("whisper") or shutil.which("whisper-cpp")),
         "meet_link": MEET_LINK,
         "display": os.environ.get("DISPLAY", "(none; use Xvfb)"),
+        "browser_profile": str(Path("data/office/browser-profile")),
+        "google_signin_or_ceo_admit": "manual: sign in once in host profile OR CEO admits guest",
     }
-    checks["live_voice_ready"] = bool(checks["chromium"] and checks["pulseaudio"]
-                                      and checks["tts_engine"] != "none-labelled-silent")
-    checks["missing_for_live_voice"] = [k for k in ("chromium", "pulseaudio", "pactl", "ffmpeg")
-                                        if not checks[k]] + (
-        ["kokoro/piper/espeak-ng TTS"] if checks["tts_engine"] == "none-labelled-silent" else [])
+    required = ("playwright", "chromium", "pulseaudio", "pactl", "paplay", "ffmpeg")
+    checks["missing_for_live_voice"] = [k for k in required if not checks[k]] + (
+        ["kokoro/piper/espeak-ng TTS"] if checks["tts_engine"] == "none-labelled-silent" else []) + (
+        ["DISPLAY or Xvfb"] if checks["display"].startswith("(none") and not checks["xvfb"] else [])
+    checks["live_voice_ready"] = not checks["missing_for_live_voice"]
+    checks["note"] = ("ready = host can join+speak; CEO admission/Google sign-in "
+                      "and Whisper (CEO speech) are separate, see runbook")
     return checks
 
 def pulse_setup_commands() -> list[str]:
@@ -77,9 +93,21 @@ class MeetHost:
         self._pw = sync_playwright().start()
         ctx = self._pw.chromium.launch_persistent_context(
             str(Path("data/office/browser-profile")), headless=False,
-            args=["--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
+            # fake-UI auto-grants mic permission; do NOT add
+            # --use-fake-device-for-media-stream: it replaces the
+            # PulseAudio virtual mic with Chromium's test tone.
+            args=["--use-fake-ui-for-media-stream",
+                  "--autoplay-policy=no-user-gesture-required"])
         self.page = ctx.pages[0] if ctx.pages else ctx.new_page()
         self.page.goto(self.meet_link, timeout=60000)
+        # Guest name entry (best-effort; signed-in profile skips this).
+        for ph in ("Your name", "Enter your name"):
+            try:
+                box = self.page.get_by_placeholder(ph)
+                box.fill(os.environ.get("MEET_GUEST_NAME",
+                                        "Data AI Mentor Agents"), timeout=4000)
+                break
+            except Exception: continue
         for label in ("Join now", "Ask to join"):
             try:
                 self.page.get_by_role("button", name=label).click(timeout=8000); break
@@ -121,6 +149,10 @@ class MeetHost:
         return {"ok": False, "error": "present: use Meet Share screen in host browser, pick office.html window"}
 
     def leave(self) -> dict[str, Any]:
+        ctx = getattr(self.page, "context", None) if self.page else None
+        if ctx is not None:
+            try: ctx.close()
+            except Exception: pass
         if getattr(self, "_pw", None):
             try: self._pw.stop()
             except Exception: pass
