@@ -13,7 +13,7 @@ def test_direct_reply_inline_no_redirect():
     assert "personal-access-tokens/new" in H
     assert "Issues: Read and write" in H
     # Reply/Approve/Escalate prefill inline composer, no issue-page redirect
-    assert "openInline" in H and "ta.focus()" in H
+    assert "openInline" in H and "preventScroll:true" in H
     assert "ceoIssue(\"[CEO] Reply" not in H
     assert "Posted inline as CEO directive" in H
     assert "Paste GitHub token above to post directly (no redirect)" in H
@@ -81,3 +81,15 @@ def test_refresh_cachebust_poll_badge_toast():
     assert 'id="newBadge"' in H and "new message" in H
     assert "last updated " in H and "Refreshing" in H
     assert "Refresh failed" in H
+
+
+def test_inline_draft_survives_refresh_and_old_token_usable_while_editing():
+    # 30s auto-poll / manual refresh re-render must not wipe an open
+    # inline Reply/Approve/Escalate draft.
+    assert "_draft" in H and "openInline(_draft.action,_m,_draft.text" in H
+    assert "function openInline(action,m,draft,keepFocus=true)" in H
+    # Focus must not jump the page (box is already under clicked message).
+    assert "ta.focus({preventScroll:true})" in H
+    # While editing, masked bullets are never sent as a token and the
+    # still-saved old token remains usable until a new one verifies.
+    assert "savedToken()}" in H and "u2022" in H

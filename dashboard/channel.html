@@ -137,8 +137,12 @@ function render(){
  msgs=[...msgs].sort((x,y)=>String(y.ts).localeCompare(String(x.ts)));
  // Show EVERY message latest-first. Thread replies whose root is a board/seed
  // thread (not itself a message) must not be dropped.
+ const _draft=inlineTarget?{...inlineTarget,text:$("inlineText")?.value,
+  focused:document.activeElement?.id==="inlineText"}:null;
  $("messages").innerHTML=msgs.length?msgs.map(m=>msgHTML(m,m.thread_id!==m.id)).join("")
   :'<div class="empty">No messages match filters. Clear search/filters to see all.</div>';
+ if(_draft){const _m=msgs.find(m=>m.id===_draft.id);
+  if(_m)openInline(_draft.action,_m,_draft.text,_draft.focused);else inlineTarget=null}
  $("showing").textContent="showing "+msgs.length+" of "+state.messages.length;
  $("msgCount").textContent=state.messages.length+" messages";
  $("taskCount").textContent=state.open_tasks.length+" open tasks";
@@ -237,7 +241,8 @@ const findMsg=id=>(state?.messages||[]).find(m=>m.id===id);
 const TOKEN_KEY="ghTokenSaved";
 let tokenEditing=false,tokenShown=false;
 const savedToken=()=>localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem("ghToken")||"";
-const ghToken=()=>tokenEditing?($("ghToken")?.value.trim()||""):(savedToken()||$("ghToken")?.value.trim()||"");
+const ghToken=()=>{const v=($("ghToken")?.value||"").trim();
+ return v&&!/^\u2022+$/.test(v)?v:savedToken()}; // edit-in-progress: old token kept until new verifies
 function tokenStatus(t){if($("tokenStatus"))$("tokenStatus").textContent=t}
 function lockTokenUI(verified){
  const inp=$("ghToken");if(!inp)return;tokenEditing=false;tokenShown=false;
@@ -287,7 +292,7 @@ let inlineTarget=null;
 function toast(t){const el=$("toast");if(!el)return;el.textContent=t;el.hidden=false;
  clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,4500)}
 function closeInline(){document.querySelectorAll(".inlineReply").forEach(e=>e.remove());inlineTarget=null}
-function openInline(action,m){
+function openInline(action,m,draft,keepFocus=true){
  closeInline();inlineTarget={action,id:m.id,thread_id:m.thread_id,author:m.author};
  const host=document.getElementById("msg-"+m.id);if(!host)return;
  const prefill=action==="reply"?"@"+m.author+" ":"CEO "+action.toUpperCase()+" @"+m.author+": ";
@@ -298,8 +303,9 @@ function openInline(action,m){
  <button type="button" class="ghost" id="inlineCancel">Cancel</button>
  <span class="note" id="inlineNote"></span></div>`;
  host.after(box);
- const ta=$("inlineText");ta.value=prefill;ta.focus();
- ta.setSelectionRange(ta.value.length,ta.value.length);
+ const ta=$("inlineText");ta.value=draft!=null?draft:prefill;
+ if(keepFocus){ta.focus({preventScroll:true});
+  ta.setSelectionRange(ta.value.length,ta.value.length)}
  $("inlineCancel").onclick=closeInline;
  $("inlineSend").onclick=async()=>{
   const body=ta.value.trim();if(!body)return;
