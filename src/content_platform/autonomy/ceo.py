@@ -77,13 +77,15 @@ def assign_directives(channel: Any, directives: list[dict[str, Any]], *,
     assigned = []
     for directive in directives:
         owner = directive.get("owner") or default_owner
-        task = channel.create_task(
-            owner, f"[CEO] {directive['directive']}"[:180],
-            author=manager, due=directive.get("due"),
+        from content_platform.agent_channel.threads import create_task_thread
+        task = create_task_thread(
+            channel, owner, f"[CEO] {directive['directive']}"[:180],
+            author=manager, due=directive.get("due"), source="ceo_directive",
             body=(f"@{owner} CEO directive (overrides agent plans): "
-                  f"{directive['directive']}. Execute, verify, report "
-                  "completion/blocker in channel + next standup."),
-            meta={"source": "ceo_directive", "priority": "ceo",
+                  f"{directive['directive']}. Dependent agents auto-joined "
+                  "this thread. Execute, verify, report in thread + "
+                  "next standup."),
+            meta={"priority": "ceo",
                   "override": bool(directive.get("override")),
                   "assigned_by": manager})
         try:
@@ -91,7 +93,9 @@ def assign_directives(channel: Any, directives: list[dict[str, Any]], *,
         except Exception:
             pass
         assigned.append({**directive, "owner": owner,
-                         "task_id": task["id"], "assigned_by": manager})
+                         "task_id": task["id"], "thread_id": task["thread_id"],
+                         "participants": task.get("participants"),
+                         "assigned_by": manager})
     return assigned
 
 
