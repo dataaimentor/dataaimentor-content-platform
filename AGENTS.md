@@ -471,3 +471,17 @@ No prepaid/paid/credits model in any chain ever. Paid Gemini/raw paid
 OpenRouter overrides demoted loudly to free pool; Hugging Face Inference
 Providers disabled (credits-billed). Chain: OpenRouter :free variants +
 Groq free + GitHub Models free, mock last loud, publish-by-default.
+
+### Research/download + copyright QA amendment (23 Dec 2026)
+Owner: give agents all powers; internet research/download agent shares
+findings to other agents; QA verifies copyright with internet and sends
+reel back to rectifying agent instead of failing. Implemented:
+`research/` ResearchScout (topic_scout seat) MCP research_tool —
+web_search/fetch_url/download_asset/extract/share_research, free
+sources, SSRF/robots/rate-limit guards, licence+provenance+hash on
+every download, briefs to common channel for script/hook/design.
+`copyright_qa/` qa_critic MCP copyright_tool — licence allowlist,
+exact-phrase web verify, similarity, trademark/music checks; issues
+rectified by owner agent via channel, loop max 3, re-QA, CEO only if
+unresolved; wired as guides_lesson qa.copyright_gate. Skills
+research-scout + copyright-qa. Open-source/free only, guides untouched.

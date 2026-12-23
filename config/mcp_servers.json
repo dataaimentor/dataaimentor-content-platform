@@ -137,6 +137,26 @@
       ],
       "enabled": true,
       "purpose": "Common channel + daily 16:00 IST standup + Meet facilitator tools: channel_post/read, create_task, claim_task, resolve_blocker, standup_generate, meet_join/speak/chat/listen/present/leave, ceo_directive"
+    },
+    "research-scout": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_agent_server"
+      ],
+      "env_keys": [],
+      "enabled": true,
+      "purpose": "Internet research/download for agents: web_search (DDG/Wikipedia/Openverse/GitHub/arXiv/RSS free), fetch_url (SSRF/robots/rate-limit guarded), download_asset (licence+provenance+hash), research briefs shared to common channel"
+    },
+    "copyright-qa": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "content_platform.integrations.mcp_agent_server"
+      ],
+      "env_keys": [],
+      "enabled": true,
+      "purpose": "Copyright QA: licence allowlist, exact-phrase web verify, similarity, trademark/music checks; rectify loop via common channel, never kill reel"
     }
   }
 }
