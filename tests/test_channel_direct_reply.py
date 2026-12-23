@@ -71,3 +71,13 @@ def test_inline_reply_under_message_no_scroll():
     seg = H[H.index("window.replyTo"):H.index('if($("saveToken"))')]
     assert "composer" not in seg and "scrollIntoView" not in seg
     assert 'openInline("reply",m)' in seg and "openInline(action,m)" in seg
+
+
+def test_refresh_cachebust_poll_badge_toast():
+    assert 'url+"?t="+Date.now()' in H
+    assert 'cache:"no-store"' in H
+    assert "setInterval(()=>refresh(false),30000)" in H
+    assert '$("refresh").onclick=()=>refresh(true,true)' in H
+    assert 'id="newBadge"' in H and "new message" in H
+    assert "last updated " in H and "Refreshing" in H
+    assert "Refresh failed" in H
