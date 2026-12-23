@@ -54,6 +54,7 @@ class LessonSpec:
     renderer: str = RENDERER_ID
     poster_seconds: float = POSTER_SECONDS
     outro_seconds: float = OUTRO_SECONDS
+    palette: dict = field(default_factory=dict)  # poster-maker chosen, contrast-checked
 
     @property
     def narration_words(self) -> int:
@@ -64,7 +65,10 @@ class LessonSpec:
                 "layout": self.layout, "cover_style": self.cover_style,
                 "renderer": self.renderer, "format": "guides_lesson",
                 "poster_seconds": str(self.poster_seconds),
-                "outro_seconds": str(self.outro_seconds)}
+                "outro_seconds": str(self.outro_seconds),
+                "palette_bg": str(self.palette.get("background") or ""),
+                "palette_accent": str(self.palette.get("accent") or ""),
+                "palette_seed": str(self.palette.get("seed") or "")}
 
 
 def validate(spec: LessonSpec) -> list[str]:
@@ -82,6 +86,17 @@ def validate(spec: LessonSpec) -> list[str]:
         b.append(f"generic hook banned: {spec.hook!r}")
     if not CONCRETE.search(spec.hook):
         b.append("hook lacks concrete mistake/number/receipt signal")
+    if spec.palette:
+        fg, bg = spec.palette.get("foreground"), spec.palette.get("background")
+        if fg and bg:
+            def _rgb(h):
+                h = str(h).lstrip("#")
+                return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+            try:
+                if contrast(_rgb(fg), _rgb(bg)) < 4.5:
+                    b.append("palette contrast < 4.5 (WCAG AA)")
+            except Exception:
+                b.append("palette colours unparseable")
     if spec.keyword.upper() in spec.hook.upper():
         b.append("keyword must not compete in opening hook")
     if not 5 <= len(spec.scenes) <= 9:
