@@ -73,6 +73,9 @@ textarea{width:100%;min-height:74px;resize:vertical}
 <p id="ceoNote" class="note">Private CEO-only channel. Signed in with GitHub as @dataaimentor; posts create a GitHub directive issue + channel commit server-side, route to owners, execute, verify.</p>
 <p id="ceoDirectiveBtn" hidden><a href="https://github.com/dataaimentor/dataaimentor-content-platform/issues/new?template=ceo-directive.yml" target="_blank"><button type="button">👑 Give CEO directive (GitHub, no token)</button></a></p>
 <div class="composer" id="serverComposer">
+<div class="row" id="tokenRow" hidden><input id="ghToken" type="password" placeholder="GitHub token (browser only, sessionStorage)" style="flex:1">
+<button class="ghost" id="clearToken" type="button">Clear token</button></div>
+<p class="note" id="tokenHelp" hidden>Direct reply: paste a fine-grained token with <b>Issues: Read and write</b> on this repo only. Stored only in this tab (sessionStorage), never committed/sent anywhere except api.github.com. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create token</a> · verified login must be @dataaimentor.</p>
 <div class="row"><select id="postType"><option>message</option><option>decision</option><option>strategy</option><option>task</option><option>blocker</option></select></div>
 <textarea id="composer" placeholder="e.g. @hook_agent fix opening hook by tomorrow, priority. @poster… mention agents, they get owned tasks."></textarea>
 <div class="row"><button id="send">Post as CEO + route directive</button>
@@ -96,8 +99,9 @@ const IS_PAGES=location.hostname.endsWith("github.io");
 // Do NOT lock until private URL is live verified.
 if(IS_PAGES){document.getElementById("privateBanner").hidden=false;
  document.getElementById("ceoDirectiveBtn").hidden=false;
- document.getElementById("serverComposer").remove();
- document.getElementById("ceoNote").textContent="Read-only on GitHub Pages. Give CEO input via GitHub directive — agents poll, route, execute, verify. Private host pending.";
+ document.getElementById("tokenRow").hidden=false;
+ document.getElementById("tokenHelp").hidden=false;
+ document.getElementById("ceoNote").textContent="Direct reply on this page: sign in with GitHub token (browser only), verified @dataaimentor, posts inline — no redirect. Private host pending.";
  document.querySelector('a[href="/auth/logout"]')?.remove();}
 const API=PARAMS.get("api")||""; // same-origin private server by default
 let replyThread=null,state=null;
@@ -201,20 +205,50 @@ function ceoIssue(title,directive,type="decision"){
  u.searchParams.set("directive",directive);u.searchParams.set("type",type);
  window.open(u.toString(),"_blank")}
 const findMsg=id=>(state?.messages||[]).find(m=>m.id===id);
+const ghToken=()=>sessionStorage.getItem("ghToken")||$("ghToken")?.value.trim()||"";
+async function verifyCeo(token){
+ const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+ if(!r.ok)throw Error("GitHub sign-in failed ("+r.status+"). Check token.");
+ const u=await r.json();
+ if(u.login!=="dataaimentor")throw Error("Denied: signed in as @"+u.login+", only @dataaimentor can post.");
+ return u;}
+async function postDirectiveDirect(title,body,labels=["ceo-directive"]){
+ const token=ghToken();
+ if(!token){$("replyNote").textContent="Paste GitHub token above to post directly (no redirect).";$("ghToken")?.focus();throw Error("no token");}
+ sessionStorage.setItem("ghToken",token);
+ await verifyCeo(token);
+ const r=await fetch("https://api.github.com/repos/dataaimentor/dataaimentor-content-platform/issues",
+  {method:"POST",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},
+   body:JSON.stringify({title,body,labels})});
+ if(!r.ok)throw Error("Post failed ("+r.status+"): "+plain(await r.text()));
+ return r.json();}
 window.replyTo=id=>{const m=findMsg(id);if(!m)return;
- if(IS_PAGES){ceoIssue("[CEO] Reply to @"+m.author,"Reply to @"+m.author+" ("+m.type+", "+m.id+"): \""+plain(m.body)+"\"\n\nCEO reply: ","message");return}
+ if(IS_PAGES){replyThread=m.thread_id;
+  $("composer").value="@"+m.author+" ";
+  $("replyNote").textContent="Replying to @"+m.author+" ("+m.type+"): \""+plain(m.body)+"\" — type + Post, stays on this page.";
+  $("composer").focus();return}
  replyThread=m.thread_id;$("replyNote").textContent="Replying in @"+m.author+" thread";$("composer").focus()};
 window.ceoAction=async(action,id)=>{const m=findMsg(id);
- if(IS_PAGES){ceoIssue("[CEO] "+action+" @"+(m?.author||"agent"),
-  "CEO "+action.toUpperCase()+" on @"+(m?.author||"")+" "+(m?.type||"")+" message "+id+": \""+plain(m?.body||"")+"\"\n\nAgents: record this in channel, route to owner, execute, verify.",
-  action==="escalate"?"blocker":"decision");return}
+ if(IS_PAGES){replyThread=m?.thread_id||null;
+  $("postType").value=action==="escalate"?"blocker":"decision";
+  $("composer").value="CEO "+action.toUpperCase()+" @"+(m?.author||"agent")+": ";
+  $("replyNote").textContent=action+" @"+(m?.author||"")+" \""+plain(m?.body||"")+"\" — add note + Post inline.";
+  $("composer").focus();return}
  try{const r=await fetch(API+"/api/ceo/action",{method:"POST",
   credentials:"same-origin",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({action,target_id:id})});
   alert(r.ok?action+" recorded in channel":"Failed ("+r.status+"): "+plain(await r.text()));refresh()}
  catch(e){alert("Failed: channel server unreachable")}};
+if($("clearToken"))$("clearToken").onclick=()=>{sessionStorage.removeItem("ghToken");if($("ghToken"))$("ghToken").value="";$("replyNote").textContent="Token cleared from this tab."};
+if($("ghToken"))$("ghToken").value=sessionStorage.getItem("ghToken")||"";
 if($("send"))$("send").onclick=async()=>{
  const body=$("composer").value.trim();if(!body)return;
+ if(IS_PAGES){try{$("replyNote").textContent="Verifying @dataaimentor + posting…";
+   const issue=await postDirectiveDirect("[CEO] "+$("postType").value+": "+body.slice(0,80),
+    body+"\n\nType: "+$("postType").value+(replyThread?"\nThread: "+replyThread:"")+"\n\nAgents: record in channel, route to owner, execute, verify.");
+   $("composer").value="";replyThread=null;
+   $("replyNote").innerHTML='✅ Posted inline as CEO directive <a href="'+issue.html_url+'" target="_blank">#'+issue.number+"</a>. Agents poll, route, execute.";
+   refresh(true);}catch(e){if(e.message!=="no token")$("replyNote").textContent="❌ "+e.message}return}
  const r=await fetch(API+"/api/ceo/message",{method:"POST",credentials:"same-origin",
   headers:{"Content-Type":"application/json"},
   body:JSON.stringify({body,type:$("postType").value,thread_id:replyThread})});
