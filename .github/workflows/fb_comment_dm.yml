@@ -2,7 +2,7 @@ name: fb-comment-dm
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 min
+    - cron: "*/30 * * * *"  # every 30 min
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,15 +31,16 @@ jobs:
         run: pip install requests
       - name: Send comment-triggered DMs
         env:
-          META_PAGE_ID: ${{ vars.META_PAGE_ID }}
-          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          CROSSPOST_ENABLED: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'false' || vars.FB_COMMENT_DM_ENABLED }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
         run: >
-          python scripts/fb_comment_dm.py
+          python scripts/fb_comment_dm_poll.py
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - name: Commit state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fb_dm/state.json
+          if [ -f data/crosspost/fb_dm_state.json ]; then git add data/crosspost/fb_dm_state.json; fi
           git diff --cached --quiet || git commit -m "chore(fb-dm): state [skip ci]"
           git push
