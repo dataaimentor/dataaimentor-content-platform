@@ -839,6 +839,14 @@
       "learning_objective": "Understand when to choose natural keys versus surrogate keys in a data warehouse and the trade‑offs for integrity, performance, and maintainability.",
       "concept_fingerprint": "5dcf1b5747416090",
       "recorded_at": "2026-12-22T12:07:38.018866+00:00"
+    },
+    {
+      "content_id": "cnt-4418a81f4e",
+      "topic": "Second Highest Salary SQL Puzzle",
+      "category": "Data Engineering Interviews",
+      "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+      "concept_fingerprint": "a3c667fe53f8e2b4",
+      "recorded_at": "2026-12-23T03:16:11.976234+00:00"
     }
   ],
   "version": "1.0"

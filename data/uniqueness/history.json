@@ -195,6 +195,24 @@
    "combo_id": "u1041198774",
    "position": 63,
    "content_id": "cnt-decaeb2d7d"
+  },
+  {
+   "hue": 11,
+   "scheme": "complementary",
+   "format": "cinematic",
+   "font": "manrope-jetbrains",
+   "layout": "top-heavy",
+   "mascot": "spark",
+   "cta": "keyword-pill",
+   "pace": 1.16,
+   "anim": 7,
+   "sticker_pack": "die-cut-icons",
+   "theme": "light-paper",
+   "topic": "Second Highest Salary SQL Puzzle",
+   "archetype": "numbered_fix_tutorial",
+   "combo_id": "u909280499",
+   "position": 64,
+   "content_id": "cnt-4418a81f4e"
   }
  ]
 }

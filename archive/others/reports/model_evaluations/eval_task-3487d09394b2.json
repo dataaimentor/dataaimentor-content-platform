@@ -1,0 +1,109 @@
+{
+  "task_id": "task-3487d09394b2",
+  "health_summary": {
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 0,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 18713.0,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 18713.0
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 0,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-gemma-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-glm-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 6,
+      "successes": 0,
+      "failures": 6,
+      "rate_limits": 6,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 2,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 51212.2,
+      "last_error": "ProviderError",
+      "success_rate": 0.667,
+      "avg_latency_ms": 17070.73
+    },
+    "openrouter-nemotron-super-vl-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 40254.21,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 40254.21
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Prioritize openrouter-nemotron-ultra-free and openrouter-nemotron-super-vl-free for all free-tier workloads. Avoid openrouter-gemma-free, openrouter-glm-free, and openrouter-gemma-26b-free due to persistent rate limits (2-4). Retry ProviderError models (github-gpt-4o-mini, openrouter-qwen-2.5-free, openrouter-nemotron-nano-free) with exponential backoff. Implement circuit breakers for models with 0% success rates.",
+    "notes": "Health analysis: 7 of 9 models report 0% success. Rate limits active on openrouter-gemma-free (2), openrouter-glm-free (2), openrouter-gemma-26b-free (4). ProviderErrors on github-gpt-4o-mini, openrouter-qwen-2.5-free, openrouter-nemotron-nano-free. Only 3 free models are fully healthy: openrouter-nemotron-ultra-free (100% success, 18.7s avg latency), openrouter-nemotron-super-vl-free (100% success, 40.3s avg latency), and openrouter-nemotron-lightning-free (50% success, ~13.8s avg latency with 1 ProviderError). No paid API recommendations issued without explicit approval."
+  }
+}

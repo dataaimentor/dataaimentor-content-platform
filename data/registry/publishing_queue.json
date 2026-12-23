@@ -2468,6 +2468,44 @@
       "error_details": null,
       "created_at": "2026-12-22T12:11:13.736700+00:00",
       "updated_at": "2026-12-22T12:13:40.746108+00:00"
+    },
+    {
+      "content_id": "cnt-4418a81f4e",
+      "idempotency_key": "pub-cnt-4418a81f4e-50416b45",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "📘 Comment DENSERANK and I'll DM you the free 11-page Second Highest Salary SQL Puzzle Guide PDF.\n\nCan you solve this in one query?\n\n📌 Second Highest Salary SQL Puzzle\nUnderstand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.\n\n🔖 Save this for your next interview or code review, and share it with one engineer who needs it.\n➕ Follow @dataaimentor for one Data & AI lesson a day, in under a minute.\n\n#dataengineerinterview #sqlinterview #dataengineering #dataaimentor",
+      "hashtags": [
+        "#dataengineerinterview",
+        "#sqlinterview",
+        "#dataengineering",
+        "#dataaimentor"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4418a81f4e/reel_0_a352ae51d1.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4418a81f4e/reel_1_0052137a26.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-23T03:19:01.179202+00:00",
+      "qa_score": 6.0,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-23T03:19:01.179202+00:00",
+      "updated_at": "2026-12-23T03:19:01.179202+00:00"
     }
   ],
   "version": "1.0"

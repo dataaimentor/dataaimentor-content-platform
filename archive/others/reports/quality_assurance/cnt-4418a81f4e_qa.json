@@ -1,0 +1,34 @@
+{
+  "content_id": "cnt-4418a81f4e",
+  "format": "reel",
+  "approved": true,
+  "score": 6.0,
+  "report": {
+    "overall_score": 6,
+    "technical_correctness_score": 5,
+    "educational_clarity_score": 6,
+    "evidence_quality_score": 7,
+    "critical_blockers": [
+      "Invalid SQL syntax presented: `WHERE r = 2` directly after `DENSE_RANK() OVER (...)` in the same SELECT statement without a subquery or CTE. This will cause a syntax error in PostgreSQL, MySQL, and standard SQL.",
+      "The terminal example `SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE r = 2;` is not valid SQL and could mislead learners attempting to replicate it."
+    ],
+    "suggested_corrections": [
+      "Rewrite the DENSE_RANK example using a subquery or CTE: `SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE salary IS NOT NULL) t WHERE r = 2 LIMIT 1;`",
+      "Provide a concrete data demonstration (e.g., a small table with tied top salaries) to illustrate the LIMIT/OFFSET trap and why DENSE_RANK + subquery is the reliable pattern.",
+      "Add a brief note distinguishing `RANK()` vs `DENSE_RANK()` if ties and position skipping are relevant to the learning objective, to prevent confusion about skipped ranks."
+    ],
+    "approval_recommendation": "Conditional - requires correction of the invalid SQL syntax and clarification of the query pattern. The pedagogical structure is strong, but the technical error must be fixed before release.",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3.5-lightning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Invalid SQL syntax presented: `WHERE r = 2` directly after `DENSE_RANK() OVER (...)` in the same SELECT statement without a subquery or CTE. This will cause a syntax error in PostgreSQL, MySQL, and standard SQL.",
+      "The terminal example `SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE r = 2;` is not valid SQL and could mislead learners attempting to replicate it.",
+      "QA score 6.0 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

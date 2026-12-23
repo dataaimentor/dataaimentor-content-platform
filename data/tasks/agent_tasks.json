@@ -20376,6 +20376,302 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-06dadc687452",
+      "idempotency_key": "research_agent:research_topic:b8c9101f",
+      "created_at": "2026-12-23T03:11:47.949692+00:00",
+      "updated_at": "2026-12-23T03:13:19.420109+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Second Highest Salary SQL Puzzle",
+        "category": "Data Engineering Interviews"
+      },
+      "output_ref": {
+        "brief_id": "sql-second-highest-salary-001",
+        "topic": "Second Highest Salary SQL Puzzle",
+        "category": "Data Engineering Interviews",
+        "target_audience": "Data engineers and analysts preparing for technical SQL interviews",
+        "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "second highest salary",
+          "sql puzzle",
+          "window functions for ranking",
+          "subquery vs CTE approaches"
+        ],
+        "technical_explanation": "The Second Highest Salary SQL Puzzle asks for a query that returns the second highest distinct salary from an employee table. Common solutions include a correlated subquery with MAX and NOT IN, a LIMIT/OFFSET clause ordered by salary DESC, and modern window functions such as ROW_NUMBER() or DENSE_RANK() over a partitioned ORDER BY salary DESC. Each method must correctly handle duplicate salary values and possible NULL entries; otherwise the result may return the highest salary again or an empty set. The puzzle tests knowledge of set‑based logic, ordering guarantees, and the differences between vendor‑specific syntax (e.g., LIMIT in MySQL/PostgreSQL vs. FETCH FIRST in Oracle/SQL Server).",
+        "practical_example": {
+          "language": "python",
+          "code": "import sqlite3\nconn = sqlite3.connect(':memory:')\nc = conn.cursor()\nc.execute('CREATE TABLE Employee (Id INT, Salary INT)')\nc.executemany('INSERT INTO Employee VALUES (?,?)', [(1,100),(2,200),(3,300),(4,300),(5,400)])\n# Subquery approach\nc.execute('SELECT MAX(Salary) FROM Employee WHERE Salary < (SELECT MAX(Salary) FROM Employee)')\nprint('Subquery result:', c.fetchone()[0])\n# Window function approach (SQLite supports window functions)\nc.execute('''\nSELECT Salary FROM (\n  SELECT Salary, DENSE_RANK() OVER (ORDER BY Salary DESC) AS rnk\n  FROM Employee\n) WHERE rnk = 2 LIMIT 1\n''')\nprint('Window function result:', c.fetchone()[0])\nconn.close()",
+          "explanation": "The script creates an in‑memory SQLite table, inserts sample salaries (including a duplicate of the highest), and demonstrates two correct ways to fetch the second highest distinct salary: a classic subquery and a modern window‑function query using DENSE_RANK."
+        },
+        "common_mistakes": [
+          "Using MAX(Salary) WHERE Salary != (SELECT MAX(Salary) ...) without DISTINCT, which fails when the highest salary appears multiple times.",
+          "Applying LIMIT 1 OFFSET 1 without ORDER BY, leading to nondeterministic results.",
+          "Ignoring NULL salaries, which can cause the subquery to return NULL instead of the expected value."
+        ],
+        "official_references": [
+          {
+            "title": "LeetCode 176. Second Highest Salary",
+            "url": "https://leetcode.com/problems/second-highest-salary/",
+            "checked_at": "2025-08-27"
+          },
+          {
+            "title": "PostgreSQL Documentation – Window Functions",
+            "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+            "checked_at": "2025-08-27"
+          },
+          {
+            "title": "MySQL 8.0 Reference Manual – LIMIT Clause",
+            "url": "https://dev.mysql.com/doc/refman/8.0/en/limit.html",
+            "checked_at": "2025-08-27"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on interview‑ready patterns, contrasts legacy subquery tricks with modern window functions, and explicitly addresses duplicate‑salary edge cases that many tutorials overlook.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-08-27"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-485df358c65b",
+      "idempotency_key": "content_strategy_agent:plan_content:a477e8ab",
+      "created_at": "2026-12-23T03:13:19.447347+00:00",
+      "updated_at": "2026-12-23T03:16:11.945662+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "sql-second-highest-salary-001",
+          "topic": "Second Highest Salary SQL Puzzle",
+          "category": "Data Engineering Interviews",
+          "target_audience": "Data engineers and analysts preparing for technical SQL interviews",
+          "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "second highest salary",
+            "sql puzzle",
+            "window functions for ranking",
+            "subquery vs CTE approaches"
+          ],
+          "technical_explanation": "The Second Highest Salary SQL Puzzle asks for a query that returns the second highest distinct salary from an employee table. Common solutions include a correlated subquery with MAX and NOT IN, a LIMIT/OFFSET clause ordered by salary DESC, and modern window functions such as ROW_NUMBER() or DENSE_RANK() over a partitioned ORDER BY salary DESC. Each method must correctly handle duplicate salary values and possible NULL entries; otherwise the result may return the highest salary again or an empty set. The puzzle tests knowledge of set‑based logic, ordering guarantees, and the differences between vendor‑specific syntax (e.g., LIMIT in MySQL/PostgreSQL vs. FETCH FIRST in Oracle/SQL Server).",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlite3\nconn = sqlite3.connect(':memory:')\nc = conn.cursor()\nc.execute('CREATE TABLE Employee (Id INT, Salary INT)')\nc.executemany('INSERT INTO Employee VALUES (?,?)', [(1,100),(2,200),(3,300),(4,300),(5,400)])\n# Subquery approach\nc.execute('SELECT MAX(Salary) FROM Employee WHERE Salary < (SELECT MAX(Salary) FROM Employee)')\nprint('Subquery result:', c.fetchone()[0])\n# Window function approach (SQLite supports window functions)\nc.execute('''\nSELECT Salary FROM (\n  SELECT Salary, DENSE_RANK() OVER (ORDER BY Salary DESC) AS rnk\n  FROM Employee\n) WHERE rnk = 2 LIMIT 1\n''')\nprint('Window function result:', c.fetchone()[0])\nconn.close()",
+            "explanation": "The script creates an in‑memory SQLite table, inserts sample salaries (including a duplicate of the highest), and demonstrates two correct ways to fetch the second highest distinct salary: a classic subquery and a modern window‑function query using DENSE_RANK."
+          },
+          "common_mistakes": [
+            "Using MAX(Salary) WHERE Salary != (SELECT MAX(Salary) ...) without DISTINCT, which fails when the highest salary appears multiple times.",
+            "Applying LIMIT 1 OFFSET 1 without ORDER BY, leading to nondeterministic results.",
+            "Ignoring NULL salaries, which can cause the subquery to return NULL instead of the expected value."
+          ],
+          "official_references": [
+            {
+              "title": "LeetCode 176. Second Highest Salary",
+              "url": "https://leetcode.com/problems/second-highest-salary/",
+              "checked_at": "2025-08-27"
+            },
+            {
+              "title": "PostgreSQL Documentation – Window Functions",
+              "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+              "checked_at": "2025-08-27"
+            },
+            {
+              "title": "MySQL 8.0 Reference Manual – LIMIT Clause",
+              "url": "https://dev.mysql.com/doc/refman/8.0/en/limit.html",
+              "checked_at": "2025-08-27"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on interview‑ready patterns, contrasts legacy subquery tricks with modern window functions, and explicitly addresses duplicate‑salary edge cases that many tutorials overlook.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-08-27"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook_type": "bold_claim",
+        "hook": "LIMIT OFFSET breaks on duplicate salaries",
+        "target_audience": "Intermediate data engineers and analysts preparing for SQL interviews",
+        "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "cheat_sheet"
+        ],
+        "rework_rationale": "No QA feedback supplied; initial strategy meets brief constraints.",
+        "lead_magnet_keyword": "DENSE_RANK",
+        "motion_cards": [
+          {
+            "title": "LIMIT OFFSET duplicate trap",
+            "body": "Tied top salaries shift the offset, returning the wrong row.",
+            "terminal_lines": [
+              "SELECT salary FROM employees",
+              "ORDER BY salary DESC",
+              "LIMIT 1 OFFSET 1;"
+            ]
+          },
+          {
+            "title": "DENSE_RANK handles salary ties",
+            "body": "Same rank for equal values, no skipped positions in result.",
+            "terminal_lines": [
+              "SELECT salary, DENSE_RANK() OVER (",
+              "ORDER BY salary DESC) AS r",
+              "FROM employees WHERE r = 2;"
+            ]
+          },
+          {
+            "title": "Filter NULLs before ranking",
+            "body": "NULLs sort last and break rank order unless removed first.",
+            "terminal_lines": [
+              "WHERE salary IS NOT NULL",
+              "-- excludes NULLs before ranking",
+              "-- or use COALESCE(salary, 0)"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-3487d09394b2",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:ea556f3c",
+      "created_at": "2026-12-23T03:19:01.213491+00:00",
+      "updated_at": "2026-12-23T03:19:30.072358+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 18713.0,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 18713.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 4,
+            "successes": 0,
+            "failures": 4,
+            "rate_limits": 4,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 27642.33,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 13821.17
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 40254.21,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 40254.21
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Prioritize openrouter-nemotron-ultra-free and openrouter-nemotron-super-vl-free for all free-tier workloads. Avoid openrouter-gemma-free, openrouter-glm-free, and openrouter-gemma-26b-free due to persistent rate limits (2-4). Retry ProviderError models (github-gpt-4o-mini, openrouter-qwen-2.5-free, openrouter-nemotron-nano-free) with exponential backoff. Implement circuit breakers for models with 0% success rates.",
+        "notes": "Health analysis: 7 of 9 models report 0% success. Rate limits active on openrouter-gemma-free (2), openrouter-glm-free (2), openrouter-gemma-26b-free (4). ProviderErrors on github-gpt-4o-mini, openrouter-qwen-2.5-free, openrouter-nemotron-nano-free. Only 3 free models are fully healthy: openrouter-nemotron-ultra-free (100% success, 18.7s avg latency), openrouter-nemotron-super-vl-free (100% success, 40.3s avg latency), and openrouter-nemotron-lightning-free (50% success, ~13.8s avg latency with 1 ProviderError). No paid API recommendations issued without explicit approval."
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

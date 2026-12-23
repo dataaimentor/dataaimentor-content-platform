@@ -1,0 +1,79 @@
+{
+  "plan_id": "plan_sql-second-highest-salary-001_58c65b",
+  "topic": "Second Highest Salary SQL Puzzle",
+  "brief_id": "sql-second-highest-salary-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook_type": "bold_claim",
+    "hook": "Can you solve this in one query?",
+    "target_audience": "Intermediate data engineers and analysts preparing for SQL interviews",
+    "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "cheat_sheet"
+    ],
+    "rework_rationale": "No QA feedback supplied; initial strategy meets brief constraints.",
+    "lead_magnet_keyword": "DENSE_RANK",
+    "motion_cards": [
+      {
+        "title": "LIMIT OFFSET duplicate trap",
+        "body": "Tied top salaries shift the offset, returning the wrong row.",
+        "terminal_lines": [
+          "SELECT salary FROM employees",
+          "ORDER BY salary DESC",
+          "LIMIT 1 OFFSET 1;"
+        ]
+      },
+      {
+        "title": "DENSE_RANK handles salary ties",
+        "body": "Same rank for equal values, no skipped positions in result.",
+        "terminal_lines": [
+          "SELECT salary, DENSE_RANK() OVER (",
+          "ORDER BY salary DESC) AS r",
+          "FROM employees WHERE r = 2;"
+        ]
+      },
+      {
+        "title": "Filter NULLs before ranking",
+        "body": "NULLs sort last and break rank order unless removed first.",
+        "terminal_lines": [
+          "WHERE salary IS NOT NULL",
+          "-- excludes NULLs before ranking",
+          "-- or use COALESCE(salary, 0)"
+        ]
+      }
+    ],
+    "comment_question": "Drop your query in the comments."
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+  ]
+}

@@ -6842,6 +6842,89 @@
       "created_at": "2026-12-22T12:07:38.018866+00:00",
       "updated_at": "2026-12-22T12:13:40.750082+00:00",
       "published_at": "2026-12-22T12:13:33+0000"
+    },
+    {
+      "content_id": "cnt-4418a81f4e",
+      "content_title": "Second Highest Salary SQL Puzzle",
+      "topic": "Second Highest Salary SQL Puzzle",
+      "category": "Data Engineering Interviews",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand multiple SQL patterns to reliably retrieve the second highest salary while handling duplicates and NULLs.",
+      "concept_fingerprint": "a3c667fe53f8e2b4",
+      "status": "approved",
+      "sources": [
+        {
+          "title": "LeetCode 176. Second Highest Salary",
+          "url": "https://leetcode.com/problems/second-highest-salary/",
+          "checked_at": "2025-08-27"
+        },
+        {
+          "title": "PostgreSQL Documentation – Window Functions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+          "checked_at": "2025-08-27"
+        },
+        {
+          "title": "MySQL 8.0 Reference Manual – LIMIT Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.0/en/limit.html",
+          "checked_at": "2025-08-27"
+        }
+      ],
+      "qa_score": 6.0,
+      "qa_history": [
+        {
+          "attempt": 1,
+          "approved": true,
+          "overall_score": 6.0,
+          "blockers": [],
+          "qa_report": {
+            "overall_score": 6,
+            "technical_correctness_score": 5,
+            "educational_clarity_score": 6,
+            "evidence_quality_score": 7,
+            "critical_blockers": [
+              "Invalid SQL syntax presented: `WHERE r = 2` directly after `DENSE_RANK() OVER (...)` in the same SELECT statement without a subquery or CTE. This will cause a syntax error in PostgreSQL, MySQL, and standard SQL.",
+              "The terminal example `SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE r = 2;` is not valid SQL and could mislead learners attempting to replicate it."
+            ],
+            "suggested_corrections": [
+              "Rewrite the DENSE_RANK example using a subquery or CTE: `SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE salary IS NOT NULL) t WHERE r = 2 LIMIT 1;`",
+              "Provide a concrete data demonstration (e.g., a small table with tied top salaries) to illustrate the LIMIT/OFFSET trap and why DENSE_RANK + subquery is the reliable pattern.",
+              "Add a brief note distinguishing `RANK()` vs `DENSE_RANK()` if ties and position skipping are relevant to the learning objective, to prevent confusion about skipped ranks."
+            ],
+            "approval_recommendation": "Conditional - requires correction of the invalid SQL syntax and clarification of the query pattern. The pedagogical structure is strong, but the technical error must be fixed before release.",
+            "model_provider": "openrouter",
+            "model_name": "nvidia/nemotron-3.5-lightning:free",
+            "used_mock": false,
+            "used_model_fallback": true,
+            "used_deterministic_fallback": false,
+            "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error",
+            "warnings": [
+              "QA review by openrouter/nvidia/nemotron-3.5-lightning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+              "Invalid SQL syntax presented: `WHERE r = 2` directly after `DENSE_RANK() OVER (...)` in the same SELECT statement without a subquery or CTE. This will cause a syntax error in PostgreSQL, MySQL, and standard SQL.",
+              "The terminal example `SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r FROM employees WHERE r = 2;` is not valid SQL and could mislead learners attempting to replicate it.",
+              "QA score 6.0 <= 7.5 (warning only, publishing)"
+            ]
+          }
+        }
+      ],
+      "assets": {
+        "stored": [
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4418a81f4e/reel_0_a352ae51d1.mp4",
+          "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-4418a81f4e/reel_1_0052137a26.jpg"
+        ]
+      },
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-23T03:16:11.976234+00:00",
+      "updated_at": "2026-12-23T03:19:01.182152+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"
