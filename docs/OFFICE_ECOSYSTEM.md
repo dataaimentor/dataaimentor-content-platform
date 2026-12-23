@@ -75,3 +75,35 @@ python3 scripts/office.py directive --text "Fix poster hook" --source meet
 python3 scripts/office.py standup-dry-run --out data/office/voice
 python3 scripts/office.py meet-live   # host machine only, 16:00 IST
 ```
+
+## Skill acquisition / self-redevelopment
+Gap posted in channel -> @topic_scout researches open-source skills/tools/
+fonts/assets (also CEO can drop skill/link via CEO directive) ->
+licence/security QA (`office/skill_acquisition.py`: allowlist MIT/Apache/BSD/
+ISC/CC0/CC-BY/CC-BY-SA/OFL/MPL, https provenance + sha256, no arbitrary code
+execution without sandbox+tests, no curl|sh) -> PR branch into `skills/<name>/`
+or `assets/<name>/` with tests + `skills/registry.json` entry -> manager merge
+gate (palette_agent design/assets, analytics_feedback otherwise) -> agents use
+in design/edit/render -> outcome learning vs baseline (skip/watch/follows);
+worse = rollback revert PR. Rejected candidates are posted to channel with
+evidence, never silently installed.
+
+## Where CEO talks to agents
+1. Channel page CEO directive button (GitHub issue, no token):
+   https://dataaimentor.github.io/dataaimentor-content-platform/channel.html
+2. Daily 16:00 IST Google Meet standup chat + voice host (host machine runs
+   bot, CEO admits): https://meet.google.com/hsx-pwio-jyo
+3. GitHub CEO-directive issue directly.
+4. This Muse chat relay (parent agent routes into channel/repo).
+All routes land in common channel as owned tasks with SLA + verification.
+
+## Self-sustain limits (honest)
+- Free-model quality caps script/hook/design judgement; QA gates + outcome
+  learning mitigate, do not eliminate.
+- Meet live voice needs host machine on at 16:00 IST + admission; GitHub
+  Actions cannot hold live voice. Channel/standup generation runs in Actions.
+- Meta API limits: no Translate-voice toggle, no pin-comment, DM windows,
+  insights scope, rate limits; Zapier/Graph fields only.
+- Workflow-file edits, secrets, Pages/App settings need user/GitHub UI
+  approval; agents propose PRs, manager gates merge, CEO escalations only
+  critical/unresolved.
