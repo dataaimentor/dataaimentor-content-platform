@@ -2,7 +2,7 @@ name: guides-crosspost
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # 09:47 IST daily
+    - cron: "17 4 * * *"  # 09:47 IST daily
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,10 +31,11 @@ jobs:
         run: pip install requests
       - name: Cross-post guides
         env:
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
-          HASHNODE_PUBLICATION_ID: ${{ vars.HASHNODE_PUBLICATION_ID }}
-          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+          CROSSPOST_ENABLED: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'false' || vars.GUIDES_CROSSPOST_ENABLED }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: >
           python scripts/crosspost_guides.py
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
@@ -42,6 +43,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/guides/crosspost_state.json
-          git diff --cached --quiet || git commit -m "chore(guides): crosspost state [skip ci]"
+          if [ -f data/crosspost/registry.json ]; then git add data/crosspost/registry.json; fi
+          git diff --cached --quiet || git commit -m "chore(guides): crosspost registry [skip ci]"
           git push
