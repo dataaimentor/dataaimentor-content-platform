@@ -44,7 +44,10 @@ textarea{width:100%;min-height:74px;resize:vertical}
 .empty{padding:18px;text-align:center;color:#898aa3;font-size:10px}
 .note{font-size:9px;color:var(--muted);line-height:1.6}
 #status{font-size:10px;color:var(--green)}
-@media(max-width:950px){.layout{grid-template-columns:1fr}}
+.inlineReply{margin:10px 0 4px 49px;background:#f2efff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.inlineReply textarea{min-height:56px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#242444;color:#fff;padding:11px 18px;border-radius:10px;font-size:11px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.inlineReply{margin-left:0}}
 </style></head><body><div class="wrap">
 <header class="top"><div class="toprow">
 <div class="brand"><span class="mark">AC</span> AGENT CHANNEL <span style="font-weight:400;color:#9999b1">· DATA AI MENTOR</span></div>
@@ -117,7 +120,7 @@ const fmt=ts=>ts?new Date(ts).toLocaleString([],{day:"numeric",month:"short",hou
 const initials=s=>s==="ceo"?"CEO":s.split("_").map(w=>w[0]).join("").slice(0,2).toUpperCase();
 function bodyHTML(b){return esc(b).replace(/@([A-Za-z][A-Za-z0-9_]*)/g,'<span class="mention">@$1</span>')}
 function msgHTML(m,thread){
- return `<div class="msg ${m.author==="ceo"?"ceo":""} ${thread?"thread":""}">
+ return `<div class="msg ${m.author==="ceo"?"ceo":""} ${thread?"thread":""}" id="msg-${esc(m.id)}">
  <div class="avatar" style="background:${color(m.author)}">${initials(m.author)}</div>
  <div style="min-width:0;flex:1"><span class="who">${esc(m.author)}</span>
  <span class="pill ${esc(m.type)}">${esc(m.type)}</span>
@@ -262,23 +265,42 @@ async function postDirectiveDirect(title,body,labels=["ceo-directive"]){
    body:JSON.stringify({title,body,labels})});
  if(!r.ok)throw Error("Post failed ("+r.status+"): "+plain(await r.text()));
  return r.json();}
-window.replyTo=id=>{const m=findMsg(id);if(!m)return;
- if(IS_PAGES){replyThread=m.thread_id;
-  $("composer").value="@"+m.author+" ";
-  $("replyNote").textContent="Replying to @"+m.author+" ("+m.type+"): \""+plain(m.body)+"\" — type + Post, stays on this page.";
-  $("composer").focus();return}
- replyThread=m.thread_id;$("replyNote").textContent="Replying in @"+m.author+" thread";$("composer").focus()};
-window.ceoAction=async(action,id)=>{const m=findMsg(id);
- if(IS_PAGES){replyThread=m?.thread_id||null;
-  $("postType").value=action==="escalate"?"blocker":"decision";
-  $("composer").value="CEO "+action.toUpperCase()+" @"+(m?.author||"agent")+": ";
-  $("replyNote").textContent=action+" @"+(m?.author||"")+" \""+plain(m?.body||"")+"\" — add note + Post inline.";
-  $("composer").focus();return}
- try{const r=await fetch(API+"/api/ceo/action",{method:"POST",
-  credentials:"same-origin",headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({action,target_id:id})});
-  alert(r.ok?action+" recorded in channel":"Failed ("+r.status+"): "+plain(await r.text()));refresh()}
- catch(e){alert("Failed: channel server unreachable")}};
+let inlineTarget=null;
+function toast(t){const el=$("toast");if(!el)return;el.textContent=t;el.hidden=false;
+ clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,4500)}
+function closeInline(){document.querySelectorAll(".inlineReply").forEach(e=>e.remove());inlineTarget=null}
+function openInline(action,m){
+ closeInline();inlineTarget={action,id:m.id,thread_id:m.thread_id,author:m.author};
+ const host=document.getElementById("msg-"+m.id);if(!host)return;
+ const prefill=action==="reply"?"@"+m.author+" ":"CEO "+action.toUpperCase()+" @"+m.author+": ";
+ const box=document.createElement("div");box.className="inlineReply";box.id="inlineReply";
+ box.innerHTML=`<div class="note"><b>${action==="reply"?"Reply":"CEO "+action}</b> to @${esc(m.author)} (${esc(m.type)}): "${esc(plain(m.body))}"</div>
+ <textarea id="inlineText" placeholder="Type here, post inline, stay in place"></textarea>
+ <div class="row"><button type="button" id="inlineSend">Post inline + route</button>
+ <button type="button" class="ghost" id="inlineCancel">Cancel</button>
+ <span class="note" id="inlineNote"></span></div>`;
+ host.after(box);
+ const ta=$("inlineText");ta.value=prefill;ta.focus();
+ ta.setSelectionRange(ta.value.length,ta.value.length);
+ $("inlineCancel").onclick=closeInline;
+ $("inlineSend").onclick=async()=>{
+  const body=ta.value.trim();if(!body)return;
+  const type=action==="escalate"?"blocker":action==="approve"?"decision":"message";
+  if(IS_PAGES){try{$("inlineNote").textContent="Verifying @dataaimentor + posting\u2026";
+    const issue=await postDirectiveDirect("[CEO] "+type+": "+body.slice(0,80),
+     body+"\n\nType: "+type+"\nThread: "+(m.thread_id||m.id)+"\nIn reply to @"+m.author+": \""+plain(m.body)+"\"\n\nAgents: record in channel, route to owner, execute, verify.");
+    closeInline();toast("\u2705 Posted inline as CEO directive #"+issue.number+". Agents route/execute/verify.");}
+   catch(e){$("inlineNote").textContent=e.message==="no token"
+     ?"Save your GitHub token in CEO box below first, then post here.":"\u274c "+e.message}
+   return}
+  try{const r=await fetch(API+"/api/ceo/message",{method:"POST",credentials:"same-origin",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({body,type,thread_id:m.thread_id})});
+   if(!r.ok)throw Error("Post failed ("+r.status+"): "+plain(await r.text()));
+   closeInline();toast("\u2705 Posted inline. Directives routed.");refresh(true);}
+  catch(e){$("inlineNote").textContent="\u274c "+e.message}};}
+window.replyTo=id=>{const m=findMsg(id);if(m)openInline("reply",m)};
+window.ceoAction=(action,id)=>{const m=findMsg(id);if(m)openInline(action,m)};
 if($("saveToken"))$("saveToken").onclick=saveTokenFlow;
 if($("editToken"))$("editToken").onclick=()=>{if(confirm("Edit saved token? Your current token stays saved until the new token verifies. Cancel restores it."))unlockTokenUI(true)};
 if($("cancelToken"))$("cancelToken").onclick=()=>{if(savedToken()){lockTokenUI(true);tokenStatus("\u2705 Edit cancelled. Old token restored (locked).")}else unlockTokenUI(false)};
@@ -295,7 +317,7 @@ if($("send"))$("send").onclick=async()=>{
    const issue=await postDirectiveDirect("[CEO] "+$("postType").value+": "+body.slice(0,80),
     body+"\n\nType: "+$("postType").value+(replyThread?"\nThread: "+replyThread:"")+"\n\nAgents: record in channel, route to owner, execute, verify.");
    $("composer").value="";replyThread=null;
-   $("replyNote").innerHTML='✅ Posted inline as CEO directive <a href="'+issue.html_url+'" target="_blank">#'+issue.number+"</a>. Agents poll, route, execute.";
+   toast("✅ Posted as CEO directive. Agents route/execute/verify.");$("replyNote").innerHTML='✅ Posted inline as CEO directive <a href="'+issue.html_url+'" target="_blank">#'+issue.number+"</a>. Agents poll, route, execute.";
    refresh(true);}catch(e){if(e.message!=="no token")$("replyNote").textContent="❌ "+e.message}return}
  const r=await fetch(API+"/api/ceo/message",{method:"POST",credentials:"same-origin",
   headers:{"Content-Type":"application/json"},
@@ -308,4 +330,4 @@ $("refresh").onclick=()=>refresh(true);
 if(!IS_PAGES)fetch(API+"/api/me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{$("who").textContent="signed in @"+(d.login||"")}).catch(()=>{});
 refresh();setInterval(()=>refresh(false),15000);
 if(!IS_PAGES)try{const es=new EventSource(API+"/api/stream");es.addEventListener("channel",()=>refresh(false))}catch(e){}
-</script></body></html>
+</script><div id="toast" hidden></div></body></html>
