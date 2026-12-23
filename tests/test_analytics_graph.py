@@ -67,3 +67,20 @@ def test_killed_and_weights_consumed_schema():
     assert killed(bad + good, "hook_pattern") == {"song"}
     w = pattern_weights(bad + good)
     assert "song" not in w and w["mistake"] > 0
+
+
+def test_snapshot_profile_views_survives_follower_count_400():
+    from content_platform.guides_lesson.analytics import fetch_account_snapshot
+    def get(url, token):
+        if "fields=followers_count" in url:
+            return {"followers_count": 62, "media_count": 135}
+        if "follower_count" in url:
+            raise RuntimeError("Graph HTTP 400: follower_count needs 100+")
+        assert "metric_type=total_value" in url
+        return {"data": [{"name": "profile_views",
+                          "total_value": {"value": 17}}]}
+    snap = fetch_account_snapshot(get=get, env={
+        "META_IG_USER_ID": "u", "META_ACCESS_TOKEN": "t"})
+    assert snap["profile_views"] == 17 and snap["followers_count"] == 62
+    assert "follower_count_error" in snap
+    assert "account_insights_error" not in snap

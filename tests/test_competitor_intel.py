@@ -58,3 +58,14 @@ def test_brief_own_and_tools(tmp_path=None):
     assert "LOW-POSTS/HIGH-FOLLOWERS" in brief and "@hook_agent" in brief
     assert "datawithkrishna" in call_tool("watchlist")["watchlist"]
     assert call_tool("public_tool_status")["enabled"] is False
+
+
+def test_wrong_handle_rejected():
+    def fake_get(url, token):
+        return {"business_discovery": {**BD, "username": "sanskarr.ig"}}
+    try:
+        fetch_business_discovery("sanskarr.tiwari", get=fake_get, env={
+            "META_IG_USER_ID": "1", "META_ACCESS_TOKEN": "t"})
+        raise AssertionError("should raise")
+    except RuntimeError as e:
+        assert "handle mismatch" in str(e)
