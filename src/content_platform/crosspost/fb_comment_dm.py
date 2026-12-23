@@ -118,7 +118,10 @@ def run(state_path="data/crosspost/fb_dm_state.json",
             cid = c["id"]
             if cid in state or not c.get("can_reply_privately"):
                 continue
-            if keyword not in (c.get("message") or "").upper():
+            if (c.get("from") or {}).get("id") == page:
+                continue  # never private-reply to the Page's own comment
+            if not re.search(rf"\b{re.escape(keyword)}\b",
+                             (c.get("message") or "").upper()):
                 continue
             state[cid] = {"status": "private-reply-claimed",
                           "keyword": keyword, "pdf_url": rec.get("pdf_url"),

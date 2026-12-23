@@ -1,1 +1,20 @@
-{}
+{
+  "reel-2026-12-23-optimizing-spark-job-with-parquet-partit:facebook": {
+    "id": "1184682484270894",
+    "keyword": "OPTIMIZING",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-optimizing.pdf",
+    "seeded": "2026-12-24 proof cross-post; prevents watcher duplicate",
+    "status": "published",
+    "tag": "reel-2026-12-23-optimizing-spark-job-with-parquet-partit",
+    "url": "https://facebook.com/reel/1184682484270894/"
+  },
+  "reel-2026-12-23-optimizing-spark-job-with-parquet-partit:threads": {
+    "id": "DhTI1sOzpNB",
+    "keyword": "OPTIMIZING",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-optimizing.pdf",
+    "seeded": "2026-12-24 proof cross-post; prevents watcher duplicate",
+    "status": "published",
+    "tag": "reel-2026-12-23-optimizing-spark-job-with-parquet-partit",
+    "url": "https://www.threads.com/@dataaimentor/post/DhTI1sOzpNB"
+  }
+}
