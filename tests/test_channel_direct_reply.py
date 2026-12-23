@@ -13,7 +13,7 @@ def test_direct_reply_inline_no_redirect():
     assert "personal-access-tokens/new" in H
     assert "Issues: Read and write" in H
     # Reply/Approve/Escalate prefill inline composer, no issue-page redirect
-    assert '$("composer").focus()' in H
+    assert "openInline" in H and "ta.focus()" in H
     assert "ceoIssue(\"[CEO] Reply" not in H
     assert "Posted inline as CEO directive" in H
     assert "Paste GitHub token above to post directly (no redirect)" in H
@@ -34,3 +34,40 @@ def test_mock_api_auth_allow_deny():
             raise AssertionError("should deny")
         except PermissionError:
             pass
+
+
+def test_token_ux_saved_locked_edit_restore():
+    # Masked password field, Show/Hide, Save/Edit/Cancel/Clear controls
+    assert 'id="ghToken" type="password"' in H
+    for el in ("toggleToken", "saveToken", "editToken", "cancelToken", "clearToken", "tokenStatus"):
+        assert f'id="{el}"' in H
+    assert '"Show"' in H and '"Hide"' in H
+    # Persists in localStorage (browser only), verified status, locked after save
+    assert 'localStorage.setItem(TOKEN_KEY' in H
+    assert 'localStorage.getItem(TOKEN_KEY)' in H
+    assert "Verified @dataaimentor" in H
+    assert "inp.readOnly=true" in H
+    # Edit requires confirm, old kept until new verifies, Cancel restores old
+    assert 'confirm("Edit saved token?' in H
+    assert "old token still saved" in H.lower()
+    assert "Edit cancelled. Old token restored" in H
+    # Save verifies BEFORE overwriting saved token
+    save = H[H.index("async function saveTokenFlow"):H.index("function initTokenUI")]
+    assert save.index("verifyCeo(candidate)") < save.index("localStorage.setItem")
+    # Clear requires confirm
+    assert 'confirm("Clear saved token' in H
+    # Token only ever sent to api.github.com, never logged
+    assert "console.log" not in H
+    assert H.count("api.github.com") >= 2
+
+
+def test_inline_reply_under_message_no_scroll():
+    assert "openInline" in H and "inlineReply" in H
+    assert 'host.after(box)' in H  # directly under clicked message
+    assert 'id="msg-${esc(m.id)}"' in H
+    assert "Post inline + route" in H
+    assert "function toast" in H and 'id="toast"' in H
+    # No page-end composer jump for Reply/Approve/Escalate
+    seg = H[H.index("window.replyTo"):H.index('if($("saveToken"))')]
+    assert "composer" not in seg and "scrollIntoView" not in seg
+    assert 'openInline("reply",m)' in seg and "openInline(action,m)" in seg
