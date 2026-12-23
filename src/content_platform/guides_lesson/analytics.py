@@ -59,10 +59,44 @@ def normalize(media: dict, vals: dict) -> dict[str, Any]:
             "reach": num("reach"), "likes": num("likes"),
             "comments": num("comments") or 0, "shares": num("shares"),
             "saves": num("saved"), "avg_watch_ms": num("ig_reels_avg_watch_time"),
-            "skip_rate": skip, "follows": None, "profile_visits": None}
+            "watch_total_ms": num("ig_reels_video_view_total_time"),
+            "total_interactions": num("total_interactions"),
+            "skip_rate": skip, "follows": None, "profile_visits": None,
+            "source": "meta_graph"}
 
-def merge_history(path: Path, fresh: list[dict], publish_tags: dict[str, dict]) -> list[dict]:
-    old = json.loads(path.read_text()).get("records", []) if path.exists() else []
+def fetch_account_snapshot(get: Callable[[str, str], dict] = _get,
+                           env: dict | None = None) -> dict[str, Any]:
+    """Account follows/profile visits (Graph has no per-Reel values)."""
+    from datetime import datetime, timezone
+    env = env if env is not None else os.environ
+    uid, token = env.get("META_IG_USER_ID", ""), env.get("META_ACCESS_TOKEN", "")
+    if not uid or not token:
+        raise RuntimeError("META_IG_USER_ID/META_ACCESS_TOKEN not set; "
+                           "analytics ingestion cannot run (loud, not silent)")
+    base = f"{HOSTS.get(env.get('META_LOGIN_FLOW', 'unified_login'), HOSTS['unified_login'])}/{env.get('META_API_VERSION', 'v27.0')}"
+    snap: dict[str, Any] = {"ts": datetime.now(timezone.utc).isoformat(),
+                            "source": "meta_graph"}
+    try:
+        node = get(f"{base}/{uid}?fields=followers_count,media_count", token)
+        snap["followers_count"] = node.get("followers_count")
+        snap["media_count"] = node.get("media_count")
+    except Exception as exc:
+        snap["account_error"] = str(exc)[:200]
+    try:
+        q = urllib.parse.urlencode(
+            {"metric": "profile_views,follower_count", "period": "day"})
+        for i in get(f"{base}/{uid}/insights?{q}", token).get("data", []):
+            vals = i.get("values") or []
+            snap[i["name"]] = vals[-1].get("value") if vals else None
+    except Exception as exc:
+        snap["account_insights_error"] = str(exc)[:200]
+    return snap
+
+def merge_history(path: Path, fresh: list[dict], publish_tags: dict[str, dict],
+                  account_snapshot: dict | None = None) -> list[dict]:
+    doc = json.loads(path.read_text()) if path.exists() else {}
+    old = doc.get("records", [])
+    snapshots = doc.get("account_snapshots", [])
     by_id = {r["media_id"]: r for r in old if r.get("media_id")}
     for r in fresh:
         mid = r.get("media_id") or r.get("id")
@@ -72,8 +106,15 @@ def merge_history(path: Path, fresh: list[dict], publish_tags: dict[str, dict]) 
         merged.update(publish_tags.get(str(mid), {}))
         by_id[mid] = merged
     records = sorted(by_id.values(), key=lambda r: r.get("timestamp") or "")
+    if account_snapshot:
+        prev = snapshots[-1].get("followers_count") if snapshots else None
+        cur = account_snapshot.get("followers_count")
+        if isinstance(prev, (int, float)) and isinstance(cur, (int, float)):
+            account_snapshot["follows_delta"] = cur - prev
+        snapshots.append(account_snapshot)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"version": "2.0", "records": records}, indent=2))
+    path.write_text(json.dumps({"version": "2.0", "source": "meta_graph",
+        "records": records, "account_snapshots": snapshots[-90:]}, indent=2))
     return records
 
 def is_underperformer(r: dict) -> bool:
