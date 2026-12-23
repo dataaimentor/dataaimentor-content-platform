@@ -40,9 +40,12 @@ jobs:
           python scripts/crosspost_guides.py
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - name: Commit state
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/crosspost/registry.json ]; then git add data/crosspost/registry.json; fi
-          git diff --cached --quiet || git commit -m "chore(guides): crosspost registry [skip ci]"
-          git push
+          if git diff --cached --quiet; then echo "No registry change"; exit 0; fi
+          git commit -m "chore(guides): crosspost registry [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
