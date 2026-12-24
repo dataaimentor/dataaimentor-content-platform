@@ -40,11 +40,17 @@ def _sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", str(text or "")) if s.strip()]
 
 
-def _hook(topic: str, raw: str) -> str:
+def _hook(topic: str, raw: str, pattern: str | None = None, keyword: str = "") -> str:
     hook = _clip(DROP.sub("", raw), 46).strip(" .")
-    if not re.search(r"\d|never|stop|wrong|break|fail|slow|vs|mistake|trap", hook, re.I) \
-            or re.match(r"(why|what|how|learn|master)\b", hook, re.I) or len(hook) < 12:
-        hook = _clip(f"Stop breaking {topic} in production", 46)
+    weak = (not re.search(r"\d|never|stop|wrong|break|fail|slow|vs|mistake|trap", hook, re.I)
+            or re.match(r"(why|what|how|learn|master)\b", hook, re.I) or len(hook) < 12
+            or re.match(r"stop (breaking|getting)\b", hook, re.I))
+    if weak:
+        # 25 Dec 2026: pattern chosen from analytics/competitors (hook_bank),
+        # not the old "Stop breaking {topic} in production" for every reel.
+        from .hook_bank import hook_for
+        seed = sum(map(ord, topic)) % 7
+        hook = hook_for(pattern or "mistake", topic, seed=seed, keyword=keyword)
     return hook
 
 
@@ -53,9 +59,10 @@ def build_lesson(spec: dict[str, Any], brief: dict[str, Any],
                  cover_style: str | None = None,
                  palette: dict | None = None) -> LessonSpec:
     topic = str(spec.get("topic") or brief.get("topic") or "Data pipelines")
-    hook = _hook(topic, str(spec.get("hook") or ""))
+    hook = _hook(topic, str(spec.get("hook") or ""), hook_pattern, keyword)
     if keyword.upper() in hook.upper():
-        hook = "Stop breaking this pipeline in production"
+        from .hook_bank import hook_for
+        hook = hook_for(hook_pattern or "mistake", "this query", keyword=keyword)
     raw = [s for s in spec.get("scenes", []) if isinstance(s, dict)]
     middle: list[Scene] = []
     for s in raw:

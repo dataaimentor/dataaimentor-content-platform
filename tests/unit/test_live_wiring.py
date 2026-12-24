@@ -52,7 +52,10 @@ def test_analytics_weights_consumed_and_killed_excluded():
 
 def test_analytics_empty_is_loud_default_not_fake():
     choice = lw.analytics_choice([])
-    assert choice["hook_pattern"] is None and "no measured" in choice["note"]
+    # 25 Dec 2026: with no own numbers the opener comes from competitor
+    # outliers or a rotation, and says so; it is never a fake own weight.
+    assert "no measured" in choice["note"] and not choice["pattern_weights"]
+    assert choice["hook_source"] in ("competitor outliers", "daily rotation")
 
 
 def test_research_brief_matched_and_enriches_brief():

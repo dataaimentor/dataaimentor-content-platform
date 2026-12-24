@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -349,10 +350,23 @@ class ContentPipeline:
                     _root = self.config.root_dir
                     _channel = _lw.open_channel(_root)
                     _analytics = _lw.analytics_choice(
-                        _lw.load_analytics_records(_root))
-                    _research = _lw.enrich_brief(
-                        brief, _lw.research_match(
-                            _lw.channel_briefs(_channel), brief.get("topic", topic)))
+                        _lw.load_analytics_records(_root), _root)
+                    _match = _lw.research_match(
+                        _lw.channel_briefs(_channel), brief.get("topic", topic))
+                    if _match is None and os.environ.get("LIVE_RESEARCH", "on") != "off":
+                        # 25 Dec 2026: research had run once by hand; now each
+                        # reel researches its own topic when no brief matches.
+                        try:
+                            from content_platform.research.scout import ResearchScout
+                            _scout = ResearchScout()
+                            _q = re.sub(r"^SQL Trap #\d+:\s*", "SQL ", str(topic))
+                            _match = _scout.research(_q, limit=6, fetch_top=2)
+                            if _channel is not None and _match.get("findings"):
+                                _scout.share_to_channel(_channel, _match)
+                        except Exception as _rexc:  # noqa: BLE001 - never blocks
+                            model_warnings.append(f"live research skipped: {_rexc}")
+                            _match = None
+                    _research = _lw.enrich_brief(brief, _match)
                     lesson = build_lesson(
                         spec, brief, reel_keyword or "GUIDE",
                         hook_pattern=_analytics.get("hook_pattern"),

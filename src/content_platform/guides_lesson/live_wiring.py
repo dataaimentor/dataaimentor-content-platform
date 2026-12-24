@@ -56,18 +56,23 @@ def _field_weights(records: list[dict], key: str) -> dict[str, float]:
     return {k: round(sum(v) / len(v), 4) for k, v in agg.items() if len(v) >= 2}
 
 
-def analytics_choice(records: list[dict]) -> dict[str, Any]:
+def analytics_choice(records: list[dict], root: Path | None = None) -> dict[str, Any]:
     """Weights actually consumed: best measured pattern/style wins."""
     from .analytics import killed, pattern_weights
     weights = pattern_weights(records)
     cover_w = _field_weights(records, "cover_style")
     dead_h = sorted(killed(records, "hook_pattern"))
     dead_c = sorted(killed(records, "cover_style"))
-    hook = max(weights, key=weights.get) if weights else None
     cover = max(cover_w, key=cover_w.get) if cover_w else None
+    # 25 Dec 2026: own numbers first, then competitor outliers, then rotation.
+    from .hook_bank import choose_pattern
+    picked = choose_pattern(weights, dead_h, root or Path("."))
+    hook = picked["pattern"]
     return {
         "records": len(records),
-        "hook_pattern": hook, "cover_style": cover,
+        "hook_pattern": hook, "hook_source": picked["source"],
+        "competitor_weights": picked["weights"] if picked["source"] != "own analytics" else {},
+        "cover_style": cover,
         "pattern_weights": weights, "cover_weights": cover_w,
         "killed_hook_patterns": dead_h, "killed_cover_styles": dead_c,
         "note": (f"weights from {len(records)} Graph records"
