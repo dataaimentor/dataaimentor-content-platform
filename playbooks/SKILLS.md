@@ -11,7 +11,7 @@ Free, maintained agent skill collections checked on 25 Dec 2026. We don't copy t
 | Production | `frontend-design`, `canvas-design`, `theme-factory`, `pdf` (anthropics/skills) | Apache-2.0 (pdf skill is source-available) | Distinct palette per PDF, strong cover, readable type. Already in `premium_pdf.py`. |
 | QA | `platform-specs-and-validation` (social-media-skills/skills) | MIT | 9:16, 1080x1920, safe zones, caption length, before any publish. |
 | Distribution | `community-management`, `reply-and-comment-writer`, `engagement-routine` (social-media-skills/skills) | MIT | Reply fast in the first hours, personal and varied, never canned; build member-to-member talk; no pods or fake activity. Now `community/auto_reply.py`. |
-| Distribution | `collabs-and-cross-promotion`, `cross-platform-repurposing`, `youtube-shorts`, `threads-post` (social-media-skills/skills) | MIT | Mutual collabs with neighbouring creators; each platform gets its own caption. See `distribution/COLLABS.md`. |
+| Distribution | `collabs-and-cross-promotion`, `cross-platform-repurposing`, `youtube-shorts`, `threads-post` (social-media-skills/skills) | MIT | Each platform gets its own caption. Collab notes stay private (owner rule: no other account tagged or contacted unless he names it). |
 | Analytics | `analytics-and-reporting`, `experimentation-and-ab-testing` (social-media-skills/skills) | MIT | Judge by watch time, saves and follows per reel, change one thing at a time, never invent a number. |
 
 Not used: NVIDIA skills (CUDA, robotics, speech for coding agents; nothing for content), NemoClaw (needs an always-on RTX/DGX machine, not GitHub Actions).

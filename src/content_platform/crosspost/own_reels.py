@@ -67,7 +67,9 @@ def run(root: Path = Path("."), registry_path="data/crosspost/registry.json", dr
                 results.append((tag, platform, "already-done")); continue
             if not caption:
                 results.append((tag, platform, "no caption yet")); continue
-            text = gx.adapt_caption(caption, keyword, platform)
+            # Owner rule (25 Dec): no other account is tagged or mentioned.
+            from content_platform.community.auto_reply import mention_free
+            text = gx.adapt_caption(mention_free(caption), keyword, platform)
             if dry_run or not all(os.getenv(x) for x in env):
                 results.append((tag, platform, f"dry-run/no-secrets: {text[:60]}")); continue
             if not prev and not reg.claim(tag, platform):

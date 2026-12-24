@@ -1,8 +1,8 @@
 # Collabs and big accounts
 
-The list below is rewritten daily from the competitor snapshot (`scripts/update_playbooks.py`). It only says who and why: the owner sends any pitch himself, as a person.
+Private notes only. Owner rule (25 Dec 2026): no account here is tagged, mentioned, contacted or involved in anything we post unless the owner names it himself. The list is rewritten daily from the competitor snapshot (`scripts/update_playbooks.py`) as background for him.
 
-How to choose (from the collabs skill listed in `playbooks/SKILLS.md`, in our words):
+If he ever picks a partner, what makes a collab work (from the collabs skill in `playbooks/SKILLS.md`, in our words):
 - Both sides make something and both promote it. A bare shoutout barely moves anything now; a joint trap or a "you explain X, I explain Y" pair does.
 - Partner teaches a neighbouring topic (web, Python, AI tools), not the same SQL content, and is within about 0.5x to 2x our size for a first collab.
 - Agree format, timing, the one call to action and who posts what before anyone records. Use Instagram's Collab post so it shows on both profiles. One or two collabs a month.

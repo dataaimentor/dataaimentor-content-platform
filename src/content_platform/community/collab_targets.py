@@ -7,8 +7,8 @@ size. So accounts are put in three rungs by size against ours:
 - peer: up to 5x our followers, realistic to pitch now;
 - next rung: up to 50x, pitch once we have one breakout reel to show;
 - learn from: bigger, study their hooks, don't pitch.
-Within a rung, higher engagement first. Nothing is sent from here: outreach
-is a person-to-person message the owner sends; the list only says who and why.
+Within a rung, higher engagement first. Private notes only: owner rule (25 Dec 2026) is that no other account is
+tagged, mentioned or contacted unless he names it. Nothing is sent from here.
 """
 from __future__ import annotations
 

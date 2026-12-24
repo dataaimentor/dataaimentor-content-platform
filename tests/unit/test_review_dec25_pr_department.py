@@ -26,11 +26,20 @@ def test_classify():
     assert classify("", kw) is None
 
 
-def test_compose_varies_within_a_post():
+def test_compose_varies_and_never_mentions_anyone():
     used: set[str] = set()
-    texts = {compose("thanks", f"u{i}", used, 2, 0) for i in range(5)}
-    bodies = {t.split("@")[0] + t.split(" ", 2)[-1] for t in texts}
-    assert len(texts) == 5 and len(bodies) == 5
+    texts = [compose("thanks", f"u{i}", used, 2, 0) for i in range(5)]
+    assert len(set(texts)) == 5
+    for kind in ("thanks", "dm", "question", "emoji"):
+        for i in range(6):
+            assert "@" not in compose(kind, "someone", set(), 3, i)
+            assert "tag" not in compose(kind, "someone", set(), 3, i).lower()
+
+
+def test_mention_free_keeps_only_our_handles():
+    from content_platform.community.auto_reply import mention_free
+    out = mention_free("Thanks @bigcreator! Follow @dataaimentor and @DataAINews")
+    assert "@bigcreator" not in out and "@dataaimentor" in out and "@DataAINews" in out
 
 
 class FakeGraph:
@@ -96,10 +105,11 @@ def test_recent_reels_finds_committed_mp4(tmp_path):
 def test_own_reels_dry_run(tmp_path, monkeypatch):
     monkeypatch.setattr(own_reels, "recent_reels", lambda root: [
         {"content_id": "cnt-1", "instagram_media_id": "1", "mp4": "output/storage/cnt-1/r.mp4"}])
-    monkeypatch.setattr(own_reels, "ig_caption", lambda mid: "One NULL... Comment SQLTRAP1 for the PDF")
+    monkeypatch.setattr(own_reels, "ig_caption", lambda mid: "One NULL... thanks @someone. Comment SQLTRAP1 for the PDF")
     rows = own_reels.run(registry_path=str(tmp_path / "reg.json"), dry_run=True)
     assert {r[1] for r in rows} == {"facebook", "threads"}
     assert all("dry-run" in str(r[2]) for r in rows)
+    assert all("@someone" not in str(r[2]) for r in rows)
 
 
 def test_collab_rungs_and_write(tmp_path):

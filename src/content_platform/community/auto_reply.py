@@ -10,6 +10,7 @@ Rules (also in playbooks/distribution/RULEBOOK.md):
 - keyword comments get "check your DMs" (the PDF goes by the DM poller);
 - questions get an honest pointer, everyone else a short thanks plus the
   next trap; replies rotate so no post shows the same sentence twice;
+- no @names and no other account is ever tagged or mentioned (owner rule);
 - spam, links and abuse get no reply; at most 15 replies a run, spaced out.
 COMMUNITY_REPLIES=false stops sending.
 """
@@ -31,23 +32,37 @@ SPAM = re.compile(r"https?://|www\.|\bdm me\b|promot|followers? for|crypto|bitco
 ABUSE = re.compile(r"\b(idiot|stupid|scam|fake|trash|f+u+c+k|bitch)\b", re.I)
 KEYWORD = re.compile(r"\b([A-Z][A-Z0-9]{2,15})\b")
 
+# 25 Dec 2026 owner rule: never tag or mention any other account. Replies
+# carry no @names (a reply already notifies the commenter) and no "tag a
+# friend" prompts; mention_free() strips any @handle that is not ours.
+OWN_HANDLES = {"@dataaimentor", "@dataainews"}
+
 THANKS = [
-    "Thanks {name}! Trap #{next} drops tomorrow at 8, follow so you don't miss it.",
-    "Glad it helped, {name}. Save it for your next SQL interview.",
-    "Appreciate it {name}! Which SQL mistake should I break down next?",
-    "Thanks for watching, {name}. Tag a friend who writes BETWEEN on timestamps 😅",
-    "Means a lot, {name}! More traps every morning.",
+    "Thank you! Trap #{next} drops tomorrow at 8, follow so you don't miss it.",
+    "Glad it helped. Save it for your next SQL interview.",
+    "Appreciate it! Which data topic should I break down next?",
+    "Thanks for watching. More traps every morning.",
+    "Means a lot! A simple explainer goes up every evening too.",
+    "Happy it clicked. Try it on your own table today.",
 ]
 QUESTION = [
-    "Good question {name}! The full walkthrough is in the free PDF: comment the keyword and I'll DM it.",
-    "Great question, {name}. I'll cover this in a reel soon; the PDF has the runnable example meanwhile.",
+    "Good question! The full walkthrough is in the free PDF: comment the keyword and I'll DM it.",
+    "Great question. I'll cover this in a reel soon; the PDF has the runnable example meanwhile.",
+    "Good one. Short answer is in the PDF, comment the keyword and it's yours.",
 ]
 DM_SENT = [
-    "Sent {name}! Check your DMs 📩",
-    "On its way {name}, check your message requests if you don't see it 📩",
-    "Done {name}! The PDF is in your DMs.",
+    "Sent! Check your DMs 📩",
+    "On its way, check your message requests if you don't see it 📩",
+    "Done! The PDF is in your DMs.",
+    "Check your inbox, the PDF is there 📩",
 ]
-EMOJI_ONLY = ["🙌 thanks {name}!", "Thank you {name} 🙏", "💜 {name}"]
+EMOJI_ONLY = ["🙌 thank you!", "Thank you 🙏", "💜", "🙌"]
+
+
+def mention_free(text: str) -> str:
+    """Remove any @handle that is not one of ours."""
+    return re.sub(r"\s*@[A-Za-z0-9_.]+",
+                  lambda m: m.group(0) if m.group(0).strip().lower() in OWN_HANDLES else "", text).strip()
 
 
 def _ts(v: str) -> datetime | None:
@@ -72,14 +87,12 @@ def classify(text: str, keywords: set[str]) -> str | None:
 
 def compose(kind: str, name: str, used: set[str], next_trap: int, seq: int) -> str:
     pool = {"dm": DM_SENT, "emoji": EMOJI_ONLY, "question": QUESTION}.get(kind, THANKS)
-    name = f"@{name}" if name else "friend"
     for i in range(len(pool)):
-        text = pool[(seq + i) % len(pool)].format(name=name, next=next_trap)
-        body = re.sub(r"@\S+|friend", "", text)
-        if body not in used:
-            used.add(body)
+        text = mention_free(pool[(seq + i) % len(pool)].format(next=next_trap))
+        if text not in used:
+            used.add(text)
             return text
-    return pool[seq % len(pool)].format(name=name, next=next_trap)
+    return mention_free(pool[seq % len(pool)].format(next=next_trap))
 
 
 class AutoReplier:
