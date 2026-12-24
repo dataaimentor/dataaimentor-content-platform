@@ -23,7 +23,7 @@
       "requires_api_key": true,
       "api_key_env": "GITHUB_TOKEN",
       "is_free_tier": true,
-      "base_url": "https://models.inference.ai.azure.com"
+      "base_url": "https://models.github.ai/inference"
     },
     "groq": {
       "enabled": true,
@@ -53,6 +53,50 @@
       "is_free_tier": false,
       "base_url": "https://router.huggingface.co/v1",
       "notes": "DISABLED free-only policy: Inference Providers is credits-billed (402 without prepaid credits), not entirely free. HF open models only via a truly free route (local Ollama) if added later."
+    },
+    "nvidia": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key_env": "NVIDIA_API_KEY"
+    },
+    "cloudflare": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1",
+      "api_key_env": "CLOUDFLARE_API_TOKEN",
+      "account_env": "CLOUDFLARE_ACCOUNT_ID"
+    },
+    "mistral": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY"
+    },
+    "sambanova": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://api.sambanova.ai/v1",
+      "api_key_env": "SAMBANOVA_API_KEY"
+    },
+    "google": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key_env": "GEMINI_API_KEY",
+      "notes": "Gemma (open-weight) models only, free tier"
+    },
+    "zai": {
+      "enabled": true,
+      "requires_api_key": true,
+      "is_free_tier": true,
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "api_key_env": "ZAI_API_KEY"
     }
   },
   "models": {
@@ -85,7 +129,7 @@
     },
     "github-gpt-4o-mini": {
       "provider": "github_models",
-      "model_id": "gpt-4o-mini",
+      "model_id": "openai/gpt-4o-mini",
       "license_category": "proprietary",
       "license_name": "Proprietary (GitHub Models Free Tier)",
       "is_paid": false,
@@ -269,9 +313,110 @@
       "supports_json": false,
       "max_tokens": 4096,
       "fallback": "groq-gpt-oss-120b"
+    },
+    "nvidia-deepseek-v4.1-flash": {
+      "provider": "nvidia",
+      "model_id": "deepseek-ai/deepseek-v4.1-flash",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "nvidia-glm-5.3-flash": {
+      "provider": "nvidia",
+      "model_id": "z-ai/glm-5.3-flash",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "nvidia-nemotron-ultra": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "cloudflare-gpt-oss-120b": {
+      "provider": "cloudflare",
+      "model_id": "@cf/openai/gpt-oss-120b",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "cloudflare-qwen3.8-27b": {
+      "provider": "cloudflare",
+      "model_id": "@cf/qwen/qwen3.8-27b",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "mistral-small": {
+      "provider": "mistral",
+      "model_id": "mistral-small-latest",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "sambanova-gpt-oss-120b": {
+      "provider": "sambanova",
+      "model_id": "gpt-oss-120b",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "google-gemma-4-31b": {
+      "provider": "google",
+      "model_id": "gemma-4-31b-it",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
+    "zai-glm-4.7-flash": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
     }
   },
   "agent_fallback_pool": [
+    "groq-gpt-oss-120b",
+    "nvidia-deepseek-v4.1-flash",
+    "cloudflare-gpt-oss-120b",
+    "nvidia-glm-5.3-flash",
+    "mistral-small",
+    "google-gemma-4-31b",
+    "sambanova-gpt-oss-120b",
+    "zai-glm-4.7-flash",
+    "groq-gpt-oss-20b",
+    "nvidia-nemotron-ultra",
+    "cloudflare-qwen3.8-27b",
     "openrouter-qwen-2.5-free",
     "openrouter-nemotron-ultra-free",
     "openrouter-nemotron-nano-free",
@@ -281,8 +426,6 @@
     "openrouter-nemotron-lightning-free",
     "openrouter-nemotron-super-vl-free",
     "openrouter-liquid-free",
-    "groq-gpt-oss-120b",
-    "groq-gpt-oss-20b",
     "groq-llama-3.3-70b",
     "github-gpt-4o-mini"
   ],

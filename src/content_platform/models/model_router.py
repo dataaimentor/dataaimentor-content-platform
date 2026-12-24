@@ -55,19 +55,29 @@ AGENT_ROSTER: tuple[str, ...] = (
 # therefore excluded/demoted; free = OpenRouter :free variants, Groq free
 # tier, GitHub Models free tier. Mock last, loud, publish-by-default.
 DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
-    "openrouter-qwen-2.5-free",        # openrouter/free router ($0)
-    "openrouter-nemotron-ultra-free",  # nvidia/...:free
-    "openrouter-nemotron-nano-free",   # nvidia/...:free
-    "openrouter-gemma-free",           # google/gemma-4-31b-it:free
-    "openrouter-glm-free",             # z-ai/glm-5.3:free
-    "openrouter-gemma-26b-free",       # google/gemma-4-26b-a4b-it:free
-    "openrouter-nemotron-lightning-free",  # nvidia/nemotron-3.5-lightning:free
-    "openrouter-nemotron-super-vl-free",   # nvidia/nemotron-3.5-super-vl:free
-    "openrouter-liquid-free",          # liquid/lfm-3-1.7b:free
-    "groq-gpt-oss-120b",               # Groq free tier
-    "groq-gpt-oss-20b",                # Groq free tier
-    "groq-llama-3.3-70b",              # Groq free tier
-    "github-gpt-4o-mini",              # GitHub Models free tier
+    # 25 Dec 2026: same free providers as the guides repo, keyed ones first.
+    "groq-gpt-oss-120b",
+    "nvidia-deepseek-v4.1-flash",
+    "cloudflare-gpt-oss-120b",
+    "nvidia-glm-5.3-flash",
+    "mistral-small",
+    "google-gemma-4-31b",
+    "sambanova-gpt-oss-120b",
+    "zai-glm-4.7-flash",
+    "groq-gpt-oss-20b",
+    "nvidia-nemotron-ultra",
+    "cloudflare-qwen3.8-27b",
+    "openrouter-qwen-2.5-free",
+    "openrouter-nemotron-ultra-free",
+    "openrouter-nemotron-nano-free",
+    "openrouter-gemma-free",
+    "openrouter-glm-free",
+    "openrouter-gemma-26b-free",
+    "openrouter-nemotron-lightning-free",
+    "openrouter-nemotron-super-vl-free",
+    "openrouter-liquid-free",
+    "groq-llama-3.3-70b",
+    "github-gpt-4o-mini",
 )
 
 # Extra open models without a code change: HF_MODELS="org/model,org/model2"

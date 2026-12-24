@@ -100,14 +100,23 @@ class InferenceGateway:
         providers = self.router.providers
         result: dict[str, BaseProviderAdapter] = {"mock": MockProviderAdapter()}
 
-        for name in ("github_models", "groq", "openrouter", "huggingface"):
+        for name in ("github_models", "groq", "openrouter", "huggingface",
+                     "nvidia", "cloudflare", "mistral", "sambanova", "google", "zai"):
             cfg = providers.get(name, {})
             if cfg.get("enabled"):
                 adapter_cls = (HuggingFaceAdapter if name == "huggingface"
                                else OpenAICompatibleAdapter)
+                base_url = cfg["base_url"]
+                if "{account}" in base_url:
+                    # Cloudflare Workers AI: account id from its own env var;
+                    # without it the provider is skipped like a missing key.
+                    account = os.environ.get(cfg.get("account_env", ""), "").strip()
+                    if not account:
+                        continue
+                    base_url = base_url.replace("{account}", account)
                 result[name] = adapter_cls(
                     provider_name=name,
-                    base_url=cfg["base_url"],
+                    base_url=base_url,
                     api_key_env=cfg["api_key_env"],
                 )
 
