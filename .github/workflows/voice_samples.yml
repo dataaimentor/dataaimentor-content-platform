@@ -1,0 +1,51 @@
+name: Voice samples (cloned voice check, never posts)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/voiceclone
+            ~/.cache/huggingface
+          key: voiceclone-v1-py311
+      - run: pip install -r requirements.txt
+      - name: Install voice cloning
+        run: |
+          if ! "$HOME/voiceclone/bin/python" -c "import chatterbox, openvoice" 2>/dev/null; then
+            rm -rf "$HOME/voiceclone"
+            python -m venv "$HOME/voiceclone"
+            "$HOME/voiceclone/bin/pip" install -q --upgrade pip
+            "$HOME/voiceclone/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            "$HOME/voiceclone/bin/pip" install -q chatterbox-tts==0.1.7
+            "$HOME/voiceclone/bin/pip" install -q --no-deps "git+https://github.com/myshell-ai/OpenVoice.git@main"
+            "$HOME/voiceclone/bin/pip" install -q unidecode eng_to_ipa inflect jieba pypinyin cn2an soundfile || true
+          fi
+      - name: Make SQL Trap #1 voiceover in each engine
+        env:
+          PYTHONPATH: src
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE_PYTHON: /home/runner/voiceclone/bin/python
+        run: python scripts/voice_samples.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-samples
+          path: out/voice_samples/*.wav
+          retention-days: 1
