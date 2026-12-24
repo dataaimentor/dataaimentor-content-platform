@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -91,3 +92,55 @@ def lesson_for_topic(topic: str, keyword: str) -> LessonSpec | None:
         return None
     trap = by_title(topic)
     return build_lesson(trap, keyword) if trap else None
+
+
+def _sql_lines(sql: str) -> list[str]:
+    """Readable code lines for the PDF: one statement per line block."""
+    out: list[str] = []
+    for stmt in [s.strip() for s in sql.split(";") if s.strip()]:
+        stmt = re.sub(r"\s+", " ", stmt)
+        stmt = re.sub(r"\s+(from|where|and|values|group by|order by|join|on)\s+",
+                      lambda m: "\n  " + m.group(1).upper() + " ", stmt, flags=re.I)
+        stmt = re.sub(r"\),\(", "),\n    (", stmt)
+        out += [f"    {ln}" for ln in (stmt + ";").split("\n")]
+    return out
+
+
+def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    """Real, checked content for this trap's comment PDF (goes first)."""
+    bug, fix = prove(trap)
+    scenes = trap["scenes"]
+    fill = lambda s: str(s).replace("{bug}", bug).replace("{fix}", fix).replace("{kw}", trap.get("keyword", ""))  # noqa: E731
+    compare = next((s for s in scenes if s["type"] == "compare"), {})
+    fix_scene = [s for s in scenes if s["type"] == "code"][-1]
+    recap = scenes[-1]
+    return [
+        (f"The trap: {trap['title'].split(': ', 1)[-1]}", [
+            fill(scenes[0]["narration"]),
+            f"Why it matters: the query runs without an error or a warning, so nobody notices until a number is wrong.",
+        ]),
+        ("Run it yourself", [
+            "Paste this into DuckDB (or any SQL engine) to build the tiny table:",
+            *_sql_lines(trap["setup"]),
+            "Now run the query most people write:",
+            *_sql_lines(trap["bug"]),
+        ]),
+        ("What goes wrong", [
+            fill(compare.get("narration", "")),
+            *[f"- {fill(i)}" for i in compare.get("items", [])],
+        ]),
+        ("The fix", [
+            fill(fix_scene["narration"]),
+            *_sql_lines(trap["fix"]),
+        ]),
+        ("The proof", [
+            "Query | Result on the same table | What it means",
+            f"Usual query | {bug} | Wrong, and silent",
+            f"Fixed query | {fix} | The real answer",
+            f"Prove it: run both queries on the table above. You get {bug} and {fix}, exactly as in the reel.",
+        ]),
+        ("Remember", [
+            *[f"- {fill(i)}" for i in recap.get("items", []) if "{kw}" not in i],
+            f"Q: In an interview, explain this trap in two sentences, then write the fixed query from memory.",
+        ]),
+    ]
