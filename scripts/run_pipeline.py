@@ -114,6 +114,19 @@ def main() -> None:
         topic = picked["topic"]
         category = picked["category"]
         pillar = picked["pillar"]
+        # Numbered SQL Trap series (25 Dec): the 08:00 standard slot runs
+        # the next unused trap; once all are used it falls back to the
+        # topic bank. TRAP_SERIES=off turns it off.
+        if not args.song_reel:
+            try:
+                from content_platform import trap_series
+                if trap_series.enabled():
+                    trap = trap_series.next_trap(reg.list_items())
+                    if trap:
+                        topic, category, pillar = trap["title"], "SQL", "Data Engineering"
+                        print(f"trap series: {topic}", flush=True)
+            except Exception as _exc:  # noqa: BLE001 - never blocks the slot
+                print(f"trap series skipped: {_exc}", flush=True)
 
     # Ops self-healing without a new workflow (Muse GitHub App cannot
     # push workflow files): OPS_MONITOR=1 polls recent Actions runs,
