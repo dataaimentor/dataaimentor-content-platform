@@ -106,8 +106,23 @@ def run_deterministic_checks(content_format: str, spec: dict[str, Any]) -> list[
             if sec.get("code"):
                 code_items.append((sec.get("language", "python"), sec["code"]))
 
+    # 25 Dec 2026: lesson-style reels (guides_lesson, Data Trap, simple
+    # explainer) show code as a list of short on-screen lines, often a
+    # fragment like "WHERE ts >= ..." or ">>> round(2.5)". Those are not
+    # programs: the trap proofs run the real code separately. Parsing them
+    # crashed generation ('list' object has no attribute 'strip') and would
+    # flag fragments as syntax errors, so they are only checked for content.
+    display_only = spec.get("format") in ("guides_lesson", "simple_explainer")
     for lang, code in code_items:
-        norm = lang.strip().lower()
+        if isinstance(code, (list, tuple)):
+            lines = [str(c) for c in code]
+            if not any(ln.strip() for ln in lines):
+                blockers.append("Empty code block.")
+                continue
+            code = "\n".join(lines)
+        if display_only:
+            continue
+        norm = str(lang or "python").strip().lower()
         if norm == "python":
             blockers.extend(validate_python_code(code))
         elif norm == "sql":
