@@ -24,11 +24,11 @@ def _get(url, token=None):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
 
+from content_platform.crosspost.graph import GraphError, request as _graph_request
+
+
 def _post(url, data, headers=None):
-    body = urllib.parse.urlencode(data).encode()
-    req = urllib.request.Request(url, data=body, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read() or b"{}")
+    return _graph_request("POST", url, data, headers=headers, timeout=60)
 
 def latest_posted(limit=4):
     """Newest guides posted entries via public GitHub API (state/posted)."""
@@ -137,9 +137,8 @@ def publish_facebook(mp4_url, caption, page_id, token, version="v27.0"):
     start = _post(f"https://graph.facebook.com/{version}/{page_id}/video_reels",
                   {"upload_phase": "start", "access_token": token})
     vid, upload_url = start["video_id"], start["upload_url"]
-    req = urllib.request.Request(upload_url, data=b"", method="POST", headers={
+    _graph_request("POST", upload_url, body=b"", timeout=180, headers={
         "Authorization": f"OAuth {token}", "file_url": mp4_url})
-    with urllib.request.urlopen(req, timeout=120) as r: r.read()
     _post(f"https://graph.facebook.com/{version}/{page_id}/video_reels",
           {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
            "description": caption, "access_token": token})
@@ -163,6 +162,13 @@ def publish_threads(mp4_url, caption, user_id, token):
                 {"creation_id": cid, "access_token": token})
     return {"status": "published", "id": out["id"]}
 
+def _retryable(prev) -> bool:
+    """Retry a failed upload (network, Meta processing) up to 3 times; never a
+    permission or token failure, and never one that may have published."""
+    return (prev.get("status") == "failed" and prev.get("retry") is True
+            and int(prev.get("attempts", 1)) < 3)
+
+
 def run(registry_path="data/crosspost/registry.json", dry_run=True, limit=2):
     reg, results = Registry(registry_path), []
     for item in latest_posted(limit):
@@ -174,12 +180,13 @@ def run(registry_path="data/crosspost/registry.json", dry_run=True, limit=2):
         for platform, fn, env in (
             ("facebook", publish_facebook, ("FB_PAGE_ID", "FB_PAGE_ACCESS_TOKEN")),
             ("threads", publish_threads, ("THREADS_USER_ID", "THREADS_ACCESS_TOKEN"))):
-            if f"{tag}:{platform}" in reg.load():
+            prev = reg.load().get(f"{tag}:{platform}")
+            if prev and not _retryable(prev):
                 results.append((tag, platform, "already-done")); continue
             text = adapt_caption(caption, keyword, platform)
             if dry_run or not all(os.getenv(e) for e in env):
                 results.append((tag, platform, f"dry-run/no-secrets: {text[:80]}…")); continue
-            if not reg.claim(tag, platform):
+            if not prev and not reg.claim(tag, platform):
                 results.append((tag, platform, "claimed-elsewhere")); continue
             try:
                 res = fn(mp4, text, os.getenv(env[0]), os.getenv(env[1]))
@@ -195,7 +202,12 @@ def run(registry_path="data/crosspost/registry.json", dry_run=True, limit=2):
                     res["pinned_comment"] = {"status": "failed",
                                              "error": str(e)[:200],
                                              "pin_status": "manual_required"}
-            except Exception as e:  # keep claim: no silent retry/duplicate
-                res = {"status": "failed", "error": str(e)[:300]}
+            except GraphError as e:
+                res = {"status": "failed", "error": str(e)[:300], "code": e.code,
+                       "attempts": int((prev or {}).get("attempts", 0)) + 1,
+                       "retry": not (e.is_permission or e.is_token)}
+            except Exception as e:  # unknown: keep claim, no silent duplicate
+                res = {"status": "failed", "error": str(e)[:300],
+                       "attempts": int((prev or {}).get("attempts", 0)) + 1, "retry": False}
             reg.record(tag, platform, res); results.append((tag, platform, res))
     return results
