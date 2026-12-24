@@ -1,10 +1,11 @@
-"""Numbered "SQL Trap #N" reel series (25 Dec 2026).
+"""Numbered "Data Trap #N" reel series (25 Dec 2026; started as SQL Trap,
+widened the same night to all of Data & AI on the owner's word).
 
 What made the hand-built SQL Trap #1 work, made repeatable:
 - a numbered series (a reason to follow for the next one),
 - a "pause and spot the bug" hook on a real, common mistake,
 - proof computed by running the bug and the fix on the same tiny table in
-  DuckDB, so the number on screen is real, never written by a model,
+  DuckDB (or the same Python snippet), so the number on screen is real, never written by a model,
 - the comment-keyword PDF ask after the hook, not before it.
 
 Traps live in config/trap_series.json, written and checked by hand. The
@@ -54,8 +55,24 @@ def _show(value: Any) -> str:
     return str(value)
 
 
+def _prove_python(trap: dict[str, Any]) -> tuple[Any, Any]:
+    """Hand-written, repo-reviewed snippets: run setup, then evaluate the bug
+    and the fix expressions in one fresh namespace (bug first, like the reel)."""
+    ns: dict[str, Any] = {}
+    exec(compile(trap["setup"], f"<trap {trap['id']} setup>", "exec"), ns)  # noqa: S102
+    bug = eval(compile(trap["bug"], f"<trap {trap['id']} bug>", "eval"), ns)  # noqa: S307
+    fix = eval(compile(trap["fix"], f"<trap {trap['id']} fix>", "eval"), ns)  # noqa: S307
+    return bug, fix
+
+
 def prove(trap: dict[str, Any]) -> tuple[str, str]:
-    """Run the bug and the fix on the trap's table; return both answers."""
+    """Run the bug and the fix; return both answers as shown on screen.
+    SQL traps run in DuckDB, Python traps in a fresh namespace."""
+    if trap.get("lang", "sql") == "python":
+        bug, fix = _prove_python(trap)
+        if bug == fix:
+            raise ValueError(f"trap {trap['id']}: bug and fix agree ({bug!r}); no proof")
+        return _show(bug), _show(fix)
     import duckdb
     con = duckdb.connect()
     try:
@@ -109,6 +126,7 @@ def _sql_lines(sql: str) -> list[str]:
 def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
     """Real, checked content for this trap's comment PDF (goes first)."""
     bug, fix = prove(trap)
+    py = trap.get("lang", "sql") == "python"
     scenes = trap["scenes"]
     fill = lambda s: str(s).replace("{bug}", bug).replace("{fix}", fix).replace("{kw}", trap.get("keyword", ""))  # noqa: E731
     compare = next((s for s in scenes if s["type"] == "compare"), {})
@@ -124,6 +142,11 @@ def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
             *_sql_lines(trap["setup"]),
             "Now run the query most people write:",
             *_sql_lines(trap["bug"]),
+        ] if not py else [
+            "Paste this into Python to set it up:",
+            *[f"    {ln}" for ln in trap["setup"].splitlines()],
+            "Now run what most people write:",
+            f"    {trap['bug']}",
         ]),
         ("What goes wrong", [
             fill(compare.get("narration", "")),
@@ -131,13 +154,13 @@ def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
         ]),
         ("The fix", [
             fill(fix_scene["narration"]),
-            *_sql_lines(trap["fix"]),
+            *(_sql_lines(trap["fix"]) if not py else [f"    {trap['fix']}"]),
         ]),
         ("The proof", [
-            "Query | Result on the same table | What it means",
-            f"Usual query | {bug} | Wrong, and silent",
-            f"Fixed query | {fix} | The real answer",
-            f"Prove it: run both queries on the table above. You get {bug} and {fix}, exactly as in the reel.",
+            ("Code | Result | What it means" if py else "Query | Result on the same table | What it means"),
+            f"{'Usual code' if py else 'Usual query'} | {bug} | Wrong, and silent",
+            f"{'Fixed code' if py else 'Fixed query'} | {fix} | The real answer",
+            f"Prove it: run both {'lines' if py else 'queries'} above. You get {bug} and {fix}, exactly as in the reel.",
         ]),
         ("Remember", [
             *[f"- {fill(i)}" for i in recap.get("items", []) if "{kw}" not in i],

@@ -29,3 +29,6 @@ The owner asked for one plain-language explainer a day across all of Data & AI, 
 - What we learned from competitor explainers: one object on stage, calm motion, pill labels (@elevatedecodes "TCP vs UDP: Explained"); curiosity question openers (@ultra.skills); one picture per idea (@makstudiohq). Our own drawings and words only.
 - Adding one: write it in the JSON, run `pytest tests/unit/test_review_dec25_explainers.py`, keep claims true (illustrative numbers say so).
 - Off switch: repo variable `EXPLAINERS=off` (the slot then falls back to the paused song slot and posts nothing).
+## Data Trap series (08:00 IST, widened 25 Dec 2026)
+
+Owner: "we explain all things related to Data AI, not only SQL". The numbered series is now **Data Trap #N** and alternates SQL with Python, machine learning and data cleaning (`config/trap_series.json`). Every number on screen is computed by running the bug and the fix: SQL in DuckDB, Python in a fresh namespace. Add new traps in other areas (Spark, pipelines, GenAI) only when the proof can run in CI.
