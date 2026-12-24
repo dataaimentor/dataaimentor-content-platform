@@ -78,6 +78,28 @@ def fit_font(draw: ImageDraw.ImageDraw, text: str, max_w: int,
     return f
 
 
+def fit_line(draw: ImageDraw.ImageDraw, text: str, max_w: int, start: int,
+             floor: int = 44, mono: bool = False) -> tuple[ImageFont.FreeTypeFont, str]:
+    """Like fit_font, but shortens the text word by word (ending in "…")
+    instead of failing the render when it still does not fit at the floor.
+    24 Dec 2026: both reels failed on "✗ Broken: Star Schema Grain Mistakes That"."""
+    try:
+        return fit_font(draw, text, max_w, start, floor=floor, mono=mono), text
+    except ValueError:
+        pass
+    f = _font(floor, mono=mono)
+    words = text.split()
+    while len(words) > 1:
+        words.pop()
+        cand = " ".join(words).rstrip(" ,;:-") + "…"
+        if draw.textlength(cand, font=f) <= max_w:
+            return f, cand
+    cand = text
+    while len(cand) > 1 and draw.textlength(cand + "…", font=f) > max_w:
+        cand = cand[:-1]
+    return f, cand + "…"
+
+
 def _wrap(draw, text, font, max_w):
     lines, cur = [], ""
     for word in text.split():
@@ -195,8 +217,8 @@ def _visual(d, scene: Scene, panel, t: float, pal=None) -> None:
                       fill=BAD if bad else GOOD if good else pal["accent"])
             nf = _font(36)
             d.text((ix0 + 40 + slide, ry + 28), str(i + 1), font=nf, fill=(15, 15, 25))
-            f = fit_font(d, it, ix1 - ix0 - 150, 52, floor=34)
-            d.text((ix0 + 104 + slide, ry + max(24, row_h//2 - 30)), it, font=f, fill=pal["ink"])
+            f, shown = fit_line(d, it, ix1 - ix0 - 150, 52, floor=34)
+            d.text((ix0 + 104 + slide, ry + max(24, row_h//2 - 30)), shown, font=f, fill=pal["ink"])
 
 
 def _centre(d, text, y, font, fill):
@@ -217,7 +239,7 @@ def draw_poster(spec: LessonSpec, t: float = 0.5) -> Image.Image:
         _centre(d, ln, y, hf, pal["ink"]); y += int(hf.size * 1.15)
     d.rectangle([W//2 - 90, y + 30, W//2 + 90, y + 46], fill=pal["accent"])
     pill = f"Comment {spec.keyword} for the free PDF"
-    pf = fit_font(d, pill, x1 - x0 - 80, 44, floor=34)
+    pf, pill = fit_line(d, pill, x1 - x0 - 80, 44, floor=34)
     pw = d.textlength(pill, font=pf) + 72
     _rr(d, [(W-pw)/2, y + 110, (W+pw)/2, y + 110 + pf.size + 44], 40, fill=pal["accent"])
     _centre(d, pill, y + 132, pf, _on_accent(pal["accent"]))
