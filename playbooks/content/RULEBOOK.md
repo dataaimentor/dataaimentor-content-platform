@@ -7,3 +7,7 @@
 - Keep reels 20 to 35 seconds; one idea per reel.
 - Every number on screen must be computed or cited (SQL Traps run in DuckDB); no made-up stats.
 - Write for data engineers: plain words, real SQL or PySpark, no hype.
+
+## No other accounts (owner rule, 25 Dec 2026)
+
+Never tag, mention, @ or involve any other account in a post, caption, reply, comment, cross-post, PDF or reel, unless the owner names that account himself. Our own handles (@dataaimentor, @dataainews) are the only ones allowed. Replies carry no @names and no "tag a friend" prompts; `community/auto_reply.mention_free` strips any other handle before anything is sent or cross-posted. Collab ideas stay as private notes in `COLLABS.md`; nobody is contacted.
