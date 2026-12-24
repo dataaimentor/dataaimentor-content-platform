@@ -11,3 +11,5 @@ google-auth>=2.35
 google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
 duckdb>=1.0
+kokoro-onnx>=0.4.9,<0.7   # Kokoro-82M voice, Apache-2.0 weights
+soundfile>=0.12

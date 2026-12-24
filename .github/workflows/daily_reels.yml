@@ -31,10 +31,16 @@ jobs:
       - run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
       - name: Generate standard Reel (AUTO_PUBLISH=true)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
+          TTS_BACKEND: kokoro
+          TTS_REQUIRE_VOICE: "1"
           TOPIC: ${{ inputs.topic }}
           # Empty by default, which keeps the registry's mock aliases (the setup that
           # posted every day until 12 Dec). Set the repository variable
