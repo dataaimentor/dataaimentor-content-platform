@@ -32,7 +32,7 @@ def test_standard_carousel_dynamic_keyword_slide_equals_caption(tmp_path):
     assert offer["keyword"] == "MERGEUP" and Path(offer["path"]).exists()
     assert load_registry(tmp_path / "data/lead_magnet/registry.json")[0]["keyword"] == "MERGEUP"
     caption = CaptionGenerator().generate(spec, per_reel=offer)["caption"]
-    assert caption.splitlines()[0].startswith("📘 Comment MERGEUP ")
+    assert caption.splitlines()[2].startswith("📘 Comment MERGEUP ")
 
 def test_standard_carousel_derives_keyword_when_not_given(tmp_path):
     spec = _gen(tmp_path).generate("cnt-2", dict(BRIEF))

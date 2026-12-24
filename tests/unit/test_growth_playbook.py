@@ -58,16 +58,16 @@ def test_apply_curated_hook_overrides_only_known_topics() -> None:
     assert apply_curated_hook("Unknown topic", {"hook": "keep"})["hook"] == "keep"
 
 
-def test_caption_opens_with_pdf_cta_then_hook_and_has_one_comment_ask() -> None:
+def test_caption_opens_with_hook_then_pdf_cta_and_has_one_comment_ask() -> None:
     topic = GROWTH_TOPICS[1]
     spec = {"topic": topic["topic"], "learning_objective": topic["learning_objective"], "references": ["https://x.org"]}
     cap = CaptionGenerator().generate(spec, category=topic["category"], pillar=topic["pillar"])
     lines = cap["caption"].splitlines()
-    # CTA is line 1 (visible before "more"), blank line, then the hook.
-    assert lines[0].startswith("📘 Comment ")
-    assert "DM you the free" in lines[0] and lines[0].endswith("PDF.")
+    # Hook is line 1 (visible before "more"), blank line, then the CTA (24 Dec 2026).
+    assert lines[0] == topic["hook"]
     assert lines[1] == ""
-    assert lines[2] == topic["hook"]
+    assert lines[2].startswith("📘 Comment ")
+    assert "DM you the free" in lines[2] and lines[2].endswith("PDF.")
     # One comment ask only: the PDF keyword. The playbook question is returned for
     # on-screen use and must not compete with the keyword in the caption.
     assert cap["question"] == topic["question"]
@@ -83,8 +83,8 @@ def test_caption_for_topic_without_playbook_entry_uses_spec_hook() -> None:
     spec = {"topic": "Some Other Topic", "hook": "A model hook.", "learning_objective": "Learn it."}
     cap = CaptionGenerator().generate(spec, category="RAG", pillar="AI Engineering")
     lines = cap["caption"].splitlines()
-    assert lines[0].startswith("📘 Comment ")
-    assert lines[2] == "A model hook."
+    assert lines[0] == "A model hook."
+    assert lines[2].startswith("📘 Comment ")
     assert "#aiengineering" in cap["hashtags"]
 
 

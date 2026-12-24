@@ -263,19 +263,21 @@ class VoiceAgent:
 
 
 class CaptionCtaAgent:
-    """Keyword first line, hook second, <=5 hashtags (competitor pattern)."""
+    """Hook first line, keyword CTA second, <=5 hashtags (24 Dec 2026 review)."""
 
     MAX_HASHTAGS = 5
 
     def review(self, caption: str, keyword: str) -> AgentReport:
         report = AgentReport("caption_cta")
         lines = [ln for ln in caption.splitlines() if ln.strip()]
-        if not lines or keyword.upper() not in lines[0].upper():
-            report.blockers.append("Caption line 1 must carry the comment keyword")
+        if not lines or keyword.upper() not in " ".join(lines[:2]).upper():
+            report.blockers.append("Caption lines 1-2 must carry the comment keyword")
+        elif lines[0].lstrip().startswith("📘 Comment"):
+            report.blockers.append("Caption line 1 must be the hook, not the keyword CTA")
         tags = re.findall(r"#\w+", caption)
         if len(tags) > self.MAX_HASHTAGS:
             report.blockers.append(f"{len(tags)} hashtags > {self.MAX_HASHTAGS}")
-        report.notes.append(f"{len(tags)} hashtags, keyword on line 1")
+        report.notes.append(f"{len(tags)} hashtags, hook on line 1, keyword on line 2")
         return report
 
 

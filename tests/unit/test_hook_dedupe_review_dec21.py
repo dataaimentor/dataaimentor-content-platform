@@ -103,7 +103,7 @@ def test_caption_no_topic_restatement_line():
         per_reel={"keyword": "TOKENS", "title": "LLM Bill Guide",
                   "pages": 10, "url": "https://example.com/t.pdf"})
     lines = out["caption"].splitlines()
-    assert lines[0].startswith("📘 Comment TOKENS")
+    assert lines[2].startswith("📘 Comment TOKENS")
     assert not any(line.startswith("📌") for line in lines)
     assert out["caption"].count("LLM bill keeps growing") == 1
 

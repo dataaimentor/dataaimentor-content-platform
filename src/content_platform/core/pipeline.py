@@ -615,12 +615,13 @@ class ContentPipeline:
             caption_info = self.caption_gen.generate(
                 spec, category=category, pillar=pillar, per_reel=per_reel_offer
             )
-            # Every post: specific keyword must be caption line 1 (auto-fix).
+            # Every post: hook on line 1, specific keyword within the first
+            # 3 lines (auto-fix inserts it right after the hook).
             kw = (per_reel_offer or {}).get("keyword") or reel_keyword
-            if kw and kw.upper() not in caption_info["caption"].splitlines()[0].upper():
-                caption_info["caption"] = (
-                    f"📘 Comment {kw} and I'll DM you the free PDF.\n\n"
-                    + caption_info["caption"])
+            _cap_lines = caption_info["caption"].splitlines()
+            if kw and kw.upper() not in "\n".join(_cap_lines[:3]).upper():
+                _cap_lines[1:1] = ["", f"📘 Comment {kw} and I'll DM you the free PDF."]
+                caption_info["caption"] = "\n".join(_cap_lines)
                 logger.warning("Caption keyword line auto-fixed for %s", kw)
             if fmt == "reel" and spec.get("uniqueness"):
                 try:

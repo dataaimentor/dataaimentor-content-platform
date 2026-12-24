@@ -14,8 +14,8 @@ validated by `tests/unit/test_publish_cadence.py`.
 ## Why this shape (competitor findings, 18 Dec 2026)
 
 - **Keyword-gated asset on every post** is the #1 comment driver. Every slot here
-  gates a real asset behind a per-post specific keyword; caption line 1 is the CTA
-  (`📘 Comment KEYWORD and I'll DM you the free … PDF`), then hook/prompt,
+  gates a real asset behind a per-post specific keyword; caption line 1 is the hook and line 2 is the CTA
+  (`📘 Comment KEYWORD and I'll DM you the free … PDF`); hook first since 24 Dec 2026,
   save/share ask, ≤5 hashtags last.
 - **Carousels = comments, reels = reach.** Morning motion reel for reach,
   evening handbook carousel for comments/saves.
@@ -50,7 +50,7 @@ slots from this repo start within 120 minutes of each other (both enforced by te
 Notes per slot:
 
 - **08:00 motion reel (live).** Existing slot; motion_tutorial majority format,
-  per-reel keyword + PDF, CTA on caption line 1 and the end card.
+  per-reel keyword + PDF, hook on caption line 1, CTA on line 2 and the end card.
 - **11:30 opportunity card.** One concrete, verified, in-date opportunity per day
   (open-source project, free course/certification, dataset, tool, role). 3h clear
   of the 14:30 guides lesson. Skip the day rather than post a stale opportunity.
