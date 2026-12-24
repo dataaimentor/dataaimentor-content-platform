@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys as _sys
+from os import environ as _environ
 from pathlib import Path as _Path
 _SRC = str(_Path(__file__).resolve().parents[1] / "src")
 if _SRC not in _sys.path:
@@ -15,6 +16,24 @@ from content_platform.core.state_manager import StateManager
 from content_platform.intelligence.content_registry import ContentRegistry
 from content_platform.intelligence.topic_discovery import TopicDiscovery
 from content_platform.utils.config_loader import load_platform_config
+
+
+SONG_SLOT_PAUSED_UNTIL_DEFAULT = "2026-12-31"
+
+
+def song_slot_paused(until: str | None, today=None) -> bool:
+    """True while the 17:00 song slot is paused (IST date, inclusive)."""
+    import datetime as _dt
+    value = (until if until is not None else SONG_SLOT_PAUSED_UNTIL_DEFAULT).strip()
+    if not value or value.lower() in ("none", "off", "false", "0"):
+        return False
+    try:
+        end = _dt.date.fromisoformat(value)
+    except ValueError:
+        return False
+    if today is None:
+        today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date()
+    return today <= end
 
 
 def main() -> None:
@@ -37,6 +56,18 @@ def main() -> None:
                              "parallel runs must use different offsets)")
     parser.add_argument("--result-file", default="", help="Write the complete pipeline result JSON to this path")
     args = parser.parse_args()
+
+    # 24 Dec 2026 review (user approved): two reels a day for a week so each
+    # post can earn its reach. The 17:00 IST song slot exits without
+    # generating or publishing until SONG_SLOT_PAUSED_UNTIL (IST date,
+    # inclusive). Set SONG_SLOT_PAUSED_UNTIL=none to run it again early.
+    if args.song_reel and song_slot_paused(_environ.get("SONG_SLOT_PAUSED_UNTIL")):
+        print("song slot paused (24 Dec review): nothing generated or published", flush=True)
+        if args.result_file:
+            _Path(args.result_file).parent.mkdir(parents=True, exist_ok=True)
+            _Path(args.result_file).write_text(json.dumps(
+                {"items": [], "skipped": "song slot paused"}) + "\n", encoding="utf-8")
+        return
 
     cfg = load_platform_config()
     topic = args.topic.strip()
