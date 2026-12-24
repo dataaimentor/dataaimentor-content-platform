@@ -1,0 +1,19 @@
+{
+  "_note": "25 Dec 2026, owner: instead of adding agents, each department shares one rule book and one playbook; managers read every book. Books live in playbooks/<department>/.",
+  "departments": {
+    "research":     {"manager": "topic_scout",
+                     "agents": ["topic_scout", "opportunity_scout", "research_agent", "research_scout", "competitor_intel"]},
+    "content":      {"manager": "hook_agent",
+                     "agents": ["hook_agent", "scriptwriter", "content_strategy_agent", "fact_check"]},
+    "production":   {"manager": "visual_director",
+                     "agents": ["visual_director", "storyboard_agent", "uniqueness_agent", "typography_agent", "palette_agent", "motion_agent", "voice_agent"]},
+    "qa":           {"manager": "frame_qa_critic",
+                     "agents": ["frame_qa_critic", "qa_critic", "technical_qa_agent", "reliability_agent"]},
+    "distribution": {"manager": "publisher_agent",
+                     "agents": ["publisher_agent", "caption_cta", "pdf_agent", "community_agent", "archivist_agent"]},
+    "analytics":    {"manager": "analytics_feedback",
+                     "agents": ["analytics_feedback"]}
+  },
+  "managers_read_all": true,
+  "chief": "orchestrator"
+}

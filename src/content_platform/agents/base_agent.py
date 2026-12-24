@@ -142,6 +142,11 @@ class BaseAgent(ABC):
         """
         attempts = 1 + max(0, self.content_retries)
         prompt = user_prompt
+        try:  # 25 Dec 2026: department rule book + latest numbers first
+            from content_platform.playbooks import prompt_preamble
+            system_prompt = prompt_preamble(self.name) + system_prompt
+        except Exception:  # noqa: BLE001 - books never block an agent
+            pass
         for attempt in range(attempts):
             raw_output, resp = self.gateway.generate_json(
                 model_alias=self.model_alias,
