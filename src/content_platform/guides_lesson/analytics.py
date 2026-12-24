@@ -181,7 +181,11 @@ def pattern_weights(records: list[dict]) -> dict[str, float]:
         if not p or p in dead or r.get("insights_error"):
             continue
         views = max(r.get("views") or 1, 1)
+        # hold: average watch time against a 30 s reel (FB/IG retention
+        # showed people leaving by 4 s; watch time is the hold signal)
+        hold = min((r.get("avg_watch_ms") or 0) / 30000, 1.0)
         score = ((100 - (r.get("skip_rate") or 90)) / 100
+                 + hold
                  + 5 * (r.get("comments") or 0) / views * 100
                  + 3 * (r.get("saves") or 0) / views * 100
                  + 3 * (r.get("shares") or 0) / views * 100)
