@@ -98,7 +98,7 @@ def test_create_per_reel_pdf_registry_and_caption(tmp_path: Path):
     assert len(load_registry(tmp_path / "data/lead_magnet/registry.json")) == 1
 
     out = CaptionGenerator().generate(SPEC, category="SQL", per_reel=offer)
-    first = out["caption"].splitlines()[0]
+    first = out["caption"].splitlines()[2]
     assert first == (
         f"📘 Comment RANK and I'll DM you the free {offer['pages']}-page "
         "ROW_NUMBER vs RANK vs DENSE_RANK Guide PDF."

@@ -464,12 +464,12 @@ def test_caption_keyword_first_line_reel_and_carousel() -> None:
     gen = CaptionGenerator()
     carousel = gen.generate({"topic": "SQL Window Functions", "slides": [{}]},
                             category="SQL")
-    assert carousel["caption"].splitlines()[0].startswith("📘 Comment ")
-    assert " and I'll DM you the free " in carousel["caption"].splitlines()[0]
-    assert carousel["lead_magnet"]["keyword"] in carousel["caption"].splitlines()[0]
+    assert carousel["caption"].splitlines()[2].startswith("📘 Comment ")
+    assert " and I'll DM you the free " in carousel["caption"].splitlines()[2]
+    assert carousel["lead_magnet"]["keyword"] in carousel["caption"].splitlines()[2]
     reel = gen.generate(
         {"topic": "SQL Window Functions"},
         per_reel={"keyword": "RANK", "title": "Rank Guide", "pages": 6,
                   "url": "https://example.com/reel-rank.pdf"})
-    assert reel["caption"].splitlines()[0] == (
+    assert reel["caption"].splitlines()[2] == (
         "📘 Comment RANK and I'll DM you the free 6-page Rank Guide PDF.")

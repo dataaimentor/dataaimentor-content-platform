@@ -93,7 +93,7 @@ def test_permission_error_stops_run_and_keeps_tries(tmp_path):
 def test_caption_and_reel_cta_offer_the_matching_pdf():
     from content_platform.generators.caption_generator import CaptionGenerator
     out = CaptionGenerator().generate({"topic": "ROW_NUMBER vs RANK vs DENSE_RANK", "learning_objective": "x" * 12}, category="SQL")
-    assert out["caption"].splitlines()[0] == "📘 Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF."
+    assert out["caption"].splitlines()[2] == "📘 Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF."
     kw, g = LeadMagnetCatalog.load().for_caption(out["caption"])
     assert (kw, g.id) == ("SQL", "sql")
 

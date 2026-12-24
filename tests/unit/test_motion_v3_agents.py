@@ -56,9 +56,9 @@ def test_motion_studio_agents_attach_report(spec):
 
 def test_caption_cta_agent_rules():
     agent = CaptionCtaAgent()
-    good = "📘 Comment SPARKOOM for the PDF\nHook line\n\n#a #b #c #d #e"
+    good = "Hook line\n📘 Comment SPARKOOM for the PDF\n\n#a #b #c #d #e"
     assert agent.review(good, "SPARKOOM").blockers == []
-    bad = "Hook first\nComment SPARKOOM\n#a #b #c #d #e #f"
+    bad = "📘 Comment SPARKOOM for the PDF\nHook\n#a #b #c #d #e #f"
     assert len(agent.review(bad, "SPARKOOM").blockers) == 2
 
 

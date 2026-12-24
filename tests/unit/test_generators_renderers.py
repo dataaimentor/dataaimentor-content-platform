@@ -65,8 +65,9 @@ def test_generators_and_renderers_produce_valid_media(tmp_path: Path) -> None:
     # 4. Caption
     cap = CaptionGenerator().generate(reel_spec, category="Python")
     assert "#dataaimentor" in cap["hashtags"]
-    # CTA-first captions (PR #40): line 1 is the comment-keyword PDF ask.
-    assert cap["caption"].splitlines()[0].startswith("📘 Comment ")
+    # Hook-first captions (24 Dec 2026): line 1 is the hook, line 3 the PDF ask.
+    assert cap["caption"].splitlines()[0] == cap["hook"]
+    assert cap["caption"].splitlines()[2].startswith("📘 Comment ")
     assert cap["hook"] in cap["caption"]
     assert "Follow @dataaimentor" in cap["caption"]
 

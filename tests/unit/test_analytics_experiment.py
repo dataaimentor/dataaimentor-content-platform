@@ -48,7 +48,7 @@ def test_caption_has_one_comment_ask_and_no_reference_url() -> None:
         category="SQL",
     )
     assert cap["caption"].count("Comment ") == 1
-    assert cap["caption"].splitlines()[0].startswith("📘 Comment SQL ")
+    assert cap["caption"].splitlines()[2].startswith("📘 Comment SQL ")
     assert "Reference:" not in cap["caption"]
     assert "docs.python.org" not in cap["caption"]
     assert "share it with one engineer" in cap["caption"]
