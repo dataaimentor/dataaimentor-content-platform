@@ -20,12 +20,20 @@ TYPE_MAP = {"hook": "hook", "concept": "points", "mechanism": "flow",
             "promise": "points", "cta": "recap"}
 
 
+_DANGLING = {"a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "at", "by",
+             "with", "that", "which", "vs", "vs.", "from", "into", "your", "is", "are"}
+
+
 def _clip(text: str, n: int) -> str:
     text = re.sub(r"\s+", " ", str(text or "")).strip()
     if len(text) <= n:
         return text
     cut = text[:n].rsplit(" ", 1)[0].rstrip(" ,;:")
-    return cut
+    # Never end on a dangling joining word ("Grain Mistakes That").
+    words = cut.split()
+    while len(words) > 1 and words[-1].casefold() in _DANGLING:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:-")
 
 
 def _sentences(text: str) -> list[str]:
