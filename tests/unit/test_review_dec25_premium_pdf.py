@@ -32,7 +32,8 @@ def test_cover_and_closing_carry_logo_and_follow_line():
     closing = pp.closing("RANK", 10)
     assert cover.size == closing.size == (pp._s(1080), pp._s(1350))
     assert pp.LOGO.exists()
-    assert [h for h, _ in pp.FOLLOW_ACCOUNTS] == ["@dataaimentor", "@dataainews"]
+    assert [a[0] for a in pp.FOLLOW_ACCOUNTS] == ["@dataaimentor", "@dataainews"]
+    assert pp.FOLLOW_ACCOUNTS[0][2] == pp.INSTAGRAM_URL
 
 
 def test_symbols_without_glyphs_are_removed():
@@ -61,3 +62,16 @@ def test_trap_pdf_starts_with_checked_sql(tmp_path):
     bug, fix = ts.prove(trap)
     proof = dict(ts.pdf_sections(trap))["The proof"]
     assert any(f"| {bug} |" in ln for ln in proof) and any(f"| {fix} |" in ln for ln in proof)
+
+
+def test_each_pdf_gets_its_own_look_and_links():
+    looks = {(t["name"], t["hero"], t["backdrop"])
+             for t in (pp.pick_theme(f"SQLTRAP{i}|g") for i in range(1, 13))}
+    assert len(looks) >= 6                       # varied, not one look for all
+    assert pp.pick_theme("RANK|g") == pp.pick_theme("RANK|g")   # stable per guide
+    pdf = pp.build_premium_pdf("SQL RANK Guide", "RANK", SECTIONS, category="SQL")
+    assert pdf.count(b"/URI (https://www.instagram.com/dataaimentor/)") >= 3
+    assert b"/Subtype /Link" in pdf
+    for name, dark, acc, soft, deep in pp.THEMES:     # deep accent readable on white
+        lum = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]  # noqa: E731
+        assert lum(deep) < 150, name
