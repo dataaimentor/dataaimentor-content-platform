@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import math
 import subprocess
+from content_platform.utils.ffmpeg_bin import ffmpeg as _ffmpeg_bin
 import textwrap
 from pathlib import Path
 
@@ -295,7 +296,7 @@ def render(spec: LessonSpec, out_dir: Path, audio_path: Path,
     cover = out_dir / "cover.jpg"
     (poster_img if poster_img is not None else draw_poster(spec, 0.25)).save(cover, quality=92)
     video = out_dir / "reel.mp4"
-    cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
+    cmd = [_ffmpeg_bin(), "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
            "-i", str(audio_path), "-c:v", "libx264", "-pix_fmt", "yuv420p",
            "-r", str(FPS), "-c:a", "aac", "-shortest",
            "-movflags", "+faststart", str(video)]
