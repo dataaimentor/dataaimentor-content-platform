@@ -301,9 +301,16 @@ class ContentPipeline:
             cid = reg_item["content_id"]
 
             # Per-post keyword decided up front so CTA scene/slide, caption and PDF agree.
+            _trap_kw = None
+            try:  # SQL Trap series: each trap has its own keyword (SQLTRAP3)
+                from content_platform import trap_series as _traps_kw
+                if _traps_kw.enabled():
+                    _trap_kw = (_traps_kw.by_title(topic) or {}).get("keyword")
+            except Exception:  # noqa: BLE001 - never blocks the slot
+                _trap_kw = None
             reel_keyword = (
                 derive_keyword(topic, str(strategy.get("hook") or ""),
-                               suggested_keyword_from(strategy, brief))
+                               _trap_kw or suggested_keyword_from(strategy, brief))
                 if fmt in ("reel", "carousel") else None
             )
             qa_history: list[dict[str, Any]] = []
@@ -350,6 +357,19 @@ class ContentPipeline:
                         spec, brief, reel_keyword or "GUIDE",
                         hook_pattern=_analytics.get("hook_pattern"),
                         cover_style=_analytics.get("cover_style"))
+                    # Numbered SQL Trap series (25 Dec): when today's topic
+                    # is a trap title, use its hand-checked scenes with
+                    # numbers computed by running the bug and the fix.
+                    try:
+                        from content_platform import trap_series as _traps
+                        _trap_lesson = _traps.lesson_for_topic(
+                            topic, reel_keyword or "SQL")
+                    except Exception as _trap_exc:  # never blocks the slot
+                        _trap_lesson = None
+                        model_warnings.append(f"trap series skipped: {_trap_exc}")
+                    if _trap_lesson is not None:
+                        lesson = _trap_lesson
+                        spec["trap_series"] = True
                     spec["guides_lesson"] = lesson.tags()
                     spec["format"] = "guides_lesson"
                     spec["renderer"] = lesson.renderer

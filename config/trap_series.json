@@ -1,0 +1,476 @@
+{
+  "series": "SQL Trap",
+  "note": "Numbered SQL Trap series (25 Dec 2026). Each trap's proof is computed at build time by running setup, bug and fix in DuckDB, so the numbers on screen are real. Narration may use {bug} and {fix} (proof values) and {kw} (the post's comment keyword).",
+  "traps": [
+    {
+      "id": "between-timestamps",
+      "n": 1,
+      "title": "SQL Trap #1: BETWEEN on timestamps",
+      "hook": "This query loses a day of sales",
+      "setup": "create table orders(order_ts timestamp, amount int); insert into orders values ('2026-12-15 09:00',5),('2026-12-31 00:00',10),('2026-12-31 14:30',20);",
+      "bug": "select sum(amount) from orders where order_ts between '2026-12-01' and '2026-12-31'",
+      "fix": "select sum(amount) from orders where order_ts >= '2026-12-01' and order_ts < '2027-01-01'",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "This query loses a day of sales",
+          "items": [
+            "SQL Trap #1",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "This query looks correct. It quietly drops almost a whole day of sales. Most people miss it in interviews."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "SELECT SUM(amount)",
+            "FROM orders",
+            "WHERE order_ts BETWEEN",
+            "  '2026-12-01' AND '2026-12-31';"
+          ],
+          "narration": "December sales total. BETWEEN feels safe here. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "'2026-12-31' means midnight",
+          "items": [
+            "✓ Kept: Dec 31, 00:00:00",
+            "✗ Lost: Dec 31, 00:00:01 to 23:59"
+          ],
+          "narration": "order_ts is a timestamp, so that date becomes midnight. Every order after midnight on the 31st is cut."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "no error, no warning",
+          "narration": "I ran both queries on the same table. The real total is {fix}. The query returned {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: a half-open range",
+          "code": [
+            "WHERE order_ts >= '2026-12-01'",
+            "  AND order_ts <  '2027-01-01';"
+          ],
+          "narration": "Use a half-open range. Greater than or equal to the start, and strictly less than the next month."
+        },
+        {
+          "type": "recap",
+          "headline": "Never BETWEEN on timestamps",
+          "items": [
+            "Dates: BETWEEN is fine",
+            "Timestamps: >= start, < next start",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "BETWEEN is fine for dates, not timestamps. Comment {kw} for the free PDF, save this, and follow for trap two."
+        }
+      ],
+      "keyword": "SQLTRAP1"
+    },
+    {
+      "id": "not-in-null",
+      "n": 2,
+      "title": "SQL Trap #2: NOT IN with a NULL",
+      "hook": "One NULL makes this query return 0 rows",
+      "setup": "create table emp(id int, manager_id int); insert into emp values (1,null),(2,1),(3,1),(4,2);",
+      "bug": "select count(*) from emp where id not in (select manager_id from emp)",
+      "fix": "select count(*) from emp e where not exists (select 1 from emp m where m.manager_id = e.id)",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "One NULL, zero rows",
+          "items": [
+            "SQL Trap #2",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "Find every employee who is not a manager. This query returns nothing at all, and the data is fine."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "SELECT COUNT(*)",
+            "FROM emp",
+            "WHERE id NOT IN (",
+            "  SELECT manager_id FROM emp);"
+          ],
+          "narration": "Employees whose id is not anyone's manager id. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "NOT IN meets a NULL",
+          "items": [
+            "✗ The CEO's manager_id is NULL",
+            "✗ id <> NULL is never true"
+          ],
+          "narration": "The CEO has no manager, so that manager id is NULL. Comparing anything with NULL is unknown, so no row passes."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "employees who manage no one",
+          "narration": "I ran both on the same table. There are {fix} employees who manage no one. NOT IN found {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: NOT EXISTS",
+          "code": [
+            "WHERE NOT EXISTS (",
+            "  SELECT 1 FROM emp m",
+            "  WHERE m.manager_id = e.id);"
+          ],
+          "narration": "Use NOT EXISTS. It checks each employee row by row, and a NULL can't wipe out the result."
+        },
+        {
+          "type": "recap",
+          "headline": "NOT IN breaks on one NULL",
+          "items": [
+            "NOT IN + NULL = no rows",
+            "Use NOT EXISTS instead",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "One NULL in a NOT IN list returns nothing. Use NOT EXISTS. Comment {kw} for the free PDF, and follow for trap three."
+        }
+      ],
+      "keyword": "SQLTRAP2"
+    },
+    {
+      "id": "left-join-where",
+      "n": 3,
+      "title": "SQL Trap #3: LEFT JOIN filtered in WHERE",
+      "hook": "This LEFT JOIN is wrong: rows vanish",
+      "setup": "create table customers(id int); insert into customers values (1),(2),(3),(4); create table orders(customer_id int, status varchar); insert into orders values (1,'paid'),(2,'refunded');",
+      "bug": "select count(*) from customers c left join orders o on o.customer_id = c.id where o.status = 'paid'",
+      "fix": "select count(*) from customers c left join orders o on o.customer_id = c.id and o.status = 'paid'",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "Your LEFT JOIN lost customers",
+          "items": [
+            "SQL Trap #3",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "Every customer, with their paid orders if they have any. This LEFT JOIN drops most of your customers."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "FROM customers c",
+            "LEFT JOIN orders o",
+            "  ON o.customer_id = c.id",
+            "WHERE o.status = 'paid';"
+          ],
+          "narration": "Customers left joined to orders, filtered to paid. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "WHERE runs after the join",
+          "items": [
+            "✗ No order: status is NULL",
+            "✗ NULL = 'paid' drops the row"
+          ],
+          "narration": "Customers with no order get NULL for status. The WHERE filter throws those rows away, so it acts like an inner join."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "customers in the result",
+          "narration": "I ran both on the same tables. You should see {fix} customers. The query kept only {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: filter in ON",
+          "code": [
+            "LEFT JOIN orders o",
+            "  ON o.customer_id = c.id",
+            "  AND o.status = 'paid';"
+          ],
+          "narration": "Move the filter into the ON clause. The join keeps every customer and only matches the paid orders."
+        },
+        {
+          "type": "recap",
+          "headline": "Filter the right table in ON",
+          "items": [
+            "WHERE on right table = INNER",
+            "Put the filter in ON",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "A WHERE filter on the right table turns a LEFT JOIN into an inner join. Comment {kw} for the free PDF, and follow for trap four."
+        }
+      ],
+      "keyword": "SQLTRAP3"
+    },
+    {
+      "id": "count-column-nulls",
+      "n": 4,
+      "title": "SQL Trap #4: COUNT(column) skips NULLs",
+      "hook": "This count is wrong by more than half",
+      "setup": "create table users(id int, phone varchar); insert into users values (1,'98'),(2,null),(3,null),(4,'99'),(5,null);",
+      "bug": "select count(phone) from users",
+      "fix": "select count(*) from users",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "This count is wrong by half",
+          "items": [
+            "SQL Trap #4",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "How many users signed up? This count is wrong by more than half, and nothing in the query looks broken."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "SELECT COUNT(phone)",
+            "FROM users;"
+          ],
+          "narration": "Count the users table, using the phone column. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "COUNT(col) vs COUNT(*)",
+          "items": [
+            "✗ COUNT(phone): rows with a phone",
+            "✓ COUNT(*): every row"
+          ],
+          "narration": "COUNT of a column only counts rows where that column is not NULL. Users without a phone are skipped."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "users in the table",
+          "narration": "I ran both on the same table. There are {fix} users. COUNT of phone said {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: COUNT(*)",
+          "code": [
+            "SELECT COUNT(*)",
+            "FROM users;"
+          ],
+          "narration": "Use COUNT star to count rows. Keep COUNT of a column for when you mean rows that have that value."
+        },
+        {
+          "type": "recap",
+          "headline": "Know which COUNT you need",
+          "items": [
+            "COUNT(*): all rows",
+            "COUNT(col): non-NULL values",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "COUNT star counts rows. COUNT of a column skips NULLs. Comment {kw} for the free PDF, and follow for trap five."
+        }
+      ],
+      "keyword": "SQLTRAP4"
+    },
+    {
+      "id": "join-fan-out",
+      "n": 5,
+      "title": "SQL Trap #5: JOIN fan-out doubles revenue",
+      "hook": "This join makes your revenue 2x too high",
+      "setup": "create table orders(id int, total int); insert into orders values (1,100),(2,50); create table items(order_id int, sku varchar); insert into items values (1,'a'),(1,'b'),(1,'c'),(2,'d');",
+      "bug": "select sum(o.total) from orders o join items i on i.order_id = o.id",
+      "fix": "select sum(total) from orders",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "This join doubles revenue",
+          "items": [
+            "SQL Trap #5",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "Total revenue for the month. This query reports more than double the real number, and finance will notice."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "SELECT SUM(o.total)",
+            "FROM orders o",
+            "JOIN items i",
+            "  ON i.order_id = o.id;"
+          ],
+          "narration": "Order totals, joined to their items. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "One order, many items",
+          "items": [
+            "✗ Order 1 has 3 items",
+            "✗ Its total is summed 3 times"
+          ],
+          "narration": "Each order repeats once for every item. Order one has three items, so its total is added three times."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "real revenue",
+          "narration": "I ran both on the same tables. Real revenue is {fix}. The join reported {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: sum before joining",
+          "code": [
+            "SELECT SUM(total)",
+            "FROM orders;"
+          ],
+          "narration": "Sum at the order level, before you join to items. If you need item detail, aggregate items first, then join."
+        },
+        {
+          "type": "recap",
+          "headline": "Sum before you fan out",
+          "items": [
+            "Join to many = repeated rows",
+            "Aggregate first, then join",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "A join to a many side repeats rows and inflates sums. Comment {kw} for the free PDF, and follow for trap six."
+        }
+      ],
+      "keyword": "SQLTRAP5"
+    },
+    {
+      "id": "or-precedence",
+      "n": 6,
+      "title": "SQL Trap #6: AND before OR",
+      "hook": "This filter returns 2x the rows it should",
+      "setup": "create table orders(status varchar, country varchar); insert into orders values ('paid','IN'),('paid','US'),('paid','UK'),('refunded','IN'),('refunded','US');",
+      "bug": "select count(*) from orders where status = 'paid' or status = 'refunded' and country = 'IN'",
+      "fix": "select count(*) from orders where (status = 'paid' or status = 'refunded') and country = 'IN'",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "This filter doubles the rows",
+          "items": [
+            "SQL Trap #6",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "Paid or refunded orders from India. This filter returns double the rows, including other countries."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "WHERE status = 'paid'",
+            "   OR status = 'refunded'",
+            "  AND country = 'IN';"
+          ],
+          "narration": "Two statuses and one country. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "AND runs before OR",
+          "items": [
+            "✗ paid, from any country",
+            "✓ refunded, only from India"
+          ],
+          "narration": "SQL evaluates AND before OR. So the country filter only applies to refunded orders, and every paid order slips in."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "orders from India",
+          "narration": "I ran both on the same table. India has {fix} of these orders. The filter returned {bug}."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: brackets",
+          "code": [
+            "WHERE (status = 'paid'",
+            "    OR status = 'refunded')",
+            "  AND country = 'IN';"
+          ],
+          "narration": "Wrap the OR in brackets, so the country filter applies to both statuses."
+        },
+        {
+          "type": "recap",
+          "headline": "Bracket every OR",
+          "items": [
+            "AND binds tighter than OR",
+            "Bracket OR next to AND",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "AND runs before OR, so bracket your ORs. Comment {kw} for the free PDF, and follow for trap seven."
+        }
+      ],
+      "keyword": "SQLTRAP6"
+    },
+    {
+      "id": "sum-no-rows-null",
+      "n": 7,
+      "title": "SQL Trap #7: SUM of no rows is NULL",
+      "hook": "Your dashboard shows blank instead of 0",
+      "setup": "create table sales(day date, amount int); insert into sales values ('2026-12-24',40);",
+      "bug": "select sum(amount) from sales where day = '2026-12-25'",
+      "fix": "select coalesce(sum(amount), 0) from sales where day = '2026-12-25'",
+      "scenes": [
+        {
+          "type": "hook",
+          "headline": "Blank, not zero",
+          "items": [
+            "SQL Trap #7",
+            "Spot the bug in 5 seconds"
+          ],
+          "narration": "Sales for a day with no orders. The dashboard shows a blank instead of zero, and the totals row breaks."
+        },
+        {
+          "type": "code",
+          "headline": "Find the bug",
+          "code": [
+            "SELECT SUM(amount)",
+            "FROM sales",
+            "WHERE day = '2026-12-25';"
+          ],
+          "narration": "Total sales for Christmas Day, when nothing sold. Pause and find the bug."
+        },
+        {
+          "type": "compare",
+          "headline": "SUM of nothing is NULL",
+          "items": [
+            "✗ No rows: SUM returns NULL",
+            "✗ NULL + 40 = NULL"
+          ],
+          "narration": "When no rows match, SUM returns NULL, not zero. Add that NULL to anything and the result is NULL too."
+        },
+        {
+          "type": "stat",
+          "headline": "Same table, two answers",
+          "stat": "{bug} → {fix}",
+          "stat_label": "sales on Dec 25",
+          "narration": "I ran both on the same table. Plain SUM gave {bug}. With COALESCE it gives {fix}, which is what you meant."
+        },
+        {
+          "type": "code",
+          "headline": "The fix: COALESCE",
+          "code": [
+            "SELECT COALESCE(",
+            "  SUM(amount), 0)",
+            "FROM sales",
+            "WHERE day = '2026-12-25';"
+          ],
+          "narration": "Wrap the SUM in COALESCE with zero, so an empty day reports zero instead of NULL."
+        },
+        {
+          "type": "recap",
+          "headline": "Empty SUM is NULL",
+          "items": [
+            "SUM of no rows = NULL",
+            "COALESCE(SUM(x), 0)",
+            "Comment {kw} for the free PDF"
+          ],
+          "narration": "SUM over no rows is NULL, so wrap it in COALESCE. Comment {kw} for the free PDF, and follow for trap eight."
+        }
+      ],
+      "keyword": "SQLTRAP7"
+    }
+  ]
+}
