@@ -297,7 +297,20 @@ class ReelRenderer:
         if self.tts_backend in ("off", "none", "silent"):
             self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
             return wav_path
-        if self.tts_backend == "kokoro":
+        if self.tts_backend in ("clone", "kokoro") and os.environ.get("VOICE_CLONE", "on").lower() != "off" \
+                and (os.environ.get("VOICE_REF_B64") or os.environ.get("VOICE_REF_PATH")):
+            # His own cloned voice (25 Dec 2026): Chatterbox -> OpenVoice -> Kokoro.
+            try:
+                from content_platform.renderers.voice_clone import synthesize as _clone
+                from content_platform.renderers.kokoro_voice import synthesize as _kokoro_base
+                engine = _clone(script, wav_path, kokoro=_kokoro_base)
+                if engine and wav_path.exists() and wav_path.stat().st_size > 10_000:
+                    logger.info("Voice: %s clone of the owner's voice.", engine)
+                    self.last_voice_engine = engine
+                    return wav_path
+            except Exception as exc:  # noqa: BLE001 - Kokoro next
+                logger.warning("Voice clone failed (%s); using Kokoro.", exc)
+        if self.tts_backend in ("kokoro", "clone"):
             # Local Kokoro-82M (25 Dec 2026): same open voice as the guides repo.
             try:
                 from content_platform.renderers.kokoro_voice import synthesize as _kokoro

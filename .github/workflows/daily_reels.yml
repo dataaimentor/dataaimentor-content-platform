@@ -35,11 +35,40 @@ jobs:
         with:
           path: ~/.cache/kokoro
           key: kokoro-v1.0
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/voiceclone
+            ~/.cache/huggingface
+          key: voiceclone-v1-py311
+      - name: Install voice cloning (only when the VOICE_REF_B64 secret is set)
+        env:
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+        run: |
+          if [ -z "$VOICE_REF_B64" ] || [ "$VOICE_CLONE" = "off" ]; then
+            echo "Voice clone off (no VOICE_REF_B64 secret, or VOICE_CLONE=off): Kokoro voice."
+            exit 0
+          fi
+          # Own venv: Chatterbox pins numpy<2 and torch; Kokoro needs numpy>=2.
+          if ! "$HOME/voiceclone/bin/python" -c "import chatterbox, openvoice" 2>/dev/null; then
+            rm -rf "$HOME/voiceclone"
+            python -m venv "$HOME/voiceclone"
+            "$HOME/voiceclone/bin/pip" install -q --upgrade pip
+            "$HOME/voiceclone/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            "$HOME/voiceclone/bin/pip" install -q chatterbox-tts==0.1.7
+            "$HOME/voiceclone/bin/pip" install -q --no-deps "git+https://github.com/myshell-ai/OpenVoice.git@main"
+            "$HOME/voiceclone/bin/pip" install -q unidecode eng_to_ipa inflect jieba pypinyin cn2an soundfile || true
+          fi
+          echo "VOICE_CLONE_PYTHON=$HOME/voiceclone/bin/python" >> "$GITHUB_ENV"
       - name: Generate standard Reel (AUTO_PUBLISH=true)
         env:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
-          TTS_BACKEND: kokoro
+          TTS_BACKEND: clone
+          VOICE_CLONE_BUDGET_SECONDS: "480"
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
           TTS_REQUIRE_VOICE: "1"
           TOPIC: ${{ inputs.topic }}
           # Empty by default, which keeps the registry's mock aliases (the setup that
