@@ -50,13 +50,15 @@ def chatterbox(text: str, ref: Path, out: Path, budget: float) -> None:
     torch.set_num_threads(max(1, torch.get_num_threads()))
     started = time.monotonic()
     model = ChatterboxTTS.from_pretrained(device="cpu")
-    model.prepare_conditionals(str(ref), exaggeration=0.45)
+    model.prepare_conditionals(str(ref), exaggeration=0.4)
     pieces = []
-    gap = np.zeros(int(model.sr * 0.12), dtype="float32")
+    gap = np.zeros(int(model.sr * 0.08), dtype="float32")
     for i, sent in enumerate(_sentences(text)):
         if time.monotonic() - started > budget:
             raise TimeoutError(f"chatterbox over {budget:.0f}s budget at sentence {i}")
-        wav = model.generate(sent, exaggeration=0.45, cfg_weight=0.5, temperature=0.7)
+        # owner: Kokoro pace is better -> lower cfg_weight speeds delivery,
+        # lower exaggeration keeps a normal, conversational tone
+        wav = model.generate(sent, exaggeration=0.4, cfg_weight=0.3, temperature=0.7)
         pieces += [wav.squeeze(0).cpu().numpy().astype("float32"), gap]
     _write(out, np.concatenate(pieces), model.sr)
 
@@ -88,16 +90,70 @@ def openvoice(base: Path, ref: Path, out: Path) -> None:
     tmp.unlink(missing_ok=True)
 
 
+def _transcribe(path: Path) -> str:
+    from faster_whisper import WhisperModel
+    m = WhisperModel("small.en", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(str(path), beam_size=1, vad_filter=True)
+    return " ".join(s.text.strip() for s in segs).strip()
+
+
+def _wer(ref: str, hyp: str) -> float:
+    r = re.findall(r"[a-z0-9']+", ref.lower()); h = re.findall(r"[a-z0-9']+", hyp.lower())
+    if not r:
+        return 1.0
+    d = list(range(len(h) + 1))
+    for i, rw in enumerate(r, 1):
+        prev, d[0] = d[0], i
+        for j, hw in enumerate(h, 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (rw != hw))
+            prev, d[j] = d[j], cur
+    return d[len(h)] / len(r)
+
+
+def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float) -> None:
+    """IndicF5 (AI4Bharat, MIT, gated on Hugging Face: needs HF_TOKEN with
+    access). It needs the reference clip's words, so Whisper writes them.
+    IndicF5 was trained on Indian languages, not English, so its English is
+    checked: Whisper transcribes the result and a high word error rate fails
+    this engine and the next one speaks instead."""
+    import numpy as np
+    from transformers import AutoModel
+    started = time.monotonic()
+    ref_text = _transcribe(ref)
+    if len(ref_text.split()) < 5:
+        raise RuntimeError("could not transcribe the reference clip")
+    model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+    pieces = []
+    for i, sent in enumerate(_sentences(text, limit=200)):
+        if time.monotonic() - started > budget:
+            raise TimeoutError(f"indicf5 over {budget:.0f}s budget at sentence {i}")
+        a = model(sent, ref_audio_path=str(ref), ref_text=ref_text)
+        a = np.asarray(a)
+        if a.dtype == np.int16:
+            a = a.astype("float32") / 32768.0
+        pieces += [a.astype("float32").reshape(-1), np.zeros(int(24000 * 0.08), dtype="float32")]
+    _write(out, np.concatenate(pieces), 24000)
+    heard = _transcribe(out)
+    wer = _wer(text, heard)
+    print(f"indicf5 word error rate {wer:.2f}", flush=True)
+    if wer > max_wer:
+        out.unlink(missing_ok=True)
+        raise RuntimeError(f"indicf5 English unclear (word error rate {wer:.2f} > {max_wer})")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["chatterbox", "openvoice"], required=True)
+    ap.add_argument("--mode", choices=["chatterbox", "openvoice", "indicf5"], required=True)
     ap.add_argument("--ref", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--text-file", type=Path)
     ap.add_argument("--base", type=Path, help="narration to re-colour (openvoice)")
     ap.add_argument("--budget", type=float, default=600.0)
+    ap.add_argument("--max-wer", type=float, default=0.25)
     a = ap.parse_args(argv)
-    if a.mode == "chatterbox":
+    if a.mode == "indicf5":
+        indicf5(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget, a.max_wer)
+    elif a.mode == "chatterbox":
         chatterbox(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget)
     else:
         openvoice(a.base, a.ref, a.out)

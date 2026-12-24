@@ -17,6 +17,13 @@ def _ffmpeg():
     return vc._ffmpeg()
 
 
+@pytest.fixture(autouse=True)
+def _own_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("VOICE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("VOICE_TEMPO", "1.0")
+    monkeypatch.delenv("VOICE_INDICF5_PYTHON", raising=False)
+
+
 @pytest.fixture()
 def ref_b64(tmp_path):
     clip = tmp_path / "v.opus"
