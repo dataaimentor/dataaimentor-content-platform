@@ -455,12 +455,23 @@ class ContentPipeline:
                     raise ValueError(f"Unsupported format: {fmt}")
 
                 gate = self.quality_gate.evaluate(fmt, spec, media_assets=media_assets)
+                # QA_STRICT (25 Dec 2026, owner: checks block, not warn): a
+                # reel with rendered-frame or visual defects, or a script
+                # written by the offline mock model, is not posted, even on
+                # the last attempt. QA_STRICT=off restores warn-and-publish.
+                strict_qa = os.environ.get("QA_STRICT", "on").strip().lower() != "off"
                 if fmt == "reel" and (spec.get("guides_qa") or {}).get("blockers"):
-                    # Rendered-frame QA defects loop back (final attempt
-                    # warn-publish path below still prevents empty slot).
-                    if qa_attempt < max_qa_attempts:
-                        gate.blockers.extend(spec["guides_qa"]["blockers"])
+                    # Rendered-frame QA defects loop back.
+                    if qa_attempt < max_qa_attempts or strict_qa:
+                        gate.blockers.extend(
+                            f"frame QA: {b}" for b in spec["guides_qa"]["blockers"])
                         gate.approved = False
+                if (fmt == "reel" and strict_qa and not spec.get("trap_series")
+                        and self.gateway.describe().get("used_mock")):
+                    gate.blockers.append(
+                        "mock model content: the script came from the offline mock "
+                        "model, not a real model (add a model key)")
+                    gate.approved = False
                 # Strict visual QA loop-back (owner 19 Dec: loop until QA
                 # passes): fill/overlap/safe/hook/outro defects loop to the
                 # design+editing managers with exact blockers. Only on the
@@ -476,6 +487,9 @@ class ContentPipeline:
                               f"{route['manager']} repair={route['repair_ladder'][0]}"
                               f" :: {'; '.join(visual)[:300]}", flush=True)
                         gate.blockers.extend(visual)
+                        gate.approved = False
+                    elif visual and strict_qa:
+                        gate.blockers.extend(f"visual QA: {v}" for v in visual)
                         gate.approved = False
                     elif visual:
                         warning = ("Strict visual QA defects on final attempt "
@@ -505,7 +519,9 @@ class ContentPipeline:
                 if not gate.approved and media_paths and (
                         qa_attempt >= max_qa_attempts or (qa_attempt >= 2 and _elapsed() > budget)):
                     hard = [b for b in gate.blockers
-                            if any(m in b.lower() for m in _catastrophic)]
+                            if any(m in b.lower() for m in _catastrophic)
+                            or (strict_qa and b.startswith(("frame QA:", "visual QA:",
+                                                            "mock model content")))]
                     soft = [b for b in gate.blockers if b not in hard]
                     if soft and not hard:
                         warning = ("QA blockers on final attempt downgraded "
