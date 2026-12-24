@@ -16,5 +16,22 @@
     "status": "published",
     "tag": "reel-2026-12-23-optimizing-spark-job-with-parquet-partit",
     "url": "https://www.threads.com/@dataaimentor/post/DhTI1sOzpNB"
+  },
+  "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json:facebook": {
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json:threads": {
+    "status": "published",
+    "id": "17880808137587463",
+    "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
+    "keyword": "MIGRATING",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-migrating.pdf",
+    "pinned_comment": {
+      "comment_id": "18121156031043235",
+      "pin_status": "manual_required",
+      "can_pin_via_api": false,
+      "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
+    }
   }
 }
