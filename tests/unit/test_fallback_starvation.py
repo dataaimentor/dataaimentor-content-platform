@@ -66,7 +66,7 @@ def test_missing_key_skip_is_loud_not_silent(monkeypatch):
         "github-gpt-4o-mini",
         # guides' free providers (25 Dec 2026), skipped without their keys
         "nvidia-deepseek-v4.1-flash", "nvidia-glm-5.3-flash", "nvidia-nemotron-ultra",
-        "cloudflare-gpt-oss-120b", "cloudflare-qwen3.8-27b", "mistral-small",
+        "cloudflare-gpt-oss-120b", "cloudflare-qwen3.8-27b", "mistral-small", "mistral-large",
         "google-gemma-4-31b", "sambanova-gpt-oss-120b", "zai-glm-4.7-flash"}
     assert any("GROQ_API_KEY" in e["message"] for e in skips)
     assert not any("HF_TOKEN" in e["message"] for e in skips)

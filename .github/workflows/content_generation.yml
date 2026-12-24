@@ -19,6 +19,10 @@ on:
         description: "Target PDF guide page count (whole number)"
         type: string
         default: "20"
+      formats:
+        description: "Formats to make (space separated: reel carousel guide)"
+        type: string
+        default: "reel"
 
 permissions:
   contents: read
@@ -33,22 +37,50 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      # Same model as the YouTube workflow; override with the YOUTUBE_CONTENT_MODEL repository variable.
-      CONTENT_MODEL: ${{ vars.YOUTUBE_CONTENT_MODEL || 'groq-gpt-oss-120b' }}
+      # Same model setting as the 08:00 Instagram reel, so a preview shows what it would post.
+      CONTENT_MODEL: ${{ vars.INSTAGRAM_CONTENT_MODEL || 'google/gemini-3.8-flash' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
       - run: |
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps
+      - name: Which model keys are set (names only, never values)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+        run: |
+          for k in GROQ_API_KEY OPENROUTER_API_KEY HF_TOKEN NVIDIA_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN MISTRAL_API_KEY SAMBANOVA_API_KEY GEMINI_API_KEY ZAI_API_KEY; do
+            if [ -n "${!k}" ]; then echo "set:   $k"; else echo "empty: $k"; fi
+          done
       - name: Validate model API credential
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
         run: |
           case "$CONTENT_MODEL" in
             groq-*) test -n "$GROQ_API_KEY" || { echo "Missing GROQ_API_KEY repository secret (required for $CONTENT_MODEL)"; exit 1; } ;;
@@ -62,7 +94,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          TTS_BACKEND: kokoro
+          TTS_REQUIRE_VOICE: "1"
           TOPIC: ${{ inputs.topic }}
+          FORMATS: ${{ inputs.formats }}
           CATEGORY: ${{ inputs.category }}
           PILLAR: ${{ inputs.pillar }}
           TARGET_PAGES: ${{ inputs.target_pages }}
@@ -71,12 +113,15 @@ jobs:
           --topic "$TOPIC"
           --category "$CATEGORY"
           --pillar "$PILLAR"
-          --formats reel carousel guide
+          --formats $FORMATS
           --target-pages "${TARGET_PAGES%%.*}"
+          --result-file /tmp/pipeline-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: generated-content-preview
           path: |
             output/storage/
+            output/reel/
             archive/
+            /tmp/pipeline-result.json

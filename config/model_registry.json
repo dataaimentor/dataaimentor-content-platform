@@ -374,6 +374,16 @@
       "max_tokens": 4096,
       "fallback": null
     },
+    "mistral-large": {
+      "provider": "mistral",
+      "model_id": "mistral-large-latest",
+      "license_category": "open_weight",
+      "license_name": "Open-weight model on a free tier",
+      "is_paid": false,
+      "supports_json": true,
+      "max_tokens": 4096,
+      "fallback": null
+    },
     "sambanova-gpt-oss-120b": {
       "provider": "sambanova",
       "model_id": "gpt-oss-120b",
@@ -410,6 +420,7 @@
     "nvidia-deepseek-v4.1-flash",
     "cloudflare-gpt-oss-120b",
     "nvidia-glm-5.3-flash",
+    "mistral-large",
     "mistral-small",
     "google-gemma-4-31b",
     "sambanova-gpt-oss-120b",
