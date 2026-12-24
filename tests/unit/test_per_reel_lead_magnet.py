@@ -89,6 +89,7 @@ def test_create_per_reel_pdf_registry_and_caption(tmp_path: Path):
     pdf = Path(offer["path"]).read_bytes()
     assert pdf.startswith(b"%PDF-")
     assert pdf_page_count(pdf) == offer["pages"] >= 5
+    # premium PDF pages are images with an invisible text layer (searchable)
     assert b"Interview questions" in pdf and b"Mistakes to avoid" in pdf
     entries = load_registry(tmp_path / "data/lead_magnet/registry.json")
     assert entries == [{k: offer[k] for k in ("keyword", "url", "title", "pages", "content_id", "date")}]

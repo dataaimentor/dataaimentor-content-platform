@@ -25,6 +25,7 @@ comment poller resolves registry -> guides URL pattern -> generic catalog.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from collections import Counter
@@ -38,6 +39,8 @@ from content_platform.quality.topic_specific import (
     sanitize_brief,
     sentence_trim,
 )
+
+logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRY_PATH = REPO_ROOT / "data" / "lead_magnet" / "registry.json"
@@ -631,6 +634,20 @@ def build_pdf(title,keyword,sections):
     return bytes(out)
 
 
+def render_guide_pdf(title: str, keyword: str, sections, category: str = "Data Engineering",
+                     chips: list[str] | None = None) -> bytes:
+    """PDF_STYLE=premium (default): carousel-shaped pages in the @thepracticai
+    cheatsheet page system with Manrope/JetBrains Mono and our logo.
+    PDF_STYLE=classic goes back to the old A4 text PDF."""
+    if os.environ.get("PDF_STYLE", "premium").strip().lower() != "classic":
+        try:
+            from content_platform.lead_magnet.premium_pdf import build_premium_pdf
+            return build_premium_pdf(title, keyword, sections, category=category, chips=chips)
+        except Exception as exc:  # noqa: BLE001 - classic PDF beats no PDF
+            logger.warning("Premium PDF failed (%s); using classic PDF.", exc)
+    return build_pdf(title, keyword, sections)
+
+
 def pdf_page_count(pdf_bytes: bytes) -> int:
     m = re.search(rb"/Type /Pages /Kids \[.*?\] /Count (\d+)", pdf_bytes, re.S)
     return int(m.group(1)) if m else 0
@@ -674,7 +691,22 @@ def create_per_reel_lead_magnet(
     else:
         kw = derive_keyword(topic, str(spec.get("hook") or ""),
                             suggested_keyword_from(spec, brief), reserved=taken - own)
-    pdf_bytes = build_pdf(title, kw, pdf_sections(spec, brief))
+    sections = pdf_sections(spec, brief)
+    try:  # SQL Trap reels: their checked, runnable content goes first
+        from content_platform import trap_series as _traps
+        _trap = _traps.by_title(topic) if _traps.enabled() else None
+        if _trap:
+            title = f"{_trap['title']} Guide"
+            # keep the practice sections; drop the generic template ones
+            _keep = ("Mistakes to avoid", "Production checklist", "Interview questions",
+                     "Debugging playbook", "Exercises with hints", "7-day practice plan",
+                     "References")
+            sections = _traps.pdf_sections(_trap) + [s for s in sections if s[0] in _keep]
+    except Exception as exc:  # noqa: BLE001 - never blocks the PDF
+        logger.warning("Trap PDF sections skipped (%s).", exc)
+    pdf_bytes = render_guide_pdf(title, kw, sections,
+                                 category=str(spec.get("category") or (brief or {}).get("category") or "Data Engineering"),
+                                 chips=[str(c) for c in (brief or {}).get("key_concepts", [])])
     pages = pdf_page_count(pdf_bytes)
     pdf_path = root / "data" / "lead_magnet" / "pdfs" / f"reel-{kw.lower()}.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -738,7 +770,7 @@ def create_fallback_lead_magnet(spec, content_id="", keyword=None, root=None):
     else:
         kw = derive_keyword(topic, str(spec.get("hook") or ""), reserved=taken - own)
     title = topic if "guide" in topic.lower() else f"{topic} Guide"
-    pdf_bytes = build_pdf(title, kw, [("Checklist", lines)])
+    pdf_bytes = render_guide_pdf(title, kw, [("Checklist", lines)])
     pdf_path = root / "data" / "lead_magnet" / "pdfs" / f"reel-{kw.lower()}.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     pdf_path.write_bytes(pdf_bytes)
