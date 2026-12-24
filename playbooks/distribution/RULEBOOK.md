@@ -7,3 +7,13 @@
 - Post only through the workflow; no manual posts (owner, Dec 25).
 - Two reels a day at most until Dec 31 (08:00 and 13:00 IST; 17:00 song slot paused).
 - Never retry a failed post that may already have published; retry only safe upload failures, at most 3 times.
+
+## Automatic PR work (added 25 Dec 2026; the owner wants no manual steps)
+
+What runs by itself, and its limits. All of it stays inside Meta's and YouTube's official APIs.
+
+- **Keyword PDFs by DM:** every 15 minutes, a comment with a reel's keyword gets the PDF as an Instagram private reply (once per comment, 7-day window, follow gate on). `COMMENT_DM_ENABLED=false` stops it.
+- **Public replies on our own posts:** same workflow, comments from the last 72 hours on our own reels. Keyword comments get "check your DMs", questions get a pointer to the PDF, everyone else a short thanks or a prompt for the next trap. Replies rotate so no post shows the same sentence twice. Spam, links, abuse and our own comments get nothing. At most 15 replies a run, 3 seconds apart. `COMMUNITY_REPLIES=false` stops it.
+- **Cross-posting:** each Instagram reel goes to the Facebook Page and Threads with the platform's caption rules (registry keeps it to once per platform; permission errors are not retried). Needs `GUIDES_CROSSPOST_ENABLED=true` and the Facebook/Threads tokens. YouTube Shorts uses `youtube_publish.yml` once the YouTube secrets are set.
+
+**Never automated, whoever asks:** comments or likes on other accounts' posts, cold DMs, follow/unfollow, engagement pods, bought followers. Instagram restricts accounts for these, and they are spam.

@@ -49,12 +49,26 @@ jobs:
           else
             python scripts/poll_comment_keywords.py
           fi
+      - name: Public replies to comments on our own posts
+        if: always()
+        env:
+          PYTHONPATH: src
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          COMMUNITY_REPLIES: ${{ vars.COMMUNITY_REPLIES || 'true' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/community_replies.py --send || echo "community replies failed (see log)"
+          else
+            python scripts/community_replies.py || true
+          fi
       - name: Save who already got a PDF (comment ids only)
         if: always()
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
           git add data/lead_magnet/private_replies.json 2>/dev/null || true
+          git add data/community/public_replies.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "chore: record comment keyword PDF replies [skip ci]"
           for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done

@@ -56,10 +56,29 @@ def render(s: dict, department: str) -> str:
     return "\n".join(lines)
 
 
+def our_followers() -> int:
+    """followers_count from the Graph API; OWN_FOLLOWERS overrides; 0 if unknown."""
+    import os
+    if os.getenv("OWN_FOLLOWERS", "").isdigit():
+        return int(os.environ["OWN_FOLLOWERS"])
+    token, ig = os.getenv("META_ACCESS_TOKEN", ""), os.getenv("META_IG_USER_ID", "")
+    if not (token and ig):
+        return 0
+    try:
+        from content_platform.crosspost.graph import request
+        return int(request("GET", f"https://graph.facebook.com/v27.0/{ig}?fields=followers_count"
+                                  f"&access_token={token}", timeout=20).get("followers_count") or 0)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 def main() -> int:
+    from content_platform.community import collab_targets
     s = summary()
     changed = [d for d in playbooks.departments()["departments"]
                if playbooks.write_numbers(d, render(s, d))]
+    if collab_targets.write(ROOT, our_followers(), s["date"]):
+        changed.append("distribution/COLLABS.md")
     print(json.dumps({"changed": changed, "summary": s}, indent=2, default=str))
     return 0
 
