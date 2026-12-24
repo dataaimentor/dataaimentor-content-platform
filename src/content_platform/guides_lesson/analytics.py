@@ -51,6 +51,20 @@ def fetch_insights(limit: int = 50, get: Callable[[str, str], dict] = _get,
         out.append(normalize(m, vals))
     return out
 
+def caption_hook(caption: str) -> str:
+    """First non-empty caption line that isn't the PDF keyword CTA.
+
+    24 Dec 2026: the old rule read line 2, which is blank in CTA-first
+    captions, so 47 of 48 reels were tagged "statement" and the hook
+    weights could never choose. Works for CTA-first and hook-first captions.
+    """
+    for line in (caption or "").splitlines():
+        line = line.strip()
+        if line and not line.startswith("📘 Comment"):
+            return line
+    return ""
+
+
 def normalize(media: dict, vals: dict) -> dict[str, Any]:
     def num(k):
         v = vals.get(k)
@@ -59,7 +73,7 @@ def normalize(media: dict, vals: dict) -> dict[str, Any]:
     if skip is not None and skip <= 1:
         skip *= 100
     cap = (media.get("caption") or "").strip()
-    hook = cap.splitlines()[1] if len(cap.splitlines()) > 1 else cap
+    hook = caption_hook(cap)
     hp = ("question" if "?" in hook else
           "number" if re.search(r"\b\d+\b", hook) else
           "negative" if re.search(r"\b(stop|never|wrong|mistake|break)\b", hook, re.I) else
