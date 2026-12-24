@@ -1,0 +1,113 @@
+{
+  "note": "Simple explainers (25 Dec 2026). Our own analogies and words. One a day at 17:00 IST, in order of n. Each must pass explainer.validate.",
+  "explainers": [
+    {"n": 1, "title": "Database index, explained with a box of books", "keyword": "INDEXBOOKS",
+     "hook": "Why does one search take 10 seconds?",
+     "scenes": [
+      {"kind": "question", "headline": "Why is my search so slow?", "narration": "Ever wondered why one search takes ten seconds, and another takes a blink? It comes down to how the data is kept.", "visual": {"icon": "book", "colour": 3}},
+      {"kind": "mess", "headline": "A box of 500 books", "narration": "Picture all your books thrown into one big box. To find one, you dig through every single book. That's a table with no index.", "visual": {"icon": "book", "count": 16, "groups": 3, "badge": "Check every book", "note": "messy!"}},
+      {"kind": "sort", "headline": "Now sort them on shelves", "narration": "Now put them on shelves, by subject, then by size. You walk straight to the right shelf and pick it up.", "visual": {"icon": "book", "count": 16, "groups": 3, "labels": ["Science", "Stories", "Maths"], "pick": 4, "badge": "Found in seconds"}},
+      {"kind": "map", "headline": "That shelf is an index", "narration": "In a database, the box is your table, the shelf labels are the index, and finding a book is your query.", "visual": {"pairs": [["Box of books", "Table", "box"], ["Shelf labels", "Index", "book"], ["Finding a book", "Query", "person"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "So, an index is a sorted shortcut. It makes reads fast, but every new book has to go in the right place, so writes get a little slower.", "visual": {"rule": "Index = labelled shelves. Fast to find, a bit slower to add.", "icons": ["book", "database", "star"]}}
+     ]},
+    {"n": 2, "title": "Data pipeline, explained with a juice shop", "keyword": "JUICEPIPE",
+     "hook": "How raw data becomes a dashboard in 3 steps",
+     "scenes": [
+      {"kind": "question", "headline": "Where does dashboard data come from?", "narration": "Every dashboard you see started as messy raw data. So how does it get cleaned up? Think of a juice shop.", "visual": {"icon": "fruit", "colour": 0}},
+      {"kind": "flow", "headline": "Fruit in, juice out", "narration": "Fruit arrives from the farm. It gets washed, then squeezed, then bottled and put on the shelf.", "visual": {"stations": ["Wash", "Squeeze", "Bottle"], "icons": ["fruit", "fruit", "jar", "bottle"]}},
+      {"kind": "map", "headline": "That's ETL", "narration": "Fetching the fruit is Extract. Washing and squeezing is Transform. Putting bottles on the shelf is Load.", "visual": {"pairs": [["Fetch fruit", "Extract", "fruit"], ["Wash, squeeze", "Transform", "jar"], ["Shelf it", "Load", "bottle"]]}},
+      {"kind": "versus", "headline": "Skip a step and...", "narration": "Skip the washing and every bottle tastes bad. Skip cleaning in a pipeline, and every chart is wrong.", "visual": {"left": {"label": "No cleaning", "icon": "bottle", "count": 3, "shake": true, "note": "Wrong numbers"}, "right": {"label": "Cleaned", "icon": "bottle", "count": 3, "note": "Charts you can trust"}}},
+      {"kind": "recap", "headline": "Remember this", "narration": "A data pipeline is a juice line for data. Extract, transform, load, every day, without anyone doing it by hand.", "visual": {"rule": "Pipeline = Extract, Transform, Load on repeat.", "icons": ["fruit", "jar", "bottle"]}}
+     ]},
+    {"n": 3, "title": "Caching, explained with a water bottle", "keyword": "CACHEBOTTLE",
+     "hook": "Why apps open in 1 second the 2nd time",
+     "scenes": [
+      {"kind": "question", "headline": "Why is it faster the second time?", "narration": "Ever noticed an app is slow the first time, and instant the second time? That trick is called caching.", "visual": {"icon": "bottle", "colour": 3}},
+      {"kind": "versus", "headline": "Kitchen or desk?", "narration": "Every time you're thirsty, you could walk to the kitchen. Or you keep a bottle on your desk and just reach out.", "visual": {"left": {"label": "Walk to kitchen", "icon": "person", "count": 1, "note": "Every single time"}, "right": {"label": "Bottle on desk", "icon": "bottle", "count": 1, "note": "One reach"}}},
+      {"kind": "map", "headline": "In computers", "narration": "The kitchen is the database, far away. The desk bottle is the cache, close by. Grabbing it is a cache hit.", "visual": {"pairs": [["Kitchen", "Database", "database"], ["Desk bottle", "Cache", "bottle"], ["Grab from desk", "Cache hit", "star"]]}},
+      {"kind": "mess", "headline": "But the bottle runs out", "narration": "The catch? The bottle gets empty or old. A cache also goes stale, so you refill it from the kitchen sometimes.", "visual": {"icon": "bottle", "count": 6, "groups": 2, "badge": "Refill when stale"}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Cache means keeping the things you use most, close to you. Fast to grab, but refresh it, so it never serves old data.", "visual": {"rule": "Cache = keep it close. Refresh it before it goes stale.", "icons": ["bottle", "database", "star"]}}
+     ]},
+    {"n": 4, "title": "API, explained with a restaurant waiter", "keyword": "APIWAITER",
+     "hook": "You use 20 APIs before breakfast",
+     "scenes": [
+      {"kind": "question", "headline": "What actually is an API?", "narration": "You use dozens of APIs every morning without noticing. Weather, payments, maps. So what is an API?", "visual": {"icon": "person", "colour": 4}},
+      {"kind": "flow", "headline": "You, waiter, kitchen", "narration": "In a restaurant you don't walk into the kitchen. You tell the waiter, the waiter tells the kitchen, and brings your food back.", "visual": {"stations": ["You order", "Waiter", "Kitchen"], "icons": ["person", "doc", "plate", "plate"]}},
+      {"kind": "map", "headline": "The waiter is the API", "narration": "Your app is you. The API is the waiter. The server with the data is the kitchen. The menu is the documentation.", "visual": {"pairs": [["You", "Your app", "person"], ["Waiter", "API", "doc"], ["Kitchen", "Server", "database"], ["Menu", "API docs", "book"]]}},
+      {"kind": "versus", "headline": "Why not walk in?", "narration": "If everyone walked into the kitchen, it would be chaos. The waiter keeps it safe and orderly, and so does an API.", "visual": {"left": {"label": "Everyone in the kitchen", "icon": "person", "count": 5, "shake": true}, "right": {"label": "One waiter", "icon": "person", "count": 1, "note": "Safe and orderly"}}},
+      {"kind": "recap", "headline": "Remember this", "narration": "An API is a waiter between two programs. You ask from the menu, it fetches from the kitchen, and you never touch the stove.", "visual": {"rule": "API = the waiter between your app and the data.", "icons": ["person", "doc", "plate"]}}
+     ]},
+    {"n": 5, "title": "Data lake vs data warehouse, explained with a storeroom", "keyword": "LAKEWAREHOUSE",
+     "hook": "Data lake vs warehouse in 30 seconds",
+     "scenes": [
+      {"kind": "question", "headline": "Lake or warehouse?", "narration": "Companies keep huge amounts of data. Some put it in a lake, some in a warehouse. What's the difference?", "visual": {"icon": "box", "colour": 1}},
+      {"kind": "mess", "headline": "Lake: dump it all in", "narration": "A data lake is a giant storeroom. Everything goes in as it is. Photos, logs, files, all mixed together. Cheap and quick.", "visual": {"icons": ["box", "doc", "envelope"], "count": 15, "groups": 3, "badge": "Store now, sort later"}},
+      {"kind": "sort", "headline": "Warehouse: labelled shelves", "narration": "A data warehouse is a shop with labelled shelves. Only cleaned, sorted data goes in, so anyone can find answers fast.", "visual": {"icons": ["box", "doc", "envelope"], "count": 15, "groups": 3, "labels": ["Sales", "Users", "Orders"], "pick": 2, "badge": "Ready for reports"}},
+      {"kind": "versus", "headline": "Which one wins?", "narration": "The lake is flexible and cheap, good for machine learning. The warehouse is tidy and fast, good for business reports.", "visual": {"left": {"label": "Lake", "icon": "box", "count": 3, "shake": true, "note": "Raw, cheap, flexible"}, "right": {"label": "Warehouse", "icon": "box", "count": 3, "note": "Clean, fast reports"}}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Most teams use both. Dump everything in the lake, then clean the useful parts into the warehouse. That combo is called a lakehouse.", "visual": {"rule": "Lake = store everything. Warehouse = clean and ready.", "icons": ["box", "database", "star"]}}
+     ]},
+    {"n": 6, "title": "Parallel processing, explained with counting coins", "keyword": "COINCOUNT",
+     "hook": "How Spark does 10 hours of work in 1",
+     "scenes": [
+      {"kind": "question", "headline": "How is big data so fast?", "narration": "How do companies crunch billions of rows in minutes? The trick is the same one you'd use to count a mountain of coins.", "visual": {"icon": "coin", "colour": 1}},
+      {"kind": "mess", "headline": "One person, 10,000 coins", "narration": "Give one person ten thousand coins to count. It takes them all day, one coin at a time.", "visual": {"icon": "coin", "count": 18, "groups": 1, "badge": "All day"}},
+      {"kind": "sort", "headline": "Now split the pile", "narration": "Now split the pile between ten friends. Each counts their own small pile at the same time, then you add up ten numbers.", "visual": {"icon": "coin", "count": 18, "groups": 3, "labels": ["Friend 1", "Friend 2", "Friend 3"], "pick": 0, "badge": "About 10x faster"}},
+      {"kind": "map", "headline": "That's Spark", "narration": "The pile is your data. Each friend is a worker machine. Splitting the pile is partitioning. Adding the totals is the final step.", "visual": {"pairs": [["Coin pile", "Your data", "coin"], ["Friends", "Worker machines", "person"], ["Split piles", "Partitions", "box"], ["Add totals", "Combine results", "star"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Parallel processing means splitting big work into small piles that many workers do at once. That's how Spark handles huge data.", "visual": {"rule": "Split the work, count together, add it up.", "icons": ["coin", "person", "star"]}}
+     ]},
+    {"n": 7, "title": "Vector embeddings, explained with a library by meaning", "keyword": "EMBEDLIBRARY",
+     "hook": "How AI knows king and queen are close",
+     "scenes": [
+      {"kind": "question", "headline": "How does AI know meaning?", "narration": "How does AI know that king and queen are related, but king and banana are not? It uses something called embeddings.", "visual": {"icon": "star", "colour": 4}},
+      {"kind": "mess", "headline": "Books by alphabet", "narration": "A normal library sorts books by name. So a cooking book can sit right next to a space book. Close by letters, far by meaning.", "visual": {"icons": ["book", "doc", "envelope"], "count": 15, "groups": 3, "badge": "Close by spelling only"}},
+      {"kind": "sort", "headline": "Now sort by meaning", "narration": "Now imagine a library where similar books sit together. All cooking here, all space there. That's what an embedding does.", "visual": {"icons": ["book", "doc", "envelope"], "count": 15, "groups": 3, "labels": ["Cooking", "Space", "Sports"], "pick": 1, "badge": "Similar = nearby"}},
+      {"kind": "map", "headline": "In AI terms", "narration": "Each book's spot is a list of numbers called a vector. Searching for similar spots is vector search, and it powers chatbots.", "visual": {"pairs": [["Book's spot", "Vector", "book"], ["Nearby books", "Similar meaning", "star"], ["Find neighbours", "Vector search", "person"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "An embedding turns words into a location, so similar ideas live close together. That's how AI finds meaning, not just matching words.", "visual": {"rule": "Embedding = a spot on a map of meaning.", "icons": ["book", "star", "database"]}}
+     ]},
+    {"n": 8, "title": "RAG, explained with an open-book exam", "keyword": "RAGEXAM",
+     "hook": "Why chatbots make things up, and the fix",
+     "scenes": [
+      {"kind": "question", "headline": "Why do chatbots make things up?", "narration": "Ever asked a chatbot something and it confidently made up the answer? There's a simple fix called RAG.", "visual": {"icon": "doc", "colour": 0}},
+      {"kind": "versus", "headline": "Closed book vs open book", "narration": "A student in a closed-book exam guesses when they forget. In an open-book exam, they look it up first, then answer.", "visual": {"left": {"label": "Closed book", "icon": "person", "count": 1, "note": "Guesses"}, "right": {"label": "Open book", "icon": "book", "count": 1, "note": "Looks it up"}}},
+      {"kind": "flow", "headline": "RAG does the same", "narration": "With RAG, your question first searches your documents, the right pages are pulled out, and then the AI answers using them.", "visual": {"stations": ["Your question", "Find pages", "AI answers"], "icons": ["envelope", "doc", "book", "star"]}},
+      {"kind": "map", "headline": "The name says it", "narration": "Retrieval means finding the pages. Augmented means adding them to the question. Generation means writing the answer.", "visual": {"pairs": [["Find pages", "Retrieval", "doc"], ["Add to question", "Augmented", "envelope"], ["Write answer", "Generation", "star"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "RAG turns the AI into an open-book student. It looks up your real documents before answering, so it guesses far less.", "visual": {"rule": "RAG = look it up first, then answer.", "icons": ["book", "doc", "star"]}}
+     ]},
+    {"n": 9, "title": "Overfitting, explained with a student who memorised", "keyword": "OVERFITEXAM",
+     "hook": "Why a 100% model fails in real life",
+     "scenes": [
+      {"kind": "question", "headline": "100% in practice, 40% for real?", "narration": "Why would a machine learning model score perfectly in practice, and then fail with real data? Meet overfitting.", "visual": {"icon": "person", "colour": 5}},
+      {"kind": "versus", "headline": "Two students", "narration": "One student memorises last year's answers word for word. The other learns how to solve the problems.", "visual": {"left": {"label": "Memorised answers", "icon": "doc", "count": 3, "shake": true}, "right": {"label": "Learned the method", "icon": "book", "count": 1}}},
+      {"kind": "stat", "headline": "Then the questions change", "narration": "In the real exam, the questions are new. The memoriser crashes. The one who understood still does well.", "visual": {"value": "40%", "label": "say, the memoriser on new questions"}},
+      {"kind": "map", "headline": "In machine learning", "narration": "Practice questions are training data. The real exam is new data. Memorising instead of learning is overfitting.", "visual": {"pairs": [["Practice paper", "Training data", "doc"], ["Real exam", "New data", "envelope"], ["Memorising", "Overfitting", "person"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Always test your model on data it has never seen. If it only aces the practice paper, it memorised, it didn't learn.", "visual": {"rule": "Test on unseen data. Learn the pattern, not the answers.", "icons": ["book", "person", "star"]}}
+     ]},
+    {"n": 10, "title": "Batch vs streaming, explained with laundry and dishes", "keyword": "BATCHSTREAM",
+     "hook": "Batch vs streaming in 30 seconds",
+     "scenes": [
+      {"kind": "question", "headline": "Wait, or right now?", "narration": "Some data gets processed once a night. Some gets processed the second it arrives. Why the difference?", "visual": {"icon": "shirt", "colour": 3}},
+      {"kind": "mess", "headline": "Batch: weekly laundry", "narration": "Laundry is batch. You let clothes pile up all week, then wash everything in one go. Efficient, but you wait.", "visual": {"icon": "shirt", "count": 14, "groups": 3, "badge": "Once a week"}},
+      {"kind": "flow", "headline": "Streaming: each dish", "narration": "Washing each dish right after you eat is streaming. Every item is handled the moment it arrives.", "visual": {"stations": ["Eat", "Wash", "Dry"], "icons": ["plate", "plate", "plate", "plate"]}},
+      {"kind": "versus", "headline": "Which one when?", "narration": "Monthly sales reports can wait for batch. Fraud alerts on your card can't wait, so they use streaming.", "visual": {"left": {"label": "Batch", "icon": "shirt", "count": 3, "note": "Reports, nightly jobs"}, "right": {"label": "Streaming", "icon": "plate", "count": 1, "note": "Fraud alerts, live maps"}}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Batch collects data and processes it later in one go. Streaming processes each piece as it comes. Pick by how fast you need the answer.", "visual": {"rule": "Batch = pile then process. Streaming = process as it comes.", "icons": ["shirt", "plate", "star"]}}
+     ]},
+    {"n": 11, "title": "LLM tokens, explained with puzzle pieces", "keyword": "TOKENPUZZLE",
+     "hook": "Why ChatGPT counts tokens, not words",
+     "scenes": [
+      {"kind": "question", "headline": "What is a token?", "narration": "AI tools talk about tokens, token limits, token prices. So what exactly is a token?", "visual": {"icon": "puzzle", "colour": 2}},
+      {"kind": "flow", "headline": "Words cut into pieces", "narration": "Before reading, the AI cuts your text into small pieces, like puzzle pieces. A short word is one piece, a long word can be two or three.", "visual": {"stations": ["Your text", "Cut up", "Pieces"], "icons": ["doc", "doc", "puzzle", "puzzle"]}},
+      {"kind": "stat", "headline": "Rough rule of thumb", "narration": "In English, one token is roughly three quarters of a word. So a hundred words is about a hundred and thirty tokens.", "visual": {"value": "130", "label": "tokens for about 100 English words"}},
+      {"kind": "map", "headline": "Why it matters", "narration": "The model can only hold so many pieces at once, that's the context window. And you pay per piece.", "visual": {"pairs": [["Puzzle piece", "Token", "puzzle"], ["Table size", "Context window", "box"], ["Price per piece", "Token cost", "coin"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Tokens are the puzzle pieces AI reads. Shorter prompts mean fewer pieces, lower cost, and more room for the answer.", "visual": {"rule": "Token = a piece of a word. Fewer pieces, lower cost.", "icons": ["puzzle", "coin", "star"]}}
+     ]},
+    {"n": 12, "title": "Database normalisation, explained with a contacts list", "keyword": "NORMALISE",
+     "hook": "Why one address change broke 50 rows",
+     "scenes": [
+      {"kind": "question", "headline": "Why store things only once?", "narration": "Ever updated one detail and found old copies everywhere? That's the problem normalisation solves.", "visual": {"icon": "doc", "colour": 1}},
+      {"kind": "mess", "headline": "Address on every order", "narration": "Imagine writing your friend's full address on every single order slip. When they move, you must fix fifty slips.", "visual": {"icon": "envelope", "count": 15, "groups": 2, "badge": "Fix 50 copies", "note": "copies!"}},
+      {"kind": "sort", "headline": "Keep it in one place", "narration": "Instead, keep one contacts book with the address once. Each order slip just says the friend's name.", "visual": {"icons": ["envelope", "doc"], "count": 12, "groups": 2, "labels": ["Contacts", "Orders"], "pick": 0, "badge": "Change it once"}},
+      {"kind": "map", "headline": "In databases", "narration": "The contacts book is one table, the orders are another, and the name linking them is a key. That's normalisation.", "visual": {"pairs": [["Contacts book", "Customers table", "book"], ["Order slips", "Orders table", "doc"], ["Friend's name", "Key", "star"]]}},
+      {"kind": "recap", "headline": "Remember this", "narration": "Store each fact once and link to it. Updates become one change instead of fifty, and your data never disagrees with itself.", "visual": {"rule": "Normalise = store each fact once, link to it.", "icons": ["book", "doc", "star"]}}
+     ]}
+  ]
+}

@@ -18,3 +18,14 @@ Updated 2026-12-24 from 48 measured reels (medians over the last 14).
 - Killed patterns (3 weak reels in a row): statement.
 - Longest-watched recent reels: statement 24.9 s (35.0 views) https://www.instagram.com/reel/DhSmOfHBxwa/; statement 5.4 s (39.0 views) https://www.instagram.com/reel/DhS5MspB9nN/; statement 4.4 s (153.0 views) https://www.instagram.com/reel/DhA3ZErO3t7/
 <!-- latest-numbers:end -->
+
+## Simple explainers (17:00 IST, added 25 Dec 2026)
+
+The owner asked for one plain-language explainer a day across all of Data & AI, in English on @dataaimentor (Telugu and Hindi later, maybe on a separate account).
+
+- Library: `config/explainers.json`, in order of `n`. Each explainer is one idea and one everyday picture (box of books = index, juice shop = pipeline, waiter = API, open-book exam = RAG, coin pile = Spark).
+- Shape: question hook, the messy everyday picture, the fix, the picture mapped to the real terms, one-line rule. 5-7 scenes, 65-125 spoken words (about 25-45 s).
+- Scene kinds the renderer animates: question, mess, sort, flow, versus, map, stat, recap. Something moves every frame; the hero object fills most of the width.
+- What we learned from competitor explainers: one object on stage, calm motion, pill labels (@elevatedecodes "TCP vs UDP: Explained"); curiosity question openers (@ultra.skills); one picture per idea (@makstudiohq). Our own drawings and words only.
+- Adding one: write it in the JSON, run `pytest tests/unit/test_review_dec25_explainers.py`, keep claims true (illustrative numbers say so).
+- Off switch: repo variable `EXPLAINERS=off` (the slot then falls back to the paused song slot and posts nothing).
