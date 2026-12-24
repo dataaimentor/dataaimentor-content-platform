@@ -7196,6 +7196,163 @@
       "created_at": "2026-12-24T03:41:39.853429+00:00",
       "updated_at": "2026-12-24T03:41:39.853429+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-539eff39f5",
+      "content_title": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand when to apply fine-tuning, RAG, or prompt engineering using a decision tree framework.",
+      "concept_fingerprint": "54567dd237626439",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Fine-tuning guide",
+          "url": "https://huggingface.co/docs/transformers/main/en/training#fine-tuning",
+          "checked_at": "2025-09-28"
+        },
+        {
+          "title": "Retrieval-Augmented Generation (RAG) overview",
+          "url": "https://www.langchain.com/guides/rag",
+          "checked_at": "2025-09-28"
+        },
+        {
+          "title": "Prompt engineering best practices",
+          "url": "https://openai.com/blog/prompt-engineering/",
+          "checked_at": "2025-09-28"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T12:13:10.615527+00:00",
+      "updated_at": "2026-12-24T12:13:10.615527+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-d9134a8aa1",
+      "content_title": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "category": "GenAI",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+      "concept_fingerprint": "a165203126bc97e4",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Fine-tuning and LoRA Overview",
+          "url": "https://huggingface.co/docs/peft/conceptual_guides/lo ra",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "Retrieval Augmented Generation (RAG) Guide",
+          "url": "https://python.langchain.com/docs/modules/data_connection/retrievers",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "Prompt Engineering Best Practices",
+          "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+          "checked_at": "2025-11-03"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T12:18:09.737116+00:00",
+      "updated_at": "2026-12-24T12:18:09.737116+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-e4cefc868c",
+      "content_title": "Metadata Filtering in Vector Databases",
+      "topic": "Metadata Filtering in Vector Databases",
+      "category": "Vector Databases",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+      "concept_fingerprint": "106e241ed96ac9b2",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Filtering and Scoping",
+          "url": "https://qdrant.tech/documentation/concepts/filtering/",
+          "checked_at": "2025-11-03"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T12:23:30.062135+00:00",
+      "updated_at": "2026-12-24T12:23:30.062135+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-e1be985195",
+      "content_title": "Multi-Agent Handoffs with Shared State Contracts",
+      "topic": "Multi-Agent Handoffs with Shared State Contracts",
+      "category": "Agentic Workflows",
+      "pillar": "AI Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+      "concept_fingerprint": "caa933c8204aba77",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "OpenAI Agents Documentation – State Management",
+          "url": "https://platform.openai.com/docs/agents/state-management",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "LangChain Multi-Agent Documentation – Contracts",
+          "url": "https://python.langchain.com/docs/concepts/contracts",
+          "checked_at": "2025-11-03"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T12:28:13.076085+00:00",
+      "updated_at": "2026-12-24T12:28:13.076085+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"

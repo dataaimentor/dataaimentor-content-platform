@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_genai-ft-rag-prompt-decision-tree-001_e4d2fe",
+  "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+  "brief_id": "genai-ft-rag-prompt-decision-tree-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "decision_tree",
+    "hook": "Fine-tune, RAG or prompt? Most teams pick wrong.",
+    "target_audience": "Intermediate AI engineers and product teams selecting GenAI techniques",
+    "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "decision_tree_pdf"
+    ],
+    "rework_rationale": "No QA feedback supplied; strategy proceeds as planned.",
+    "motion_cards": [
+      {
+        "title": "Prompt First",
+        "body": "Start with prompt engineering; cheapest and fastest to change.",
+        "terminal_lines": [
+          "curl https://api.openai.com/v1/chat/completions",
+          "python -c \"import openai; print('ok')\""
+        ]
+      },
+      {
+        "title": "Add RAG Next",
+        "body": "Retrieve external docs when prompts lack private or fresh data.",
+        "terminal_lines": [
+          "pip install langchain chromadb",
+          "python ingest_docs.py --source ./data"
+        ]
+      },
+      {
+        "title": "Fine-Tune Last",
+        "body": "Only fine-tune for style, format, or rare task behavior.",
+        "terminal_lines": [
+          "python train_lora.py --dataset ./lora_data",
+          "python merge_adapter.py --base model --lora ./lora"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "RAG",
+    "hook_type": "flip_the_advice",
+    "comment_question": "Which one did your team choose?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "plan_id": "plan_MDF-VEC-001_79ec6b",
+  "topic": "Metadata Filtering in Vector Databases",
+  "brief_id": "MDF-VEC-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered-fix tutorial",
+    "hook": "Your vector search can leak other tenants' data.",
+    "target_audience": "AI engineers and backend developers building RAG or semantic search",
+    "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+    "companion_formats": [
+      "blog post",
+      "carousel",
+      "short tutorial",
+      "checklist"
+    ],
+    "rework_rationale": "No QA feedback was supplied. The hook is a bold claim under 8 words that lands before the keyword PRE-FILTER appears within the first 3 seconds, avoiding generic lesson titles.",
+    "motion_cards": [
+      {
+        "title": "Trap: Post-filtering",
+        "body": "Filtering after vector search wastes compute and shrinks your result set unpredictably.",
+        "terminal_lines": [
+          "results = search(vec, k=100)",
+          "filtered = [r for r in results if ok(r)]",
+          "return filtered[:10]"
+        ]
+      },
+      {
+        "title": "Tool: Pre-filter",
+        "body": "Apply metadata filters before similarity scoring to shrink the candidate set early.",
+        "terminal_lines": [
+          "search(vec, k=10, filter={\"tenant\": \"A\"})",
+          "index.query(vector, filter=expr)"
+        ]
+      },
+      {
+        "title": "Fix: Hybrid index",
+        "body": "Combine metadata indexes with HNSW so the DB prunes by filter before vector search.",
+        "terminal_lines": [
+          "create_index(metadata_fields=[\"tenant\", \"date\"])",
+          "search(vec, filter=\"tenant='A'\", k=10)"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "PRE-FILTER",
+    "hook_type": "bold_claim",
+    "comment_question": "Do you filter before or after the search?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

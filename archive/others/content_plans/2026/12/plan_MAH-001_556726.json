@@ -1,0 +1,80 @@
+{
+  "plan_id": "plan_MAH-001_556726",
+  "topic": "Multi-Agent Handoffs with Shared State Contracts",
+  "brief_id": "MAH-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "Your agents lose context at every handoff.",
+    "target_audience": "AI engineers and developers building multi-agent systems with LangChain, AutoGen, or custom orchestrators",
+    "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "github_template",
+      "newsletter"
+    ],
+    "rework_rationale": "No QA feedback supplied; this is the initial content strategy.",
+    "hook_type": "bold_claim",
+    "lead_magnet_keyword": "CONTRACTS",
+    "motion_cards": [
+      {
+        "title": "Define State Contract",
+        "body": "Agree on schema, keys, and ownership before agents exchange control.",
+        "terminal_lines": [
+          "cat > contract.py",
+          "STATE_KEYS = [\"user_id\", \"step\"]",
+          "assert all(k in state for k in STATE_KEYS)"
+        ]
+      },
+      {
+        "title": "Enforce at Handoff",
+        "body": "Validate state shape before passing control to the next agent.",
+        "terminal_lines": [
+          "def handoff(state, agent):",
+          "validate(state, CONTRACT)",
+          "agent.receive(state)"
+        ]
+      },
+      {
+        "title": "Persist Between Turns",
+        "body": "Write shared state to store after every agent step to avoid loss.",
+        "terminal_lines": [
+          "redis.set(\"state:\" + sid, json.dumps(state))",
+          "state = json.loads(redis.get(sid))",
+          "checkpoint(state, version=v+1)"
+        ]
+      }
+    ],
+    "comment_question": "How do your agents share state?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

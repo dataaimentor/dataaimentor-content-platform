@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_GENAI-FT-RAG-PE-DT-001_2a74a0",
+  "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+  "brief_id": "GENAI-FT-RAG-PE-DT-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered-fix tutorial",
+    "hook": "Fine-tune, RAG or prompt? Most teams pick wrong.",
+    "target_audience": "Intermediate ML engineers and AI product managers choosing LLM customization methods",
+    "learning_objective": "Apply a decision tree to select prompt engineering, RAG, or fine-tuning based on data volatility, update frequency, and desired behavior change",
+    "companion_formats": [
+      "LinkedIn carousel",
+      "Notion decision-tree template",
+      "Short blog post"
+    ],
+    "rework_rationale": "No QA feedback provided; initial strategy meets brief constraints.",
+    "motion_cards": [
+      {
+        "title": "Fix: Prompt First",
+        "body": "Try system prompts and few-shot examples before changing model weights.",
+        "terminal_lines": [
+          "export MODEL=gpt-4o",
+          "python eval_prompt.py"
+        ]
+      },
+      {
+        "title": "Tool: RAG for Data",
+        "body": "Connect vector search when answers depend on documents that change weekly.",
+        "terminal_lines": [
+          "pip install langchain",
+          "python ingest_docs.py"
+        ]
+      },
+      {
+        "title": "Trap: Premature Fine-Tuning",
+        "body": "Avoid retraining until facts stabilize and you need tone or task shifts.",
+        "terminal_lines": [
+          "python ft_prepare.py",
+          "axolotl train config.yml"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "RAG",
+    "hook_type": "bold_claim",
+    "comment_question": "Which one did your team choose?"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+  ]
+}

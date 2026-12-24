@@ -895,6 +895,38 @@
       "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
       "concept_fingerprint": "2f6035297ee12091",
       "recorded_at": "2026-12-24T03:41:39.853429+00:00"
+    },
+    {
+      "content_id": "cnt-539eff39f5",
+      "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "category": "GenAI",
+      "learning_objective": "Understand when to apply fine-tuning, RAG, or prompt engineering using a decision tree framework.",
+      "concept_fingerprint": "54567dd237626439",
+      "recorded_at": "2026-12-24T12:13:10.615527+00:00"
+    },
+    {
+      "content_id": "cnt-d9134a8aa1",
+      "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+      "category": "GenAI",
+      "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+      "concept_fingerprint": "a165203126bc97e4",
+      "recorded_at": "2026-12-24T12:18:09.737116+00:00"
+    },
+    {
+      "content_id": "cnt-e4cefc868c",
+      "topic": "Metadata Filtering in Vector Databases",
+      "category": "Vector Databases",
+      "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+      "concept_fingerprint": "106e241ed96ac9b2",
+      "recorded_at": "2026-12-24T12:23:30.062135+00:00"
+    },
+    {
+      "content_id": "cnt-e1be985195",
+      "topic": "Multi-Agent Handoffs with Shared State Contracts",
+      "category": "Agentic Workflows",
+      "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+      "concept_fingerprint": "caa933c8204aba77",
+      "recorded_at": "2026-12-24T12:28:13.076085+00:00"
     }
   ],
   "version": "1.0"

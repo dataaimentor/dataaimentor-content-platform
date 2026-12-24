@@ -21676,6 +21676,654 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-7c11223bf030",
+      "idempotency_key": "research_agent:research_topic:efab8ab2",
+      "created_at": "2026-12-24T12:04:22.452761+00:00",
+      "updated_at": "2026-12-24T12:08:07.649911+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+        "category": "GenAI"
+      },
+      "output_ref": {
+        "brief_id": "GENAI-FT-RAG-PE-DT-001",
+        "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+        "category": "GenAI",
+        "target_audience": "AI practitioners and developers",
+        "learning_objective": "Understand when to apply fine-tuning, RAG, or prompt engineering using a decision tree framework.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "fine-tuning",
+          "retrieval-augmented generation (rag)",
+          "prompt engineering decision tree"
+        ],
+        "technical_explanation": "Fine-tuning involves adjusting model weights during training, rag augments the input with external knowledge retrieved at inference time, prompt engineering shapes the wording and structure of the prompt, and a decision tree provides a structured method to choose among fine-tuning, rag, or prompt engineering based on resource constraints and task requirements.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\nfrom sklearn.tree import DecisionTreeClassifier\n\n# Example features: compute_budget, data_volume, latency_requirement\nX = pd.DataFrame({\n    'compute_budget': [0.5, 2.0, 0.2],\n    'data_volume': [1000, 5000, 200],\n    'latency_requirement': [10, 30, 5]\n})\ny = ['fine-tuning', 'rag', 'prompt engineering']\n\nclf = DecisionTreeClassifier()\nclf.fit(X, y)\nprint(clf.predict([[1.0, 3000, 15]]))  # -> ['rag']\n",
+          "explanation": "The snippet trains a decision tree on simple criteria (compute budget, data volume, latency) to predict which GenAI approach (fine-tuning, RAG, or prompt engineering) is most suitable, illustrating how a decision tree can guide the choice."
+        },
+        "common_mistakes": [
+          "Assuming fine-tuning is always the best solution without evaluating compute budget"
+        ],
+        "official_references": [
+          {
+            "title": "Fine-tuning guide",
+            "url": "https://huggingface.co/docs/transformers/main/en/training#fine-tuning",
+            "checked_at": "2025-09-28"
+          },
+          {
+            "title": "Retrieval-Augmented Generation (RAG) overview",
+            "url": "https://www.langchain.com/guides/rag",
+            "checked_at": "2025-09-28"
+          },
+          {
+            "title": "Prompt engineering best practices",
+            "url": "https://openai.com/blog/prompt-engineering/",
+            "checked_at": "2025-09-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Provides a clear decision framework that maps technical trade‑offs to actionable steps, helping practitioners choose the right GenAI approach quickly.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-09-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-785afc2a74a0",
+      "idempotency_key": "content_strategy_agent:plan_content:40c52c79",
+      "created_at": "2026-12-24T12:08:07.680251+00:00",
+      "updated_at": "2026-12-24T12:13:10.585025+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "GENAI-FT-RAG-PE-DT-001",
+          "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+          "category": "GenAI",
+          "target_audience": "AI practitioners and developers",
+          "learning_objective": "Understand when to apply fine-tuning, RAG, or prompt engineering using a decision tree framework.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "fine-tuning",
+            "retrieval-augmented generation (rag)",
+            "prompt engineering decision tree"
+          ],
+          "technical_explanation": "Fine-tuning involves adjusting model weights during training, rag augments the input with external knowledge retrieved at inference time, prompt engineering shapes the wording and structure of the prompt, and a decision tree provides a structured method to choose among fine-tuning, rag, or prompt engineering based on resource constraints and task requirements.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\nfrom sklearn.tree import DecisionTreeClassifier\n\n# Example features: compute_budget, data_volume, latency_requirement\nX = pd.DataFrame({\n    'compute_budget': [0.5, 2.0, 0.2],\n    'data_volume': [1000, 5000, 200],\n    'latency_requirement': [10, 30, 5]\n})\ny = ['fine-tuning', 'rag', 'prompt engineering']\n\nclf = DecisionTreeClassifier()\nclf.fit(X, y)\nprint(clf.predict([[1.0, 3000, 15]]))  # -> ['rag']\n",
+            "explanation": "The snippet trains a decision tree on simple criteria (compute budget, data volume, latency) to predict which GenAI approach (fine-tuning, RAG, or prompt engineering) is most suitable, illustrating how a decision tree can guide the choice."
+          },
+          "common_mistakes": [
+            "Assuming fine-tuning is always the best solution without evaluating compute budget"
+          ],
+          "official_references": [
+            {
+              "title": "Fine-tuning guide",
+              "url": "https://huggingface.co/docs/transformers/main/en/training#fine-tuning",
+              "checked_at": "2025-09-28"
+            },
+            {
+              "title": "Retrieval-Augmented Generation (RAG) overview",
+              "url": "https://www.langchain.com/guides/rag",
+              "checked_at": "2025-09-28"
+            },
+            {
+              "title": "Prompt engineering best practices",
+              "url": "https://openai.com/blog/prompt-engineering/",
+              "checked_at": "2025-09-28"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Provides a clear decision framework that maps technical trade‑offs to actionable steps, helping practitioners choose the right GenAI approach quickly.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-09-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered-fix tutorial",
+        "hook": "Fine-tuning is usually the wrong first move",
+        "target_audience": "Intermediate ML engineers and AI product managers choosing LLM customization methods",
+        "learning_objective": "Apply a decision tree to select prompt engineering, RAG, or fine-tuning based on data volatility, update frequency, and desired behavior change",
+        "companion_formats": [
+          "LinkedIn carousel",
+          "Notion decision-tree template",
+          "Short blog post"
+        ],
+        "rework_rationale": "No QA feedback provided; initial strategy meets brief constraints.",
+        "motion_cards": [
+          {
+            "title": "Fix: Prompt First",
+            "body": "Try system prompts and few-shot examples before changing model weights.",
+            "terminal_lines": [
+              "export MODEL=gpt-4o",
+              "python eval_prompt.py"
+            ]
+          },
+          {
+            "title": "Tool: RAG for Data",
+            "body": "Connect vector search when answers depend on documents that change weekly.",
+            "terminal_lines": [
+              "pip install langchain",
+              "python ingest_docs.py"
+            ]
+          },
+          {
+            "title": "Trap: Premature Fine-Tuning",
+            "body": "Avoid retraining until facts stabilize and you need tone or task shifts.",
+            "terminal_lines": [
+              "python ft_prepare.py",
+              "axolotl train config.yml"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "RAG",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-972df11b4057",
+      "idempotency_key": "research_agent:research_topic:c0e81178",
+      "created_at": "2026-12-24T12:13:54.042287+00:00",
+      "updated_at": "2026-12-24T12:14:47.809723+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+        "category": "GenAI"
+      },
+      "output_ref": {
+        "brief_id": "genai-ft-rag-prompt-decision-tree-001",
+        "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+        "category": "GenAI",
+        "target_audience": "AI practitioners and developers evaluating GenAI implementation strategies",
+        "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "fine tuning",
+          "prompt engineering",
+          "RAG decision tree"
+        ],
+        "technical_explanation": "Fine tuning modifies model weights through supervised or self‑supervised training, while RAG (retrieval‑augmented generation) combines a language model with an external knowledge index to generate answers, and prompt engineering designs input phrasing to elicit desired behavior; a decision tree guides the selection by weighing task complexity, data availability, latency constraints, and model ownership, using a clear tree structure to map fine tuning, prompt engineering, and rag choices.",
+        "practical_example": {
+          "language": "python",
+          "code": "def choose_approach(task, data_size, latency):\n    if data_size > 10000 and latency > 500:\n        return \"fine tuning\"\n    elif latency <= 200:\n        return \"prompt engineering\"\n    else:\n        return \"rag\"",
+          "explanation": "A simple decision‑tree function that selects fine tuning, prompt engineering, or RAG based on task characteristics, illustrating how the decision tree maps the three approaches to concrete criteria."
+        },
+        "common_mistakes": [
+          "Assuming fine tuning is always the best for low‑resource tasks",
+          "Overlooking the latency impact of RAG retrieval",
+          "Using generic prompts instead of task‑specific prompt engineering"
+        ],
+        "official_references": [
+          {
+            "title": "Fine-tuning and LoRA Overview",
+            "url": "https://huggingface.co/docs/peft/conceptual_guides/lo ra",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Retrieval Augmented Generation (RAG) Guide",
+            "url": "https://python.langchain.com/docs/modules/data_connection/retrievers",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Prompt Engineering Best Practices",
+            "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Provides a structured decision tree that maps fine tuning, RAG, and prompt engineering choices to concrete implementation criteria, enabling practitioners to avoid trial‑and‑error.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-83c093e4d2fe",
+      "idempotency_key": "content_strategy_agent:plan_content:3d042a8e",
+      "created_at": "2026-12-24T12:14:47.835993+00:00",
+      "updated_at": "2026-12-24T12:18:09.705935+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "genai-ft-rag-prompt-decision-tree-001",
+          "topic": "Fine-Tuning vs RAG vs Prompt Engineering Decision Tree",
+          "category": "GenAI",
+          "target_audience": "AI practitioners and developers evaluating GenAI implementation strategies",
+          "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "fine tuning",
+            "prompt engineering",
+            "RAG decision tree"
+          ],
+          "technical_explanation": "Fine tuning modifies model weights through supervised or self‑supervised training, while RAG (retrieval‑augmented generation) combines a language model with an external knowledge index to generate answers, and prompt engineering designs input phrasing to elicit desired behavior; a decision tree guides the selection by weighing task complexity, data availability, latency constraints, and model ownership, using a clear tree structure to map fine tuning, prompt engineering, and rag choices.",
+          "practical_example": {
+            "language": "python",
+            "code": "def choose_approach(task, data_size, latency):\n    if data_size > 10000 and latency > 500:\n        return \"fine tuning\"\n    elif latency <= 200:\n        return \"prompt engineering\"\n    else:\n        return \"rag\"",
+            "explanation": "A simple decision‑tree function that selects fine tuning, prompt engineering, or RAG based on task characteristics, illustrating how the decision tree maps the three approaches to concrete criteria."
+          },
+          "common_mistakes": [
+            "Assuming fine tuning is always the best for low‑resource tasks",
+            "Overlooking the latency impact of RAG retrieval",
+            "Using generic prompts instead of task‑specific prompt engineering"
+          ],
+          "official_references": [
+            {
+              "title": "Fine-tuning and LoRA Overview",
+              "url": "https://huggingface.co/docs/peft/conceptual_guides/lo ra",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Retrieval Augmented Generation (RAG) Guide",
+              "url": "https://python.langchain.com/docs/modules/data_connection/retrievers",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Prompt Engineering Best Practices",
+              "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Provides a structured decision tree that maps fine tuning, RAG, and prompt engineering choices to concrete implementation criteria, enabling practitioners to avoid trial‑and‑error.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "decision_tree",
+        "hook": "Stop fine-tuning everything; try retrieval first.",
+        "target_audience": "Intermediate AI engineers and product teams selecting GenAI techniques",
+        "learning_objective": "Understand when to apply fine tuning, RAG, or prompt engineering and how to choose using a decision tree.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "decision_tree_pdf"
+        ],
+        "rework_rationale": "No QA feedback supplied; strategy proceeds as planned.",
+        "motion_cards": [
+          {
+            "title": "Prompt First",
+            "body": "Start with prompt engineering; cheapest and fastest to change.",
+            "terminal_lines": [
+              "curl https://api.openai.com/v1/chat/completions",
+              "python -c \"import openai; print('ok')\""
+            ]
+          },
+          {
+            "title": "Add RAG Next",
+            "body": "Retrieve external docs when prompts lack private or fresh data.",
+            "terminal_lines": [
+              "pip install langchain chromadb",
+              "python ingest_docs.py --source ./data"
+            ]
+          },
+          {
+            "title": "Fine-Tune Last",
+            "body": "Only fine-tune for style, format, or rare task behavior.",
+            "terminal_lines": [
+              "python train_lora.py --dataset ./lora_data",
+              "python merge_adapter.py --base model --lora ./lora"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "RAG",
+        "hook_type": "flip_the_advice"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-29f2fe192d3c",
+      "idempotency_key": "research_agent:research_topic:bd42440a",
+      "created_at": "2026-12-24T12:18:32.046459+00:00",
+      "updated_at": "2026-12-24T12:19:21.856066+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Metadata Filtering in Vector Databases",
+        "category": "Vector Databases"
+      },
+      "output_ref": {
+        "brief_id": "MDF-VEC-001",
+        "topic": "Metadata Filtering in Vector Databases",
+        "category": "Vector Databases",
+        "target_audience": "Developers building semantic search or RAG applications",
+        "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "metadata schema design",
+          "filtering predicates",
+          "vector index structures",
+          "databases performance impact"
+        ],
+        "technical_explanation": "In vector databases, metadata filtering allows users to restrict similarity search to a subset of vectors by applying predicates on structured metadata fields. The metadata schema defines the attributes that can be used for filtering, and the database engine maps these predicates to efficient index operations, often using inverted indexes or hash maps. This filtering step reduces the candidate set before the similarity computation, improving query latency while preserving the vector search semantics. Properly designed metadata and filtering strategies are essential for scalable vector databases.",
+        "practical_example": {
+          "language": "python",
+          "code": "from qdrant_client import QdrantClient\nfrom qdrant_client.http import models\n\nclient = QdrantClient(\"localhost\", port=6333)\n\n# Insert vectors with metadata\nclient.upload_collection(\n    collection_name=\"demo\",\n    vectors=[\n        (1, [0.2, 0.8, 0.5], {\"category\": \"news\", \"author\": \"alice\"}),\n        (2, [0.9, 0.1, 0.3], {\"category\": \"sports\", \"author\": \"bob\"}),\n    ],\n)\n\n# Filtering query: retrieve only vectors where category == \"news\"\nresult = client.search(\n    collection_name=\"demo\",\n    query_vector=[0.5, 0.7, 0.6],\n    with_payload=True,\n    filter=models.Filter(\n        must=[\n            models.FieldCondition(\n                key=\"category\",\n                match=models.MatchValue(value=\"news\")\n            )\n        ]\n    ),\n    limit=10,\n)\nprint([hit.id for hit in result])\n",
+          "explanation": "Shows how to attach structured metadata to vectors and use a filtering predicate to limit search results to a specific metadata value, demonstrating practical metadata filtering in a vector database."
+        },
+        "common_mistakes": [
+          "Using non-indexed metadata fields which forces a full scan and degrades performance"
+        ],
+        "official_references": [
+          {
+            "title": "Filtering and Scoping",
+            "url": "https://qdrant.tech/documentation/concepts/filtering/",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel",
+          "reel"
+        ],
+        "differentiation": "Focuses on the practical integration of structured metadata with vector search, a critical step for production‑grade retrieval pipelines that many overlook.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e0946379ec6b",
+      "idempotency_key": "content_strategy_agent:plan_content:0e0d5069",
+      "created_at": "2026-12-24T12:19:21.882559+00:00",
+      "updated_at": "2026-12-24T12:23:30.030724+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "MDF-VEC-001",
+          "topic": "Metadata Filtering in Vector Databases",
+          "category": "Vector Databases",
+          "target_audience": "Developers building semantic search or RAG applications",
+          "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "metadata schema design",
+            "filtering predicates",
+            "vector index structures",
+            "databases performance impact"
+          ],
+          "technical_explanation": "In vector databases, metadata filtering allows users to restrict similarity search to a subset of vectors by applying predicates on structured metadata fields. The metadata schema defines the attributes that can be used for filtering, and the database engine maps these predicates to efficient index operations, often using inverted indexes or hash maps. This filtering step reduces the candidate set before the similarity computation, improving query latency while preserving the vector search semantics. Properly designed metadata and filtering strategies are essential for scalable vector databases.",
+          "practical_example": {
+            "language": "python",
+            "code": "from qdrant_client import QdrantClient\nfrom qdrant_client.http import models\n\nclient = QdrantClient(\"localhost\", port=6333)\n\n# Insert vectors with metadata\nclient.upload_collection(\n    collection_name=\"demo\",\n    vectors=[\n        (1, [0.2, 0.8, 0.5], {\"category\": \"news\", \"author\": \"alice\"}),\n        (2, [0.9, 0.1, 0.3], {\"category\": \"sports\", \"author\": \"bob\"}),\n    ],\n)\n\n# Filtering query: retrieve only vectors where category == \"news\"\nresult = client.search(\n    collection_name=\"demo\",\n    query_vector=[0.5, 0.7, 0.6],\n    with_payload=True,\n    filter=models.Filter(\n        must=[\n            models.FieldCondition(\n                key=\"category\",\n                match=models.MatchValue(value=\"news\")\n            )\n        ]\n    ),\n    limit=10,\n)\nprint([hit.id for hit in result])\n",
+            "explanation": "Shows how to attach structured metadata to vectors and use a filtering predicate to limit search results to a specific metadata value, demonstrating practical metadata filtering in a vector database."
+          },
+          "common_mistakes": [
+            "Using non-indexed metadata fields which forces a full scan and degrades performance"
+          ],
+          "official_references": [
+            {
+              "title": "Filtering and Scoping",
+              "url": "https://qdrant.tech/documentation/concepts/filtering/",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel",
+            "reel"
+          ],
+          "differentiation": "Focuses on the practical integration of structured metadata with vector search, a critical step for production‑grade retrieval pipelines that many overlook.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered-fix tutorial",
+        "hook": "Most vector filters are too late",
+        "target_audience": "AI engineers and backend developers building RAG or semantic search",
+        "learning_objective": "Understand how to design and apply metadata filtering in vector databases to improve retrieval efficiency.",
+        "companion_formats": [
+          "blog post",
+          "carousel",
+          "short tutorial",
+          "checklist"
+        ],
+        "rework_rationale": "No QA feedback was supplied. The hook is a bold claim under 8 words that lands before the keyword PRE-FILTER appears within the first 3 seconds, avoiding generic lesson titles.",
+        "motion_cards": [
+          {
+            "title": "Trap: Post-filtering",
+            "body": "Filtering after vector search wastes compute and shrinks your result set unpredictably.",
+            "terminal_lines": [
+              "results = search(vec, k=100)",
+              "filtered = [r for r in results if ok(r)]",
+              "return filtered[:10]"
+            ]
+          },
+          {
+            "title": "Tool: Pre-filter",
+            "body": "Apply metadata filters before similarity scoring to shrink the candidate set early.",
+            "terminal_lines": [
+              "search(vec, k=10, filter={\"tenant\": \"A\"})",
+              "index.query(vector, filter=expr)"
+            ]
+          },
+          {
+            "title": "Fix: Hybrid index",
+            "body": "Combine metadata indexes with HNSW so the DB prunes by filter before vector search.",
+            "terminal_lines": [
+              "create_index(metadata_fields=[\"tenant\", \"date\"])",
+              "search(vec, filter=\"tenant='A'\", k=10)"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "PRE-FILTER",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-8c2c169bcbae",
+      "idempotency_key": "research_agent:research_topic:2c35f8d7",
+      "created_at": "2026-12-24T12:24:09.322545+00:00",
+      "updated_at": "2026-12-24T12:25:18.075344+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Multi-Agent Handoffs with Shared State Contracts",
+        "category": "Agentic Workflows"
+      },
+      "output_ref": {
+        "brief_id": "MAH-001",
+        "topic": "Multi-Agent Handoffs with Shared State Contracts",
+        "category": "Agentic Workflows",
+        "target_audience": "AI developers and engineers designing multi-agent workflows",
+        "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "multi agent handoffs with shared state contracts",
+          "state contract negotiation during multi agent handoffs with shared state contracts"
+        ],
+        "technical_explanation": "In multi agent handoffs with shared state contracts, each agent publishes a contract describing the expected state schema and version, allowing the receiving agent to verify compatibility before assuming control, which prevents state corruption and ensures seamless transitions.",
+        "practical_example": {
+          "language": "python",
+          "code": "class StateContract:\n    def __init__(self, schema_version: int, fields: dict):\n        self.version = schema_version\n        self.fields = fields\n\n    def validate(self, state: dict) -> bool:\n        return self.fields == state.get('fields', {}) and self.version == state.get('version')\n\n# Agent A prepares state and contract before handoff\nstate_a = {\"fields\": {\"task\": \"data_cleaning\"}, \"version\": 1}\ncontract_a = StateContract(schema_version=1, fields={\"task\": \"data_cleaning\"})\nassert contract_a.validate(state_a)\n\n# Agent B receives and validates\nstate_b = {\"fields\": {\"task\": \"data_cleaning\"}, \"version\": 1}\ncontract_b = StateContract(schema_version=1, fields={\"task\": \"data_cleaning\"})\nassert contract_b.validate(state_b)\n\nprint(\"Handoff successful: state contracts matched\")",
+          "explanation": "The snippet shows how agents define a shared state contract, validate the state before and after handoff, and ensure the contract matches, demonstrating a concrete implementation of multi agent handoffs with shared state contracts."
+        },
+        "common_mistakes": [
+          "Neglecting to version the shared state contract, causing incompatibility between agents"
+        ],
+        "official_references": [
+          {
+            "title": "OpenAI Agents Documentation – State Management",
+            "url": "https://platform.openai.com/docs/agents/state-management",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "LangChain Multi-Agent Documentation – Contracts",
+            "url": "https://python.langchain.com/docs/concepts/contracts",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel",
+          "reel"
+        ],
+        "differentiation": "Focuses on formal contracts as the backbone of reliable multi-agent handoffs, a perspective not covered in generic agent tutorials.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ae027a556726",
+      "idempotency_key": "content_strategy_agent:plan_content:90e8de89",
+      "created_at": "2026-12-24T12:25:18.104561+00:00",
+      "updated_at": "2026-12-24T12:28:13.045583+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "MAH-001",
+          "topic": "Multi-Agent Handoffs with Shared State Contracts",
+          "category": "Agentic Workflows",
+          "target_audience": "AI developers and engineers designing multi-agent workflows",
+          "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "multi agent handoffs with shared state contracts",
+            "state contract negotiation during multi agent handoffs with shared state contracts"
+          ],
+          "technical_explanation": "In multi agent handoffs with shared state contracts, each agent publishes a contract describing the expected state schema and version, allowing the receiving agent to verify compatibility before assuming control, which prevents state corruption and ensures seamless transitions.",
+          "practical_example": {
+            "language": "python",
+            "code": "class StateContract:\n    def __init__(self, schema_version: int, fields: dict):\n        self.version = schema_version\n        self.fields = fields\n\n    def validate(self, state: dict) -> bool:\n        return self.fields == state.get('fields', {}) and self.version == state.get('version')\n\n# Agent A prepares state and contract before handoff\nstate_a = {\"fields\": {\"task\": \"data_cleaning\"}, \"version\": 1}\ncontract_a = StateContract(schema_version=1, fields={\"task\": \"data_cleaning\"})\nassert contract_a.validate(state_a)\n\n# Agent B receives and validates\nstate_b = {\"fields\": {\"task\": \"data_cleaning\"}, \"version\": 1}\ncontract_b = StateContract(schema_version=1, fields={\"task\": \"data_cleaning\"})\nassert contract_b.validate(state_b)\n\nprint(\"Handoff successful: state contracts matched\")",
+            "explanation": "The snippet shows how agents define a shared state contract, validate the state before and after handoff, and ensure the contract matches, demonstrating a concrete implementation of multi agent handoffs with shared state contracts."
+          },
+          "common_mistakes": [
+            "Neglecting to version the shared state contract, causing incompatibility between agents"
+          ],
+          "official_references": [
+            {
+              "title": "OpenAI Agents Documentation – State Management",
+              "url": "https://platform.openai.com/docs/agents/state-management",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "LangChain Multi-Agent Documentation – Contracts",
+              "url": "https://python.langchain.com/docs/concepts/contracts",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel",
+            "reel"
+          ],
+          "differentiation": "Focuses on formal contracts as the backbone of reliable multi-agent handoffs, a perspective not covered in generic agent tutorials.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Agent handoffs leak context",
+        "target_audience": "AI engineers and developers building multi-agent systems with LangChain, AutoGen, or custom orchestrators",
+        "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "github_template",
+          "newsletter"
+        ],
+        "rework_rationale": "No QA feedback supplied; this is the initial content strategy.",
+        "hook_type": "bold_claim",
+        "lead_magnet_keyword": "CONTRACTS",
+        "motion_cards": [
+          {
+            "title": "Define State Contract",
+            "body": "Agree on schema, keys, and ownership before agents exchange control.",
+            "terminal_lines": [
+              "cat > contract.py",
+              "STATE_KEYS = [\"user_id\", \"step\"]",
+              "assert all(k in state for k in STATE_KEYS)"
+            ]
+          },
+          {
+            "title": "Enforce at Handoff",
+            "body": "Validate state shape before passing control to the next agent.",
+            "terminal_lines": [
+              "def handoff(state, agent):",
+              "validate(state, CONTRACT)",
+              "agent.receive(state)"
+            ]
+          },
+          {
+            "title": "Persist Between Turns",
+            "body": "Write shared state to store after every agent step to avoid loss.",
+            "terminal_lines": [
+              "redis.set(\"state:\" + sid, json.dumps(state))",
+              "state = json.loads(redis.get(sid))",
+              "checkpoint(state, version=v+1)"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"
