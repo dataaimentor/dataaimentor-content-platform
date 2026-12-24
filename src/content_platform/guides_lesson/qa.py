@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from content_platform.utils.ffmpeg_bin import ffmpeg as _ffmpeg_bin
 from pathlib import Path
 
 from PIL import Image
@@ -15,7 +16,7 @@ def extract_frames(video: Path, out: Path, times: list[float]) -> list[Path]:
     paths = []
     for i, t in enumerate(times):
         p = out / f"frame_{i}_{t:.1f}s.jpg"
-        r = subprocess.run(["ffmpeg", "-y", "-ss", str(t), "-i", str(video),
+        r = subprocess.run([_ffmpeg_bin(), "-y", "-ss", str(t), "-i", str(video),
                             "-frames:v", "1", "-q:v", "3", str(p)],
                            capture_output=True, text=True)
         if r.returncode != 0 or not p.exists():
@@ -47,7 +48,7 @@ def frame_blockers(frame: Path) -> list[str]:
 
 
 def audio_blockers(video: Path) -> list[str]:
-    r = subprocess.run(["ffmpeg", "-i", str(video), "-af", "volumedetect",
+    r = subprocess.run([_ffmpeg_bin(), "-i", str(video), "-af", "volumedetect",
                         "-f", "null", "-"], capture_output=True, text=True)
     m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
     if not m:

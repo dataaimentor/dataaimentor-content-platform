@@ -57,10 +57,8 @@ AGENT_ROSTER: tuple[str, ...] = (
 DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
     # 25 Dec 2026: same free providers as the guides repo, keyed ones first.
     "groq-gpt-oss-120b",
-    "nvidia-deepseek-v4.1-flash",
     "cloudflare-gpt-oss-120b",
     "nvidia-glm-5.3-flash",
-    "mistral-large",
     "mistral-small",
     "google-gemma-4-31b",
     "sambanova-gpt-oss-120b",

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 import subprocess
+from content_platform.utils.ffmpeg_bin import ffmpeg as _ffmpeg_bin
 from pathlib import Path
 
 W, H, FPS = 1080, 1920, 30
@@ -284,7 +285,7 @@ def render_real_reel(root: Path, out_dir: Path, keyword: str = "TRUNCATE") -> Pa
         render_frame(root, state, f / FPS).save(frames / f"{f:05d}.jpg", quality=90)
     video = out_dir / "reel.mp4"
     subprocess.run(
-        ["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
+        [_ffmpeg_bin(), "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"),
          "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
          "-t", f"{TOTAL:.2f}", "-shortest", str(video)],
