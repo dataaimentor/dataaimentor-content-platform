@@ -289,13 +289,23 @@ class ReelRenderer:
     def _synthesize_audio(self, script: str, audio_path: Path, fallback_duration: float) -> Path:
         """Voiceover: Piper / Hugging Face Kokoro (open) -> edge-tts -> WAV.
 
-        TTS_BACKEND: auto (default: Piper if configured, else HF Kokoro when
-        HF_TOKEN is set, else edge-tts), piper, huggingface/hf, edge, off.
+        TTS_BACKEND: kokoro (local Kokoro-82M, set in the reel workflows),
+        auto (default: Piper if configured, else edge-tts), piper,
+        huggingface/hf, edge, off. TTS_REQUIRE_VOICE=1 refuses the tone fallback.
         """
         wav_path = audio_path.with_suffix(".wav")
         if self.tts_backend in ("off", "none", "silent"):
             self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
             return wav_path
+        if self.tts_backend == "kokoro":
+            # Local Kokoro-82M (25 Dec 2026): same open voice as the guides repo.
+            try:
+                from content_platform.renderers.kokoro_voice import synthesize as _kokoro
+                _kokoro(script, wav_path)
+                if wav_path.exists() and wav_path.stat().st_size > 10_000:
+                    return wav_path
+            except Exception as exc:  # noqa: BLE001 - next backend
+                logger.warning("Kokoro voice failed (%s); trying edge-tts.", exc)
         if self.tts_backend in ("piper", "auto") and self._synthesize_piper_wav(script, wav_path):
             return wav_path
         # Free-only: HF Kokoro endpoint is credits-billed; never auto-call
@@ -323,6 +333,11 @@ class ReelRenderer:
                 logger.warning("edge-tts attempt %d produced no audio.", attempt)
             except Exception as exc:
                 logger.warning("edge-tts attempt %d of %d failed (%s).", attempt, len(delays), exc)
+        if os.environ.get("TTS_REQUIRE_VOICE", "").strip() == "1":
+            # A reel with a hum instead of a voice is worse than a missed slot.
+            raise RuntimeError(
+                f"no voice backend produced narration after {len(delays)} edge-tts "
+                "attempts (TTS_REQUIRE_VOICE=1, tone fallback refused)")
         logger.warning("edge-tts failed after %d attempts; generating fallback WAV audio.", len(delays))
 
         self._write_fallback_wav(wav_path, duration_sec=fallback_duration)
