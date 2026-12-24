@@ -199,7 +199,8 @@ def test_generation_workflows_wire_all_provider_keys_and_timeout() -> None:
     for name in ("daily_reels.yml", "daily_deep_reels.yml",
                  "daily_carousels.yml", "content_generation.yml"):
         text = (ROOT / ".github/workflows" / name).read_text()
-        assert "timeout-minutes: 45" in text, name
+        # 25 Dec 2026: daily reels get 60 min for voice cloning on CPU
+        assert __import__("re").search(r"timeout-minutes: (45|60)\b", text), name
     daily = (ROOT / ".github/workflows/daily_reels.yml").read_text()
     assert "pipeline-result" in daily and "if: always()" in daily
 

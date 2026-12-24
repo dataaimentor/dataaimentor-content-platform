@@ -434,11 +434,27 @@ class ContentPipeline:
                                       if k != "rectified_script"}}
                     _lw.post_wiring_summary(_channel, lesson.topic,
                                             spec["live_wiring"])
+                    # 25 Dec 2026 (owner): sound like a person explaining:
+                    # small pauses/fillers in the spoken text only.
+                    spoken_script = script
+                    if os.environ.get("VOICE_HUMANIZE", "on") != "off":
+                        from content_platform.renderers.humanize import humanize_scenes
+                        spoken_script = (humanize_scenes(lesson.scenes)
+                                         + f" Follow @dataaimentor. Comment {lesson.keyword} for the free PDF.")
                     audio = self.reel_renderer._synthesize_audio(
-                        script, attempt_dir / "voice.mp3",
+                        spoken_script, attempt_dir / "voice.mp3",
                         fallback_duration=max(30.0, len(lesson.scenes) * 5.0))
                     if not audio.exists() or audio.stat().st_size < 10_000:
                         raise RuntimeError("guides-lesson voice audio missing/small (fail-closed)")
+                    if os.environ.get("BGM", "on") != "off":
+                        # Our own synthesised music bed, ducked under the voice.
+                        try:
+                            from content_platform.renderers.bgm import mix_under
+                            from content_platform.utils.ffmpeg_bin import ffmpeg as _ff
+                            audio = mix_under(audio, attempt_dir / "voice_bgm.wav",
+                                              key=f"{lesson.keyword}|{lesson.topic}", ffmpeg=_ff())
+                        except Exception as _bexc:  # noqa: BLE001 - voice alone is fine
+                            model_warnings.append(f"background music skipped: {_bexc}")
                     dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
                     scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
                     meta = _gl_render(lesson, attempt_dir, audio,

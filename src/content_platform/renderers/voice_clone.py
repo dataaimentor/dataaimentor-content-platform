@@ -78,8 +78,28 @@ def prepare_reference(workdir: Path) -> Path | None:
     return ref
 
 
-def _run(args: list[str], timeout: float) -> bool:
-    py = clone_python()
+def _python_for(mode: str) -> str | None:
+    if mode == "indicf5":
+        py = os.environ.get("VOICE_INDICF5_PYTHON", "").strip()
+        return py if py and Path(py).exists() else None
+    return clone_python()
+
+
+def _tempo(path: Path) -> None:
+    """Speed delivery up without changing pitch (owner: Kokoro's pace is
+    better). VOICE_TEMPO=1.0 leaves it as made."""
+    tempo = float(os.environ.get("VOICE_TEMPO", "1.1") or 1.0)
+    if abs(tempo - 1.0) < 0.01 or not path.exists():
+        return
+    tmp = path.with_suffix(".tempo.wav")
+    r = subprocess.run([_ffmpeg(), "-v", "error", "-y", "-i", str(path), "-af",
+                        f"atempo={tempo:.3f}", str(tmp)], capture_output=True, text=True)
+    if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 10_000:
+        tmp.replace(path)
+
+
+def _run(args: list[str], timeout: float, mode: str = "chatterbox") -> bool:
+    py = _python_for(mode)
     if not py:
         return False
     try:
@@ -98,10 +118,29 @@ def synthesize(script: str, wav_path: Path, kokoro=None) -> str | None:
     """Write wav_path in his voice. Returns the engine used, or None.
 
     kokoro(text, path) makes the base narration for the OpenVoice fallback."""
-    if not clone_python():
-        logger.warning("VOICE_CLONE_PYTHON not set; using Kokoro.")
+    if not clone_python() and not _python_for("indicf5"):
+        logger.warning("No voice clone venv (VOICE_CLONE_PYTHON / VOICE_INDICF5_PYTHON); using Kokoro.")
         return None
     budget = float(os.environ.get("VOICE_CLONE_BUDGET_SECONDS", "600"))
+    # The repair loop can render the same script several times; clone it once.
+    import hashlib
+    import shutil
+    cache_dir = Path(os.environ.get("VOICE_CACHE_DIR")
+                     or Path(tempfile.gettempdir()) / "voice-clone-cache")
+    key = hashlib.sha256(script.encode("utf-8")).hexdigest()[:16]
+    for engine in ("indicf5", "chatterbox", "openvoice"):
+        hit = cache_dir / f"{key}.{engine}.wav"
+        if hit.exists() and hit.stat().st_size > 10_000:
+            shutil.copyfile(hit, wav_path)
+            return engine
+    used = _synthesize_uncached(script, wav_path, kokoro, budget)
+    if used and wav_path.exists():
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(wav_path, cache_dir / f"{key}.{used}.wav")
+    return used
+
+
+def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float) -> str | None:
     with tempfile.TemporaryDirectory(prefix="voice-") as tmp:
         work = Path(tmp)
         ref = prepare_reference(work)
@@ -115,9 +154,17 @@ def synthesize(script: str, wav_path: Path, kokoro=None) -> str | None:
             text = script
         text_file = work / "script.txt"
         text_file.write_text(text, encoding="utf-8")
-        if _run(["--mode", "chatterbox", "--ref", str(ref), "--text-file", str(text_file),
-                 "--out", str(wav_path), "--budget", str(budget)], budget + 120):
-            return "chatterbox"
+        # Order: VOICE_ENGINES (default IndicF5, then Chatterbox); OpenVoice
+        # (Kokoro re-coloured) is the last clone before plain Kokoro.
+        order = [e.strip() for e in os.environ.get(
+            "VOICE_ENGINES", "indicf5,chatterbox").split(",") if e.strip()]
+        for mode in order:
+            if mode not in ("indicf5", "chatterbox") or not _python_for(mode):
+                continue
+            if _run(["--mode", mode, "--ref", str(ref), "--text-file", str(text_file),
+                     "--out", str(wav_path), "--budget", str(budget)], budget + 240, mode):
+                _tempo(wav_path)
+                return mode
         if kokoro is not None:
             base = work / "kokoro_base.wav"
             try:
