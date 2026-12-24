@@ -150,10 +150,16 @@ class TopicDiscovery:
         """
         offset = max(0, int(offset))
         fresh = self.discover_topics(
-            existing_items, limit=offset + 1, pillar=pillar,
+            existing_items, limit=offset + 25, pillar=pillar,
             exclude_topics=exclude_topics)
         if fresh:
-            return fresh[min(offset, len(fresh) - 1)]
+            # 24 Dec 2026 review: no two reels from the same topic family
+            # within FAMILY_COOLDOWN_DAYS (formats came up 5 times in 4 days).
+            # Never blocks the slot: if every candidate clashes, use them all.
+            recent = recent_families(existing_items)
+            spaced = [t for t in fresh if not (topic_families(t["topic"]) & recent)]
+            pool = spaced or fresh
+            return pool[min(offset, len(pool) - 1)]
 
         last_used: dict[str, datetime] = {}
         for item in existing_items:
@@ -175,6 +181,42 @@ class TopicDiscovery:
         rested = [t for t in candidates if last_used.get(t["topic"].casefold(), oldest) <= cutoff]
         pool = rested or candidates
         return dict(pool[min(offset, len(pool) - 1)])
+
+
+FAMILY_COOLDOWN_DAYS = 7
+
+# Topic families that kept repeating (24 Dec 2026 review). A topic belongs to
+# every family whose keywords it contains.
+TOPIC_FAMILIES: dict[str, tuple[str, ...]] = {
+    "file_formats": ("csv", "json", "jsonl", "parquet", "avro", "orc", "file format",
+                     "data format", "serialization"),
+    "schema": ("schema", "data contract", "contracts", "validation"),
+    "partitioning": ("partition", "clustering", "small files", "compaction"),
+    "table_formats": ("iceberg", "delta lake", "hudi", "lakehouse", "table format"),
+    "spark_tuning": ("spark oom", "skew", "shuffle", "broadcast join", "spill"),
+    "orchestration": ("airflow", "dagster", "dag ", "orchestration"),
+    "streaming": ("kafka", "streaming", "watermark", "exactly-once", "window"),
+    "sql_ranking": ("rank", "row_number", "dense_rank", "second highest"),
+    "llm_cost": ("token", "llm bill", "llm cost"),
+}
+
+
+def topic_families(topic: str) -> set[str]:
+    text = f" {str(topic).casefold()} "
+    return {name for name, words in TOPIC_FAMILIES.items()
+            if any(w in text for w in words)}
+
+
+def recent_families(existing_items: list[dict[str, Any]],
+                    days: int = FAMILY_COOLDOWN_DAYS,
+                    now: datetime | None = None) -> set[str]:
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=days)
+    out: set[str] = set()
+    for item in existing_items:
+        stamp = _parse_time(item.get("created_at"))
+        if stamp and stamp >= cutoff:
+            out |= topic_families(str(item.get("topic", "")))
+    return out
 
 
 def _parse_time(value: Any) -> datetime | None:
