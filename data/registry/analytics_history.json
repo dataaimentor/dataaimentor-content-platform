@@ -18,7 +18,10 @@
       "skip_rate": 82.8,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18021051890985885",
@@ -36,7 +39,10 @@
       "skip_rate": 87.4,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18115588064226938",
@@ -54,7 +60,10 @@
       "skip_rate": 90.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18133549834885446",
@@ -72,7 +81,10 @@
       "skip_rate": 94.6,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18118147310134539",
@@ -90,7 +102,10 @@
       "skip_rate": 86.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18083550365756693",
@@ -108,7 +123,10 @@
       "skip_rate": 89.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18094795901245105",
@@ -126,7 +144,10 @@
       "skip_rate": 93.4,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17885552793628092",
@@ -144,7 +165,10 @@
       "skip_rate": 90.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18120346286119336",
@@ -162,7 +186,10 @@
       "skip_rate": 87.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18174549805483314",
@@ -180,7 +207,10 @@
       "skip_rate": 87.9,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18185828311432977",
@@ -198,7 +228,10 @@
       "skip_rate": 86.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18109428179457924",
@@ -216,7 +249,10 @@
       "skip_rate": 87.1,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18003234153043935",
@@ -234,7 +270,10 @@
       "skip_rate": 77.1,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18130140946930212",
@@ -252,7 +291,10 @@
       "skip_rate": 88.9,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18215403595317859",
@@ -270,7 +312,10 @@
       "skip_rate": 90.5,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18119766962216606",
@@ -288,7 +333,10 @@
       "skip_rate": 87.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18217640482323249",
@@ -306,7 +354,10 @@
       "skip_rate": 81.4,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18021884414985440",
@@ -324,7 +375,10 @@
       "skip_rate": 93.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17987667776904200",
@@ -342,7 +396,10 @@
       "skip_rate": 92.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18124086095021213",
@@ -360,7 +417,10 @@
       "skip_rate": 81.8,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17954168094360358",
@@ -378,7 +438,10 @@
       "skip_rate": 81.2,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18120016397026575",
@@ -396,7 +459,10 @@
       "skip_rate": 87.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18146090938637923",
@@ -414,7 +480,10 @@
       "skip_rate": 83.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18089432231550644",
@@ -432,7 +501,10 @@
       "skip_rate": 91.2,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17966617088999614",
@@ -450,7 +522,10 @@
       "skip_rate": 82.9,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18025389908958525",
@@ -468,7 +543,10 @@
       "skip_rate": 90.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17959434909036261",
@@ -486,7 +564,10 @@
       "skip_rate": 93.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17967779982079661",
@@ -504,7 +585,10 @@
       "skip_rate": 96.8,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18112194887347349",
@@ -522,7 +606,10 @@
       "skip_rate": 84.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18094233326292925",
@@ -540,7 +627,10 @@
       "skip_rate": 91.5,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18124026764083890",
@@ -558,7 +648,10 @@
       "skip_rate": 94.6,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "negative",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18214702675371325",
@@ -576,7 +669,10 @@
       "skip_rate": 89.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17947747161383546",
@@ -594,7 +690,10 @@
       "skip_rate": 90.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18137673292839880",
@@ -612,7 +711,10 @@
       "skip_rate": 95.6,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18155522434598914",
@@ -630,7 +732,10 @@
       "skip_rate": 89.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18132571745482939",
@@ -648,7 +753,10 @@
       "skip_rate": 92.8,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17954261847084494",
@@ -666,7 +774,10 @@
       "skip_rate": 87.2,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18115394618224536",
@@ -684,7 +795,10 @@
       "skip_rate": 97.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18153847237562462",
@@ -702,7 +816,10 @@
       "skip_rate": 91.4,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18163023451586321",
@@ -720,7 +837,10 @@
       "skip_rate": 100.0,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18121217633115193",
@@ -738,7 +858,10 @@
       "skip_rate": 85.2,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18120199409127610",
@@ -756,7 +879,10 @@
       "skip_rate": 88.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18032619794869406",
@@ -774,7 +900,10 @@
       "skip_rate": 92.6,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18063821765563790",
@@ -792,7 +921,10 @@
       "skip_rate": 94.3,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18123283874095533",
@@ -810,7 +942,10 @@
       "skip_rate": 90.7,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "18119259995608168",
@@ -828,43 +963,52 @@
       "skip_rate": 97.1,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17893895127622449",
       "permalink": "https://www.instagram.com/reel/DhSmOfHBxwa/",
       "timestamp": "2026-12-23T12:11:48+0000",
-      "views": 27.0,
-      "reach": 16.0,
+      "views": 35.0,
+      "reach": 24.0,
       "likes": 0.0,
       "comments": 0,
       "shares": 0.0,
       "saves": 0.0,
-      "avg_watch_ms": 34522.0,
-      "watch_total_ms": 690445.0,
+      "avg_watch_ms": 24900.0,
+      "watch_total_ms": 697210.0,
       "total_interactions": 0.0,
-      "skip_rate": 90.0,
+      "skip_rate": 92.9,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     },
     {
       "media_id": "17973124884239269",
       "permalink": "https://www.instagram.com/reel/DhS5MspB9nN/",
       "timestamp": "2026-12-23T14:59:51+0000",
-      "views": 19.0,
-      "reach": 17.0,
+      "views": 39.0,
+      "reach": 30.0,
       "likes": 0.0,
       "comments": 0,
       "shares": 0.0,
       "saves": 0.0,
-      "avg_watch_ms": 2586.0,
-      "watch_total_ms": 43966.0,
+      "avg_watch_ms": 5421.0,
+      "watch_total_ms": 173495.0,
       "total_interactions": 0.0,
       "skip_rate": 94.1,
       "follows": null,
       "profile_visits": null,
-      "source": "meta_graph"
+      "source": "meta_graph",
+      "hook_pattern": "statement",
+      "format": "reel",
+      "archetype": "reel"
     }
   ],
   "account_snapshots": [
@@ -874,6 +1018,14 @@
       "followers_count": 62,
       "media_count": 135,
       "account_insights_error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "ts": "2026-12-24T04:33:44.884472+00:00",
+      "source": "meta_graph",
+      "followers_count": 62,
+      "media_count": 135,
+      "profile_views": 10,
+      "follows_delta": 0
     }
   ]
 }
