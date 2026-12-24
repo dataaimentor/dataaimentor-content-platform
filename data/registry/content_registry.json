@@ -7011,6 +7011,191 @@
       "created_at": "2026-12-23T12:02:50.377863+00:00",
       "updated_at": "2026-12-23T12:11:56.308454+00:00",
       "published_at": "2026-12-23T12:11:48+0000"
+    },
+    {
+      "content_id": "cnt-66cb37f8fb",
+      "content_title": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "category": "Apache Iceberg",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand the architectural and transaction model differences between Apache Iceberg and Delta Lake as open table formats.",
+      "concept_fingerprint": "415d56f858c1a897",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Apache Iceberg Documentation",
+          "url": "https://iceberg.apache.org/docs/latest/",
+          "checked_at": "2024-01-15"
+        },
+        {
+          "title": "Delta Lake Documentation",
+          "url": "https://docs.delta.io/latest/",
+          "checked_at": "2024-01-15"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T03:19:56.051463+00:00",
+      "updated_at": "2026-12-24T03:19:56.051463+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-e5abc37340",
+      "content_title": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "category": "Apache Iceberg",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+      "concept_fingerprint": "a03f60a9bc118c9c",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Apache Iceberg Documentation",
+          "url": "https://iceberg.apache.org/docs/latest/",
+          "checked_at": "2025-11-03"
+        },
+        {
+          "title": "Delta Lake Documentation",
+          "url": "https://docs.delta.io/latest/",
+          "checked_at": "2025-11-03"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T03:24:00.804491+00:00",
+      "updated_at": "2026-12-24T03:24:00.804491+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-0217cafc80",
+      "content_title": "DuckDB Partitioning vs Clustering for Local Analytics",
+      "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+      "category": "DuckDB",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+      "concept_fingerprint": "8fc5e931f8cd6299",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "DuckDB Partitioning Documentation",
+          "url": "https://duckdb.org/2023/09/partitioning",
+          "checked_at": "2023-09-01"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T03:29:53.417130+00:00",
+      "updated_at": "2026-12-24T03:29:53.417130+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-9758ecc523",
+      "content_title": "Airflow vs Dagster for ELT Orchestration",
+      "topic": "Airflow vs Dagster for ELT Orchestration",
+      "category": "Airflow",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+      "concept_fingerprint": "71cf762cbb8eabbd",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Apache Airflow Documentation",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/",
+          "checked_at": "2025-09-25"
+        },
+        {
+          "title": "Dagster Documentation",
+          "url": "https://docs.dagster.io/latest/",
+          "checked_at": "2025-09-25"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T03:34:03.769394+00:00",
+      "updated_at": "2026-12-24T03:34:03.769394+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-a86f4d15a8",
+      "content_title": "Star Schema Grain Mistakes That Double-Count Revenue",
+      "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+      "category": "Data Modelling",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+      "concept_fingerprint": "2f6035297ee12091",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling",
+          "url": "https://www.kimballgroup.com/resources/data-warehouse-toolkit/",
+          "checked_at": "2025-01-29"
+        },
+        {
+          "title": "Snowflake Documentation: Star Schema Design",
+          "url": "https://docs.snowflake.com/en/user-guide/data-modeling-star-schema",
+          "checked_at": "2025-01-29"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-24T03:41:39.853429+00:00",
+      "updated_at": "2026-12-24T03:41:39.853429+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"

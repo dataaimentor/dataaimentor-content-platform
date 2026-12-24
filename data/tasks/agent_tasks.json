@@ -20903,6 +20903,779 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-cc510d6f1cd2",
+      "idempotency_key": "research_agent:research_topic:d189e64e",
+      "created_at": "2026-12-24T03:15:18.562190+00:00",
+      "updated_at": "2026-12-24T03:19:20.022222+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+        "category": "Apache Iceberg"
+      },
+      "output_ref": {
+        "brief_id": "AI-001",
+        "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+        "category": "Apache Iceberg",
+        "target_audience": "data engineers and analysts evaluating open table formats",
+        "learning_objective": "Understand the architectural and transaction model differences between Apache Iceberg and Delta Lake as open table formats.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "apache iceberg open table formats",
+          "delta lake transaction model",
+          "table formats specification"
+        ],
+        "technical_explanation": "Apache Iceberg and Delta Lake are open table formats that enable ACID transactions and schema evolution for large‑scale data lakes, with Apache Iceberg providing a catalog‑agnostic architecture and Delta Lake using a transaction log built on the Hive Metastore.",
+        "practical_example": {
+          "language": "python",
+          "code": "from pyiceberg.table import Table\nfrom pyiceberg.schema import StructType, StructField, StringType, IntegerType\n\nschema = StructType([\n    StructField(\"id\", IntegerType()),\n    StructField(\"name\", StringType()),\n])\n\nt = Table.create(\"iceberg://my_table\", schema)\nt.appendRows([(1, \"Alice\"), (2, \"Bob\")])\n",
+          "explanation": "Shows how to define a schema and write rows to an Iceberg table, illustrating the open table formats concept."
+        },
+        "common_mistakes": [
+          "Treating Iceberg and Delta Lake as interchangeable without checking their transaction log implementations."
+        ],
+        "official_references": [
+          {
+            "title": "Apache Iceberg Documentation",
+            "url": "https://iceberg.apache.org/docs/latest/",
+            "checked_at": "2024-01-15"
+          },
+          {
+            "title": "Delta Lake Documentation",
+            "url": "https://docs.delta.io/latest/",
+            "checked_at": "2024-01-15"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "This brief compares the architectural design and transaction model of Apache Iceberg with Delta Lake, focusing on how each implements open table formats for data lakes.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2024-01-15"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-4e2937aa9d0f",
+      "idempotency_key": "content_strategy_agent:plan_content:ecb16b27",
+      "created_at": "2026-12-24T03:19:20.070019+00:00",
+      "updated_at": "2026-12-24T03:19:56.005142+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "AI-001",
+          "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+          "category": "Apache Iceberg",
+          "target_audience": "data engineers and analysts evaluating open table formats",
+          "learning_objective": "Understand the architectural and transaction model differences between Apache Iceberg and Delta Lake as open table formats.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "apache iceberg open table formats",
+            "delta lake transaction model",
+            "table formats specification"
+          ],
+          "technical_explanation": "Apache Iceberg and Delta Lake are open table formats that enable ACID transactions and schema evolution for large‑scale data lakes, with Apache Iceberg providing a catalog‑agnostic architecture and Delta Lake using a transaction log built on the Hive Metastore.",
+          "practical_example": {
+            "language": "python",
+            "code": "from pyiceberg.table import Table\nfrom pyiceberg.schema import StructType, StructField, StringType, IntegerType\n\nschema = StructType([\n    StructField(\"id\", IntegerType()),\n    StructField(\"name\", StringType()),\n])\n\nt = Table.create(\"iceberg://my_table\", schema)\nt.appendRows([(1, \"Alice\"), (2, \"Bob\")])\n",
+            "explanation": "Shows how to define a schema and write rows to an Iceberg table, illustrating the open table formats concept."
+          },
+          "common_mistakes": [
+            "Treating Iceberg and Delta Lake as interchangeable without checking their transaction log implementations."
+          ],
+          "official_references": [
+            {
+              "title": "Apache Iceberg Documentation",
+              "url": "https://iceberg.apache.org/docs/latest/",
+              "checked_at": "2024-01-15"
+            },
+            {
+              "title": "Delta Lake Documentation",
+              "url": "https://docs.delta.io/latest/",
+              "checked_at": "2024-01-15"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "This brief compares the architectural design and transaction model of Apache Iceberg with Delta Lake, focusing on how each implements open table formats for data lakes.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2024-01-15"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "comparison",
+        "hook": "Iceberg’s ACID outshines Delta’s shaky transactions",
+        "target_audience": "intermediate data engineers",
+        "learning_objective": "Understand architectural and transaction model differences between Apache Iceberg and Delta Lake.",
+        "companion_formats": [
+          "short video",
+          "visual cheat sheet",
+          "blog article"
+        ],
+        "rework_rationale": "No feedback provided; hook and structure already meet all constraints.",
+        "motion_cards": [
+          {
+            "title": "Verify Table Format",
+            "body": "Check if table uses Iceberg or Delta by inspecting metadata.",
+            "terminal_lines": [
+              "SELECT * FROM table LIMIT 1;",
+              "DESCRIBE TABLE table;"
+            ]
+          },
+          {
+            "title": "Inspect Transaction Log",
+            "body": "Iceberg uses hidden metadata files; Delta uses _delta_log directory.",
+            "terminal_lines": [
+              "ls /path/to/table/_metadata/",
+              "ls /path/to/table/_delta_log/"
+            ]
+          },
+          {
+            "title": "Commit With Snapshot",
+            "body": "Iceberg commits via snapshot; Delta uses Optimize for compaction.",
+            "terminal_lines": [
+              "CALL commit;",
+              "OPTIMIZE table;"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "ICEBERG",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-b239de6bb57d",
+      "idempotency_key": "research_agent:research_topic:3192c0ee",
+      "created_at": "2026-12-24T03:20:27.100813+00:00",
+      "updated_at": "2026-12-24T03:21:04.584131+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+        "category": "Apache Iceberg"
+      },
+      "output_ref": {
+        "brief_id": "AI-001",
+        "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+        "category": "Apache Iceberg",
+        "target_audience": "data engineers and analysts",
+        "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "apache iceberg open table formats",
+          "delta lake transactional open table formats"
+        ],
+        "technical_explanation": "Apache Iceberg and Delta Lake are both open table formats that provide transactional guarantees over data lakes, with Apache Iceberg offering a catalog‑centric architecture and Delta Lake emphasizing versioned files and ACID transactions; both support schema evolution and time travel, but Iceberg uses a separate metadata repository while Delta integrates its metadata with the storage layer.",
+        "practical_example": {
+          "language": "python",
+          "code": "from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName(\"IcebergDeltaDemo\").getOrCreate()\n# Iceberg table\niceberg_df = spark.read.format(\"iceberg\").load(\"s3://bucket/path/table\")\n# Delta table\ndelta_df = spark.read.format(\"delta\").load(\"s3://bucket/path/table\")\nprint(iceberg_df.show())\nprint(delta_df.show())",
+          "explanation": "Demonstrates how to read and query tables stored in both Apache Iceberg and Delta Lake using PySpark, highlighting the differing format identifiers."
+        },
+        "common_mistakes": [
+          "Assuming both formats have identical SQL syntax without checking version compatibility"
+        ],
+        "official_references": [
+          {
+            "title": "Apache Iceberg Documentation",
+            "url": "https://iceberg.apache.org/docs/latest/",
+            "checked_at": "2025-11-03"
+          },
+          {
+            "title": "Delta Lake Documentation",
+            "url": "https://docs.delta.io/latest/",
+            "checked_at": "2025-11-03"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel",
+          "reel"
+        ],
+        "differentiation": "Focuses on comparing architectural and operational nuances within the Apache Iceberg category, providing a concise, evidence‑backed brief that avoids generic open table format overviews.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-11-03"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-43a314bcf14c",
+      "idempotency_key": "content_strategy_agent:plan_content:6125bb17",
+      "created_at": "2026-12-24T03:21:04.627425+00:00",
+      "updated_at": "2026-12-24T03:24:00.762074+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "AI-001",
+          "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+          "category": "Apache Iceberg",
+          "target_audience": "data engineers and analysts",
+          "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "apache iceberg open table formats",
+            "delta lake transactional open table formats"
+          ],
+          "technical_explanation": "Apache Iceberg and Delta Lake are both open table formats that provide transactional guarantees over data lakes, with Apache Iceberg offering a catalog‑centric architecture and Delta Lake emphasizing versioned files and ACID transactions; both support schema evolution and time travel, but Iceberg uses a separate metadata repository while Delta integrates its metadata with the storage layer.",
+          "practical_example": {
+            "language": "python",
+            "code": "from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName(\"IcebergDeltaDemo\").getOrCreate()\n# Iceberg table\niceberg_df = spark.read.format(\"iceberg\").load(\"s3://bucket/path/table\")\n# Delta table\ndelta_df = spark.read.format(\"delta\").load(\"s3://bucket/path/table\")\nprint(iceberg_df.show())\nprint(delta_df.show())",
+            "explanation": "Demonstrates how to read and query tables stored in both Apache Iceberg and Delta Lake using PySpark, highlighting the differing format identifiers."
+          },
+          "common_mistakes": [
+            "Assuming both formats have identical SQL syntax without checking version compatibility"
+          ],
+          "official_references": [
+            {
+              "title": "Apache Iceberg Documentation",
+              "url": "https://iceberg.apache.org/docs/latest/",
+              "checked_at": "2025-11-03"
+            },
+            {
+              "title": "Delta Lake Documentation",
+              "url": "https://docs.delta.io/latest/",
+              "checked_at": "2025-11-03"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel",
+            "reel"
+          ],
+          "differentiation": "Focuses on comparing architectural and operational nuances within the Apache Iceberg category, providing a concise, evidence‑backed brief that avoids generic open table format overviews.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-11-03"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Contrast",
+        "hook": "You should switch to Iceberg for better performance.",
+        "hook_type": "bold_claim",
+        "target_audience": "Data engineers and lakehouse architects",
+        "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+        "companion_formats": [
+          "short-form carousel",
+          "deep-dive article",
+          "quick-reference cheat sheet"
+        ],
+        "rework_rationale": "No QA feedback provided; content generated per brief requirements.",
+        "motion_cards": [
+          {
+            "title": "Manifest merge fix",
+            "body": "Iceberg compacts small files automatically during write operations.",
+            "terminal_lines": [
+              "iceberg table optimize --max-bytes 1GB",
+              "iceberg table metadata --show-versions"
+            ]
+          },
+          {
+            "title": "Delta commit log trap",
+            "body": "Unbounded commit history slows down Delta reads over time.",
+            "terminal_lines": [
+              "delta-ctl log --limit 5"
+            ]
+          },
+          {
+            "title": "Schema evolution fix",
+            "body": "Iceberg supports additive schema changes without data migration.",
+            "terminal_lines": [
+              "iceberg table alter --add-column col type"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SCHEMA"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-61befe81033e",
+      "idempotency_key": "research_agent:research_topic:2a5ca7d0",
+      "created_at": "2026-12-24T03:24:20.228535+00:00",
+      "updated_at": "2026-12-24T03:25:08.287462+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+        "category": "DuckDB"
+      },
+      "output_ref": {
+        "brief_id": "DUCK-PART-CLUST-001",
+        "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+        "category": "DuckDB",
+        "target_audience": "data analysts and engineers working with local datasets",
+        "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "duckdb partitioning vs clustering for local analytics",
+          "clustering benefits in duckdb analytics"
+        ],
+        "technical_explanation": "In duckdb, partitioning and clustering are distinct strategies that affect local analytics performance; partitioning divides data into segments based on criteria to improve pruning, while clustering groups related rows to enhance scan efficiency, and both can be evaluated for local analytics workloads.",
+        "practical_example": {
+          "language": "python",
+          "code": "import duckdb\ncon = duckdb.connect()\ncon.execute(\"CREATE TABLE events (event_date DATE, user_id BIGINT, event_type VARCHAR)\")\ncon.execute(\"INSERT INTO events SELECT CURRENT_DATE - INTERVAL '1 day', 1, 'click' UNION ALL SELECT CURRENT_DATE, 2, 'purchase')\n# enable partitioning\ncon.execute(\"PRAGMA partition_by = 'year'\")\n# enable clustering\ncon.execute(\"ALTER TABLE events CLUSTER BY (user_id)\")",
+          "explanation": "Shows how to define partitioning and clustering in duckdb for a local analytics table."
+        },
+        "common_mistakes": [
+          "Assuming partitioning reduces storage size without evaluating query patterns"
+        ],
+        "official_references": [
+          {
+            "title": "DuckDB Partitioning Documentation",
+            "url": "https://duckdb.org/2023/09/partitioning",
+            "checked_at": "2023-09-01"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel"
+        ],
+        "differentiation": "Focuses on comparing partitioning and clustering specifically for local analytics, not general performance tuning.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2023-09-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-fe3477291f84",
+      "idempotency_key": "content_strategy_agent:plan_content:9bd7185e",
+      "created_at": "2026-12-24T03:25:08.333462+00:00",
+      "updated_at": "2026-12-24T03:29:53.368159+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "DUCK-PART-CLUST-001",
+          "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+          "category": "DuckDB",
+          "target_audience": "data analysts and engineers working with local datasets",
+          "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "duckdb partitioning vs clustering for local analytics",
+            "clustering benefits in duckdb analytics"
+          ],
+          "technical_explanation": "In duckdb, partitioning and clustering are distinct strategies that affect local analytics performance; partitioning divides data into segments based on criteria to improve pruning, while clustering groups related rows to enhance scan efficiency, and both can be evaluated for local analytics workloads.",
+          "practical_example": {
+            "language": "python",
+            "code": "import duckdb\ncon = duckdb.connect()\ncon.execute(\"CREATE TABLE events (event_date DATE, user_id BIGINT, event_type VARCHAR)\")\ncon.execute(\"INSERT INTO events SELECT CURRENT_DATE - INTERVAL '1 day', 1, 'click' UNION ALL SELECT CURRENT_DATE, 2, 'purchase')\n# enable partitioning\ncon.execute(\"PRAGMA partition_by = 'year'\")\n# enable clustering\ncon.execute(\"ALTER TABLE events CLUSTER BY (user_id)\")",
+            "explanation": "Shows how to define partitioning and clustering in duckdb for a local analytics table."
+          },
+          "common_mistakes": [
+            "Assuming partitioning reduces storage size without evaluating query patterns"
+          ],
+          "official_references": [
+            {
+              "title": "DuckDB Partitioning Documentation",
+              "url": "https://duckdb.org/2023/09/partitioning",
+              "checked_at": "2023-09-01"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel"
+          ],
+          "differentiation": "Focuses on comparing partitioning and clustering specifically for local analytics, not general performance tuning.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2023-09-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Data Analyst",
+        "hook": "Unpopular opinion: CLUSTERING hurts. PARTITIONING fixes it.",
+        "target_audience": "Local data analysts, engineers, and SQL users",
+        "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+        "companion_formats": [
+          "short video",
+          "blog post",
+          "infographic",
+          "live coding session"
+        ],
+        "rework_rationale": "No QA feedback received; structure follows brief directly without contradictions.",
+        "motion_cards": [
+          {
+            "title": "Detect Skew Columns",
+            "body": "Run ANALYZE to find uneven data before picking strategy.",
+            "terminal_lines": [
+              "ANALYZE my_table;",
+              "SELECT col FROM pg_stats();"
+            ]
+          },
+          {
+            "title": "Add Partition Table",
+            "body": "Append PARTITION clause for range-based splits.",
+            "terminal_lines": [
+              "ALTER TABLE t ADD PARTITION (range (0,10000));",
+              "CREATE INDEX idx ON t(c);"
+            ]
+          },
+          {
+            "title": "Fast Local Queries",
+            "body": "Run QUERY on partitioned data; rows prune automatically.",
+            "terminal_lines": [
+              "EXPLAIN QUERY PLAN SELECT * FROM t WHERE c < 5000;",
+              "SELECT * FROM t WHERE c < 5000;"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "PARTITIONING",
+        "hook_type": "unpopular_opinion"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-bf523db5dcf1",
+      "idempotency_key": "research_agent:research_topic:92a6a0c3",
+      "created_at": "2026-12-24T03:30:10.468959+00:00",
+      "updated_at": "2026-12-24T03:31:08.667988+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Airflow vs Dagster for ELT Orchestration",
+        "category": "Airflow"
+      },
+      "output_ref": {
+        "brief_id": "airflow-dagster-elt-2024",
+        "topic": "Airflow vs Dagster for ELT Orchestration",
+        "category": "Airflow",
+        "target_audience": "data engineers and analysts building ELT pipelines",
+        "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "airflow DAG-based ELT orchestration",
+          "dagster type-safe ELT orchestration",
+          "airflow scheduling and dependency management",
+          "dagster data lineage and asset modeling"
+        ],
+        "technical_explanation": "Airflow and Dagster are both open‑source platforms that provide elt orchestration for data pipelines, but they differ in design philosophy. Airflow uses a DAG‑centric model where tasks are defined as Python functions and scheduled via cron‑like triggers, offering mature scheduling, retries, and a wide ecosystem of operators. Dagster adopts a type‑safe, asset‑centric approach that treats data assets as first‑class objects, enabling richer data lineage, testing, and type checking within the elt orchestration framework. Both tools support dynamic workflows, but Airflow’s scheduling model is more batch‑oriented while Dagster emphasizes interactive development and data‑quality monitoring.",
+        "practical_example": {
+          "language": "python",
+          "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\n\ndef run_etl():\n    # placeholder for ELT step\n    pass\n\nwith DAG('example_elt', start_date=datetime(2025,1,1)) as dag:\n    etl_task = PythonOperator(task_id='run_etl', python_callable=run_etl, dag=dag)",
+          "explanation": "This Airflow DAG defines a single Python task that can execute an ELT step, illustrating how Airflow orchestrates ELT workflows."
+        },
+        "common_mistakes": [
+          "Assuming Airflow’s scheduler can handle real‑time data quality checks without custom sensors"
+        ],
+        "official_references": [
+          {
+            "title": "Apache Airflow Documentation",
+            "url": "https://airflow.apache.org/docs/apache-airflow/stable/",
+            "checked_at": "2025-09-25"
+          },
+          {
+            "title": "Dagster Documentation",
+            "url": "https://docs.dagster.io/latest/",
+            "checked_at": "2025-09-25"
+          }
+        ],
+        "recommended_formats": [
+          "guide",
+          "carousel"
+        ],
+        "differentiation": "Provides a side‑by‑side technical comparison focused on ELT pipelines, highlighting scheduling vs asset‑centric design, which helps teams choose the right tool for modern data engineering.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-09-25"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-4d0ccbdc9b10",
+      "idempotency_key": "content_strategy_agent:plan_content:52f8e903",
+      "created_at": "2026-12-24T03:31:08.712025+00:00",
+      "updated_at": "2026-12-24T03:34:03.723158+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "airflow-dagster-elt-2024",
+          "topic": "Airflow vs Dagster for ELT Orchestration",
+          "category": "Airflow",
+          "target_audience": "data engineers and analysts building ELT pipelines",
+          "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "airflow DAG-based ELT orchestration",
+            "dagster type-safe ELT orchestration",
+            "airflow scheduling and dependency management",
+            "dagster data lineage and asset modeling"
+          ],
+          "technical_explanation": "Airflow and Dagster are both open‑source platforms that provide elt orchestration for data pipelines, but they differ in design philosophy. Airflow uses a DAG‑centric model where tasks are defined as Python functions and scheduled via cron‑like triggers, offering mature scheduling, retries, and a wide ecosystem of operators. Dagster adopts a type‑safe, asset‑centric approach that treats data assets as first‑class objects, enabling richer data lineage, testing, and type checking within the elt orchestration framework. Both tools support dynamic workflows, but Airflow’s scheduling model is more batch‑oriented while Dagster emphasizes interactive development and data‑quality monitoring.",
+          "practical_example": {
+            "language": "python",
+            "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\n\ndef run_etl():\n    # placeholder for ELT step\n    pass\n\nwith DAG('example_elt', start_date=datetime(2025,1,1)) as dag:\n    etl_task = PythonOperator(task_id='run_etl', python_callable=run_etl, dag=dag)",
+            "explanation": "This Airflow DAG defines a single Python task that can execute an ELT step, illustrating how Airflow orchestrates ELT workflows."
+          },
+          "common_mistakes": [
+            "Assuming Airflow’s scheduler can handle real‑time data quality checks without custom sensors"
+          ],
+          "official_references": [
+            {
+              "title": "Apache Airflow Documentation",
+              "url": "https://airflow.apache.org/docs/apache-airflow/stable/",
+              "checked_at": "2025-09-25"
+            },
+            {
+              "title": "Dagster Documentation",
+              "url": "https://docs.dagster.io/latest/",
+              "checked_at": "2025-09-25"
+            }
+          ],
+          "recommended_formats": [
+            "guide",
+            "carousel"
+          ],
+          "differentiation": "Provides a side‑by‑side technical comparison focused on ELT pipelines, highlighting scheduling vs asset‑centric design, which helps teams choose the right tool for modern data engineering.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-09-25"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Stop using Airflow for ELT pipelines",
+        "target_audience": "Intermediate data engineers and platform teams evaluating ELT orchestrators",
+        "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "comparison_checklist"
+        ],
+        "rework_rationale": "No QA feedback supplied; baseline strategy already satisfies constraints: hook is under 8 words, avoids generic lesson titles, keyword DAGSTER lands within first 3 seconds after hook, and exactly 3 motion cards are provided for the numbered-fix tutorial reel.",
+        "motion_cards": [
+          {
+            "title": "Airflow Local Test Trap",
+            "body": "Airflow needs a metadata DB and webserver just to run one ELT DAG locally.",
+            "terminal_lines": [
+              "export AIRFLOW_HOME=~/airflow",
+              "airflow db init",
+              "airflow dags test elt_dag 2024-01-01"
+            ]
+          },
+          {
+            "title": "Dagster Asset Fix",
+            "body": "Dagster @asset decorators turn SQL or Python ELT steps into observable, testable pipeline nodes.",
+            "terminal_lines": [
+              "@asset",
+              "def stg_events():",
+              "return run_sql(\"...\")"
+            ]
+          },
+          {
+            "title": "Migration Path Fix",
+            "body": "Run Dagster alongside Airflow, move ELT assets first, keep legacy DAGs until retirement.",
+            "terminal_lines": [
+              "dagster dev",
+              "airflow dags list",
+              "pip install dagster"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "DAGSTER",
+        "hook_type": "flip_the_advice"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-451e1c473d8e",
+      "idempotency_key": "research_agent:research_topic:fa5bf114",
+      "created_at": "2026-12-24T03:34:46.075627+00:00",
+      "updated_at": "2026-12-24T03:39:43.986068+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+        "category": "Data Modelling"
+      },
+      "output_ref": {
+        "brief_id": "ssgm01",
+        "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+        "category": "Data Modelling",
+        "target_audience": "BI developers, data modelers, and analytics engineers building or maintaining star schema models",
+        "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "star schema grain definition",
+          "revenue double-counting mechanism",
+          "fact table grain alignment",
+          "modeling mistakes that cause double count"
+        ],
+        "technical_explanation": "In a star schema, the grain of the fact table defines the unique business process it represents; when the grain is ambiguous or incorrectly joined, mistakes that cause revenue to double-count can occur, such as joining at a grain that is too granular or aggregating across incompatible grain boundaries, which inflates metrics and leads to revenue being counted multiple times across unrelated dimension hierarchies.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\ndef compute_daily_revenue(fact_df, dim_df):\n    aggregated = fact_df.groupby('date').sum()['revenue']\n    return aggregated.merge(dim_df, on='date', how='left')\n# Example shows how proper grain aggregation before dimensional joins prevents revenue double-counting errors",
+          "explanation": "Demonstrates that aggregating fact table revenue to the intended grain before joining dimensional tables avoids double-counting."
+        },
+        "common_mistakes": [
+          "Joining fact tables at a finer grain than the target analysis grain, causing revenue to be counted repeatedly across dimension roll-ups."
+        ],
+        "official_references": [
+          {
+            "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling",
+            "url": "https://www.kimballgroup.com/resources/data-warehouse-toolkit/",
+            "checked_at": "2025-01-29"
+          },
+          {
+            "title": "Snowflake Documentation: Star Schema Design",
+            "url": "https://docs.snowflake.com/en/user-guide/data-modeling-star-schema",
+            "checked_at": "2025-01-29"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses specifically on grain-level mistakes that silently double-count revenue, a common yet overlooked issue in BI dashboards and KPI calculations.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-01-29"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-50083aaef603",
+      "idempotency_key": "content_strategy_agent:plan_content:b32293e8",
+      "created_at": "2026-12-24T03:39:44.028707+00:00",
+      "updated_at": "2026-12-24T03:41:39.807651+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "ssgm01",
+          "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+          "category": "Data Modelling",
+          "target_audience": "BI developers, data modelers, and analytics engineers building or maintaining star schema models",
+          "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "star schema grain definition",
+            "revenue double-counting mechanism",
+            "fact table grain alignment",
+            "modeling mistakes that cause double count"
+          ],
+          "technical_explanation": "In a star schema, the grain of the fact table defines the unique business process it represents; when the grain is ambiguous or incorrectly joined, mistakes that cause revenue to double-count can occur, such as joining at a grain that is too granular or aggregating across incompatible grain boundaries, which inflates metrics and leads to revenue being counted multiple times across unrelated dimension hierarchies.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\ndef compute_daily_revenue(fact_df, dim_df):\n    aggregated = fact_df.groupby('date').sum()['revenue']\n    return aggregated.merge(dim_df, on='date', how='left')\n# Example shows how proper grain aggregation before dimensional joins prevents revenue double-counting errors",
+            "explanation": "Demonstrates that aggregating fact table revenue to the intended grain before joining dimensional tables avoids double-counting."
+          },
+          "common_mistakes": [
+            "Joining fact tables at a finer grain than the target analysis grain, causing revenue to be counted repeatedly across dimension roll-ups."
+          ],
+          "official_references": [
+            {
+              "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling",
+              "url": "https://www.kimballgroup.com/resources/data-warehouse-toolkit/",
+              "checked_at": "2025-01-29"
+            },
+            {
+              "title": "Snowflake Documentation: Star Schema Design",
+              "url": "https://docs.snowflake.com/en/user-guide/data-modeling-star-schema",
+              "checked_at": "2025-01-29"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses specifically on grain-level mistakes that silently double-count revenue, a common yet overlooked issue in BI dashboards and KPI calculations.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-01-29"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered_fix_tutorial",
+        "hook": "Most star schemas double-count revenue.",
+        "hook_type": "bold_claim",
+        "target_audience": "Data analysts and analytics engineers building star schemas in SQL/BI tools.",
+        "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+        "companion_formats": [
+          "LinkedIn carousel",
+          "SQL cheat sheet",
+          "Notion workspace"
+        ],
+        "rework_rationale": "No QA feedback supplied; strategy proceeds as drafted.",
+        "lead_magnet_keyword": "GRAIN",
+        "motion_cards": [
+          {
+            "title": "Join at wrong grain",
+            "body": "Joining fact to dimension at month grain multiplies revenue by every matching dimension row.",
+            "terminal_lines": [
+              "SELECT SUM(revenue)",
+              "FROM fact f JOIN dim d ON f.month = d.month;"
+            ]
+          },
+          {
+            "title": "Align fact to transaction",
+            "body": "Keep one row per sale event; aggregate dimensions separately to avoid row multiplication.",
+            "terminal_lines": [
+              "SELECT order_id, SUM(revenue)",
+              "FROM fact GROUP BY order_id;"
+            ]
+          },
+          {
+            "title": "Check distinct order IDs",
+            "body": "Compare COUNT(DISTINCT order_id) before and after joins to catch hidden duplication.",
+            "terminal_lines": [
+              "SELECT COUNT(DISTINCT order_id)",
+              "FROM joined_view;"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

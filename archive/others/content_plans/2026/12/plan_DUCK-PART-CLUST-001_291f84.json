@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_DUCK-PART-CLUST-001_291f84",
+  "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+  "brief_id": "DUCK-PART-CLUST-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Data Analyst",
+    "hook": "Unpopular opinion: CLUSTERING hurts. PARTITIONING fixes it.",
+    "target_audience": "Local data analysts, engineers, and SQL users",
+    "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+    "companion_formats": [
+      "short video",
+      "blog post",
+      "infographic",
+      "live coding session"
+    ],
+    "rework_rationale": "No QA feedback received; structure follows brief directly without contradictions.",
+    "motion_cards": [
+      {
+        "title": "Detect Skew Columns",
+        "body": "Run ANALYZE to find uneven data before picking strategy.",
+        "terminal_lines": [
+          "ANALYZE my_table;",
+          "SELECT col FROM pg_stats();"
+        ]
+      },
+      {
+        "title": "Add Partition Table",
+        "body": "Append PARTITION clause for range-based splits.",
+        "terminal_lines": [
+          "ALTER TABLE t ADD PARTITION (range (0,10000));",
+          "CREATE INDEX idx ON t(c);"
+        ]
+      },
+      {
+        "title": "Fast Local Queries",
+        "body": "Run QUERY on partitioned data; rows prune automatically.",
+        "terminal_lines": [
+          "EXPLAIN QUERY PLAN SELECT * FROM t WHERE c < 5000;",
+          "SELECT * FROM t WHERE c < 5000;"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "PARTITIONING",
+    "hook_type": "unpopular_opinion"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/liquid/lfm-3-1.7b:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

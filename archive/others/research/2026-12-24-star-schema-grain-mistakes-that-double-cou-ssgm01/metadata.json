@@ -1,0 +1,32 @@
+{
+  "content_id": "ssgm01",
+  "title": "Star Schema Grain Mistakes That Double-Count Revenue",
+  "content_format": "research",
+  "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+  "category": "Data Modelling",
+  "created_at": "2026-12-24T03:41:39.845667+00:00",
+  "updated_at": "2026-12-24T03:41:39.845667+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3.5-lightning:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3.5-lightning:free",
+    "requested_provider": "openrouter",
+    "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  },
+  "agent_execution_ids": [
+    "task-451e1c473d8e"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-24-star-schema-grain-mistakes-that-double-cou-ssgm01/research.md",
+      "size_bytes": 1140,
+      "sha256": "3e216c515984639eefbfa210a72bdbf4c4675da3cac4c9226b8723437da76e0a"
+    }
+  ]
+}

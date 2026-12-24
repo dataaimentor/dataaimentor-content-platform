@@ -1,0 +1,74 @@
+{
+  "plan_id": "plan_AI-001_aa9d0f",
+  "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+  "brief_id": "AI-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "comparison",
+    "hook": "Iceberg’s ACID outshines Delta’s shaky transactions",
+    "target_audience": "intermediate data engineers",
+    "learning_objective": "Understand architectural and transaction model differences between Apache Iceberg and Delta Lake.",
+    "companion_formats": [
+      "short video",
+      "visual cheat sheet",
+      "blog article"
+    ],
+    "rework_rationale": "No feedback provided; hook and structure already meet all constraints.",
+    "motion_cards": [
+      {
+        "title": "Verify Table Format",
+        "body": "Check if table uses Iceberg or Delta by inspecting metadata.",
+        "terminal_lines": [
+          "SELECT * FROM table LIMIT 1;",
+          "DESCRIBE TABLE table;"
+        ]
+      },
+      {
+        "title": "Inspect Transaction Log",
+        "body": "Iceberg uses hidden metadata files; Delta uses _delta_log directory.",
+        "terminal_lines": [
+          "ls /path/to/table/_metadata/",
+          "ls /path/to/table/_delta_log/"
+        ]
+      },
+      {
+        "title": "Commit With Snapshot",
+        "body": "Iceberg commits via snapshot; Delta uses Optimize for compaction.",
+        "terminal_lines": [
+          "CALL commit;",
+          "OPTIMIZE table;"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "ICEBERG",
+    "hook_type": "bold_claim"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/openrouter/free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+  ]
+}

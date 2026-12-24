@@ -1,0 +1,73 @@
+{
+  "plan_id": "plan_AI-001_bcf14c",
+  "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+  "brief_id": "AI-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Contrast",
+    "hook": "You should switch to Iceberg for better performance.",
+    "hook_type": "bold_claim",
+    "target_audience": "Data engineers and lakehouse architects",
+    "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+    "companion_formats": [
+      "short-form carousel",
+      "deep-dive article",
+      "quick-reference cheat sheet"
+    ],
+    "rework_rationale": "No QA feedback provided; content generated per brief requirements.",
+    "motion_cards": [
+      {
+        "title": "Manifest merge fix",
+        "body": "Iceberg compacts small files automatically during write operations.",
+        "terminal_lines": [
+          "iceberg table optimize --max-bytes 1GB",
+          "iceberg table metadata --show-versions"
+        ]
+      },
+      {
+        "title": "Delta commit log trap",
+        "body": "Unbounded commit history slows down Delta reads over time.",
+        "terminal_lines": [
+          "delta-ctl log --limit 5"
+        ]
+      },
+      {
+        "title": "Schema evolution fix",
+        "body": "Iceberg supports additive schema changes without data migration.",
+        "terminal_lines": [
+          "iceberg table alter --add-column col type"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SCHEMA"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

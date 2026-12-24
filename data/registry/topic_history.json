@@ -855,6 +855,46 @@
       "learning_objective": "Understand when to use dbt snapshots versus incremental models to implement slowly changing dimensions (SCDs).",
       "concept_fingerprint": "ce964c9667b9debe",
       "recorded_at": "2026-12-23T12:02:50.377863+00:00"
+    },
+    {
+      "content_id": "cnt-66cb37f8fb",
+      "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "category": "Apache Iceberg",
+      "learning_objective": "Understand the architectural and transaction model differences between Apache Iceberg and Delta Lake as open table formats.",
+      "concept_fingerprint": "415d56f858c1a897",
+      "recorded_at": "2026-12-24T03:19:56.051463+00:00"
+    },
+    {
+      "content_id": "cnt-e5abc37340",
+      "topic": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "category": "Apache Iceberg",
+      "learning_objective": "Understand the architectural and operational differences between Apache Iceberg and Delta Lake as open table formats.",
+      "concept_fingerprint": "a03f60a9bc118c9c",
+      "recorded_at": "2026-12-24T03:24:00.804491+00:00"
+    },
+    {
+      "content_id": "cnt-0217cafc80",
+      "topic": "DuckDB Partitioning vs Clustering for Local Analytics",
+      "category": "DuckDB",
+      "learning_objective": "Understand when to use duckdb partitioning versus clustering to optimize local analytics queries.",
+      "concept_fingerprint": "8fc5e931f8cd6299",
+      "recorded_at": "2026-12-24T03:29:53.417130+00:00"
+    },
+    {
+      "content_id": "cnt-9758ecc523",
+      "topic": "Airflow vs Dagster for ELT Orchestration",
+      "category": "Airflow",
+      "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+      "concept_fingerprint": "71cf762cbb8eabbd",
+      "recorded_at": "2026-12-24T03:34:03.769394+00:00"
+    },
+    {
+      "content_id": "cnt-a86f4d15a8",
+      "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+      "category": "Data Modelling",
+      "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+      "concept_fingerprint": "2f6035297ee12091",
+      "recorded_at": "2026-12-24T03:41:39.853429+00:00"
     }
   ],
   "version": "1.0"

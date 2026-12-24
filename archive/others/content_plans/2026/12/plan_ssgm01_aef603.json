@@ -1,0 +1,75 @@
+{
+  "plan_id": "plan_ssgm01_aef603",
+  "topic": "Star Schema Grain Mistakes That Double-Count Revenue",
+  "brief_id": "ssgm01",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "Most star schemas double-count revenue.",
+    "hook_type": "bold_claim",
+    "target_audience": "Data analysts and analytics engineers building star schemas in SQL/BI tools.",
+    "learning_objective": "Identify star schema grain mistakes that cause revenue to double-count and apply correct grain alignment patterns.",
+    "companion_formats": [
+      "LinkedIn carousel",
+      "SQL cheat sheet",
+      "Notion workspace"
+    ],
+    "rework_rationale": "No QA feedback supplied; strategy proceeds as drafted.",
+    "lead_magnet_keyword": "GRAIN",
+    "motion_cards": [
+      {
+        "title": "Join at wrong grain",
+        "body": "Joining fact to dimension at month grain multiplies revenue by every matching dimension row.",
+        "terminal_lines": [
+          "SELECT SUM(revenue)",
+          "FROM fact f JOIN dim d ON f.month = d.month;"
+        ]
+      },
+      {
+        "title": "Align fact to transaction",
+        "body": "Keep one row per sale event; aggregate dimensions separately to avoid row multiplication.",
+        "terminal_lines": [
+          "SELECT order_id, SUM(revenue)",
+          "FROM fact GROUP BY order_id;"
+        ]
+      },
+      {
+        "title": "Check distinct order IDs",
+        "body": "Compare COUNT(DISTINCT order_id) before and after joins to catch hidden duplication.",
+        "terminal_lines": [
+          "SELECT COUNT(DISTINCT order_id)",
+          "FROM joined_view;"
+        ]
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}

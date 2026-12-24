@@ -757,6 +757,31 @@
       "plan_id": "plan_dbt-snapshots-incremental-scds-001_521cbd",
       "created_at": "2026-12-23T12:02:50.374960+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_dbt-snapshots-incremental-scds-001_521cbd.json"
+    },
+    {
+      "plan_id": "plan_AI-001_aa9d0f",
+      "created_at": "2026-12-24T03:19:56.048412+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_AI-001_aa9d0f.json"
+    },
+    {
+      "plan_id": "plan_AI-001_bcf14c",
+      "created_at": "2026-12-24T03:24:00.800534+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_AI-001_bcf14c.json"
+    },
+    {
+      "plan_id": "plan_DUCK-PART-CLUST-001_291f84",
+      "created_at": "2026-12-24T03:29:53.412946+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_DUCK-PART-CLUST-001_291f84.json"
+    },
+    {
+      "plan_id": "plan_airflow-dagster-elt-2024_dc9b10",
+      "created_at": "2026-12-24T03:34:03.766260+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_airflow-dagster-elt-2024_dc9b10.json"
+    },
+    {
+      "plan_id": "plan_ssgm01_aef603",
+      "created_at": "2026-12-24T03:41:39.850302+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_ssgm01_aef603.json"
     }
   ],
   "research": [
@@ -1293,6 +1318,30 @@
       "title": "dbt Snapshots vs Incremental Models for SCDs",
       "created_at": "2026-12-23T12:02:50.371004+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-23-dbt-snapshots-vs-incremental-models-for-sc-ds-001"
+    },
+    {
+      "content_id": "AI-001",
+      "title": "Apache Iceberg vs Delta Lake: Open Table Formats",
+      "created_at": "2026-12-24T03:19:56.043737+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-24-apache-iceberg-vs-delta-lake-open-table-fo-AI-001"
+    },
+    {
+      "content_id": "DUCK-PART-CLUST-001",
+      "title": "DuckDB Partitioning vs Clustering for Local Analytics",
+      "created_at": "2026-12-24T03:29:53.406499+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-24-duckdb-partitioning-vs-clustering-for-loca-ST-001"
+    },
+    {
+      "content_id": "airflow-dagster-elt-2024",
+      "title": "Airflow vs Dagster for ELT Orchestration",
+      "created_at": "2026-12-24T03:34:03.761599+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-24-airflow-vs-dagster-for-elt-orchestration-t-2024"
+    },
+    {
+      "content_id": "ssgm01",
+      "title": "Star Schema Grain Mistakes That Double-Count Revenue",
+      "created_at": "2026-12-24T03:41:39.845667+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-24-star-schema-grain-mistakes-that-double-cou-ssgm01"
     }
   ],
   "carousels": [
@@ -2581,6 +2630,6 @@
       ]
     }
   ],
-  "updated_at": "2026-12-23T12:08:20.504366+00:00",
+  "updated_at": "2026-12-24T03:41:39.850714+00:00",
   "version": "1.0"
 }

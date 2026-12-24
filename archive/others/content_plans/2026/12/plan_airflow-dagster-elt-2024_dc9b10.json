@@ -1,0 +1,78 @@
+{
+  "plan_id": "plan_airflow-dagster-elt-2024_dc9b10",
+  "topic": "Airflow vs Dagster for ELT Orchestration",
+  "brief_id": "airflow-dagster-elt-2024",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered_fix_tutorial",
+    "hook": "Stop using Airflow for ELT pipelines",
+    "target_audience": "Intermediate data engineers and platform teams evaluating ELT orchestrators",
+    "learning_objective": "Understand the key differences between Airflow and Dagster for ELT orchestration and how each supports modern data pipeline needs.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "comparison_checklist"
+    ],
+    "rework_rationale": "No QA feedback supplied; baseline strategy already satisfies constraints: hook is under 8 words, avoids generic lesson titles, keyword DAGSTER lands within first 3 seconds after hook, and exactly 3 motion cards are provided for the numbered-fix tutorial reel.",
+    "motion_cards": [
+      {
+        "title": "Airflow Local Test Trap",
+        "body": "Airflow needs a metadata DB and webserver just to run one ELT DAG locally.",
+        "terminal_lines": [
+          "export AIRFLOW_HOME=~/airflow",
+          "airflow db init",
+          "airflow dags test elt_dag 2024-01-01"
+        ]
+      },
+      {
+        "title": "Dagster Asset Fix",
+        "body": "Dagster @asset decorators turn SQL or Python ELT steps into observable, testable pipeline nodes.",
+        "terminal_lines": [
+          "@asset",
+          "def stg_events():",
+          "return run_sql(\"...\")"
+        ]
+      },
+      {
+        "title": "Migration Path Fix",
+        "body": "Run Dagster alongside Airflow, move ELT assets first, keep legacy DAGs until retirement.",
+        "terminal_lines": [
+          "dagster dev",
+          "airflow dags list",
+          "pip install dagster"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "DAGSTER",
+    "hook_type": "flip_the_advice"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter HTTP error 404: Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free reason=github_models network/timeout error: <urlopen error [Errno -2] Name or service not known>",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter HTTP error 404: Provider returned error"
+  ]
+}
