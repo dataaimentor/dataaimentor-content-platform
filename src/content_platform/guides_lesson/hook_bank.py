@@ -39,7 +39,7 @@ TEMPLATES = {
 
 
 def _short(topic: str, room: int) -> str:
-    t = re.sub(r"\s+", " ", re.sub(r"^SQL Trap #\d+:\s*", "", str(topic or ""))).strip()
+    t = re.sub(r"\s+", " ", re.sub(r"^(SQL|Data) Trap #\d+:\s*", "", str(topic or ""))).strip()
     t = re.sub(r"\s*\(.*?\)", "", t)
     if len(t) <= room:
         return t

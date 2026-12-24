@@ -148,7 +148,10 @@ def main() -> None:
                 if trap_series.enabled():
                     trap = trap_series.next_trap(reg.list_items())
                     if trap:
-                        topic, category, pillar = trap["title"], "SQL", "Data Engineering"
+                        topic = trap["title"]
+                        category = trap.get("category", "SQL")
+                        pillar = ("AI Engineering" if category == "Machine Learning"
+                                  else "Data Engineering")
                         print(f"trap series: {topic}", flush=True)
             except Exception as _exc:  # noqa: BLE001 - never blocks the slot
                 print(f"trap series skipped: {_exc}", flush=True)

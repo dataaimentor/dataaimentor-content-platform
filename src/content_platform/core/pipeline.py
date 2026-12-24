@@ -366,7 +366,7 @@ class ContentPipeline:
                         try:
                             from content_platform.research.scout import ResearchScout
                             _scout = ResearchScout()
-                            _q = re.sub(r"^SQL Trap #\d+:\s*", "SQL ", str(topic))
+                            _q = re.sub(r"^(SQL|Data) Trap #\d+:\s*", "", str(topic))
                             _match = _scout.research(_q, limit=6, fetch_top=2)
                             if _channel is not None and _match.get("findings"):
                                 _scout.share_to_channel(_channel, _match)

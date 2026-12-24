@@ -15,7 +15,7 @@ def test_series_is_numbered_and_unique():
     assert len({t["title"] for t in TRAPS}) == len(TRAPS)
     assert len({t["keyword"] for t in TRAPS}) == len(TRAPS)
     for t in TRAPS:
-        assert t["title"].startswith(f"SQL Trap #{t['n']}: ")
+        assert t["title"].startswith(f"Data Trap #{t['n']}: ")
 
 
 @pytest.mark.parametrize("trap", TRAPS, ids=[t["id"] for t in TRAPS])
@@ -49,3 +49,31 @@ def test_off_switch(monkeypatch):
     monkeypatch.setenv("TRAP_SERIES", "on")
     assert ts.lesson_for_topic(TRAPS[0]["title"], "SQLTRAP1") is not None
     assert ts.lesson_for_topic("Some other topic", "X") is None
+
+
+def test_series_covers_more_than_sql_and_alternates():
+    """Owner, 25 Dec: 'we explain all things related to Data AI, not only SQL'."""
+    cats = [t.get("category", "SQL") for t in TRAPS]
+    assert {"Python", "Machine Learning", "Data Cleaning"} <= set(cats)
+    assert all(cats[i] != "SQL" for i in range(1, 10, 2))  # every other one, first ten
+
+
+def test_python_proofs_are_real_and_version_proof():
+    py = [t for t in TRAPS if t.get("lang") == "python"]
+    assert len(py) >= 5
+    got = {t["id"]: ts.prove(t) for t in py}
+    assert got["python-round-half"] == ("2", "3")
+    assert got["float-money"] == ("False", "True")
+    assert got["ml-accuracy-imbalance"] == ("95%", "0%")
+
+
+def test_next_trap_says_next_number_in_narration():
+    for t in TRAPS[:-1]:
+        assert "follow for trap" in t["scenes"][-1]["narration"]
+    assert "trap three" in TRAPS[1]["scenes"][-1]["narration"]
+
+
+def test_python_pdf_sections_use_python_wording():
+    t = next(t for t in TRAPS if t.get("lang") == "python")
+    text = " ".join(" ".join(lines) for _, lines in ts.pdf_sections(t))
+    assert "DuckDB" not in text and "Paste this into Python" in text
