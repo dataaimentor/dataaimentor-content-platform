@@ -29,6 +29,10 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install requests
+      - name: Facebook token check (permissions only, never the token)
+        env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: PYTHONPATH=src python scripts/fb_token_check.py || true
       - name: Cross-post guides
         env:
           CROSSPOST_ENABLED: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'false' || vars.GUIDES_CROSSPOST_ENABLED }}

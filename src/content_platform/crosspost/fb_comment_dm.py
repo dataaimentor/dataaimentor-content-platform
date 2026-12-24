@@ -54,17 +54,25 @@ def advance(entry, inbound_text):
         return "delivered", pdf_message(entry["pdf_url"])
     return status, None
 
+from content_platform.crosspost.graph import GraphError, request as _graph_request
+
+
 def _req(method, url, data=None):
-    body = urllib.parse.urlencode(data).encode() if data else None
-    req = urllib.request.Request(url, data=body, method=method)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read() or b"{}")
+    return _graph_request(method, url, data, timeout=30)
 
 def keyword_comments(video_id, token, version="v27.0"):
-    url = (f"https://graph.facebook.com/{version}/{video_id}/comments"
-           f"?fields=id,message,from,created_time,can_reply_privately"
-           f"&access_token={token}")
-    return _req("GET", url).get("data", [])
+    """Comments on one reel. The `from` field needs pages_read_user_content;
+    without it Graph answers 403, so retry without it (private replies go
+    by comment id and do not need the commenter's id)."""
+    base = f"https://graph.facebook.com/{version}/{video_id}/comments"
+    try:
+        return _req("GET", f"{base}?fields=id,message,from,created_time,can_reply_privately"
+                           f"&access_token={token}").get("data", [])
+    except GraphError as e:
+        if not e.is_permission:
+            raise
+        return _req("GET", f"{base}?fields=id,message,created_time,can_reply_privately"
+                           f"&access_token={token}").get("data", [])
 
 def _send(page_id, recipient, text, token, version="v27.0"):
     return _req("POST", f"https://graph.facebook.com/{version}/{page_id}/messages",
@@ -114,7 +122,12 @@ def run(state_path="data/crosspost/fb_dm_state.json",
         keyword = (rec.get("keyword") or "").upper()
         if not keyword:
             continue
-        for c in keyword_comments(rec["id"], token):
+        try:
+            comments = keyword_comments(rec["id"], token)
+        except GraphError as e:  # one reel failing must not stop the others
+            out.append((rec["id"], f"comments-unreadable: {e}"))
+            continue
+        for c in comments:
             cid = c["id"]
             if cid in state or not c.get("can_reply_privately"):
                 continue
@@ -138,7 +151,12 @@ def run(state_path="data/crosspost/fb_dm_state.json",
     # Steps 3-4: inbound replies advance the gate; PDF only after tap.
     by_psid = {e["psid"]: cid for cid, e in state.items()
                if e.get("psid") and e.get("status", "").startswith("awaiting")}
-    for psid, text in recent_inbound(page, token):
+    try:
+        inbound = recent_inbound(page, token)
+    except GraphError as e:
+        out.append(("inbox", f"conversations-unreadable: {e}"))
+        inbound = []
+    for psid, text in inbound:
         cid = by_psid.get(psid)
         if not cid:
             continue
