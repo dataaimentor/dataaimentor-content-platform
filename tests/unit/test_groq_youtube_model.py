@@ -43,7 +43,17 @@ def test_instagram_aliases_stay_on_mock(monkeypatch) -> None:
         assert router.resolve(alias).provider == "mock"
 
 
-@pytest.mark.parametrize("workflow", ["youtube_publish.yml", "content_generation.yml"])
+def test_preview_workflow_mirrors_the_instagram_reel() -> None:
+    # 25 Dec 2026: the preview makes the same reel the 08:00 run would post.
+    text = (ROOT / ".github" / "workflows" / "content_generation.yml").read_text()
+    reels = (ROOT / ".github" / "workflows" / "daily_reels.yml").read_text()
+    model = "vars.INSTAGRAM_CONTENT_MODEL || 'google/gemini-3.8-flash'"
+    assert model in text and model in reels
+    assert 'AUTO_PUBLISH: "false"' in text
+    assert "GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}" in text
+
+
+@pytest.mark.parametrize("workflow", ["youtube_publish.yml"])
 def test_youtube_workflows_default_to_groq(workflow: str) -> None:
     text = (ROOT / ".github" / "workflows" / workflow).read_text()
     assert "vars.YOUTUBE_CONTENT_MODEL || 'groq-gpt-oss-120b'" in text

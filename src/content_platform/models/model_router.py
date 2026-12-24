@@ -60,6 +60,7 @@ DEFAULT_AGENT_FALLBACK_POOL: tuple[str, ...] = (
     "nvidia-deepseek-v4.1-flash",
     "cloudflare-gpt-oss-120b",
     "nvidia-glm-5.3-flash",
+    "mistral-large",
     "mistral-small",
     "google-gemma-4-31b",
     "sambanova-gpt-oss-120b",
