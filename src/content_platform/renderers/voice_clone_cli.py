@@ -63,10 +63,19 @@ def chatterbox(text: str, ref: Path, out: Path, budget: float) -> None:
 
 def openvoice(base: Path, ref: Path, out: Path) -> None:
     from huggingface_hub import hf_hub_download
-    from openvoice.api import ToneColorConverter
+    from openvoice.api import OpenVoiceBaseClass, ToneColorConverter
+
+    class _Converter(ToneColorConverter):
+        """ToneColorConverter without the wavmark watermark model (its
+        __init__ always loads wavmark and takes no switch for it)."""
+        def __init__(self, config_path, device="cpu"):
+            OpenVoiceBaseClass.__init__(self, config_path, device=device)
+            self.watermark_model = None
+            self.version = getattr(self.hps, "_version_", "v1")
+
     cfg = hf_hub_download("myshell-ai/OpenVoiceV2", "converter/config.json")
     ckpt = hf_hub_download("myshell-ai/OpenVoiceV2", "converter/checkpoint.pth")
-    conv = ToneColorConverter(cfg, device="cpu", enable_watermark=False)
+    conv = _Converter(cfg, device="cpu")
     conv.load_ckpt(ckpt)
     src_se = conv.extract_se([str(base)])
     tgt_se = conv.extract_se([str(ref)])
