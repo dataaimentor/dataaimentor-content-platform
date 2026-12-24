@@ -309,6 +309,13 @@ class ContentPipeline:
                     _trap_kw = (_traps_kw.by_title(topic) or {}).get("keyword")
             except Exception:  # noqa: BLE001 - never blocks the slot
                 _trap_kw = None
+            if not _trap_kw:
+                try:  # Simple explainers (25 Dec): each has its own keyword
+                    from content_platform import explainer as _expl_kw
+                    if _expl_kw.enabled():
+                        _trap_kw = (_expl_kw.by_title(topic) or {}).get("keyword")
+                except Exception:  # noqa: BLE001 - never blocks the slot
+                    pass
             reel_keyword = (
                 derive_keyword(topic, str(strategy.get("hook") or ""),
                                _trap_kw or suggested_keyword_from(strategy, brief))
@@ -384,6 +391,19 @@ class ContentPipeline:
                     if _trap_lesson is not None:
                         lesson = _trap_lesson
                         spec["trap_series"] = True
+                    else:
+                        # Simple explainer (25 Dec, owner): everyday-picture
+                        # reel for the 17:00 slot, own scene renderer.
+                        try:
+                            from content_platform import explainer as _expl
+                            _ex_lesson = _expl.lesson_for_topic(topic, reel_keyword)
+                        except Exception as _ex_exc:  # never blocks the slot
+                            _ex_lesson = None
+                            model_warnings.append(f"explainer skipped: {_ex_exc}")
+                        if _ex_lesson is not None:
+                            lesson = _ex_lesson
+                            spec["trap_series"] = True  # hand-written: skip mock-content check
+                            spec["simple_explainer"] = True
                     spec["guides_lesson"] = lesson.tags()
                     spec["format"] = "guides_lesson"
                     spec["renderer"] = lesson.renderer
@@ -457,6 +477,8 @@ class ContentPipeline:
                             model_warnings.append(f"background music skipped: {_bexc}")
                     dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
                     scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
+                    if spec.get("simple_explainer"):
+                        from content_platform.explainer.render import render as _gl_render  # noqa: F811
                     meta = _gl_render(lesson, attempt_dir, audio,
                                       scene_seconds=scene_seconds,
                                       poster_path=_poster["path"])

@@ -51,6 +51,8 @@ def main() -> None:
     parser.add_argument("--target-pages", type=int, default=20, help="Target page count for PDF guide")
     parser.add_argument("--deep-reel", action="store_true", help="Generate >30s deep explainer Reel")
     parser.add_argument("--song-reel", action="store_true", help="Song Reel: topic explained as a song (17:00 IST slot)")
+    parser.add_argument("--explainer", action="store_true",
+                        help="Simple explainer (17:00 IST slot): next everyday-picture explainer")
     parser.add_argument("--topic-offset", type=int, default=None,
                         help="Fresh-topic candidate index (default: 1 for song slot, 0 otherwise; "
                              "parallel runs must use different offsets)")
@@ -61,6 +63,29 @@ def main() -> None:
     # post can earn its reach. The 17:00 IST song slot exits without
     # generating or publishing until SONG_SLOT_PAUSED_UNTIL (IST date,
     # inclusive). Set SONG_SLOT_PAUSED_UNTIL=none to run it again early.
+    # 25 Dec 2026 (owner): the 17:00 slot becomes one simple explainer a day.
+    # If every explainer is used or EXPLAINERS=off, it falls back to the
+    # paused song slot below (which exits without posting).
+    explainer_topic = None
+    if args.explainer and not args.topic.strip():
+        try:
+            from content_platform import explainer as _explainer
+            if _explainer.enabled():
+                from content_platform.core.state_manager import StateManager as _SM
+                from content_platform.intelligence.content_registry import ContentRegistry as _CR
+                _cfg = load_platform_config()
+                _items = _CR(_SM(_cfg.resolve_path("data_dir"), _cfg.resolve_path("schemas_dir"))).list_items()
+                _e = _explainer.next_explainer(_items)
+                explainer_topic = _e["title"] if _e else None
+        except Exception as _exc:  # noqa: BLE001 - never blocks the slot
+            print(f"explainer pick skipped: {_exc}", flush=True)
+        if explainer_topic:
+            print(f"simple explainer: {explainer_topic}", flush=True)
+            args.topic, args.auto_topic, args.song_reel = explainer_topic, False, False
+        else:
+            args.song_reel = True
+    elif args.explainer:
+        args.auto_topic = False
     if args.song_reel and song_slot_paused(_environ.get("SONG_SLOT_PAUSED_UNTIL")):
         print("song slot paused (24 Dec review): nothing generated or published", flush=True)
         if args.result_file:
