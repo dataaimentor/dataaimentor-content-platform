@@ -495,18 +495,22 @@ class ContentPipeline:
                                 f"voice sounds flat (pitch spread {spec['voice_pitch_spread']} semitones)")
                     except Exception:  # noqa: BLE001
                         pass
-                    if os.environ.get("BGM", "on") != "off":
+                    # 25 Dec 2026 (owner: "the BGM sounds are bad"): music is off on
+                    # live reels until he picks a new bed by ear (BGM=on or BGM=pad).
+                    if os.environ.get("BGM", "off") not in ("off", ""):
                         # Our own synthesised music bed, ducked under the voice.
                         try:
                             from content_platform.renderers.bgm import mix_under
                             from content_platform.utils.ffmpeg_bin import ffmpeg as _ff
                             audio = mix_under(audio, attempt_dir / "voice_bgm.wav",
-                                              key=f"{lesson.keyword}|{lesson.topic}", ffmpeg=_ff())
+                                              key=f"{lesson.keyword}|{lesson.topic}", ffmpeg=_ff(),
+                                              style="lofi" if os.environ.get("BGM") == "lofi" else "pad")
                         except Exception as _bexc:  # noqa: BLE001 - voice alone is fine
                             model_warnings.append(f"background music skipped: {_bexc}")
                     dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
                     scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
-                    if _plan and os.environ.get("SFX", "on") != "off":
+                    # Sound cues off on live reels too, until he picks (SFX=on).
+                    if _plan and os.environ.get("SFX", "off") not in ("off", ""):
                         # Whoosh on scene changes, pop on key lines, one reaction
                         # sound at the reveal, a chime on the fix: all CC0 or
                         # synthesised by us (sfx_library.py), quiet under the voice.

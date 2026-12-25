@@ -50,7 +50,7 @@ jobs:
           if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
             echo "VOICE_INDICF5_PYTHON=$HOME/indicf5/bin/python" >> "$GITHUB_ENV"
           fi
-      - name: Make SQL Trap #1 voiceover in each engine
+      - name: Make samples A, B and C of Data Trap #1 at his natural pace
         env:
           PYTHONPATH: src
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
@@ -61,5 +61,7 @@ jobs:
         if: always()
         with:
           name: voice-samples
-          path: out/voice_samples/*.wav
+          path: |
+            out/voice_samples/*.wav
+            out/voice_samples/report.json
           retention-days: 1

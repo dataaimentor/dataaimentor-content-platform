@@ -76,7 +76,9 @@ def chatterbox(text: str, ref: Path, out: Path, budget: float, plan: list | None
         # owner: Kokoro pace is better -> lower cfg_weight speeds delivery;
         # expressiveness follows the line's mood (0.4 when there is no plan)
         ex = EXAGGERATION.get(mood or "", 0.4)
-        wav = model.generate(sent, exaggeration=ex, cfg_weight=0.3, temperature=0.7)
+        import os
+        cfg = float(os.environ.get("VOICE_CFG_WEIGHT", "0.3") or 0.3)  # 0.5 = Chatterbox's own pace
+        wav = model.generate(sent, exaggeration=ex, cfg_weight=cfg, temperature=0.7)
         pieces += [wav.squeeze(0).cpu().numpy().astype("float32"),
                    np.zeros(int(model.sr * pause), dtype="float32")]
     _write(out, np.concatenate(pieces), model.sr)
