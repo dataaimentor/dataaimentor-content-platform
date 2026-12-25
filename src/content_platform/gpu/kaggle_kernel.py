@@ -37,15 +37,16 @@ def _hf_token():
         return UserSecretsClient().get_secret("HF_TOKEN") or ""
     except Exception as exc:  # noqa: BLE001
         print("no HF_TOKEN in Kaggle Secrets:", exc, flush=True)
+        RESULT["secret_error"] = str(exc)[:300]
         return ""
 
 
 def _ref_clip():
     """His reference clip from his private Kaggle dataset, never sent by us."""
-    for p in sorted(Path("/kaggle/input").rglob("*")):
-        if p.suffix.lower() in (".wav", ".flac", ".m4a", ".mp3") and "voice" in str(p).lower():
-            return p
-    return None
+    clips = [p for p in sorted(Path("/kaggle/input").rglob("*"))
+             if p.suffix.lower() in (".wav", ".flac", ".m4a", ".mp3", ".ogg")]
+    RESULT["inputs_seen"] = [str(p)[len("/kaggle/input/"):] for p in clips][:10]
+    return next((p for p in clips if "ref" in p.name.lower()), clips[0] if clips else None)
 
 
 def voice():

@@ -63,6 +63,16 @@ def build_job(scripts: dict[str, str] | None, art: dict | None, work: Path | Non
     return job
 
 
+def voice_dataset(user: str) -> str:
+    """His private voice dataset: the named one if it exists, else the first
+    of his own datasets with "voice" in its name (Kaggle may change a slug)."""
+    want = f"{user}/{os.environ.get('KAGGLE_VOICE_DATASET', 'dataaimentor-voice-ref')}"
+    listing = _kaggle("datasets", "list", "--mine", "--csv", "-s", "voice", check=False)
+    refs = [ln.split(",", 1)[0].strip() for ln in listing.splitlines()[1:] if "/" in ln.split(",", 1)[0]]
+    print("his datasets with 'voice':", refs, flush=True)
+    return want if want in refs or not refs else refs[0]
+
+
 def run(job: dict, out: Path, work: Path, timeout_s: int = 3000) -> dict:
     """Push the job, wait for it, download /kaggle/working into out."""
     user = os.environ["KAGGLE_USERNAME"]
@@ -77,6 +87,11 @@ def run(job: dict, out: Path, work: Path, timeout_s: int = 3000) -> dict:
         "dataset_sources": ([f"{user}/{os.environ.get('KAGGLE_VOICE_DATASET', 'dataaimentor-voice-ref')}"]
                             if "voice" in job.get("steps", []) else []),
         "competition_sources": [], "kernel_sources": []}))
+    if "voice" in job.get("steps", []):
+        meta = json.loads((kdir / "kernel-metadata.json").read_text())
+        meta["dataset_sources"] = [voice_dataset(user)]
+        (kdir / "kernel-metadata.json").write_text(json.dumps(meta))
+        print("voice dataset:", meta["dataset_sources"][0], flush=True)
     print(_kaggle("kernels", "push", "-p", str(kdir)), flush=True)
     started, status = time.monotonic(), "queued"
     time.sleep(30)
