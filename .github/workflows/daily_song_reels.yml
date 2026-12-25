@@ -2,8 +2,8 @@ name: Daily Simple Explainer (17:00 IST)
 
 on:
   schedule:
-    # 10:15 UTC = 15:45 IST: about an hour for his IndicF5 voice, so the reel posts by about 17:00 IST
-    - cron: "15 10 * * *"
+    # 11:30 UTC = 17:00 IST daily
+    - cron: "30 11 * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -109,7 +109,7 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           TTS_BACKEND: clone
           TTS_REQUIRE_VOICE: "1"
-          VOICE_CLONE_BUDGET_SECONDS: "3300"
+          VOICE_CLONE_BUDGET_SECONDS: "480"
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_REF_EXCITED_B64: ${{ secrets.VOICE_REF_EXCITED_B64 }}
           VOICE_REF_CURIOUS_B64: ${{ secrets.VOICE_REF_CURIOUS_B64 }}
