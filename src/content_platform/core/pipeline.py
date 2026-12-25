@@ -532,13 +532,34 @@ class ContentPipeline:
                                 spec["sfx_cues"] = [(round(c.time_sec, 2), c.name) for c in _cues]
                         except Exception as _sexc:  # noqa: BLE001 - voice + music is fine
                             model_warnings.append(f"sound effects skipped: {_sexc}")
-                    if spec.get("simple_explainer"):
-                        from content_platform.explainer.render import render as _gl_render  # noqa: F811
-                    meta = _gl_render(lesson, attempt_dir, audio,
-                                      scene_seconds=scene_seconds,
-                                      poster_path=_poster["path"])
-                    qa = qa_video(Path(meta["video"]), attempt_dir / "qa",
-                                  duration=2.0 + scene_seconds * len(lesson.scenes))
+                    meta = None
+                    # 25 Dec 2026 (owner): guides' look for every reel here:
+                    # its template, fonts, layouts, palettes, mascot, captions,
+                    # scenes timed to their lines. GUIDES_LOOK=off goes back.
+                    from content_platform import guides_engine as _ge
+                    if _ge.enabled():
+                        try:
+                            from content_platform.guides_engine.render import qa as _ge_qa
+                            from content_platform.guides_engine.render import render as _ge_render
+                            meta = _ge_render(lesson, attempt_dir / "guides_look", audio,
+                                              scene_seconds=scene_seconds,
+                                              explainer=bool(spec.get("simple_explainer")))
+                            qa = _ge_qa(meta, attempt_dir / "qa")
+                            spec["renderer"] = meta["renderer"]
+                            spec["design"] = meta.get("design")
+                        except Exception as _ge_exc:  # noqa: BLE001
+                            # He called the old look "worst editing": no
+                            # silent fall back to it; this attempt fails.
+                            model_warnings.append(f"guides look render failed: {_ge_exc}")
+                            raise
+                    if meta is None:
+                        if spec.get("simple_explainer"):
+                            from content_platform.explainer.render import render as _gl_render  # noqa: F811
+                        meta = _gl_render(lesson, attempt_dir, audio,
+                                          scene_seconds=scene_seconds,
+                                          poster_path=_poster["path"])
+                        qa = qa_video(Path(meta["video"]), attempt_dir / "qa",
+                                      duration=2.0 + scene_seconds * len(lesson.scenes))
                     spec["guides_qa"] = qa
                     if qa.get("blockers"):
                         model_warnings.append(f"guides frame QA: {qa['blockers']}")
