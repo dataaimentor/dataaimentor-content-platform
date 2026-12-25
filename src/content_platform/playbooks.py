@@ -42,9 +42,12 @@ def is_manager(agent: str) -> bool:
 def readable_departments(agent: str) -> list[str]:
     """Own department; every department for managers and the chief."""
     cfg = departments()
-    if is_manager(agent) and cfg.get("managers_read_all", True):
-        return list(cfg["departments"])
     own = department_of(agent)
+    if is_manager(agent) and cfg.get("managers_read_all", True):
+        # Own department first (25 Dec 2026): the preamble is cut at its
+        # length limit, so a manager must read its own rules before the rest.
+        rest = [d for d in cfg["departments"] if d != own]
+        return ([own] if own else []) + rest
     return [own] if own else []
 
 
@@ -61,7 +64,7 @@ def _rules(text: str) -> list[str]:
     return [ln.strip()[2:].strip() for ln in text.splitlines() if ln.strip().startswith("- ")]
 
 
-def prompt_preamble(agent: str, limit: int = 1600) -> str:
+def prompt_preamble(agent: str, limit: int = 2400) -> str:
     """Short text for an agent's system prompt: its department's rules
     first, then the latest numbers. Managers get every department's rules."""
     depts = readable_departments(agent)

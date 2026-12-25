@@ -9,6 +9,19 @@
 - Instagram skip rate sat near 90% in the first 3 seconds through December.
 - PDF-first captions (Dec 18) cut saves from 35 to 6; the hook goes on caption line 1.
 
+## Lessons from the reference creator (25 Dec 2026)
+
+Source: the owner's analysis of a reference creator and his free-guide library (Claude Doc "Reference creator breakdown and dataaitelugu playbook", 25 Dec 2026), rewritten in English for @dataaimentor. Borrow structures, never words, visuals or notes; never name or tag the creator.
+
+- **Why his two breakouts won (171K and 87K plays):** a big, specific result in the first 2 seconds, a method that was free and needed no skill, a tangible PDF scrolling on screen, a one-word keyword, and under a minute. **Why the next ones faded:** the method started costing money, the same script ran three times, length rose to 74-78 s, and one reel dropped the caption keyword (7 comments).
+- **Series rules:** never the same script twice in a row; reuse a winning reel's structure (not its words) with a fresh example a few days later; keep the method free to try; keep reels under a minute.
+- **Hooks:** 21 patterns with our own examples in `HOOKS.md`.
+- **Script shape:** 0-3 s hook, 3-10 s setup, 10-20 s example or proof, last 5 s keyword CTA. One idea per line, written the way it is spoken. The reel must teach something even if nobody comments; the DM PDF is a bonus.
+- **Captions:** keyword on line 1 (after the hook line), line 2 gives a number or the payoff, line 3 says "here are N", items numbered 1/ 2/, every number shows the date it was checked, one question at the end, then a humanizer pass so it doesn't read as AI (no "not X but Y", no dramatic one-line closers, no stock AI words).
+- **Formats worth trying:** explain one idea at 4 levels (a 10-year-old, a student, an engineer, an expert); a career roadmap set out as game levels with a task to clear each level; cost-saving maths with the sum on screen ("these free tools replace about X a year of paid apps"); "reply with which topic you want first" at the end of the caption and the PDF; on carousels the keyword small on every slide, not only the last; our own one-page notes per topic as a free resource.
+- **Do not copy or use:** film or superhero clips, face-swaps of real people, people-search, temporary-number or pirate-book sites, anyone's handwritten notes or scans, recruiter contact lists, and job links (they go stale in days; check the official careers page first if jobs are ever shared).
+- **Weekly rhythm:** Monday trend scout and plan; every post hook, then remix, then build; every evening replies to comments (automatic, see distribution).
+
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
