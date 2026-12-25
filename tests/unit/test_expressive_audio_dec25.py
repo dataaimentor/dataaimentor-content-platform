@@ -123,6 +123,7 @@ def test_clone_gets_the_plan_and_mood_clips_and_skips_flat_voice(tmp_path, monke
         return flat["n"] == 1          # IndicF5 comes out flat, Chatterbox doesn't
     monkeypatch.setattr(vc, "_flat", fake_flat)
     monkeypatch.setenv("VOICE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("VOICE_ENGINES", "indicf5,chatterbox")
     plan = expressive.plan_from_scenes(_scenes())
     used = vc.synthesize("x", tmp_path / "v.wav", plan=plan)
     assert used == "chatterbox" and [c[0] for c in calls] == ["indicf5", "chatterbox"]

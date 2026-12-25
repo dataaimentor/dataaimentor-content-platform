@@ -99,12 +99,16 @@ def main() -> int:
         plan = natural_plan(lesson.scenes, tail)
         (work / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
         (work / "script.txt").write_text(spoken(script), encoding="utf-8")
+        wanted = os.environ.get("SAMPLE_ENGINES", "indicf5,chatterbox")
         a = OUT / "A_indicf5_natural.wav"
         err = run("indicf5", ref, work / "plan.json", work / "script.txt", a, {})
         report["A_indicf5"] = pace(a) if not err else err
         b = OUT / "B_chatterbox_natural.wav"
-        err = run("chatterbox", ref, work / "plan.json", work / "script.txt", b, {"VOICE_CFG_WEIGHT": "0.5"})
-        report["B_chatterbox"] = pace(b) if not err else err
+        if "chatterbox" in wanted:
+            err = run("chatterbox", ref, work / "plan.json", work / "script.txt", b, {"VOICE_CFG_WEIGHT": "0.5"})
+            report["B_chatterbox"] = pace(b) if not err else err
+        else:
+            report["B_chatterbox"] = "skipped"
     made = [(p, report[k]) for p, k in ((a, "A_indicf5"), (b, "B_chatterbox")) if isinstance(report[k], dict)]
     if made:
         best, _ = min(made, key=lambda m: abs(m[1]["syllables_per_s"] - HIS_PACE))
