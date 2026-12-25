@@ -1,0 +1,42 @@
+{
+  "gpu": {},
+  "samples": [
+    {
+      "name": "data-trap",
+      "voice": "kokoro",
+      "art": [
+        "code-desk-2",
+        null,
+        "code-desk-1",
+        null,
+        null,
+        null
+      ],
+      "design": {
+        "layout": "cards",
+        "background": "dots",
+        "font_pair": "classic",
+        "transition": "zoom",
+        "caption_style": "reveal",
+        "hue_family": "h5",
+        "mood": "dark",
+        "motion": "medium",
+        "palette": {
+          "bg": "#0d2119",
+          "ink": "#f6f9f8",
+          "accent": "#f368e3"
+        }
+      },
+      "scenes": [
+        "cover",
+        "code",
+        "points",
+        "stat",
+        "code",
+        "recap"
+      ],
+      "duration": 39.91,
+      "qa_blockers": []
+    }
+  ]
+}
