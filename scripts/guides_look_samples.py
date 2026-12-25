@@ -53,7 +53,7 @@ def gpu(lessons: dict) -> dict:
         return {"skipped": "no KAGGLE_USERNAME / KAGGLE_KEY"}
     art = json.loads((ROOT / "config" / "art_library.json").read_text())
     todo = [i for i in art["items"] if not (ART_DIR / f"{i['name']}.jpg").exists()]
-    scripts = {n: " ".join(s.narration for s in l.scenes) for n, l in lessons.items()} if os.environ.get("VOICE_REF_B64") else None
+    scripts = {n: " ".join(s.narration for s in l.scenes) for n, l in lessons.items()} if os.environ.get("KAGGLE_VOICE", "on") != "off" else None
     job = kaggle.build_job(scripts, {**art, "items": todo} if todo else None, OUT / "_work")
     result = kaggle.run(job, OUT / "_gpu", OUT / "_work")
     ART_DIR.mkdir(parents=True, exist_ok=True)

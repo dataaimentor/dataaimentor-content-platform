@@ -1,5 +1,7 @@
 """Runs ON Kaggle's free GPU (25 Dec 2026). Pushed by gpu/kaggle.py with a job
 baked in: his IndicF5 voice for each script, then the art library.
+His voice clip comes from his own private Kaggle dataset and the Hugging
+Face token from Kaggle's own Secrets; neither is sent by GitHub.
 
 Writes everything to /kaggle/working, which gpu/kaggle.py downloads.
 Art model: Stable Diffusion XL base 1.0 (CreativeML Open RAIL++-M: commercial
@@ -28,26 +30,47 @@ def save():
     (W / "result.json").write_text(json.dumps(RESULT, indent=1))
 
 
+def _hf_token():
+    """HF_TOKEN from Kaggle's own Secrets (Add-ons > Secrets on this notebook)."""
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret("HF_TOKEN") or ""
+    except Exception as exc:  # noqa: BLE001
+        print("no HF_TOKEN in Kaggle Secrets:", exc, flush=True)
+        return ""
+
+
+def _ref_clip():
+    """His reference clip from his private Kaggle dataset, never sent by us."""
+    for p in sorted(Path("/kaggle/input").rglob("*")):
+        if p.suffix.lower() in (".wav", ".flac", ".m4a", ".mp3") and "voice" in str(p).lower():
+            return p
+    return None
+
+
 def voice():
     v = JOB["voice"]
-    os.environ["HF_TOKEN"] = JOB.get("hf", "")
-    os.environ["HUGGING_FACE_HUB_TOKEN"] = JOB.get("hf", "")
+    tok = _hf_token()
+    ref = _ref_clip()
+    RESULT["voice_inputs"] = {"hf_token": bool(tok), "ref_clip": ref.name if ref else None}
+    if not (tok and ref):
+        raise RuntimeError("needs HF_TOKEN in Kaggle Secrets and the voice dataset attached")
+    os.environ["HF_TOKEN"] = tok
+    os.environ["HUGGING_FACE_HUB_TOKEN"] = tok
     sh('pip install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile '
        '"transformers<4.50" "pyarrow<18"')
     sh('python -c "import torch;print(\'cuda\', torch.cuda.is_available())"')
     (W / "cli.py").write_bytes(base64.b64decode(v["cli"]))
-    (W / "ref.flac").write_bytes(base64.b64decode(v["ref"]))
     out = W / "voice"
     out.mkdir(exist_ok=True)
     for name, text in v["scripts"].items():
         (W / f"{name}.txt").write_text(text)
         t0 = time.time()
-        code = sh(f'python {W}/cli.py --mode indicf5 --ref {W}/ref.flac --out {out}/{name}.wav '
+        code = sh(f'python {W}/cli.py --mode indicf5 --ref "{ref}" --out {out}/{name}.wav '
                   f'--text-file {W}/{name}.txt --budget 2400 --max-wer {v.get("max_wer", 0.35)}')
         ok = code == 0 and (out / f"{name}.wav").exists()
         RESULT["voice"][name] = {"ok": ok, "seconds": round(time.time() - t0)}
         save()
-    (W / "ref.flac").unlink(missing_ok=True)
     (W / "cli.py").unlink(missing_ok=True)
 
 
