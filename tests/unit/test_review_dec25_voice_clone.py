@@ -74,6 +74,7 @@ def test_no_clone_env_means_kokoro(monkeypatch, tmp_path, ref_b64):
 
 
 def test_chatterbox_first(monkeypatch, tmp_path, ref_b64):
+    monkeypatch.setenv("VOICE_ENGINES", "indicf5,chatterbox,openvoice")  # opt-in since 25 Dec
     # the fake engines write a pure tone, which the flat-voice check would
     # rightly reject; these tests are about engine order only
     monkeypatch.setenv("VOICE_MIN_PITCH_SEMITONES", "0")
@@ -85,6 +86,7 @@ def test_chatterbox_first(monkeypatch, tmp_path, ref_b64):
 
 
 def test_openvoice_when_chatterbox_fails(monkeypatch, tmp_path, ref_b64):
+    monkeypatch.setenv("VOICE_ENGINES", "indicf5,chatterbox,openvoice")  # opt-in since 25 Dec
     # the fake engines write a pure tone, which the flat-voice check would
     # rightly reject; these tests are about engine order only
     monkeypatch.setenv("VOICE_MIN_PITCH_SEMITONES", "0")
@@ -131,3 +133,17 @@ def test_cli_splits_long_text():
     cli = importlib.util.module_from_spec(spec); spec.loader.exec_module(cli)
     parts = cli._sentences("One. " + "word, " * 80 + "end. Two!")
     assert parts[0] == "One." and parts[-1] == "Two!" and all(len(p) <= 262 for p in parts)
+
+
+def test_default_chain_is_indicf5_then_kokoro(monkeypatch, tmp_path):
+    """Owner, 25 Dec 2026: "Only indus is good. Then kokoro." """
+    from content_platform.renderers import voice_clone as vc
+    monkeypatch.delenv("VOICE_ENGINES", raising=False)
+    monkeypatch.setattr(vc, "prepare_reference", lambda work, *a, **k: (work / "r.wav").write_bytes(b"x") or (work / "r.wav"))
+    monkeypatch.setattr(vc, "_python_for", lambda mode: "/usr/bin/python3")
+    monkeypatch.setattr(vc, "clone_python", lambda: "/usr/bin/python3")
+    monkeypatch.setenv("VOICE_CACHE_DIR", str(tmp_path / "c"))
+    modes = []
+    monkeypatch.setattr(vc, "_run", lambda args, timeout, mode="chatterbox": modes.append(args[1]) or False)
+    assert vc.synthesize("x", tmp_path / "v.wav", kokoro=lambda t, p: None) is None   # caller uses Kokoro
+    assert modes == ["indicf5"]

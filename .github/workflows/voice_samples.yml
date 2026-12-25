@@ -25,7 +25,7 @@ jobs:
             ~/voiceclone
             ~/indicf5
             ~/.cache/huggingface
-          key: voiceclone-v2-py311
+          key: voiceclone-v4-py311
       - name: Install ffmpeg
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: pip install -r requirements.txt
@@ -40,26 +40,29 @@ jobs:
             "$HOME/voiceclone/bin/pip" install -q --no-deps "git+https://github.com/myshell-ai/OpenVoice.git@main"
             "$HOME/voiceclone/bin/pip" install -q unidecode eng_to_ipa inflect jieba pypinyin cn2an soundfile || true
           fi
-          if ! "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+          if ! "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper, datasets" 2>/dev/null; then
             rm -rf "$HOME/indicf5"
             python -m venv "$HOME/indicf5"
             "$HOME/indicf5/bin/pip" install -q --upgrade pip
             "$HOME/indicf5/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-            "$HOME/indicf5/bin/pip" install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile || echo "IndicF5 install failed: Chatterbox will speak"
+            "$HOME/indicf5/bin/pip" install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile "pyarrow<18" "transformers<4.50" || echo "IndicF5 install failed: Chatterbox will speak"
           fi
-          if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+          if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper, datasets" 2>/dev/null; then
             echo "VOICE_INDICF5_PYTHON=$HOME/indicf5/bin/python" >> "$GITHUB_ENV"
           fi
-      - name: Make SQL Trap #1 voiceover in each engine
+      - name: Make samples A, B and C of Data Trap #1 at his natural pace
         env:
           PYTHONPATH: src
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_CLONE_PYTHON: /home/runner/voiceclone/bin/python
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SAMPLE_ENGINES: indicf5   # owner: only IndicF5, then Kokoro
         run: python scripts/voice_samples.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: voice-samples
-          path: out/voice_samples/*.wav
+          path: |
+            out/voice_samples/*.wav
+            out/voice_samples/report.json
           retention-days: 1

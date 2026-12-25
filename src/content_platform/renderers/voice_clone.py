@@ -26,6 +26,10 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 CLI = Path(__file__).with_name("voice_clone_cli.py")
+# Owner, 25 Dec 2026: "Only indus is good. Then kokoro." IndicF5 in his voice
+# first, then plain Kokoro; Chatterbox and OpenVoice only when VOICE_ENGINES
+# names them (e.g. "indicf5,chatterbox,openvoice").
+DEFAULT_ENGINES = "indicf5"
 CLEAN_FILTER = ("highpass=f=80,lowpass=f=9000,afftdn=nr=14:nf=-50:tn=1,"
                 "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
                 "stop_duration=0.6:stop_threshold=-45dB,loudnorm=I=-18:TP=-1.5:LRA=11,"
@@ -201,7 +205,7 @@ def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float,
         # Order: VOICE_ENGINES (default IndicF5, then Chatterbox); OpenVoice
         # (Kokoro re-coloured) is the last clone before plain Kokoro.
         order = [e.strip() for e in os.environ.get(
-            "VOICE_ENGINES", "indicf5,chatterbox").split(",") if e.strip()]
+            "VOICE_ENGINES", DEFAULT_ENGINES).split(",") if e.strip()]
         for mode in order:
             if mode not in ("indicf5", "chatterbox") or not _python_for(mode):
                 continue
@@ -213,7 +217,7 @@ def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float,
                     continue
                 _tempo(wav_path)
                 return mode
-        if kokoro is not None:
+        if kokoro is not None and "openvoice" in order:
             base = work / "kokoro_base.wav"
             try:
                 kokoro(script, base)

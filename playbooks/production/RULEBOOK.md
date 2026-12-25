@@ -2,7 +2,7 @@
 
 - Text must fit: shorten with an ellipsis, never fail a reel for a long title and never print text outside the safe area.
 - One focal element per scene; nothing holds still longer than 6 seconds.
-- Voice: the owner's cloned voice (IndicF5, then Chatterbox, then OpenVoice), else Kokoro; a reel with no voice is never posted.
+- Voice: the owner's cloned voice by IndicF5, else Kokoro (owner, 25 Dec: Chatterbox and OpenVoice don't sound like him); a reel with no voice is never posted.
 - Free and open tools only (Pillow, ffmpeg, Kokoro, IndicF5, Chatterbox, OpenVoice); no paid APIs.
 - Contrast at least 4.5 between text and background.
 - No copyrighted art, logos or music; our own logo only.

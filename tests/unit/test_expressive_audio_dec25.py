@@ -123,6 +123,7 @@ def test_clone_gets_the_plan_and_mood_clips_and_skips_flat_voice(tmp_path, monke
         return flat["n"] == 1          # IndicF5 comes out flat, Chatterbox doesn't
     monkeypatch.setattr(vc, "_flat", fake_flat)
     monkeypatch.setenv("VOICE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("VOICE_ENGINES", "indicf5,chatterbox")
     plan = expressive.plan_from_scenes(_scenes())
     used = vc.synthesize("x", tmp_path / "v.wav", plan=plan)
     assert used == "chatterbox" and [c[0] for c in calls] == ["indicf5", "chatterbox"]
@@ -130,3 +131,21 @@ def test_clone_gets_the_plan_and_mood_clips_and_skips_flat_voice(tmp_path, monke
     assert "--plan" in args and "--ref-dir" in args
     saved = json.loads(Path(args[args.index("--plan") + 1]).read_text()) if Path(args[args.index("--plan") + 1]).exists() else None
     assert saved is None or saved[0]["emotion"] == "curious"
+
+
+def test_live_music_and_cues_are_off_until_he_picks(monkeypatch):
+    import inspect
+    from content_platform.core import pipeline
+    src = inspect.getsource(pipeline)
+    assert 'os.environ.get("BGM", "off")' in src and 'os.environ.get("SFX", "off")' in src
+
+
+def test_soft_pad_is_continuous_and_smooth():
+    from content_platform.renderers import bgm
+    x = bgm.pad(20.0, "SQLTRAP1")
+    assert x.size == int(20 * bgm.SR) and float(np.abs(x).max()) <= 0.61
+    mid = x[int(2 * bgm.SR):int(18 * bgm.SR)]
+    win = int(0.25 * bgm.SR)
+    rms = [float(np.sqrt(np.mean(mid[i:i + win] ** 2))) for i in range(0, mid.size - win, win)]
+    assert min(rms) > 0.25 * max(rms)          # never drops out between chords
+    assert float(np.abs(np.diff(mid)).max()) < 0.05   # no clicks at chord changes
