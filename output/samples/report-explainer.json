@@ -1,0 +1,40 @@
+{
+  "gpu": {},
+  "samples": [
+    {
+      "name": "explainer",
+      "voice": "kokoro",
+      "art": [
+        "database-2",
+        null,
+        "sorting-2",
+        null,
+        "database-1"
+      ],
+      "design": {
+        "layout": "editorial",
+        "background": "blobs",
+        "font_pair": "classic",
+        "transition": "wipe",
+        "caption_style": "reveal",
+        "hue_family": "h3",
+        "mood": "dark",
+        "motion": "medium",
+        "palette": {
+          "bg": "#15210d",
+          "ink": "#f7f9f6",
+          "accent": "#689df3"
+        }
+      },
+      "scenes": [
+        "cover",
+        "title",
+        "points",
+        "compare",
+        "recap"
+      ],
+      "duration": 36.88,
+      "qa_blockers": []
+    }
+  ]
+}
