@@ -33,11 +33,11 @@ def humanize(script: str, max_touches: int = 3) -> str:
     return " ".join(out)
 
 
-def humanize_scenes(scenes) -> str:
-    """Scene-aware version used by the reel: 'Okay so,' opens the second
-    scene, 'Hmm...' opens the reveal (stat) scene, 'See?' opens the fix
-    (the code scene after the reveal). Falls back to plain joining."""
-    parts, seen_stat, used = [], False, set()
+def humanize_scene_texts(scenes) -> list[tuple[str, str, str | None]]:
+    """[(spoken text, scene type, scene emotion or None)] per scene with the
+    same touches as :func:`humanize_scenes`: 'Okay so,' opens the second
+    scene, 'Hmm...' opens the reveal (stat) scene, 'See?' opens the fix."""
+    out, seen_stat, used = [], False, set()
     for i, sc in enumerate(scenes):
         text = str(getattr(sc, "narration", "") or "").strip()
         kind = getattr(sc, "type", "")
@@ -49,5 +49,11 @@ def humanize_scenes(scenes) -> str:
             text = "Hmm... " + text; used.add("reveal"); seen_stat = True
         elif seen_stat and kind in ("code", "terminal", "points") and "fix" not in used:
             text = "See? " + text; used.add("fix")
-        parts.append(text)
-    return " ".join(parts)
+        emo = getattr(sc, "emotion", None)
+        out.append((text, kind, emo if isinstance(emo, str) else None))
+    return out
+
+
+def humanize_scenes(scenes) -> str:
+    """Scene-aware version used by the reel (see humanize_scene_texts)."""
+    return " ".join(t for t, _, _ in humanize_scene_texts(scenes))

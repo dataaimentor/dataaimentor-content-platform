@@ -45,3 +45,11 @@ The owner asked for one plain-language explainer a day across all of Data & AI, 
 ## Data Trap series (08:00 IST, widened 25 Dec 2026)
 
 Owner: "we explain all things related to Data AI, not only SQL". The numbered series is now **Data Trap #N** and alternates SQL with Python, machine learning and data cleaning (`config/trap_series.json`). Every number on screen is computed by running the bug and the fix: SQL in DuckDB, Python in a fresh namespace. Add new traps in other areas (Spark, pipelines, GenAI) only when the proof can run in CI.
+
+## News-style reels (owner, 25 Dec 2026)
+
+- A funny hook about the news, our own stickers and animations (emoji, pop-in labels we draw), and a take that starts a debate.
+- The take is framed as an opinion or a question ("Hot take: ...?", "Would you trust this?"), never stated as fact.
+- Facts stay exact: name the source and the date on screen, and never exaggerate a number for the joke.
+- Never tag, mention or show another account's content unless the owner names it; never mock a real person.
+- @dataaimentor has no news slot today (08:00 Data Trap, 17:00 explainer). Use this style inside those reels when the topic is news, and ask the owner before adding a third daily slot.

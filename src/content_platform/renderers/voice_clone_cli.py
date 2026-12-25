@@ -43,7 +43,25 @@ def _write(path: Path, samples, sr: int) -> None:
     sf.write(str(path), a, sr, subtype="PCM_16")
 
 
-def chatterbox(text: str, ref: Path, out: Path, budget: float) -> None:
+# Mood -> Chatterbox expressiveness (0.5 is neutral). Kept in step with
+# content_platform/renderers/expressive.py (this worker can't import it).
+EXAGGERATION = {"excited": 0.7, "surprised": 0.65, "curious": 0.5, "serious": 0.38, "calm": 0.3}
+
+
+def _lines(text: str, plan: list | None, limit: int):
+    """[(sentence, mood or None, pause seconds)] from the plan, else the text."""
+    if not plan:
+        return [(s, None, 0.08) for s in _sentences(text, limit)]
+    out = []
+    for p in plan:
+        sents = _sentences(str(p.get("text", "")), limit)
+        for j, s in enumerate(sents):
+            last = j == len(sents) - 1
+            out.append((s, p.get("emotion"), float(p.get("pause", 0.3)) if last else 0.12))
+    return out
+
+
+def chatterbox(text: str, ref: Path, out: Path, budget: float, plan: list | None = None) -> None:
     import numpy as np
     import torch
     from chatterbox.tts import ChatterboxTTS
@@ -52,14 +70,15 @@ def chatterbox(text: str, ref: Path, out: Path, budget: float) -> None:
     model = ChatterboxTTS.from_pretrained(device="cpu")
     model.prepare_conditionals(str(ref), exaggeration=0.4)
     pieces = []
-    gap = np.zeros(int(model.sr * 0.08), dtype="float32")
-    for i, sent in enumerate(_sentences(text)):
+    for i, (sent, mood, pause) in enumerate(_lines(text, plan, 260)):
         if time.monotonic() - started > budget:
             raise TimeoutError(f"chatterbox over {budget:.0f}s budget at sentence {i}")
-        # owner: Kokoro pace is better -> lower cfg_weight speeds delivery,
-        # lower exaggeration keeps a normal, conversational tone
-        wav = model.generate(sent, exaggeration=0.4, cfg_weight=0.3, temperature=0.7)
-        pieces += [wav.squeeze(0).cpu().numpy().astype("float32"), gap]
+        # owner: Kokoro pace is better -> lower cfg_weight speeds delivery;
+        # expressiveness follows the line's mood (0.4 when there is no plan)
+        ex = EXAGGERATION.get(mood or "", 0.4)
+        wav = model.generate(sent, exaggeration=ex, cfg_weight=0.3, temperature=0.7)
+        pieces += [wav.squeeze(0).cpu().numpy().astype("float32"),
+                   np.zeros(int(model.sr * pause), dtype="float32")]
     _write(out, np.concatenate(pieces), model.sr)
 
 
@@ -110,7 +129,8 @@ def _wer(ref: str, hyp: str) -> float:
     return d[len(h)] / len(r)
 
 
-def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float) -> None:
+def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float,
+            plan: list | None = None, ref_dir: Path | None = None) -> None:
     """IndicF5 (AI4Bharat, MIT, gated on Hugging Face: needs HF_TOKEN with
     access). It needs the reference clip's words, so Whisper writes them.
     IndicF5 was trained on Indian languages, not English, so its English is
@@ -122,16 +142,32 @@ def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float) -> N
     ref_text = _transcribe(ref)
     if len(ref_text.split()) < 5:
         raise RuntimeError("could not transcribe the reference clip")
+    # Owner's per-mood clips, when recorded: IndicF5 copies the mood of the
+    # clip it hears, so each line uses the clip for its mood.
+    refs = {None: (ref, ref_text)}
+
+    def _ref_for(mood):
+        if mood in refs:
+            return refs[mood]
+        clip = ref_dir / f"ref_{mood}.wav" if ref_dir and mood else None
+        if clip and clip.exists():
+            words = _transcribe(clip)
+            refs[mood] = (clip, words) if len(words.split()) >= 5 else refs[None]
+        else:
+            refs[mood] = refs[None]
+        return refs[mood]
+
     model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
     pieces = []
-    for i, sent in enumerate(_sentences(text, limit=200)):
+    for i, (sent, mood, pause) in enumerate(_lines(text, plan, 200)):
         if time.monotonic() - started > budget:
             raise TimeoutError(f"indicf5 over {budget:.0f}s budget at sentence {i}")
-        a = model(sent, ref_audio_path=str(ref), ref_text=ref_text)
+        clip, words = _ref_for(mood)
+        a = model(sent, ref_audio_path=str(clip), ref_text=words)
         a = np.asarray(a)
         if a.dtype == np.int16:
             a = a.astype("float32") / 32768.0
-        pieces += [a.astype("float32").reshape(-1), np.zeros(int(24000 * 0.08), dtype="float32")]
+        pieces += [a.astype("float32").reshape(-1), np.zeros(int(24000 * pause), dtype="float32")]
     _write(out, np.concatenate(pieces), 24000)
     heard = _transcribe(out)
     wer = _wer(text, heard)
@@ -150,11 +186,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", type=Path, help="narration to re-colour (openvoice)")
     ap.add_argument("--budget", type=float, default=600.0)
     ap.add_argument("--max-wer", type=float, default=0.25)
+    ap.add_argument("--plan", type=Path, help="JSON [{text, emotion, pause}] per line")
+    ap.add_argument("--ref-dir", type=Path, help="folder of ref_<mood>.wav clips (indicf5)")
     a = ap.parse_args(argv)
+    import json
+    plan = json.loads(a.plan.read_text(encoding="utf-8")) if a.plan else None
     if a.mode == "indicf5":
-        indicf5(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget, a.max_wer)
+        indicf5(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget, a.max_wer, plan, a.ref_dir)
     elif a.mode == "chatterbox":
-        chatterbox(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget)
+        chatterbox(a.text_file.read_text(encoding="utf-8"), a.ref, a.out, a.budget, plan)
     else:
         openvoice(a.base, a.ref, a.out)
     return 0

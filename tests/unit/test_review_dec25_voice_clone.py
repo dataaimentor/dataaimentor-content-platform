@@ -74,6 +74,9 @@ def test_no_clone_env_means_kokoro(monkeypatch, tmp_path, ref_b64):
 
 
 def test_chatterbox_first(monkeypatch, tmp_path, ref_b64):
+    # the fake engines write a pure tone, which the flat-voice check would
+    # rightly reject; these tests are about engine order only
+    monkeypatch.setenv("VOICE_MIN_PITCH_SEMITONES", "0")
     monkeypatch.setenv("VOICE_REF_B64", ref_b64)
     monkeypatch.setenv("VOICE_CLONE_PYTHON", _fake_python(tmp_path))
     out = tmp_path / "o.wav"
@@ -82,6 +85,9 @@ def test_chatterbox_first(monkeypatch, tmp_path, ref_b64):
 
 
 def test_openvoice_when_chatterbox_fails(monkeypatch, tmp_path, ref_b64):
+    # the fake engines write a pure tone, which the flat-voice check would
+    # rightly reject; these tests are about engine order only
+    monkeypatch.setenv("VOICE_MIN_PITCH_SEMITONES", "0")
     monkeypatch.setenv("VOICE_REF_B64", ref_b64)
     monkeypatch.setenv("VOICE_CLONE_PYTHON", _fake_python(tmp_path, ("chatterbox",)))
     made = []

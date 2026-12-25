@@ -303,7 +303,8 @@ class ReelRenderer:
             try:
                 from content_platform.renderers.voice_clone import synthesize as _clone
                 from content_platform.renderers.kokoro_voice import synthesize as _kokoro_base
-                engine = _clone(script, wav_path, kokoro=_kokoro_base)
+                engine = _clone(script, wav_path, kokoro=_kokoro_base,
+                                plan=getattr(self, "voice_plan", None))
                 if engine and wav_path.exists() and wav_path.stat().st_size > 10_000:
                     logger.info("Voice: %s clone of the owner's voice.", engine)
                     self.last_voice_engine = engine
