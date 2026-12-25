@@ -45,28 +45,30 @@ def clone_python() -> str | None:
     return py if py and Path(py).exists() else None
 
 
-def prepare_reference(workdir: Path) -> Path | None:
-    """Decode VOICE_REF_B64 (or read VOICE_REF_PATH) and clean it; None if absent."""
+def prepare_reference(workdir: Path, env: str = "VOICE_REF_B64",
+                      name: str = "ref_clean.wav") -> Path | None:
+    """Decode the clip in env (or VOICE_REF_PATH for the main clip) and clean
+    it; None if absent."""
     raw_path = None
-    b64 = os.environ.get("VOICE_REF_B64", "").strip()
+    b64 = os.environ.get(env, "").strip()
     if b64:
         try:
             data = base64.b64decode(b64, validate=False)
         except (binascii.Error, ValueError) as exc:
-            logger.warning("VOICE_REF_B64 is not valid base64 (%s).", exc)
+            logger.warning("%s is not valid base64 (%s).", env, exc)
             return None
         if len(data) < 2_000:
-            logger.warning("VOICE_REF_B64 is too short to be a voice clip.")
+            logger.warning("%s is too short to be a voice clip.", env)
             return None
-        raw_path = workdir / "ref_raw.bin"
+        raw_path = workdir / f"{name}.raw"
         raw_path.write_bytes(data)
-    elif os.environ.get("VOICE_REF_PATH"):
+    elif env == "VOICE_REF_B64" and os.environ.get("VOICE_REF_PATH"):
         raw_path = Path(os.environ["VOICE_REF_PATH"])
         if not raw_path.exists():
             return None
     else:
         return None
-    ref = workdir / "ref_clean.wav"
+    ref = workdir / name
     proc = subprocess.run([_ffmpeg(), "-v", "error", "-y", "-i", str(raw_path), "-ac", "1",
                            "-af", CLEAN_FILTER, "-ar", "24000", str(ref)],
                           capture_output=True, text=True, timeout=120)
@@ -76,6 +78,31 @@ def prepare_reference(workdir: Path) -> Path | None:
         logger.warning("Voice reference could not be cleaned: %s", proc.stderr[-300:])
         return None
     return ref
+
+
+def prepare_emotion_refs(workdir: Path) -> Path | None:
+    """Clean the owner's per-mood clips (VOICE_REF_EXCITED_B64, ..._CURIOUS_,
+    ..._CALM_, ..._SURPRISED_, ..._SERIOUS_) into workdir/refs/ref_<mood>.wav.
+    Returns the folder when at least one exists (IndicF5 then switches clip
+    line by line), else None and the main clip is used for every line."""
+    from content_platform.renderers.expressive import EMOTIONS
+    folder = workdir / "refs"
+    folder.mkdir(exist_ok=True)
+    found = 0
+    for emo in EMOTIONS:
+        if prepare_reference(folder, f"VOICE_REF_{emo.upper()}_B64", f"ref_{emo}.wav"):
+            found += 1
+    return folder if found else None
+
+
+def _flat(path: Path) -> bool:
+    """True when the made voice is monotone (owner: never robotic)."""
+    try:
+        from content_platform.renderers.prosody import is_monotone
+        minimum = float(os.environ.get("VOICE_MIN_PITCH_SEMITONES", "1.0") or 1.0)
+        return is_monotone(path, _ffmpeg(), minimum)
+    except Exception:  # noqa: BLE001 - an unmeasurable voice is not rejected
+        return False
 
 
 def _python_for(mode: str) -> str | None:
@@ -114,7 +141,7 @@ def _run(args: list[str], timeout: float, mode: str = "chatterbox") -> bool:
     return True
 
 
-def synthesize(script: str, wav_path: Path, kokoro=None) -> str | None:
+def synthesize(script: str, wav_path: Path, kokoro=None, plan: list | None = None) -> str | None:
     """Write wav_path in his voice. Returns the engine used, or None.
 
     kokoro(text, path) makes the base narration for the OpenVoice fallback."""
@@ -127,20 +154,22 @@ def synthesize(script: str, wav_path: Path, kokoro=None) -> str | None:
     import shutil
     cache_dir = Path(os.environ.get("VOICE_CACHE_DIR")
                      or Path(tempfile.gettempdir()) / "voice-clone-cache")
-    key = hashlib.sha256(script.encode("utf-8")).hexdigest()[:16]
+    import json as _json
+    key = hashlib.sha256((script + _json.dumps(plan or [], sort_keys=True)).encode("utf-8")).hexdigest()[:16]
     for engine in ("indicf5", "chatterbox", "openvoice"):
         hit = cache_dir / f"{key}.{engine}.wav"
         if hit.exists() and hit.stat().st_size > 10_000:
             shutil.copyfile(hit, wav_path)
             return engine
-    used = _synthesize_uncached(script, wav_path, kokoro, budget)
+    used = _synthesize_uncached(script, wav_path, kokoro, budget, plan)
     if used and wav_path.exists():
         cache_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(wav_path, cache_dir / f"{key}.{used}.wav")
     return used
 
 
-def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float) -> str | None:
+def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float,
+                         plan: list | None = None) -> str | None:
     with tempfile.TemporaryDirectory(prefix="voice-") as tmp:
         work = Path(tmp)
         ref = prepare_reference(work)
@@ -154,6 +183,21 @@ def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float) -> 
             text = script
         text_file = work / "script.txt"
         text_file.write_text(text, encoding="utf-8")
+        extra: list[str] = []
+        if plan:
+            # One mood and pause per line (owner: expressive, never robotic).
+            import json as _json
+            try:
+                from content_platform.renderers.kokoro_voice import spoken as _sp
+            except Exception:  # noqa: BLE001
+                _sp = str
+            plan_file = work / "plan.json"
+            plan_file.write_text(_json.dumps([{**p, "text": _sp(p["text"])} for p in plan]),
+                                 encoding="utf-8")
+            extra = ["--plan", str(plan_file)]
+            refs = prepare_emotion_refs(work)
+            if refs is not None:
+                extra += ["--ref-dir", str(refs)]
         # Order: VOICE_ENGINES (default IndicF5, then Chatterbox); OpenVoice
         # (Kokoro re-coloured) is the last clone before plain Kokoro.
         order = [e.strip() for e in os.environ.get(
@@ -162,7 +206,11 @@ def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float) -> 
             if mode not in ("indicf5", "chatterbox") or not _python_for(mode):
                 continue
             if _run(["--mode", mode, "--ref", str(ref), "--text-file", str(text_file),
-                     "--out", str(wav_path), "--budget", str(budget)], budget + 240, mode):
+                     "--out", str(wav_path), "--budget", str(budget), *extra], budget + 240, mode):
+                if _flat(wav_path):
+                    logger.warning("%s voice came out flat (monotone); trying the next engine.", mode)
+                    wav_path.unlink(missing_ok=True)
+                    continue
                 _tempo(wav_path)
                 return mode
         if kokoro is not None:
@@ -174,5 +222,9 @@ def _synthesize_uncached(script: str, wav_path: Path, kokoro, budget: float) -> 
                 return None
             if _run(["--mode", "openvoice", "--ref", str(ref), "--base", str(base),
                      "--out", str(wav_path)], 600):
+                if _flat(wav_path):
+                    logger.warning("OpenVoice came out flat (monotone); using Kokoro.")
+                    wav_path.unlink(missing_ok=True)
+                    return None
                 return "openvoice"
     return None

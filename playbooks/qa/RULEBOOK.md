@@ -9,3 +9,5 @@
 ## Added 25 Dec 2026 (reference creator analysis)
 
 - Block a reel whose claim or link can't be checked, or whose text is cut off in any scene's first, middle or last frame.
+
+- Block a voice that sounds flat (pitch spread under 1 semitone) or a sound effect that isn't in the sound library with a CC0, royalty-free or self-made licence.

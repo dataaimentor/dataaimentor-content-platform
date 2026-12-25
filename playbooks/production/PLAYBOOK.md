@@ -30,3 +30,11 @@ Updated 2026-12-25 from 51 measured reels (medians over the last 14).
 - Next hook pattern: versus (from own analytics).
 - Killed patterns (3 weak reels in a row): number, question.
 <!-- latest-numbers:end -->
+
+## Sound like him explaining (owner, 25 Dec 2026)
+
+- Write narration the way he talks: short spoken sentences, contractions, one idea per line, a small "Okay so," or "Hmm..." where a person would think out loud.
+- Every line has a mood: excited (hook, call to action), curious (questions), surprised (the reveal), serious (warnings, traps), calm (the fix, step-by-step). The script agent may set `emotion` on a scene; otherwise `renderers/expressive.py` tags it.
+- Pauses are uneven on purpose: longer after a question and right before the reveal, short inside an explanation. Never one fixed gap.
+- Cloned voice: Chatterbox gets more expressiveness on excited and surprised lines and less on calm ones. IndicF5 switches to his clip for that mood when he has recorded one (secrets VOICE_REF_EXCITED_B64, VOICE_REF_CURIOUS_B64, VOICE_REF_CALM_B64, VOICE_REF_SURPRISED_B64, VOICE_REF_SERIOUS_B64); until then it uses his main clip for every line.
+- Sound under the reel: our own synthesised music bed, ducked under the voice; a whoosh on each scene change, a pop on key lines, one reaction sound at the reveal, a chime on the fix. `SFX=off` removes the cues, `BGM=off` the music, `VOICE_EXPRESSIVE=off` the per-line moods.

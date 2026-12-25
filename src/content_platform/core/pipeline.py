@@ -468,15 +468,33 @@ class ContentPipeline:
                     # 25 Dec 2026 (owner): sound like a person explaining:
                     # small pauses/fillers in the spoken text only.
                     spoken_script = script
+                    _tail = f"Follow @dataaimentor. Comment {lesson.keyword} for the free PDF."
+                    _plan = None
+                    self.reel_renderer.voice_plan = None
                     if os.environ.get("VOICE_HUMANIZE", "on") != "off":
                         from content_platform.renderers.humanize import humanize_scenes
-                        spoken_script = (humanize_scenes(lesson.scenes)
-                                         + f" Follow @dataaimentor. Comment {lesson.keyword} for the free PDF.")
+                        spoken_script = humanize_scenes(lesson.scenes) + " " + _tail
+                        # 25 Dec 2026 (owner): a mood and a pause for every line.
+                        if os.environ.get("VOICE_EXPRESSIVE", "on") != "off":
+                            from content_platform.renderers.expressive import plan_from_scenes
+                            _plan = plan_from_scenes(lesson.scenes, tail=_tail)
+                            self.reel_renderer.voice_plan = _plan
+                            spec["voice_plan"] = [{"emotion": p["emotion"], "pause": p["pause"]}
+                                                  for p in _plan]
                     audio = self.reel_renderer._synthesize_audio(
                         spoken_script, attempt_dir / "voice.mp3",
                         fallback_duration=max(30.0, len(lesson.scenes) * 5.0))
                     if not audio.exists() or audio.stat().st_size < 10_000:
                         raise RuntimeError("guides-lesson voice audio missing/small (fail-closed)")
+                    try:  # owner: never robotic; clone engines that come out flat are already skipped
+                        from content_platform.renderers.prosody import pitch_spread
+                        from content_platform.utils.ffmpeg_bin import ffmpeg as _ffp
+                        spec["voice_pitch_spread"] = pitch_spread(audio, _ffp())
+                        if spec["voice_pitch_spread"] is not None and spec["voice_pitch_spread"] < 1.0:
+                            model_warnings.append(
+                                f"voice sounds flat (pitch spread {spec['voice_pitch_spread']} semitones)")
+                    except Exception:  # noqa: BLE001
+                        pass
                     if os.environ.get("BGM", "on") != "off":
                         # Our own synthesised music bed, ducked under the voice.
                         try:
@@ -488,6 +506,25 @@ class ContentPipeline:
                             model_warnings.append(f"background music skipped: {_bexc}")
                     dur = self.reel_renderer._probe_duration(audio) or len(lesson.scenes) * 5.0
                     scene_seconds = max(3.5, (dur - 2.0) / max(1, len(lesson.scenes)))  # minus 1s poster + 1s outro
+                    if _plan and os.environ.get("SFX", "on") != "off":
+                        # Whoosh on scene changes, pop on key lines, one reaction
+                        # sound at the reveal, a chime on the fix: all CC0 or
+                        # synthesised by us (sfx_library.py), quiet under the voice.
+                        try:
+                            from content_platform.renderers import sfx_library as _sfx
+                            from content_platform.renderers.audio_mixer import mix_audio
+                            from content_platform.utils.ffmpeg_bin import ffmpeg as _ff
+                            _secs = [scene_seconds] * len(lesson.scenes)
+                            _cues = _sfx.cues_for(_plan[:len(lesson.scenes)], _secs, lead=1.0,
+                                                  reaction="dun_dun" if spec.get("simple_explainer") else "boom")
+                            _dir = _sfx.materialise([c.name for c in _cues], attempt_dir / "sfx")
+                            _mixed = mix_audio(_ff(), audio, _cues, _dir, attempt_dir / "voice_sfx.m4a",
+                                               total_duration=dur)
+                            if Path(_mixed) != Path(audio):
+                                audio = Path(_mixed)
+                                spec["sfx_cues"] = [(round(c.time_sec, 2), c.name) for c in _cues]
+                        except Exception as _sexc:  # noqa: BLE001 - voice + music is fine
+                            model_warnings.append(f"sound effects skipped: {_sexc}")
                     if spec.get("simple_explainer"):
                         from content_platform.explainer.render import render as _gl_render  # noqa: F811
                     meta = _gl_render(lesson, attempt_dir, audio,

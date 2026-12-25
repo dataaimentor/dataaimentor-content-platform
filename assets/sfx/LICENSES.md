@@ -30,3 +30,15 @@ Note: the MP3 binaries are not committed (text-only push path); at render
 time `audio_mixer.ensure_sfx` synthesises equivalent cues procedurally with
 FFmpeg lavfi when the files are absent. Dropping the CC0 MP3s above into this
 directory overrides the synthesised versions automatically.
+
+## Self-made reaction sounds (25 Dec 2026)
+
+`src/content_platform/renderers/sfx_library.py` synthesises these at render
+time with numpy, so no recording of anyone else is used: faaah, bruh, boom,
+sad_trombone, buzzer, correct, record_scratch, dun_dun, crickets, tada. They
+are sound-alikes made from sine waves, noise and simple vowel filters, and are
+ours to use.
+
+To add a downloaded sound, put the file here and list it in `library.json` as
+`{"name": {"file": "x.mp3", "licence": "CC0", "source": "<page>", "tags": ["reaction"]}}`.
+Entries whose licence isn't CC0, royalty-free or self-made are ignored.

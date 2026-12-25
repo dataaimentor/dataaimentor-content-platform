@@ -11,3 +11,7 @@
 
 - Change the visual every 3 to 6 seconds; one accent colour per frame; headline under 8 words.
 - Elements animate in under a second with ease-out; frame 0 is never blank.
+
+- Never robotic: a clone engine whose voice comes out flat (pitch spread under 1 semitone) is skipped for the next engine.
+- Sound effects only from `renderers/sfx_library.py`: our own synthesised sounds or CC0 files listed in assets/sfx. Never ripped film, TV, song or meme audio; never a famous voice line.
+- At most one reaction sound per reel, at the punchline or reveal; cues stay at least 16 dB under the voice.
