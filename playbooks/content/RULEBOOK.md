@@ -11,3 +11,9 @@
 ## No other accounts (owner rule, 25 Dec 2026)
 
 Never tag, mention, @ or involve any other account in a post, caption, reply, comment, cross-post, PDF or reel, unless the owner names that account himself. Our own handles (@dataaimentor, @dataainews) are the only ones allowed. Replies carry no @names and no "tag a friend" prompts; `community/auto_reply.mention_free` strips any other handle before anything is sent or cross-posted. Collab ideas stay as private notes in `COLLABS.md`; nobody is contacted.
+
+## Added 25 Dec 2026 (reference creator analysis)
+
+- Never run the same script twice in a row; reuse a winner's structure with a fresh example and new words.
+- Hooks come from `HOOKS.md` patterns or our own; "personal result", "friend's result" and "exact result" hooks only when the result is real and measured.
+- Every reel teaches something on its own; the keyword PDF is a bonus, not the payoff.

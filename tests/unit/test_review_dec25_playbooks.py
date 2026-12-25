@@ -42,3 +42,24 @@ def test_numbers_block_replaced_not_duplicated(tmp_path, monkeypatch):
     assert "keep me" in text and "two" in text and "one" not in text
     assert text.count(pb.NUMBERS_START) == 1
     assert not pb.write_numbers("qa", "two")
+
+
+def test_manager_reads_own_department_first():
+    """25 Dec 2026: managers read every book, but the preamble is cut at its
+    limit, so their own department's rules must come first."""
+    from content_platform import playbooks as p
+    for agent, dept in (("hook_agent", "content"), ("visual_director", "production"),
+                        ("frame_qa_critic", "qa")):
+        if not p.is_manager(agent):
+            continue
+        assert p.readable_departments(agent)[0] == dept
+        assert f"[{dept} rules]" in p.prompt_preamble(agent).split("\n")[1]
+
+
+def test_linktree_lessons_are_in_the_books():
+    from pathlib import Path
+    hooks = Path("playbooks/content/HOOKS.md").read_text()
+    assert hooks.count("\n| ") >= 22  # header + 21 patterns
+    assert "@" not in hooks.replace("@dataaimentor", "")  # no other account named
+    prod = Path("playbooks/production/PLAYBOOK.md").read_text()
+    assert "every 3 to 6 seconds" in prod

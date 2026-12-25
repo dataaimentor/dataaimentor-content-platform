@@ -15,3 +15,19 @@ Free, maintained agent skill collections checked on 25 Dec 2026. We don't copy t
 | Analytics | `analytics-and-reporting`, `experimentation-and-ab-testing` (social-media-skills/skills) | MIT | Judge by watch time, saves and follows per reel, change one thing at a time, never invent a number. |
 
 Not used: NVIDIA skills (CUDA, robotics, speech for coding agents; nothing for content), NemoClaw (needs an always-on RTX/DGX machine, not GitHub Actions).
+
+## Skill repos named in the reference creator's guides (checked 25 Dec 2026)
+
+Named in the owner's analysis doc. Checked from each repo's page (licence, files, whether it needs an account, a key or payment, and whether it acts on Instagram). Nothing from them is installed or copied into this repo; the rules we took are in the department books, in our own words.
+
+| Repo | Licence | What it is | Verdict |
+|---|---|---|---|
+| heygen-com/hyperframes | Apache-2.0 | HTML/CSS/JS to MP4 renderer; local CLI, Node 22 + ffmpeg + headless Chrome; HeyGen account only for its hosted studio | Free locally; a possible future renderer, not adopted (Pillow + ffmpeg stays) |
+| lottiefiles/motion-design-skill | MIT | Markdown-only motion principles (timing, easing, choreography) | Rules folded into `production/PLAYBOOK.md` (under-1 s ease-out entrances) |
+| blader/humanizer | MIT | Skill that rewrites AI-sounding text; also ships scripts | Rules folded into the caption rules in `content/PLAYBOOK.md`; scripts not used |
+| Jakeschincariol/instagram-agent-skill | MIT | Instagram writing skills plus small local Python tools (hook scorer, caption lint); says it never posts or logs in | Patterns noted; its hook scorer is weak at picking winners by its own README, so not used |
+| coreyhaines31/marketingskills | see repo | Copywriting, social, content-strategy skills | Already listed above |
+| anthropics/skills | Apache-2.0 for most | canvas-design, theme-factory, skill-creator | Already listed above |
+| remotion-dev/skills | see repo | Remotion video skills | Already listed above |
+
+Before anyone installs one of these for local agent work, read its scripts first; none may post, like, follow or DM from our account.

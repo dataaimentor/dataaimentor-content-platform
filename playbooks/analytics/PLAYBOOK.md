@@ -8,6 +8,14 @@
 ## How numbers flow
 ingest -> data/registry/analytics_history.json -> hook pattern weights (live_wiring) -> scripts/update_playbooks.py -> every PLAYBOOK.md "Latest numbers".
 
+## What to measure (25 Dec 2026)
+
+Source: the owner's analysis of a reference creator and his free-guide library (Claude Doc "Reference creator breakdown and dataaitelugu playbook", 25 Dec 2026), rewritten in English for @dataaimentor. Borrow structures, never words, visuals or notes; never name or tag the creator.
+
+- **Comments as a share of plays:** the reference creator's breakouts ran at about 3 to 4.5%, his normal reels 2 to 3%. Track ours per reel next to skip rate and watch time.
+- DMs sent, PDF downloads and Gumroad sales per keyword.
+- Weekly audit input for research: last 30 posts by hook pattern and format against reach, saves, shares and new followers.
+
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
