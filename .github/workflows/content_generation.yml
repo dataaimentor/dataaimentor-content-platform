@@ -183,8 +183,11 @@ jobs:
         if: always()
         with:
           name: generated-content-preview
+          # Only what he needs to judge the reel (25 Dec 2026): the uploaded
+          # folders held every render attempt's frames and the whole archive (2.3 GB).
           path: |
-            output/storage/
-            output/reel/
-            archive/
+            output/reel/**/*.mp4
+            output/reel/**/cover*.jpg
+            output/reel/**/voice.wav
             /tmp/pipeline-result.json
+          retention-days: 3
