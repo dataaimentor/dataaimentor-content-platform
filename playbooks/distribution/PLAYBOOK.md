@@ -11,8 +11,8 @@
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
-Updated 2026-12-24 from 48 measured reels (medians over the last 14).
-- Median views 112.0, skip rate 92.7%, average watch 2.1 s; 8 saves and 2 comments in total.
-- Next hook pattern: number (from competitor outliers).
-- Killed patterns (3 weak reels in a row): statement.
+Updated 2026-12-25 from 51 measured reels (medians over the last 14).
+- Median views 74.0, skip rate 91.1%, average watch 2.4 s; 6 saves and 0 comments in total.
+- Next hook pattern: versus (from own analytics).
+- Killed patterns (3 weak reels in a row): number, question.
 <!-- latest-numbers:end -->

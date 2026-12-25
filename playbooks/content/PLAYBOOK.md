@@ -12,11 +12,11 @@
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
-Updated 2026-12-24 from 48 measured reels (medians over the last 14).
-- Median views 112.0, skip rate 92.7%, average watch 2.1 s; 8 saves and 2 comments in total.
-- Next hook pattern: number (from competitor outliers).
-- Killed patterns (3 weak reels in a row): statement.
-- Longest-watched recent reels: statement 24.9 s (35.0 views) https://www.instagram.com/reel/DhSmOfHBxwa/; statement 5.4 s (39.0 views) https://www.instagram.com/reel/DhS5MspB9nN/; statement 4.4 s (153.0 views) https://www.instagram.com/reel/DhA3ZErO3t7/
+Updated 2026-12-25 from 51 measured reels (medians over the last 14).
+- Median views 74.0, skip rate 91.1%, average watch 2.4 s; 6 saves and 0 comments in total.
+- Next hook pattern: versus (from own analytics).
+- Killed patterns (3 weak reels in a row): number, question.
+- Longest-watched recent reels: statement 12.3 s (70.0 views) https://www.instagram.com/reel/DhSmOfHBxwa/; negative 5.8 s (22.0 views) https://www.instagram.com/reel/DhW0R79u9iO/; number 4.2 s (223.0 views) https://www.instagram.com/reel/DhDbK-4B5nv/
 <!-- latest-numbers:end -->
 
 ## Simple explainers (17:00 IST, added 25 Dec 2026)
