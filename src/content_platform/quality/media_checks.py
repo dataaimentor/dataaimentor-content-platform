@@ -57,6 +57,15 @@ def check_pdf_media(pdf_path: Path, rules: dict[str, Any]) -> list[str]:
         blockers.append(f"PDF size {len(raw)} bytes is below minimum {min_bytes} bytes.")
     if not raw.startswith(b"%PDF-"):
         blockers.append("Generated file does not have a valid %PDF- header.")
+    # Owner's rule (25 Dec 2026): logo on the cover and the last page,
+    # clickable links to our Instagram accounts and a follow line.
+    try:
+        from content_platform.lead_magnet.premium_pdf import brand_problems
+        # Clickable account links are readable in any PDF; the logo and follow
+        # line are checked where each builder draws them (Chromium compresses text).
+        blockers += [f"PDF brand rule: {p}" for p in brand_problems(raw) if p.startswith("no clickable")]
+    except ImportError:
+        pass
     return blockers
 
 

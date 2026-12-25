@@ -19,7 +19,12 @@ def enabled() -> bool:
 
 
 def load(path: Path = CONFIG) -> list[dict]:
-    return json.loads(path.read_text(encoding="utf-8"))["explainers"]
+    """Explainers, plus the build-and-earn explainers for the default file."""
+    items = json.loads(path.read_text(encoding="utf-8"))["explainers"]
+    if path == CONFIG:
+        from content_platform import build_earn
+        items = items + build_earn.explainers()
+    return items
 
 
 def by_title(title: str, items: list[dict] | None = None) -> dict | None:
@@ -27,10 +32,15 @@ def by_title(title: str, items: list[dict] | None = None) -> dict | None:
     return next((e for e in (items or load()) if e["title"].casefold() == t), None)
 
 
-def next_explainer(existing_items: list[dict[str, Any]], items: list[dict] | None = None) -> dict | None:
-    used = {str(i.get("topic", "")).strip().casefold() for i in existing_items}
-    return next((e for e in sorted(items or load(), key=lambda e: e["n"])
-                 if e["title"].casefold() not in used), None)
+def next_explainer(existing_items: list[dict[str, Any]], items: list[dict] | None = None,
+                   share: float | None = None) -> dict | None:
+    """Next unused explainer for 17:00; about 1 in 3 is a build-and-earn one."""
+    from content_platform import build_earn
+    used_titles = {str(i.get("topic", "")).strip().casefold() for i in existing_items}
+    pool = items or load()
+    unused = [e for e in pool if e["title"].casefold() not in used_titles]
+    used = [e for e in pool if e["title"].casefold() in used_titles]
+    return build_earn.pick(unused, used, build_earn.share() if share is None else share)
 
 
 def build(entry: dict, keyword: str | None = None) -> ExplainerSpec:

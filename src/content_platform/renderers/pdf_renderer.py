@@ -78,6 +78,15 @@ class PDFRenderer:
             "{{SUMMARY_HTML}}": "",
             "{{REFERENCES_HTML}}": "",
         }
+        # Owner (25 Dec 2026): every book has our logo on the cover and the
+        # last page, clickable links to our Instagram accounts and a follow line.
+        import base64
+        from content_platform.lead_magnet.premium_pdf import FOLLOW_ACCOUNTS, LOGO
+        replacements["{{LOGO_SRC}}"] = ("data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
+                                        if LOGO.exists() else "")
+        replacements["{{FOLLOW_LINKS}}"] = "".join(
+            f"<p><a href='{html.escape(url)}'><strong>{html.escape(h)}</strong></a> · {html.escape(w)}</p>"
+            for h, w, url in FOLLOW_ACCOUNTS)
         rendered = template
         for key, val in replacements.items():
             rendered = rendered.replace(key, val)
@@ -87,6 +96,8 @@ class PDFRenderer:
         """Render GuideSpec to output_pdf."""
         output_pdf.parent.mkdir(parents=True, exist_ok=True)
         html_content = self.render_html(spec)
+        if "{{LOGO_SRC}}" in html_content or 'src=""' in html_content or "instagram.com" not in html_content:
+            raise ValueError("guide PDF fails the brand rule: logo or Instagram links missing")
         html_file = output_pdf.with_suffix(".html")
         html_file.write_text(html_content, encoding="utf-8")
 

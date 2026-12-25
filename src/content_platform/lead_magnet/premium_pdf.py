@@ -100,11 +100,31 @@ BOXES = {  # meaning colours only inside meaning boxes
     "warn": ((253, 236, 236), (180, 35, 24), "Watch out"),
 }
 INSTAGRAM_URL = "https://www.instagram.com/dataaimentor/"
+NEWS_URL = "https://www.instagram.com/dataainews/"
 GUMROAD_URL = "https://dataaimentor.gumroad.com/"
-FOLLOW_ACCOUNTS = [  # (handle, where, clickable link or None)
+FOLLOW_ACCOUNTS = [  # (handle, where, clickable link); owner: every account clickable
     ("@dataaimentor", "Instagram · Facebook · Threads  ·  tap to follow", INSTAGRAM_URL),
-    ("@dataainews", "Daily Data & AI news on Instagram", None),
+    ("@dataainews", "Daily Data & AI news on Instagram  ·  tap to follow", NEWS_URL),
 ]
+FOLLOW_LINE = "FOLLOW OUR ACCOUNTS"
+
+
+def brand_problems(pdf: bytes) -> list[str]:
+    """Owner's standing rule (25 Dec 2026) for every book and guide PDF: a
+    cover with our small logo, a last page with our logo, clickable links to
+    our Instagram accounts and a follow line. Returns what's missing."""
+    import re
+    probs = []
+    uris = set(re.findall(rb"/URI\s*\(([^)]*)\)", pdf))
+    for handle, _, url in FOLLOW_ACCOUNTS:
+        if url.encode() not in uris:
+            probs.append(f"no clickable link to {handle}")
+    if b"BRAND logo-cover logo-closing" not in pdf:
+        probs.append("logo missing on the cover or the last page")
+    text = pdf.upper()
+    if b"FOLLOW" not in text:
+        probs.append("no follow line")
+    return probs
 
 
 def _s(v: float) -> int:
@@ -272,7 +292,7 @@ class Page:
 
     def logo(self, x, y, size):
         if not LOGO.exists():
-            return
+            raise FileNotFoundError(f"logo missing: {LOGO}")  # owner: every book carries our logo
         lg = Image.open(LOGO).convert("RGBA")
         lg = lg.resize((_s(size), _s(size)), Image.LANCZOS)
         self.im.paste(lg, (_s(x), _s(y)), lg)
@@ -366,7 +386,7 @@ def _hero_pipeline(p: Page, nodes: list[str], y0: float) -> None:
 
 
 def cover(title: str, keyword: str, category: str, promise: str, chips: list[str],
-          n_pages: int, n_sections: int) -> Image.Image:
+          n_pages: int, n_sections: int, action: bool = False, has_code: bool = True) -> Image.Image:
     p = Page(NAVY)
     p.backdrop()
     p.logo(M, 64, 112)
@@ -378,7 +398,8 @@ def cover(title: str, keyword: str, category: str, promise: str, chips: list[str
     p.text(BASE_W - M - pw / 2, 111, pill, "bold", 18, PERI_SOFT, anchor="mm")
     _hero(p, chips, 236)
     y = 500
-    p.tracked(M, y, "FIELD GUIDE FOR DATA ENGINEERS", "bold", 20, PERI, 0.28)
+    p.tracked(M, y, "A GUIDE YOU CAN USE TODAY" if action else "FIELD GUIDE FOR DATA ENGINEERS",
+              "bold", 20, PERI, 0.28)
     y += 52
     t = re.sub(r"\s+Guide$", "", title).strip()
     lines = wrap_plain(t, "xbold", 100, BASE_W - 2 * M)
@@ -391,7 +412,9 @@ def cover(title: str, keyword: str, category: str, promise: str, chips: list[str
     for ln in wrap_plain(promise, "semi", 34, BASE_W - 2 * M)[:3]:
         p.text(M, y, ln, "semi", 34, TEXT_SOFT); y += 48
     y += 24
-    proof = f"{n_pages} pages  ·  {n_sections} sections  ·  code you can run  ·  interview questions"
+    proof = (f"{n_pages} pages  ·  checklist first  ·  step by step" + ("  ·  code you can run" if has_code else "")
+             if action else
+             f"{n_pages} pages  ·  {n_sections} sections  ·  code you can run  ·  interview questions")
     p.text(M, y, proof, "mono", 18, PERI); y += 50
     cx = M
     for c in [_short(c, 22) for c in chips[:5]]:
@@ -415,7 +438,7 @@ def cover(title: str, keyword: str, category: str, promise: str, chips: list[str
     return p.im
 
 
-def contents(title: str, heads: list[tuple[str, int]], total: int) -> Image.Image:
+def contents(title: str, heads: list[tuple[str, int]], total: int, action: bool = False) -> Image.Image:
     p = Page()
     _running_header(p, title, "Contents", 2, total)
     p.text(M, 170, "What's inside", "xbold", 58, INK)
@@ -434,9 +457,12 @@ def contents(title: str, heads: list[tuple[str, int]], total: int) -> Image.Imag
     p.rect(M, by, BASE_W - 2 * M, 220, TINT, r=20)
     p.rect(M, by, 8, 220, VIOLET)
     p.text(M + 34, by + 28, "How to use this guide", "xbold", 28, NAVY)
-    tips = ["Read one section a day. Each one fits on a page.",
-            "Run every code block and change one input before you move on.",
-            "Answer the interview tips out loud, with a real story from your work."]
+    tips = (["Do the checklist first. It fits in one sitting.",
+             "Read the steps when you get stuck on one item.",
+             "Come back in 7 days and tick off what you did."] if action else
+            ["Read one section a day. Each one fits on a page.",
+             "Run every code block and change one input before you move on.",
+             "Answer the interview tips out loud, with a real story from your work."])
     for i, t in enumerate(tips):
         p.text(M + 34, by + 82 + i * 42, f"{i + 1}", "mono", 20, VIOLET)
         p.text(M + 66, by + 80 + i * 42, t, "medium", 21, INK)
@@ -588,16 +614,16 @@ def flow_pages(title: str, secs, start_no: int, total: int):
     return [pg.im for pg, _ in pages], heads
 
 
-def closing(keyword: str, total: int) -> Image.Image:
+def closing(keyword: str, total: int, line: str = "Now run the code once, then teach it to someone.") -> Image.Image:
     p = Page(NAVY)
     p.backdrop()
     p.logo(BASE_W / 2 - 150, 150, 300)
     p.text(BASE_W / 2, 520, "You made it to the end.", "xbold", 54, PAPER, anchor="ma")
-    p.text(BASE_W / 2, 592, "Now run the code once, then teach it to someone.", "medium", 25,
+    p.text(BASE_W / 2, 592, line, "medium", 25,
            PERI_SOFT, anchor="ma")
     y = 690
     p.rect(M, y, BASE_W - 2 * M, 330, NAVY_2, r=24)
-    p.tracked(M + 40, y + 34, "FOLLOW OUR ACCOUNTS", "bold", 20, PERI, 0.28)
+    p.tracked(M + 40, y + 34, FOLLOW_LINE, "bold", 20, PERI, 0.28)
     for i, (handle, where, url) in enumerate(FOLLOW_ACCOUNTS):
         yy = y + 96 + i * 104
         p.text(M + 40, yy, handle, "xbold", 40, PAPER)
@@ -615,14 +641,18 @@ def closing(keyword: str, total: int) -> Image.Image:
 
 
 def build_premium_pdf(title: str, keyword: str, sections: list[tuple[str, list[str]]],
-                      category: str = "Data Engineering", chips: list[str] | None = None) -> bytes:
+                      category: str = "Data Engineering", chips: list[str] | None = None,
+                      promise: str | None = None) -> bytes:
     apply_theme(pick_theme(f"{keyword}|{title}"))
     secs = [(h, items) for h, items in blocks(sections) if items]
     concepts = [_clean(c) for c in (chips or []) if 1 < len(_clean(c)) <= 26][:5]
-    promise = ""
+    action = bool(secs) and secs[0][0].lower().startswith("do this today")
+    has_code = any(kind == "code" for _, items in secs for kind, _ in items)
+    promise = promise or ""
     for h, items in secs:
         for kind, text in items:
-            if not promise and kind == "p":
+            if not promise and kind == "p" and not text.lstrip().startswith("[ ]") \
+                    and not h.lower().startswith("do this today"):
                 promise = text
             if kind == "bullet" and len(concepts) < 5 and not chips:
                 lead = text.split(":")[0]
@@ -633,12 +663,14 @@ def build_premium_pdf(title: str, keyword: str, sections: list[tuple[str, list[s
     body, heads = flow_pages(title, secs, 3, 99)
     total = 3 + len(body)
     body, heads = flow_pages(title, secs, 3, total)
-    pages = [cover(title, keyword, category, promise, concepts, total, len(secs)),
-             contents(title, heads, total)] + body + [closing(keyword, total)]
-    return write_pdf(pages, title)
+    end_line = ("Now do step 1 today, then come back for step 2." if action and not has_code
+                else "Now run the code once, then teach it to someone.")
+    pages = [cover(title, keyword, category, promise, concepts, total, len(secs), action, has_code),
+             contents(title, heads, total, action)] + body + [closing(keyword, total, end_line)]
+    return write_pdf(pages, title, brand=True)
 
 
-def write_pdf(images: list[Image.Image], title: str = "") -> bytes:
+def write_pdf(images: list[Image.Image], title: str = "", brand: bool = False) -> bytes:
     """Minimal PDF writer: each page is one Flate-compressed indexed image.
 
     Flat-colour pages quantised to a 128-colour palette stay crisp (no JPEG
@@ -690,7 +722,9 @@ def write_pdf(images: list[Image.Image], title: str = "") -> bytes:
     pages_id = add(b"<< /Type /Pages /Kids [" + kids + b"] /Count %d >>" % len(page_ids))
     objs = [o.replace(pages_id_placeholder, b"/Parent %d 0 R" % pages_id) for o in objs]
     safe_title = re.sub(r"[()\\\r\n]", " ", title).encode("latin-1", "ignore")
-    info = add(b"<< /Title (" + safe_title + b") /Author (Data AI Mentor) >>")
+    # brand=True: cover() and closing() drew the logo (they raise without it)
+    kw = b" /Keywords (BRAND logo-cover logo-closing)" if brand else b""
+    info = add(b"<< /Title (" + safe_title + b") /Author (Data AI Mentor)" + kw + b" >>")
     catalog = add(b"<< /Type /Catalog /Pages %d 0 R >>" % pages_id)
     out = bytearray(b"%PDF-1.4\n"); offsets = []
     for i, obj in enumerate(objs, 1):

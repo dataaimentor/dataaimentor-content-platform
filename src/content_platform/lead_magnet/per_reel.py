@@ -614,16 +614,26 @@ def build_pdf(title,keyword,sections):
         img_id=add(img.replace(b"/SMask 0 0 R",b"/SMask %d 0 R"%smask_id))
     xobj=b" /XObject << /Im1 %d 0 R >>"%img_id if img_id else b""
     page_ids=[]
-    for pg in pages:
+    # Owner (25 Dec 2026): the last page links every Instagram account; the
+    # follow line sits at H-380 on the closing page, so the links cover it.
+    from content_platform.lead_magnet.premium_pdf import FOLLOW_ACCOUNTS as _FA
+    closing_annots=[]
+    for i,(_h,_w,url) in enumerate(_FA):
+        closing_annots.append(add(b"<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [%d %d %d %d] "
+            b"/A << /S /URI /URI (%s) >> >>"%(M,H-392-i*22,M+CW,H-370-i*22,url.encode())))
+    for n,pg in enumerate(pages):
         stream="\n".join(pg).encode("ascii","ignore")
         cid=add(b"<< /Length %d >>\nstream\n"%len(stream)+stream+b"\nendstream")
+        annots=(b" /Annots ["+b" ".join(b"%d 0 R"%a for a in closing_annots)+b"]") if n==len(pages)-1 else b""
         page_ids.append(add(b"<< /Type /Page /Parent 0 0 R /MediaBox [0 0 595 842] "
             b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R /F3 %d 0 R >>"% (f1,f2,f3)
-            +xobj+b" >> /Contents %d 0 R >>"%cid))
+            +xobj+b" >>"+annots+b" /Contents %d 0 R >>"%cid))
     kids=b" ".join(b"%d 0 R"%i for i in page_ids)
     pages_id=add(b"<< /Type /Pages /Kids ["+kids+b"] /Count %d >>"%len(page_ids))
     objects=[o.replace(b"/Parent 0 0 R",b"/Parent %d 0 R"%pages_id) for o in objects]
     catalog=add(b"<< /Type /Catalog /Pages %d 0 R >>"%pages_id)
+    if img_id:  # the logo is drawn on the cover and the closing page
+        add(b"<< /Title (Data AI Mentor) /Keywords (BRAND logo-cover logo-closing) >>")
     out=bytearray(b"%PDF-1.4\n"); offsets=[]
     for i,obj in enumerate(objects,1):
         offsets.append(len(out)); out+=b"%d 0 obj\n"%i+obj+b"\nendobj\n"
@@ -635,17 +645,26 @@ def build_pdf(title,keyword,sections):
 
 
 def render_guide_pdf(title: str, keyword: str, sections, category: str = "Data Engineering",
-                     chips: list[str] | None = None) -> bytes:
+                     chips: list[str] | None = None, promise: str | None = None) -> bytes:
     """PDF_STYLE=premium (default): carousel-shaped pages in the @thepracticai
     cheatsheet page system with Manrope/JetBrains Mono and our logo.
     PDF_STYLE=classic goes back to the old A4 text PDF."""
+    from content_platform.lead_magnet.premium_pdf import brand_problems
     if os.environ.get("PDF_STYLE", "premium").strip().lower() != "classic":
         try:
             from content_platform.lead_magnet.premium_pdf import build_premium_pdf
-            return build_premium_pdf(title, keyword, sections, category=category, chips=chips)
+            pdf = build_premium_pdf(title, keyword, sections, category=category, chips=chips, promise=promise)
+            probs = brand_problems(pdf)
+            if not probs:
+                return pdf
+            logger.warning("Premium PDF misses the brand pages (%s); using classic PDF.", probs)
         except Exception as exc:  # noqa: BLE001 - classic PDF beats no PDF
             logger.warning("Premium PDF failed (%s); using classic PDF.", exc)
-    return build_pdf(title, keyword, sections)
+    pdf = build_pdf(title, keyword, sections)
+    probs = brand_problems(pdf)
+    if probs:  # owner: every book has logo pages, clickable accounts and a follow line
+        raise ValueError(f"guide PDF fails the brand rule: {probs}")
+    return pdf
 
 
 def pdf_page_count(pdf_bytes: bytes) -> int:
@@ -701,12 +720,42 @@ def create_per_reel_lead_magnet(
             _keep = ("Mistakes to avoid", "Production checklist", "Interview questions",
                      "Debugging playbook", "Exercises with hints", "7-day practice plan",
                      "References")
-            sections = _traps.pdf_sections(_trap) + [s for s in sections if s[0] in _keep]
+            if _trap.get("pillar"):
+                # Build-and-earn (25 Dec, owner): a short guide, checklist first.
+                sections = _traps.pdf_sections(_trap)
+            else:
+                sections = _traps.pdf_sections(_trap) + [s for s in sections if s[0] in _keep]
     except Exception as exc:  # noqa: BLE001 - never blocks the PDF
         logger.warning("Trap PDF sections skipped (%s).", exc)
+    try:  # Build-and-earn explainers (25 Dec): action-first, checklist on page 1
+        from content_platform import build_earn as _be
+        from content_platform import explainer as _ex
+        _entry = _ex.by_title(topic)
+        if _entry and _entry.get("pillar") == _be.PILLAR:
+            title = f"{_entry['title'].split(',')[0]} Guide"
+            sections = _be.explainer_pdf_sections(_entry)
+    except Exception as exc:  # noqa: BLE001 - never blocks the PDF
+        logger.warning("Build-and-earn PDF sections skipped (%s).", exc)
+    _chips = [str(c) for c in (brief or {}).get("key_concepts", [])]
+    _promise = None
+    try:  # build-and-earn: the entry's own cover picture and promise
+        from content_platform import trap_series as _ts2
+        from content_platform import explainer as _ex2
+        _pe = _ts2.by_title(topic) or _ex2.by_title(topic)
+        if _pe and _pe.get("pillar") == "build_earn":
+            _chips, _promise = list(_pe.get("hero") or _chips), _pe.get("promise")
+    except Exception:  # noqa: BLE001
+        pass
+    try:  # owner (25 Dec): the last page points to the one Gumroad book for this topic, once live
+        from content_platform.lead_magnet import books as _books
+        _book = _books.section(topic)
+        if _book:
+            sections = sections + [_book]
+    except Exception as exc:  # noqa: BLE001 - never blocks the PDF
+        logger.warning("Book page skipped (%s).", exc)
     pdf_bytes = render_guide_pdf(title, kw, sections,
                                  category=str(spec.get("category") or (brief or {}).get("category") or "Data Engineering"),
-                                 chips=[str(c) for c in (brief or {}).get("key_concepts", [])])
+                                 chips=_chips, promise=_promise)
     pages = pdf_page_count(pdf_bytes)
     pdf_path = root / "data" / "lead_magnet" / "pdfs" / f"reel-{kw.lower()}.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)

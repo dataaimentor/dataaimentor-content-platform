@@ -17,3 +17,5 @@ Never tag, mention, @ or involve any other account in a post, caption, reply, co
 - Never run the same script twice in a row; reuse a winner's structure with a fresh example and new words.
 - Hooks come from `HOOKS.md` patterns or our own; "personal result", "friend's result" and "exact result" hooks only when the result is real and measured.
 - Every reel teaches something on its own; the keyword PDF is a bonus, not the payoff.
+
+- Build-and-earn reels teach skills and steps; never promise income or show earnings.

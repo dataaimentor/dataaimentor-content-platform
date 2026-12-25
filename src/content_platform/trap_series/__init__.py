@@ -30,7 +30,12 @@ def enabled() -> bool:
 
 
 def load(path: Path = CONFIG) -> list[dict[str, Any]]:
-    return list(json.loads(path.read_text(encoding="utf-8")).get("traps", []))
+    """Traps, plus the build-and-earn builds (same format) for the default file."""
+    traps = list(json.loads(path.read_text(encoding="utf-8")).get("traps", []))
+    if path == CONFIG:
+        from content_platform import build_earn
+        traps += build_earn.builds()
+    return traps
 
 
 def by_title(title: str, traps: list[dict] | None = None) -> dict | None:
@@ -38,13 +43,16 @@ def by_title(title: str, traps: list[dict] | None = None) -> dict | None:
     return next((t for t in (traps or load()) if t["title"].casefold() == want), None)
 
 
-def next_trap(existing_items: list[dict[str, Any]], traps: list[dict] | None = None) -> dict | None:
-    """Lowest-numbered trap whose title has never been used as a topic."""
-    used = {str(i.get("topic", "")).strip().casefold() for i in existing_items}
-    for trap in sorted(traps or load(), key=lambda t: t["n"]):
-        if trap["title"].casefold() not in used:
-            return trap
-    return None
+def next_trap(existing_items: list[dict[str, Any]], traps: list[dict] | None = None,
+              share: float | None = None) -> dict | None:
+    """Next unused entry for the 08:00 slot: the lowest-numbered trap, except
+    that about 1 run in 3 takes the next build-and-earn build instead."""
+    from content_platform import build_earn
+    used_titles = {str(i.get("topic", "")).strip().casefold() for i in existing_items}
+    pool = traps or load()
+    unused = [t for t in pool if t["title"].casefold() not in used_titles]
+    used = [t for t in pool if t["title"].casefold() in used_titles]
+    return build_earn.pick(unused, used, build_earn.share() if share is None else share)
 
 
 def _show(value: Any) -> str:
@@ -132,10 +140,14 @@ def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
     compare = next((s for s in scenes if s["type"] == "compare"), {})
     fix_scene = [s for s in scenes if s["type"] == "code"][-1]
     recap = scenes[-1]
-    return [
-        (f"The trap: {trap['title'].split(': ', 1)[-1]}", [
+    from content_platform import build_earn
+    first = build_earn.checklist_section(trap)
+    return ([first] if first else []) + [
+        ((f"The build: " if trap.get("pillar") else "The trap: ") + trap['title'].split(': ', 1)[-1], [
             fill(scenes[0]["narration"]),
-            f"Why it matters: the query runs without an error or a warning, so nobody notices until a number is wrong.",
+            ("Why it matters: the code runs without an error or a warning, so nobody notices until a number is wrong."
+             if trap.get("pillar") else
+             f"Why it matters: the query runs without an error or a warning, so nobody notices until a number is wrong."),
         ]),
         ("Run it yourself", [
             "Paste this into DuckDB (or any SQL engine) to build the tiny table:",
@@ -164,6 +176,8 @@ def pdf_sections(trap: dict[str, Any]) -> list[tuple[str, list[str]]]:
         ]),
         ("Remember", [
             *[f"- {fill(i)}" for i in recap.get("items", []) if "{kw}" not in i],
-            f"Q: In an interview, explain this trap in two sentences, then write the fixed query from memory.",
+            ("Try it: run both versions on your own data this week and compare the numbers."
+             if trap.get("pillar") else
+             f"Q: In an interview, explain this trap in two sentences, then write the fixed query from memory."),
         ]),
     ]
