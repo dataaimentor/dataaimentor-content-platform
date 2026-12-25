@@ -1,15 +1,6 @@
 {
   "events": [
     {
-      "timestamp": "2026-12-08T08:44:20.660221+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-2e7c0e8b9f50",
-        "agent": "reliability_agent"
-      }
-    },
-    {
       "timestamp": "2026-12-08T08:44:20.676995+00:00",
       "event_type": "task_finished",
       "source": "orchestrator",
@@ -5703,6 +5694,16 @@
         "used_mock": false,
         "used_model_fallback": true,
         "fallback_reason": "Expecting value: line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:58:28.205320+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-5a780a2ebb",
+        "provider": "meta",
+        "event_id": "pub-ev-90806abc8395"
       }
     }
   ],

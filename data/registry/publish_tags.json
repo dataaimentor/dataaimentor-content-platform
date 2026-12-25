@@ -14,5 +14,21 @@
     "content_id": "cnt-8e3e70d39c",
     "keyword": "SQLTRAP1",
     "published_at": "2026-12-25T03:31:17+0000"
+  },
+  "18043983503852256": {
+    "hook_pattern": "negative",
+    "archetype": "guides_lesson",
+    "layout": "guides_lesson_v1",
+    "cover_style": "negative",
+    "renderer": "guides-lesson-pillow-ffmpeg-v1",
+    "format": "guides_lesson",
+    "poster_seconds": "1.0",
+    "outro_seconds": "1.0",
+    "palette_bg": "#330f24",
+    "palette_accent": "#11d42c",
+    "palette_seed": "Data Trap #2: round(2.5) is 2|PYTRAP1|Python rounds 2.5 to 2, not 3",
+    "content_id": "cnt-5a780a2ebb",
+    "keyword": "PYTRAP1",
+    "published_at": "2026-12-25T10:58:18+0000"
   }
 }
