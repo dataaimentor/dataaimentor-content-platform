@@ -253,9 +253,12 @@ class ArchiveManager:
         script_lines = [f"# {spec['topic']}", "", f"**Hook:** {spec.get('hook', '')}", ""]
         for idx, sc in enumerate(spec.get("scenes", []), start=1):
             script_lines.append(f"## Scene {idx}: {sc.get('headline', '')} ({sc.get('scene_type', '')})")
-            script_lines.append(sc.get("body", ""))
+            script_lines.append(str(sc.get("body", "") or ""))
             if sc.get("code"):
-                script_lines.extend(["", f"```{sc.get('language', 'python')}", sc["code"], "```"])
+                code = sc["code"]
+                if isinstance(code, (list, tuple)):  # lesson reels: on-screen lines
+                    code = "\n".join(str(c) for c in code)
+                script_lines.extend(["", f"```{sc.get('language', 'python')}", str(code), "```"])
             script_lines.extend(["", f"**Narration:** {sc.get('narration', '')}", ""])
 
         script_md = target_dir / "script.md"
