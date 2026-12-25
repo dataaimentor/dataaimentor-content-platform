@@ -18,7 +18,7 @@ jobs:
   samples:
     if: "!contains(github.event.head_commit.message, '[samples]')"
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,17 +27,20 @@ jobs:
       - name: Install ffmpeg
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: |
-          pip install -r requirements.txt
+          pip install -r requirements.txt kaggle
           python -m playwright install chromium --with-deps
       - uses: actions/cache@v4
         with:
           path: ~/.cache/kokoro
           key: kokoro-v1.0
-      - name: Render samples
+      - name: Render samples (art library on Kaggle's GPU; voice there waits for his OK)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: python scripts/guides_look_samples.py
       - name: Save samples to this branch
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f output/samples
+          git add -f output/samples assets/art/library
           git commit -m "Guides look samples [samples]" && git push || echo "nothing to save"

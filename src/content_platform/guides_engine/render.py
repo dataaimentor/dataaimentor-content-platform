@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import random
 import subprocess
 import zlib
@@ -27,6 +28,9 @@ FONTS = ROOT / "fonts" / "guides"
 LOGO = ROOT / "assets" / "logo.png"
 MASCOT = ROOT / "assets" / "mascot" / "presenter.png"
 HISTORY = ROOT / "data" / "registry" / "reel_designs.json"
+ART_DIR = ROOT / "assets" / "art" / "library"
+ART_CFG = ROOT / "config" / "art_library.json"
+ART_TYPES = ("cover", "hook", "title", "points", "stat", "compare", "flow", "recap", "scenario")
 RENDERER_ID = "guides_engine_v1"
 W, H, FPS = 1080, 1920, 24
 SAFE = {"top": 210, "bottom": 360, "left": 64, "right": 64}
@@ -73,6 +77,43 @@ def choose_design(seed: str, recent: list[dict] | None = None, explainer: bool =
     return design
 
 
+def art_library() -> list[dict]:
+    """Images made once on Kaggle's GPU (config/art_library.json), reused in
+    new combinations with layouts, fonts, palettes and transitions."""
+    try:
+        items = json.loads(ART_CFG.read_text(encoding="utf-8"))["items"]
+    except Exception:
+        return []
+    return [{**i, "path": ART_DIR / f"{i['name']}.jpg"} for i in items if (ART_DIR / f"{i['name']}.jpg").exists()]
+
+
+def pick_art(plan: list[dict], topic: str, seed: str, library: list[dict] | None = None,
+             max_images: int = 4) -> list[str | None]:
+    """Cover always gets a picture; then every other text scene, up to
+    max_images, each matched to the scene's words and never repeated."""
+    import re as _re
+    library = art_library() if library is None else library
+    if not library or os.environ.get("REEL_ART", "on") == "off":
+        return [None] * len(plan)
+    rng = random.Random(seed)
+    used, out, n = set(), [], 0
+    for i, p in enumerate(plan):
+        want = p["type"] == "cover" or (p["type"] in ART_TYPES and i % 2 == 0 and n < max_images)
+        if not want:
+            out.append(None)
+            continue
+        words = set(_re.findall(r"[a-z]+", (topic + " " + json.dumps(p["content"])).lower()))
+        scored = [(len(words & set(a["tags"])) + rng.random() * 0.9, a) for a in library if a["name"] not in used]
+        if not scored:
+            out.append(None)
+            continue
+        best = max(scored, key=lambda x: x[0])[1]
+        used.add(best["name"])
+        out.append(best["path"].resolve().as_uri())
+        n += 1
+    return out
+
+
 def _probe(audio: Path) -> float:
     r = subprocess.run([_ffmpeg_bin(), "-i", str(audio)], capture_output=True, text=True)
     import re
@@ -113,7 +154,7 @@ def timings(narrations: list[str], total: float, lead: float = 0.0) -> list[dict
 
 
 def page_spec(lesson, plan: list[dict], tms: list[dict], total: float, design: dict,
-              env: list[float], explainer: bool) -> dict:
+              env: list[float], explainer: bool, art: list | None = None) -> dict:
     fonts = D.FONT_PAIRS[design["font_pair"]]
     return {
         "design": {**design, "fonts": list(fonts),
@@ -121,8 +162,9 @@ def page_spec(lesson, plan: list[dict], tms: list[dict], total: float, design: d
         "logo": "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode(),
         "series_label": series_label(lesson, explainer),
         "scenes": [{"type": p["type"], "content": p["content"], "start": t["start"], "end": t["end"],
-                    "speech": t["speech"], "words": p["narration"].split(), "art": None, "mascot": p["mascot"]}
-                   for p, t in zip(plan, tms)],
+                    "speech": t["speech"], "words": p["narration"].split(),
+                    "art": (art[i] if art else None), "mascot": p["mascot"]}
+                   for i, (p, t) in enumerate(zip(plan, tms))],
         "duration": total, "safe": SAFE, "min_font": MIN_FONT, "min_contrast": MIN_CONTRAST,
         "mascot": ("data:image/png;base64," + base64.b64encode(MASCOT.read_bytes()).decode()) if MASCOT.exists() else None,
         "env": env, "fps": FPS,
@@ -144,7 +186,8 @@ def render(lesson, out_dir: Path, audio_path: Path, scene_seconds: float = 5.0,
     seed = f"{lesson.topic}|{zlib.crc32(str(lesson.topic).encode())}"
     design = design or choose_design(seed, explainer=explainer)
     tms = timings([p["narration"] for p in plan], total)
-    spec = page_spec(lesson, plan, tms, total, design, _envelope(audio_path, total), explainer)
+    art = pick_art(plan, str(lesson.topic), seed)
+    spec = page_spec(lesson, plan, tms, total, design, _envelope(audio_path, total), explainer, art)
     frames = int(round(total * FPS))
     probe_at = {int((t["end"] - 0.25) * FPS): i for i, t in enumerate(tms)}
     keydir = out_dir / "keyframes"
@@ -194,7 +237,8 @@ def render(lesson, out_dir: Path, audio_path: Path, scene_seconds: float = 5.0,
             "design": {**fp, "motion": design["motion"],
                        "palette": {k: design["palette"][k] for k in ("bg", "ink", "accent")}},
             "fit_k": fit_k, "probes": probes, "timings": tms,
-            "scene_types": [p["type"] for p in plan], **lesson.tags()}
+            "scene_types": [p["type"] for p in plan],
+            "art": [Path(a.replace("file://", "")).stem if a else None for a in art], **lesson.tags()}
     meta["renderer"] = RENDERER_ID
     (out_dir / "render_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta

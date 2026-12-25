@@ -160,6 +160,12 @@ def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float,
         return refs[mood]
 
     model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False)  # newer transformers build models on the "meta" device first, which IndicF5's own code can't run on
+    try:  # Kaggle GPU (25 Dec 2026): seconds a sentence there, minutes on GitHub's CPU
+        import torch
+        if torch.cuda.is_available():
+            model = model.to("cuda")
+    except Exception as exc:  # noqa: BLE001 - CPU still works
+        print(f"indicf5 stays on CPU: {exc}", flush=True)
     pieces = []
     for i, (sent, mood, pause) in enumerate(_lines(text, plan, 200)):
         if time.monotonic() - started > budget:

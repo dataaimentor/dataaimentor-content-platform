@@ -1,11 +1,13 @@
 """Render sample reels in guides' look, never posted (25 Dec 2026).
 
 Writes output/samples/<name>/reel.mp4 and cover.jpg for one Data Trap and
-one simple explainer, voiced by Kokoro so the run stays short.
+one simple explainer. With the Kaggle secrets set, his IndicF5 voice and the
+art library are made on Kaggle's free GPU first; Kokoro speaks if that fails.
 """
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -16,15 +18,20 @@ sys.path.insert(0, str(ROOT / "src"))
 from content_platform import explainer as E  # noqa: E402
 from content_platform import trap_series as T  # noqa: E402
 from content_platform.guides_engine.render import qa, render  # noqa: E402
+from content_platform.gpu import kaggle  # noqa: E402
 from content_platform.renderers.kokoro_voice import synthesize  # noqa: E402
 
 OUT = ROOT / "output" / "samples"
+ART_DIR = ROOT / "assets" / "art" / "library"
+GPU = {"voice": {}, "art": {}}
 
 
 def one(name: str, lesson, explainer: bool) -> dict:
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
-    wav = synthesize(" ".join(s.narration for s in lesson.scenes), d / "voice.wav")
+    his = OUT / "_gpu" / "voice" / f"{name}.wav"
+    voice = "indicf5 (Kaggle GPU)" if his.exists() else "kokoro"
+    wav = his if his.exists() else synthesize(" ".join(s.narration for s in lesson.scenes), d / "voice.wav")
     meta = render(lesson, d / "render", wav, explainer=explainer)
     check = qa(meta, d / "qa")
     shutil.copy(meta["video"], d / "reel.mp4")
@@ -34,18 +41,46 @@ def one(name: str, lesson, explainer: bool) -> dict:
     shutil.rmtree(d / "render", ignore_errors=True)
     shutil.rmtree(d / "qa", ignore_errors=True)
     (d / "voice.wav").unlink(missing_ok=True)
-    report = {"name": name, "design": meta["design"], "scenes": meta["scene_types"],
+    report = {"name": name, "voice": voice, "art": meta.get("art"), "design": meta["design"], "scenes": meta["scene_types"],
               "duration": meta["duration_seconds"], "qa_blockers": check["blockers"]}
     print("SAMPLE", json.dumps(report))
     return report
 
 
+def gpu(lessons: dict) -> dict:
+    """His voice for each sample and the missing art library images, on Kaggle."""
+    if not kaggle.ready():
+        return {"skipped": "no KAGGLE_USERNAME / KAGGLE_KEY"}
+    art = json.loads((ROOT / "config" / "art_library.json").read_text())
+    todo = [i for i in art["items"] if not (ART_DIR / f"{i['name']}.jpg").exists()]
+    scripts = {n: " ".join(s.narration for s in l.scenes) for n, l in lessons.items()} if os.environ.get("VOICE_REF_B64") else None
+    job = kaggle.build_job(scripts, {**art, "items": todo} if todo else None, OUT / "_work")
+    result = kaggle.run(job, OUT / "_gpu", OUT / "_work")
+    ART_DIR.mkdir(parents=True, exist_ok=True)
+    for img in (OUT / "_gpu" / "art").glob("*.jpg"):
+        shutil.move(str(img), ART_DIR / img.name)
+    print("KAGGLE", json.dumps({k: v for k, v in result.items() if k != "log_tail"})[:3000], flush=True)
+    if result.get("log_tail"):
+        print("KAGGLE LOG", result["log_tail"], flush=True)
+    return result
+
+
 def main() -> int:
     trap = T.by_title("Data Trap #2: round(2.5) is 2") or T.load()[0]
     ex = E.load()[0]
-    reports = [one("data-trap", T.build_lesson(trap, trap.get("keyword", "TRAP")), False),
-               one("explainer", E.build(ex), True)]
-    (OUT / "report.json").write_text(json.dumps(reports, indent=2))
+    lessons = {"data-trap": T.build_lesson(trap, trap.get("keyword", "TRAP")), "explainer": E.build(ex)}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "_work").mkdir(exist_ok=True)
+    try:
+        g = gpu(lessons)
+    except Exception as exc:  # noqa: BLE001 - samples still render
+        g = {"error": str(exc)[:500]}
+        print("KAGGLE failed:", exc, flush=True)
+    reports = [one("data-trap", lessons["data-trap"], False), one("explainer", lessons["explainer"], True)]
+    (OUT / "report.json").write_text(json.dumps({"gpu": {k: v for k, v in g.items() if k != "log_tail"},
+                                                 "samples": reports}, indent=2))
+    shutil.rmtree(OUT / "_gpu", ignore_errors=True)
+    shutil.rmtree(OUT / "_work", ignore_errors=True)
     return 0
 
 
