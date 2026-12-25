@@ -24,10 +24,29 @@ def ready() -> bool:
     return bool(os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"))
 
 
+_AUTH: dict = {}
+
+
+def _env(new_style: bool) -> dict:
+    env = dict(os.environ)
+    if new_style:  # Kaggle's newer API tokens: the CLI reads KAGGLE_API_TOKEN
+        env["KAGGLE_API_TOKEN"] = os.environ.get("KAGGLE_KEY", "")
+    else:
+        env.pop("KAGGLE_API_TOKEN", None)
+    return env
+
+
 def _kaggle(*args: str, check: bool = True) -> str:
-    r = subprocess.run(["kaggle", *args], capture_output=True, text=True)
+    tries = [_AUTH["new"]] if "new" in _AUTH else [True, False]
+    for new_style in tries:
+        r = subprocess.run(["kaggle", *args], capture_output=True, text=True, env=_env(new_style))
+        text = (r.stdout or "") + (r.stderr or "")
+        if "kaggle auth login" in text or "401" in text or "Unauthorized" in text:
+            continue
+        _AUTH["new"] = new_style
+        break
     if check and r.returncode != 0:
-        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(r.stderr or r.stdout)[-400:]}")
+        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(r.stderr or r.stdout)[-1200:]}")
     return (r.stdout or "") + (r.stderr or "")
 
 
