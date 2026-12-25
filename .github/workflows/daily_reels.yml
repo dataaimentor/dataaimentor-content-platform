@@ -2,8 +2,8 @@ name: Daily Standard Reels (08:00 IST)
 
 on:
   schedule:
-    # 02:30 UTC = 08:00 IST daily
-    - cron: "30 2 * * *"
+    # 01:15 UTC = 06:45 IST: his IndicF5 voice takes about an hour on GitHub, so the reel posts by about 08:00 IST
+    - cron: "15 1 * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -79,7 +79,7 @@ jobs:
           PYTHONPATH: src
           AUTO_PUBLISH: "true"
           TTS_BACKEND: clone
-          VOICE_CLONE_BUDGET_SECONDS: "480"
+          VOICE_CLONE_BUDGET_SECONDS: "3300"
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_REF_EXCITED_B64: ${{ secrets.VOICE_REF_EXCITED_B64 }}
           VOICE_REF_CURIOUS_B64: ${{ secrets.VOICE_REF_CURIOUS_B64 }}

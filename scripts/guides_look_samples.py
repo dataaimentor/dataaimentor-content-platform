@@ -29,9 +29,21 @@ GPU = {"voice": {}, "art": {}}
 def one(name: str, lesson, explainer: bool) -> dict:
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
+    script = " ".join(s.narration for s in lesson.scenes)
     his = OUT / "_gpu" / "voice" / f"{name}.wav"
-    voice = "indicf5 (Kaggle GPU)" if his.exists() else "kokoro"
-    wav = his if his.exists() else synthesize(" ".join(s.narration for s in lesson.scenes), d / "voice.wav")
+    voice = "indicf5 (Kaggle GPU)" if his.exists() else None
+    wav = his
+    if not his.exists() and os.environ.get("VOICE_INDICF5_PYTHON"):
+        # 25 Dec 2026 (owner): "simply use this indic model inside the github"
+        import time as _t
+        from content_platform.renderers import voice_clone
+        t0 = _t.monotonic()
+        used = voice_clone.synthesize(script, d / "voice.wav")
+        if used:
+            wav, voice = d / "voice.wav", f"{used} (GitHub CPU, {round((_t.monotonic() - t0) / 60)} min)"
+    if voice is None:
+        voice = "kokoro"
+        wav = synthesize(script, d / "voice.wav")
     meta = render(lesson, d / "render", wav, explainer=explainer)
     check = qa(meta, d / "qa")
     shutil.copy(meta["video"], d / "reel.mp4")
@@ -66,18 +78,23 @@ def gpu(lessons: dict) -> dict:
 
 
 def main() -> int:
+    only = sys.argv[1] if len(sys.argv) > 1 else ""
     trap = T.by_title("Data Trap #2: round(2.5) is 2") or T.load()[0]
     ex = E.load()[0]
     lessons = {"data-trap": T.build_lesson(trap, trap.get("keyword", "TRAP")), "explainer": E.build(ex)}
+    if only:
+        lessons = {only: lessons[only]}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "_work").mkdir(exist_ok=True)
-    try:
-        g = gpu(lessons)
-    except Exception as exc:  # noqa: BLE001 - samples still render
-        g = {"error": str(exc)[:500]}
-        print("KAGGLE failed:", exc, flush=True)
-    reports = [one("data-trap", lessons["data-trap"], False), one("explainer", lessons["explainer"], True)]
-    (OUT / "report.json").write_text(json.dumps({"gpu": {k: v for k, v in g.items() if k != "log_tail"},
+    g = {}
+    if os.environ.get("KAGGLE_VOICE", "off") == "on" or os.environ.get("KAGGLE_ART", "off") == "on":
+        try:
+            g = gpu(lessons)
+        except Exception as exc:  # noqa: BLE001 - samples still render
+            g = {"error": str(exc)[:500]}
+            print("KAGGLE failed:", exc, flush=True)
+    reports = [one(n, l, n == "explainer") for n, l in lessons.items()]
+    (OUT / f"report-{only or 'all'}.json").write_text(json.dumps({"gpu": {k: v for k, v in g.items() if k != "log_tail"},
                                                  "samples": reports}, indent=2))
     shutil.rmtree(OUT / "_gpu", ignore_errors=True)
     shutil.rmtree(OUT / "_work", ignore_errors=True)
