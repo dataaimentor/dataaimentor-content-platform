@@ -404,6 +404,17 @@ class ContentPipeline:
                             lesson = _ex_lesson
                             spec["trap_series"] = True  # hand-written: skip mock-content check
                             spec["simple_explainer"] = True
+                    # 25 Dec 2026: hand-written trap/explainer reels get a
+                    # caption line from their own content; the generic brief
+                    # line read "Predict what Data Trap #2 and round is 2...".
+                    if spec.get("trap_series"):
+                        _stat = next((s.stat for s in lesson.scenes if s.type == "stat" and s.stat), "")
+                        _rule = (getattr(lesson.scenes[-1], "visual", {}) or {}).get("rule", "")
+                        if spec.get("simple_explainer") and _rule:
+                            spec["learning_objective"] = f"In one line: {_rule}"
+                        elif _stat:
+                            spec["learning_objective"] = (
+                                f"Pause and guess before the answer. We ran both versions: {_stat}.")
                     spec["guides_lesson"] = lesson.tags()
                     spec["format"] = "guides_lesson"
                     spec["renderer"] = lesson.renderer
