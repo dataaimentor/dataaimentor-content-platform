@@ -249,6 +249,24 @@
    "combo_id": "u267629722",
    "position": 66,
    "content_id": "cnt-8e3e70d39c"
+  },
+  {
+   "hue": 7,
+   "scheme": "complementary",
+   "format": "screen",
+   "font": "sora-plex",
+   "layout": "center-stage",
+   "mascot": "spark",
+   "cta": "keyword-stamp",
+   "pace": 1.16,
+   "anim": 1,
+   "sticker_pack": "pill-badges",
+   "theme": "dark",
+   "topic": "Data Trap #2: round(2.5) is 2",
+   "archetype": "beginner_tutorial",
+   "combo_id": "u299143855",
+   "position": 67,
+   "content_id": "cnt-5a780a2ebb"
   }
  ]
 }

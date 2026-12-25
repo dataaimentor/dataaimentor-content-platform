@@ -1,66 +1,6 @@
 {
   "events": [
     {
-      "timestamp": "2026-12-08T03:27:10.776089+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-b2362a4b8505",
-        "agent": "reliability_agent"
-      }
-    },
-    {
-      "timestamp": "2026-12-08T03:27:10.792482+00:00",
-      "event_type": "task_finished",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-b2362a4b8505",
-        "agent": "reliability_agent",
-        "status": "COMPLETED",
-        "used_fallback": false
-      }
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.202634+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-ec8b9eed5e76",
-        "agent": "research_agent"
-      }
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.231000+00:00",
-      "event_type": "task_finished",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-ec8b9eed5e76",
-        "agent": "research_agent",
-        "status": "COMPLETED",
-        "used_fallback": false
-      }
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.243993+00:00",
-      "event_type": "task_created",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-397be06418f7",
-        "agent": "content_strategy_agent"
-      }
-    },
-    {
-      "timestamp": "2026-12-08T08:44:20.267151+00:00",
-      "event_type": "task_finished",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-397be06418f7",
-        "agent": "content_strategy_agent",
-        "status": "COMPLETED",
-        "used_fallback": false
-      }
-    },
-    {
       "timestamp": "2026-12-08T08:44:20.660221+00:00",
       "event_type": "task_created",
       "source": "orchestrator",
@@ -5689,310 +5629,85 @@
         "provider": "meta",
         "event_id": "pub-ev-5dc30623ac21"
       }
+    },
+    {
+      "timestamp": "2026-12-25T10:35:32.255453+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-df9fe8807d71",
+        "agent": "research_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:40:17.885498+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-df9fe8807d71",
+        "agent": "research_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "zai",
+        "model_name": "glm-4.7-flash",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:40:17.939292+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-7332fdde2da3",
+        "agent": "content_strategy_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:46:40.956287+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-7332fdde2da3",
+        "agent": "content_strategy_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-lightning:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:56:19.825654+00:00",
+      "event_type": "task_created",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-3ca0044976c6",
+        "agent": "reliability_agent"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T10:56:39.345785+00:00",
+      "event_type": "task_finished",
+      "source": "orchestrator",
+      "details": {
+        "task_id": "task-3ca0044976c6",
+        "agent": "reliability_agent",
+        "status": "COMPLETED",
+        "used_fallback": false,
+        "model_provider": "openrouter",
+        "model_name": "nvidia/nemotron-3.5-super-vl:free",
+        "used_mock": false,
+        "used_model_fallback": true,
+        "fallback_reason": "Expecting value: line 1 column 1 (char 0)"
+      }
     }
   ],
   "version": "1.0",
   "model_telemetry": [
-    {
-      "timestamp": "2026-12-19T16:28:46.207297+00:00",
-      "model_key": "openrouter-qwen-2.5-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:28:46.276888+00:00",
-      "model_key": "openrouter-nemotron-ultra-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:28:51.325940+00:00",
-      "model_key": "openrouter-nemotron-ultra-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:28:51.335457+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.26,
-      "error_type": null,
-      "prompt_tokens": 380,
-      "completion_tokens": 281
-    },
-    {
-      "timestamp": "2026-12-19T16:31:59.629841+00:00",
-      "model_key": "openrouter-gemma-26b-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:04.692435+00:00",
-      "model_key": "openrouter-gemma-26b-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:04.780550+00:00",
-      "model_key": "openrouter-nemotron-lightning-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:09.846870+00:00",
-      "model_key": "openrouter-nemotron-lightning-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:09.905837+00:00",
-      "model_key": "openrouter-nemotron-super-vl-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:14.964620+00:00",
-      "model_key": "openrouter-nemotron-super-vl-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:15.028067+00:00",
-      "model_key": "openrouter-liquid-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:20.104673+00:00",
-      "model_key": "openrouter-liquid-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:27.178241+00:00",
-      "model_key": "github-gpt-4o-mini",
-      "provider": "github_models",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "ProviderError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:34.760934+00:00",
-      "model_key": "github-gpt-4o-mini",
-      "provider": "github_models",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "ProviderError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:34.904252+00:00",
-      "model_key": "openrouter-qwen-2.5-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:40.017447+00:00",
-      "model_key": "openrouter-qwen-2.5-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:40.083478+00:00",
-      "model_key": "openrouter-nemotron-ultra-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:45.186686+00:00",
-      "model_key": "openrouter-nemotron-ultra-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:45.258779+00:00",
-      "model_key": "openrouter-nemotron-nano-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:50.313454+00:00",
-      "model_key": "openrouter-nemotron-nano-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:50.367172+00:00",
-      "model_key": "openrouter-gemma-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:55.450686+00:00",
-      "model_key": "openrouter-gemma-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:32:55.500647+00:00",
-      "model_key": "openrouter-glm-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:00.564118+00:00",
-      "model_key": "openrouter-glm-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:00.572151+00:00",
-      "model_key": "mock-reasoning",
-      "provider": "mock",
-      "success": true,
-      "latency_ms": 0.08,
-      "error_type": null,
-      "prompt_tokens": 2081,
-      "completion_tokens": 75
-    },
-    {
-      "timestamp": "2026-12-19T16:33:00.789825+00:00",
-      "model_key": "openrouter-gemma-26b-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:05.858455+00:00",
-      "model_key": "openrouter-gemma-26b-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:05.926570+00:00",
-      "model_key": "openrouter-nemotron-lightning-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:10.978342+00:00",
-      "model_key": "openrouter-nemotron-lightning-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
-    {
-      "timestamp": "2026-12-19T16:33:11.032836+00:00",
-      "model_key": "openrouter-nemotron-super-vl-free",
-      "provider": "openrouter",
-      "success": false,
-      "latency_ms": 0.0,
-      "error_type": "RateLimitError",
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-    },
     {
       "timestamp": "2026-12-19T16:33:16.082365+00:00",
       "model_key": "openrouter-nemotron-super-vl-free",
@@ -8692,6 +8407,306 @@
       "error_type": null,
       "prompt_tokens": 1493,
       "completion_tokens": 1429
+    },
+    {
+      "timestamp": "2026-12-25T10:38:55.967196+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:39:40.566292+00:00",
+      "model_key": "nvidia-glm-5.3-flash",
+      "provider": "nvidia",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:39:46.137951+00:00",
+      "model_key": "nvidia-glm-5.3-flash",
+      "provider": "nvidia",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:39:46.397562+00:00",
+      "model_key": "mistral-small",
+      "provider": "mistral",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:39:46.597328+00:00",
+      "model_key": "mistral-small",
+      "provider": "mistral",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:39:47.178707+00:00",
+      "model_key": "zai-glm-4.7-flash",
+      "provider": "zai",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:17.825153+00:00",
+      "model_key": "zai-glm-4.7-flash",
+      "provider": "zai",
+      "success": true,
+      "latency_ms": 25634.87,
+      "error_type": null,
+      "prompt_tokens": 905,
+      "completion_tokens": 2117
+    },
+    {
+      "timestamp": "2026-12-25T10:40:18.138955+00:00",
+      "model_key": "openrouter-gemma-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:23.262079+00:00",
+      "model_key": "openrouter-gemma-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:23.667554+00:00",
+      "model_key": "openrouter-glm-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:29.079168+00:00",
+      "model_key": "openrouter-glm-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:29.182882+00:00",
+      "model_key": "openrouter-gemma-26b-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:40:34.420473+00:00",
+      "model_key": "openrouter-gemma-26b-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:41:18.742897+00:00",
+      "model_key": "openrouter-nemotron-lightning-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:43:08.503053+00:00",
+      "model_key": "openrouter-nemotron-lightning-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:43:59.387595+00:00",
+      "model_key": "openrouter-nemotron-super-vl-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:43:59.977333+00:00",
+      "model_key": "openrouter-liquid-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "RateLimitError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:44:13.789517+00:00",
+      "model_key": "openrouter-liquid-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:44:40.807763+00:00",
+      "model_key": "openrouter-liquid-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:44:40.876239+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "JSONDecodeError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:44:41.421674+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "JSONDecodeError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:45:23.022926+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:46:40.896824+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 77365.0,
+      "error_type": null,
+      "prompt_tokens": 974,
+      "completion_tokens": 6939
+    },
+    {
+      "timestamp": "2026-12-25T10:55:51.290770+00:00",
+      "model_key": "nvidia-nemotron-ultra",
+      "provider": "nvidia",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:55:51.880958+00:00",
+      "model_key": "nvidia-nemotron-ultra",
+      "provider": "nvidia",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:55:52.059725+00:00",
+      "model_key": "openrouter-nemotron-ultra-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:55:52.663364+00:00",
+      "model_key": "openrouter-nemotron-ultra-free",
+      "provider": "openrouter",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "ProviderError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:56:15.913107+00:00",
+      "model_key": "openrouter-nemotron-nano-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 23240.81,
+      "error_type": null,
+      "prompt_tokens": 3199,
+      "completion_tokens": 1355
+    },
+    {
+      "timestamp": "2026-12-25T10:56:19.953959+00:00",
+      "model_key": "github-gpt-4o-mini",
+      "provider": "github_models",
+      "success": false,
+      "latency_ms": 0.0,
+      "error_type": "JSONDecodeError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "timestamp": "2026-12-25T10:56:39.299066+00:00",
+      "model_key": "openrouter-qwen-2.5-free",
+      "provider": "openrouter",
+      "success": true,
+      "latency_ms": 19335.84,
+      "error_type": null,
+      "prompt_tokens": 1597,
+      "completion_tokens": 1723
     }
   ]
 }

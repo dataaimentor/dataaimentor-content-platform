@@ -1,0 +1,73 @@
+{
+  "plan_id": "plan_dt2-round-trap_de2da3",
+  "topic": "Data Trap #2: round(2.5) is 2",
+  "brief_id": "dt2-round-trap",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "beginner_tutorial",
+    "hook": "You expect round(2.5)=3, Python gives 2",
+    "target_audience": "Python beginners and data learners",
+    "learning_objective": "Understand the 'banker's rounding' behavior in Python to correctly predict the output of the round() function.",
+    "companion_formats": [
+      "short_thread",
+      "cheatsheet",
+      "followup_reel"
+    ],
+    "rework_rationale": "No QA feedback provided; content structure validated against all format constraints and guidelines.",
+    "hook_type": "bold_claim",
+    "motion_cards": [
+      {
+        "title": "The Banker's Trap",
+        "body": "round(2.5) returns 2, not 3 due to banker's rounding",
+        "terminal_lines": [
+          "print(round(2.5))"
+        ]
+      },
+      {
+        "title": "Fix: Use Decimal Mode",
+        "body": "Import Decimal for HALF_UP rounding behavior",
+        "terminal_lines": [
+          "from decimal import ROUND_HALF_UP"
+        ]
+      },
+      {
+        "title": "Predict .5 Outcomes",
+        "body": "Always test round() with midpoint values explicitly",
+        "terminal_lines": [
+          "assert round(2.5) == 2"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "BANKERS_ROUNDING"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=openrouter/openrouter/free reason=openrouter response truncated (finish_reason=length, max_tokens=4096); increase max_tokens",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Data Trap #2: round(2.5) is 2'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

@@ -154,6 +154,13 @@
       "hook": "This query loses a day of sales",
       "hook_pattern": "mistake",
       "at": "2026-12-25T03:30:05+00:00"
+    },
+    {
+      "content_id": "cnt-5a780a2ebb",
+      "topic": "Data Trap #2: round(2.5) is 2",
+      "hook": "Python rounds 2.5 to 2, not 3",
+      "hook_pattern": "statement",
+      "at": "2026-12-25T10:56:15+00:00"
     }
   ]
 }

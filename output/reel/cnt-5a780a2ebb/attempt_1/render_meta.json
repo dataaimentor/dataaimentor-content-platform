@@ -1,0 +1,19 @@
+{
+  "renderer": "guides-lesson-pillow-ffmpeg-v1",
+  "cover": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-5a780a2ebb/attempt_1/cover.jpg",
+  "video": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-5a780a2ebb/attempt_1/reel.mp4",
+  "thumb_offset_ms": 250,
+  "share_to_feed": true,
+  "poster_seconds": "1.0",
+  "outro_seconds": "1.0",
+  "poster_source": "poster_maker_critic",
+  "duration_seconds": 44.79,
+  "hook_pattern": "negative",
+  "archetype": "guides_lesson",
+  "layout": "guides_lesson_v1",
+  "cover_style": "negative",
+  "format": "guides_lesson",
+  "palette_bg": "#330f24",
+  "palette_accent": "#11d42c",
+  "palette_seed": "Data Trap #2: round(2.5) is 2|PYTRAP1|Python rounds 2.5 to 2, not 3"
+}

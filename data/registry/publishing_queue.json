@@ -2608,6 +2608,72 @@
       },
       "keyword": "SQLTRAP1",
       "thumb_offset_ms": 250
+    },
+    {
+      "content_id": "cnt-5a780a2ebb",
+      "idempotency_key": "pub-cnt-5a780a2ebb-1e20c62e",
+      "format": "reel",
+      "provider": "meta",
+      "caption": "Python rounds 2.5 to 2, not 3\n\n📘 Comment PYTRAP1 and I'll DM you the free 10-page Data Trap #2: round(2.5) is 2 Guide PDF.\n\n📌 Data Trap #2: round(2.5) is 2\nPause and guess before the answer. We ran both versions: 2 → 3.\n\n🔖 Save this for your next interview or code review, and share it with one engineer who needs it.\n➕ Follow @dataaimentor on Instagram, Facebook and Threads for regular Data + AI updates. Follow @dataainews on Instagram for daily Data AI news.\n📚 Check out the latest books and Interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/\n\n#python #pythonprogramming #dataengineering #dataaimentor",
+      "hashtags": [
+        "#python",
+        "#pythonprogramming",
+        "#dataengineering",
+        "#dataaimentor"
+      ],
+      "media_paths": [
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5a780a2ebb/reel_0_373cac0845.mp4",
+        "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/storage/cnt-5a780a2ebb/reel_1_59a7ba4cf8.jpg"
+      ],
+      "media_urls": [],
+      "scheduled_date": null,
+      "scheduled_at": null,
+      "approval_status": "approved",
+      "approval_mode": "automatic_qa",
+      "approved_by": "technical_qa_agent",
+      "approved_at": "2026-12-25T10:56:19.746636+00:00",
+      "qa_score": 4.0,
+      "priority": 50,
+      "publishing_status": "pending",
+      "creation_id": null,
+      "instagram_media_id": null,
+      "permalink": null,
+      "published_at": null,
+      "webhook_delivery_status": null,
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_error": null,
+      "error_details": null,
+      "created_at": "2026-12-25T10:56:19.746636+00:00",
+      "updated_at": "2026-12-25T10:56:19.751063+00:00",
+      "publish_tags": {
+        "hook_pattern": "negative",
+        "archetype": "guides_lesson",
+        "layout": "guides_lesson_v1",
+        "cover_style": "negative",
+        "renderer": "guides-lesson-pillow-ffmpeg-v1",
+        "format": "guides_lesson",
+        "poster_seconds": "1.0",
+        "outro_seconds": "1.0",
+        "palette_bg": "#330f24",
+        "palette_accent": "#11d42c",
+        "palette_seed": "Data Trap #2: round(2.5) is 2|PYTRAP1|Python rounds 2.5 to 2, not 3"
+      },
+      "guides_lesson": {
+        "hook_pattern": "negative",
+        "archetype": "guides_lesson",
+        "layout": "guides_lesson_v1",
+        "cover_style": "negative",
+        "renderer": "guides-lesson-pillow-ffmpeg-v1",
+        "format": "guides_lesson",
+        "poster_seconds": "1.0",
+        "outro_seconds": "1.0",
+        "palette_bg": "#330f24",
+        "palette_accent": "#11d42c",
+        "palette_seed": "Data Trap #2: round(2.5) is 2|PYTRAP1|Python rounds 2.5 to 2, not 3"
+      },
+      "keyword": "PYTRAP1",
+      "thumb_offset_ms": 250
     }
   ],
   "version": "1.0"

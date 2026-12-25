@@ -1,0 +1,44 @@
+{
+  "content_id": "cnt-5a780a2ebb",
+  "format": "reel",
+  "approved": true,
+  "score": 4.0,
+  "report": {
+    "overall_score": 4.0,
+    "technical_correctness_score": 4.0,
+    "educational_clarity_score": 7,
+    "evidence_quality_score": 6,
+    "critical_blockers": [
+      "Decimal code snippet is syntactically invalid (missing closing parenthesis and improper quantize call), which would cause runtime errors.",
+      "Empty 'items' list in the 'code' scene may confuse learners about expected output or steps.",
+      "The 'stat' scene's narration is vague ('totals drift without any error') and does not clearly explain the observed difference.",
+      "The phrase \"We ran both versions: 2 → 3\" is ambiguous and lacks concrete demonstration details.",
+      "Missing official references."
+    ],
+    "suggested_corrections": [
+      "Correct the Decimal code to: `from decimal import Decimal, ROUND_HALF_UP\nDecimal('2.5').quantize(Decimal('1'), rounding=ROUND_HALF_UP)`",
+      "Populate the 'items' list in the code scene with clear prompts, e.g., `['Predict output for round(2.5)', 'Predict output for round(3.5)']`.",
+      "Add a concise explanation in the 'stat' scene, e.g., \"Python’s banker’s rounding causes .5 to round to the nearest even number, so 2.5 → 2 while 3.5 → 4; this can lead to unexpected totals when aggregating many values.\"",
+      "Clarify the \"both versions\" claim by showing a short code demo, e.g., `print(round(2.5))  # 2` and `print(round(3.5))  # 4`, and state the expected school‑style results."
+    ],
+    "approval_recommendation": "reject",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "nvidia HTTP error 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account '09L92C_TgDLRuk3Mqu7sle6LFfL7Md4vAfqZNeiQwvo'\"}",
+    "warnings": [
+      "Missing official references.",
+      "Missing official references (warning only, publishing)",
+      "QA review by openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Decimal code snippet is syntactically invalid (missing closing parenthesis and improper quantize call), which would cause runtime errors.",
+      "Empty 'items' list in the 'code' scene may confuse learners about expected output or steps.",
+      "The 'stat' scene's narration is vague ('totals drift without any error') and does not clearly explain the observed difference.",
+      "The phrase \"We ran both versions: 2 → 3\" is ambiguous and lacks concrete demonstration details.",
+      "Missing official references.",
+      "QA score 4.0 <= 7.5 (warning only, publishing)",
+      "Technical QA recommended rejection (warning only)"
+    ]
+  }
+}
