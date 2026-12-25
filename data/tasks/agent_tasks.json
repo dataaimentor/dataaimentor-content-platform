@@ -22324,6 +22324,340 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-d02e324ade37",
+      "idempotency_key": "research_agent:research_topic:1625a56a",
+      "created_at": "2026-12-25T03:15:31.956617+00:00",
+      "updated_at": "2026-12-25T03:16:16.222223+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data Trap #1: BETWEEN on timestamps",
+        "category": "SQL"
+      },
+      "output_ref": {
+        "brief_id": "DT1-2026-12-24",
+        "topic": "Data Trap #1: BETWEEN on timestamps",
+        "category": "SQL",
+        "target_audience": "SQL developers and data analysts working with timestamp columns",
+        "learning_objective": "Understand how the BETWEEN operator behaves with timestamp data and avoid common pitfalls that cause data loss.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "BETWEEN operator on timestamps creates a 1-to-1 range trap",
+          "timestamp data type handling in date range queries",
+          "1-to-1 range misunderstanding leads to data loss",
+          "timestamps in WHERE clause with BETWEEN"
+        ],
+        "technical_explanation": "The BETWEEN trap on timestamps creates a 1-to-1 range between that can cause data loss when the operator is applied to timestamp values, because it treats the boundaries inclusively and may misinterpret fractional seconds or time zone offsets.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\nfrom sqlalchemy import text\n\n# Example: query timestamps between two values\nquery = text(\"SELECT * FROM events WHERE timestamp BETWEEN :start AND :end\")\nresult = pd.read_sql_query(query, conn, params={\"start\": \"2023-01-01 00:00:00\", \"end\": \"2023-01-31 23:59:59\"})\nprint(result)",
+          "explanation": "Shows how BETWEEN works on timestamp columns in a SQL query executed via Python, highlighting the inclusive range and the risk of missing fractional seconds if the boundaries are not precise."
+        },
+        "common_mistakes": [
+          "Assuming BETWEEN includes the exact endpoint timestamp, leading to missed rows when fractional seconds differ"
+        ],
+        "official_references": [
+          {
+            "title": "PostgreSQL BETWEEN Operator Documentation",
+            "url": "https://www.postgresql.org/docs/current/operators.html",
+            "checked_at": "2026-12-24"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Focuses on the specific BETWEEN pitfall with timestamps, offering concrete examples and official source validation that generic date range tutorials lack.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-24"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ffec53bda1d6",
+      "idempotency_key": "content_strategy_agent:plan_content:0abb673c",
+      "created_at": "2026-12-25T03:16:16.273261+00:00",
+      "updated_at": "2026-12-25T03:21:52.147818+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "DT1-2026-12-24",
+          "topic": "Data Trap #1: BETWEEN on timestamps",
+          "category": "SQL",
+          "target_audience": "SQL developers and data analysts working with timestamp columns",
+          "learning_objective": "Understand how the BETWEEN operator behaves with timestamp data and avoid common pitfalls that cause data loss.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "BETWEEN operator on timestamps creates a 1-to-1 range trap",
+            "timestamp data type handling in date range queries",
+            "1-to-1 range misunderstanding leads to data loss",
+            "timestamps in WHERE clause with BETWEEN"
+          ],
+          "technical_explanation": "The BETWEEN trap on timestamps creates a 1-to-1 range between that can cause data loss when the operator is applied to timestamp values, because it treats the boundaries inclusively and may misinterpret fractional seconds or time zone offsets.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\nfrom sqlalchemy import text\n\n# Example: query timestamps between two values\nquery = text(\"SELECT * FROM events WHERE timestamp BETWEEN :start AND :end\")\nresult = pd.read_sql_query(query, conn, params={\"start\": \"2023-01-01 00:00:00\", \"end\": \"2023-01-31 23:59:59\"})\nprint(result)",
+            "explanation": "Shows how BETWEEN works on timestamp columns in a SQL query executed via Python, highlighting the inclusive range and the risk of missing fractional seconds if the boundaries are not precise."
+          },
+          "common_mistakes": [
+            "Assuming BETWEEN includes the exact endpoint timestamp, leading to missed rows when fractional seconds differ"
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL BETWEEN Operator Documentation",
+              "url": "https://www.postgresql.org/docs/current/operators.html",
+              "checked_at": "2026-12-24"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Focuses on the specific BETWEEN pitfall with timestamps, offering concrete examples and official source validation that generic date range tutorials lack.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-24"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "The Troubleshooter",
+        "hook": "You lose 1 day of data",
+        "hook_type": "blunt_confession",
+        "target_audience": "Data Engineers",
+        "learning_objective": "Understand how the BETWEEN operator behaves with timestamp data and avoid common pitfalls that cause data loss.",
+        "companion_formats": [
+          "PDF Guide",
+          "Tweet Thread"
+        ],
+        "rework_rationale": "Standard content strategy for the Data Trap series focusing on a specific SQL pitfall.",
+        "motion_cards": [
+          {
+            "title": "Fix the BETWEEN Trap",
+            "body": "Use >= and <= instead of BETWEEN for timestamps to include both endpoints.",
+            "terminal_lines": [
+              "SELECT * FROM events",
+              "WHERE ts >= '2024-01-01'",
+              "AND ts <= '2024-01-31';"
+            ]
+          },
+          {
+            "title": "The Trap Explained",
+            "body": "BETWEEN is exclusive of the end date, causing a 1-day data gap.",
+            "terminal_lines": [
+              "WHERE ts BETWEEN",
+              "'2024-01-01' AND",
+              "'2024-01-31';"
+            ]
+          },
+          {
+            "title": "Verify the Fix",
+            "body": "Run the corrected query to ensure all records are captured.",
+            "terminal_lines": [
+              "SELECT COUNT(*) FROM",
+              "events WHERE ts >=",
+              "'2024-01-01' AND ts <=",
+              "'2024-01-31';"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "TIMESTAMP"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-d6161fe270f7",
+      "idempotency_key": "reliability_agent:evaluate_pipeline_health:ae52cae6",
+      "created_at": "2026-12-25T03:30:09.427179+00:00",
+      "updated_at": "2026-12-25T03:30:29.566123+00:00",
+      "agent_name": "reliability_agent",
+      "task_type": "evaluate_pipeline_health",
+      "input_ref": {
+        "health_summary": {
+          "openrouter-qwen-2.5-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 44148.35,
+            "last_error": "ProviderError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 22074.17
+          },
+          "openrouter-gemma-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-glm-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-gemma-26b-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 2,
+            "total_latency_ms": 0.0,
+            "last_error": "RateLimitError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-lightning-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-super-vl-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-liquid-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "github-gpt-4o-mini": {
+            "provider": "github_models",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "JSONDecodeError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "nvidia-glm-5.3-flash": {
+            "provider": "nvidia",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "mistral-small": {
+            "provider": "mistral",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "zai-glm-4.7-flash": {
+            "provider": "zai",
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "rate_limits": 1,
+            "total_latency_ms": 33398.92,
+            "last_error": "RateLimitError",
+            "success_rate": 0.5,
+            "avg_latency_ms": 16699.46
+          },
+          "nvidia-nemotron-ultra": {
+            "provider": "nvidia",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-ultra-free": {
+            "provider": "openrouter",
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "rate_limits": 0,
+            "total_latency_ms": 0.0,
+            "last_error": "ProviderError",
+            "success_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "openrouter-nemotron-nano-free": {
+            "provider": "openrouter",
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "rate_limits": 0,
+            "total_latency_ms": 19645.21,
+            "last_error": null,
+            "success_rate": 1.0,
+            "avg_latency_ms": 19645.21
+          }
+        }
+      },
+      "output_ref": {
+        "status": "degraded",
+        "recommended_action": "Failover to openrouter-nemotron-nano-free as the only fully healthy model (1/1 success, ~19.6s avg latency). Apply circuit breakers to rate-limited models (openrouter-gemma-free, openrouter-glm-free, openrouter-gemma-26b-free) and models with repeated ProviderErrors. Retry openrouter-qwen-2.5-free and zai-glm-4.7-flash with exponential backoff as secondary fallbacks. Do not route to paid APIs without explicit approval.",
+        "notes": [
+          "Only openrouter-nemotron-nano-free is fully healthy (1/1 success). All other models show 0% or 50% success rates.",
+          "Rate limits detected on openrouter-gemma-free, openrouter-glm-free, openrouter-gemma-26b-free (2 each) and zai-glm-4.7-flash (1).",
+          "ProviderErrors dominate failures across openrouter, nvidia, mistral, and liquid models.",
+          "github-gpt-4o-mini fails with JSONDecodeError (2/2), indicating output parsing/schema issues.",
+          "Latency on working models is high (~20-22s avg); set generous timeouts.",
+          "No paid API fallback recommended without explicit approval."
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 0,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

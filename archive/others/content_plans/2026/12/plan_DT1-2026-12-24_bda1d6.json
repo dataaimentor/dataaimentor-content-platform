@@ -1,0 +1,77 @@
+{
+  "plan_id": "plan_DT1-2026-12-24_bda1d6",
+  "topic": "Data Trap #1: BETWEEN on timestamps",
+  "brief_id": "DT1-2026-12-24",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "The Troubleshooter",
+    "hook": "You lose 1 day of data",
+    "hook_type": "blunt_confession",
+    "target_audience": "Data Engineers",
+    "learning_objective": "Understand how the BETWEEN operator behaves with timestamp data and avoid common pitfalls that cause data loss.",
+    "companion_formats": [
+      "PDF Guide",
+      "Tweet Thread"
+    ],
+    "rework_rationale": "Standard content strategy for the Data Trap series focusing on a specific SQL pitfall.",
+    "motion_cards": [
+      {
+        "title": "Fix the BETWEEN Trap",
+        "body": "Use >= and <= instead of BETWEEN for timestamps to include both endpoints.",
+        "terminal_lines": [
+          "SELECT * FROM events",
+          "WHERE ts >= '2024-01-01'",
+          "AND ts <= '2024-01-31';"
+        ]
+      },
+      {
+        "title": "The Trap Explained",
+        "body": "BETWEEN is exclusive of the end date, causing a 1-day data gap.",
+        "terminal_lines": [
+          "WHERE ts BETWEEN",
+          "'2024-01-01' AND",
+          "'2024-01-31';"
+        ]
+      },
+      {
+        "title": "Verify the Fix",
+        "body": "Run the corrected query to ensure all records are captured.",
+        "terminal_lines": [
+          "SELECT COUNT(*) FROM",
+          "events WHERE ts >=",
+          "'2024-01-01' AND ts <=",
+          "'2024-01-31';"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "TIMESTAMP"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    },
+    "strategy": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "openrouter",
+      "requested_model_id": "openrouter/free",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Content strategy is NOT from the requested real model: actual=zai/glm-4.7-flash reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

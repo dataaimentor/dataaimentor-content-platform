@@ -231,6 +231,24 @@
    "combo_id": "u999020801",
    "position": 65,
    "content_id": "cnt-477a0d7931"
+  },
+  {
+   "hue": 10,
+   "scheme": "split-complementary",
+   "format": "cinematic",
+   "font": "caveat-plex",
+   "layout": "top-heavy",
+   "mascot": "cube",
+   "cta": "keyword-stamp",
+   "pace": 1.0,
+   "anim": 7,
+   "sticker_pack": "doodle-arrows",
+   "theme": "dark",
+   "topic": "Data Trap #1: BETWEEN on timestamps",
+   "archetype": "The Troubleshooter",
+   "combo_id": "u267629722",
+   "position": 66,
+   "content_id": "cnt-8e3e70d39c"
   }
  ]
 }

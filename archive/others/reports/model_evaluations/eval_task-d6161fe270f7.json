@@ -1,0 +1,171 @@
+{
+  "task_id": "task-d6161fe270f7",
+  "health_summary": {
+    "openrouter-qwen-2.5-free": {
+      "provider": "openrouter",
+      "calls": 3,
+      "successes": 2,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 63967.21,
+      "last_error": "ProviderError",
+      "success_rate": 0.667,
+      "avg_latency_ms": 21322.4
+    },
+    "openrouter-gemma-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-glm-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-gemma-26b-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 2,
+      "total_latency_ms": 0.0,
+      "last_error": "RateLimitError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-lightning-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 0,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-super-vl-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 0,
+      "failures": 1,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-liquid-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "github-gpt-4o-mini": {
+      "provider": "github_models",
+      "calls": 3,
+      "successes": 0,
+      "failures": 3,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "JSONDecodeError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "nvidia-glm-5.3-flash": {
+      "provider": "nvidia",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "mistral-small": {
+      "provider": "mistral",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "zai-glm-4.7-flash": {
+      "provider": "zai",
+      "calls": 2,
+      "successes": 1,
+      "failures": 1,
+      "rate_limits": 1,
+      "total_latency_ms": 33398.92,
+      "last_error": "RateLimitError",
+      "success_rate": 0.5,
+      "avg_latency_ms": 16699.46
+    },
+    "nvidia-nemotron-ultra": {
+      "provider": "nvidia",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-ultra-free": {
+      "provider": "openrouter",
+      "calls": 2,
+      "successes": 0,
+      "failures": 2,
+      "rate_limits": 0,
+      "total_latency_ms": 0.0,
+      "last_error": "ProviderError",
+      "success_rate": 0.0,
+      "avg_latency_ms": 0.0
+    },
+    "openrouter-nemotron-nano-free": {
+      "provider": "openrouter",
+      "calls": 1,
+      "successes": 1,
+      "failures": 0,
+      "rate_limits": 0,
+      "total_latency_ms": 19645.21,
+      "last_error": null,
+      "success_rate": 1.0,
+      "avg_latency_ms": 19645.21
+    }
+  },
+  "evaluation": {
+    "status": "degraded",
+    "recommended_action": "Failover to openrouter-nemotron-nano-free as the only fully healthy model (1/1 success, ~19.6s avg latency). Apply circuit breakers to rate-limited models (openrouter-gemma-free, openrouter-glm-free, openrouter-gemma-26b-free) and models with repeated ProviderErrors. Retry openrouter-qwen-2.5-free and zai-glm-4.7-flash with exponential backoff as secondary fallbacks. Do not route to paid APIs without explicit approval.",
+    "notes": [
+      "Only openrouter-nemotron-nano-free is fully healthy (1/1 success). All other models show 0% or 50% success rates.",
+      "Rate limits detected on openrouter-gemma-free, openrouter-glm-free, openrouter-gemma-26b-free (2 each) and zai-glm-4.7-flash (1).",
+      "ProviderErrors dominate failures across openrouter, nvidia, mistral, and liquid models.",
+      "github-gpt-4o-mini fails with JSONDecodeError (2/2), indicating output parsing/schema issues.",
+      "Latency on working models is high (~20-22s avg); set generous timeouts.",
+      "No paid API fallback recommended without explicit approval."
+    ]
+  }
+}

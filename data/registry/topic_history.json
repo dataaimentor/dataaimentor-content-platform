@@ -927,6 +927,14 @@
       "learning_objective": "Understand how to implement handoffs between agents using shared state contracts to ensure continuity and avoid data loss.",
       "concept_fingerprint": "caa933c8204aba77",
       "recorded_at": "2026-12-24T12:28:13.076085+00:00"
+    },
+    {
+      "content_id": "cnt-8e3e70d39c",
+      "topic": "Data Trap #1: BETWEEN on timestamps",
+      "category": "SQL",
+      "learning_objective": "Understand how the BETWEEN operator behaves with timestamp data and avoid common pitfalls that cause data loss.",
+      "concept_fingerprint": "8ac8c1841c85aadf",
+      "recorded_at": "2026-12-25T03:21:52.195806+00:00"
     }
   ],
   "version": "1.0"

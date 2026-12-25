@@ -1,0 +1,37 @@
+{
+  "content_id": "cnt-8e3e70d39c",
+  "format": "reel",
+  "approved": true,
+  "score": 7.0,
+  "report": {
+    "overall_score": 7,
+    "technical_correctness_score": 6,
+    "educational_clarity_score": 8,
+    "evidence_quality_score": 7,
+    "critical_blockers": [
+      "Voiceover script incorrectly states to use >= and <= instead of BETWEEN for timestamps, which contradicts the proper half‑open range fix and misrepresents BETWEEN behavior.",
+      "Narration in the “mechanism” beat claims BETWEEN is exclusive of the end date, which is misleading; BETWEEN is inclusive of both endpoints, but the timestamp conversion makes the effective end exclusive of the day after midnight.",
+      "Potential confusion between inclusive‑both‑ends logic and the recommended half‑open range; the content should clearly differentiate date vs timestamp handling."
+    ],
+    "suggested_corrections": [
+      "Revise the voiceover script to say: \"Use a half‑open range (>= start AND < next_month_start) rather than BETWEEN for timestamps.\"",
+      "Update the “mechanism” narration to explain that BETWEEN includes the exact start timestamp and the exact end timestamp (midnight), so any timestamp after midnight on the last day is excluded.",
+      "Align the “code” scene narration with the fix code, emphasizing the >= and < operators, and remove any reference to using <= for inclusive endpoints.",
+      "Add a brief note that date literals (e.g., '2026-12-31') are treated as midnight, reinforcing why the half‑open range is needed for full‑day coverage."
+    ],
+    "approval_recommendation": "Approve with minor edits to correct the contradictory statements about BETWEEN behavior and the suggested fix.",
+    "model_provider": "openrouter",
+    "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "nvidia HTTP error 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account '09L92C_TgDLRuk3Mqu7sle6LFfL7Md4vAfqZNeiQwvo'\"}",
+    "warnings": [
+      "QA review by openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (requested openrouter/openrouter/free); deterministic checks still ran",
+      "Voiceover script incorrectly states to use >= and <= instead of BETWEEN for timestamps, which contradicts the proper half‑open range fix and misrepresents BETWEEN behavior.",
+      "Narration in the “mechanism” beat claims BETWEEN is exclusive of the end date, which is misleading; BETWEEN is inclusive of both endpoints, but the timestamp conversion makes the effective end exclusive of the day after midnight.",
+      "Potential confusion between inclusive‑both‑ends logic and the recommended half‑open range; the content should clearly differentiate date vs timestamp handling.",
+      "QA score 7.0 <= 7.5 (warning only, publishing)"
+    ]
+  }
+}

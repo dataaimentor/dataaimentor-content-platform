@@ -147,6 +147,13 @@
       "hook": "SNAPSHOTS are slower than incremental for SCDs",
       "hook_pattern": "mistake",
       "at": "2026-12-23T12:08:20+00:00"
+    },
+    {
+      "content_id": "cnt-8e3e70d39c",
+      "topic": "Data Trap #1: BETWEEN on timestamps",
+      "hook": "This query loses a day of sales",
+      "hook_pattern": "mistake",
+      "at": "2026-12-25T03:30:05+00:00"
     }
   ]
 }

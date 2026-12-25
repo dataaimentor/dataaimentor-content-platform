@@ -112,6 +112,14 @@
       "pages": 10,
       "content_id": "cnt-477a0d7931",
       "date": "2026-12-23"
+    },
+    {
+      "keyword": "SQLTRAP1",
+      "url": "https://raw.githubusercontent.com/dataaimentor/dataaimentor-content-platform/main/data/lead_magnet/pdfs/reel-sqltrap1.pdf",
+      "title": "Data Trap #1: BETWEEN on timestamps Guide",
+      "pages": 11,
+      "content_id": "cnt-8e3e70d39c",
+      "date": "2026-12-25"
     }
   ]
 }
