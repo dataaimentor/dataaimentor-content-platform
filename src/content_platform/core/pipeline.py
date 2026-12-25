@@ -481,11 +481,14 @@ class ContentPipeline:
                             self.reel_renderer.voice_plan = _plan
                             spec["voice_plan"] = [{"emotion": p["emotion"], "pause": p["pause"]}
                                                   for p in _plan]
+                    self.reel_renderer.last_voice_engine = None
                     audio = self.reel_renderer._synthesize_audio(
                         spoken_script, attempt_dir / "voice.mp3",
                         fallback_duration=max(30.0, len(lesson.scenes) * 5.0))
                     if not audio.exists() or audio.stat().st_size < 10_000:
                         raise RuntimeError("guides-lesson voice audio missing/small (fail-closed)")
+                    spec["voice_engine"] = (getattr(self.reel_renderer, "last_voice_engine", None)
+                                            or self.reel_renderer.tts_backend)
                     try:  # owner: never robotic; clone engines that come out flat are already skipped
                         from content_platform.renderers.prosody import pitch_spread
                         from content_platform.utils.ffmpeg_bin import ffmpeg as _ffp
