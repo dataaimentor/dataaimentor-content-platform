@@ -27,3 +27,9 @@ Updated 2026-12-25 from 51 measured reels (medians over the last 14).
 - Next hook pattern: versus (from own analytics).
 - Killed patterns (3 weak reels in a row): number, question.
 <!-- latest-numbers:end -->
+
+## Free PDFs and the books behind them (owner, 25 Dec 2026)
+
+- Each series has 3-4 big Gumroad books with their own titles, never "Vol." or numbers (`config/books.json`).
+- Each reel's comment PDF is about 80% real content on that reel's topic and ends with one page for the one book that covers it. That page appears only once the book's `gumroad_url` is set, so there is never a dead link.
+- Every PDF, small or big: our logo on the cover; our logo, clickable links to @dataaimentor and @dataainews and a follow line on the last page; a neat, consistent design. QA blocks any PDF that misses these.

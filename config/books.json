@@ -1,0 +1,23 @@
+{
+ "note": "Owner's rule (25 Dec 2026): each series has 3-4 big books on Gumroad (50+ pages), each with its own title, never 'Vol.' or numbers. Each reel's free comment PDF is about 80% real content on that reel's topic and ends with one page (about 20%) pointing to the one book that covers it. A book's page is only printed once its gumroad_url is an https gumroad.com address, so there is never a dead link. Titles are working titles until each book is written (hadavidi channel) and published (opportunity channel).",
+ "books": {
+  "sql-traps": {"title": "SQL Traps That Break Real Reports", "gumroad_url": "",
+                "adds": ["Every SQL trap with the setup, the wrong query and the fix", "Practice sets with answers", "Interview questions on each trap"]},
+  "python-data-traps": {"title": "Python and Pandas Traps in Real Data Work", "gumroad_url": "",
+                        "adds": ["Python, pandas and data-cleaning traps with runnable code", "How to spot each one in your own data", "Practice tasks with answers"]},
+  "ml-traps": {"title": "Machine Learning Traps That Fool Good Models", "gumroad_url": "",
+               "adds": ["Leakage, imbalance and metric traps with runnable code", "Checklists for every model you ship", "Interview questions with answers"]},
+  "data-ai-explained": {"title": "Data and AI, Explained with Everyday Things", "gumroad_url": "",
+                        "adds": ["Every concept from the explainer reels, in more depth", "The real tool behind each picture, with small examples", "One-page cheat sheets"]},
+  "build-and-earn": {"title": "Build and Earn with Data and AI", "gumroad_url": "",
+                     "adds": ["Each build with complete code and how to adapt it", "Templates for scoping, pricing and hand-over", "A portfolio plan, step by step"]},
+  "data-engineering-field-guide": {"title": "The Data Engineering Field Guide", "gumroad_url": "",
+                                   "adds": ["Pipelines, warehouses and orchestration end to end", "Production checklists", "Interview questions with answers"]}
+ },
+ "routes": {
+  "trap_category": {"SQL": "sql-traps", "Python": "python-data-traps", "Data Cleaning": "python-data-traps", "Machine Learning": "ml-traps"},
+  "explainer": "data-ai-explained",
+  "build_earn": "build-and-earn",
+  "default": "data-engineering-field-guide"
+ }
+}

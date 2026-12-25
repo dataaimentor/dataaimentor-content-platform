@@ -7,7 +7,7 @@ import pytest
 from content_platform import trap_series as ts
 from content_platform.guides_lesson.contract import validate
 
-TRAPS = ts.load()
+TRAPS = [t for t in ts.load() if not t.get("pillar")]  # build-and-earn builds share the file loader
 
 
 def test_series_is_numbered_and_unique():
@@ -37,10 +37,10 @@ def test_null_shows_as_NULL():
 
 
 def test_next_trap_skips_used_titles():
-    assert ts.next_trap([])["n"] == 1
+    assert ts.next_trap([], traps=TRAPS)["n"] == 1
     used = [{"topic": t["title"]} for t in TRAPS[:3]]
-    assert ts.next_trap(used)["n"] == 4
-    assert ts.next_trap([{"topic": t["title"]} for t in TRAPS]) is None
+    assert ts.next_trap(used, traps=TRAPS)["n"] == 4
+    assert ts.next_trap([{"topic": t["title"]} for t in TRAPS], traps=TRAPS) is None
 
 
 def test_off_switch(monkeypatch):

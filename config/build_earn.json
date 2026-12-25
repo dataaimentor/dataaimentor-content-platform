@@ -1,0 +1,914 @@
+{
+ "note": "Build and earn with Data & AI pillar (25 Dec 2026, owner's ask). Runs inside the two daily slots, about 1 reel in 3 (share, shifted by analytics). Builds use the Data Trap format: numbers come from running the code. Guides use the simple explainer format. Practical steps only: no income promises, no earnings screenshots, nothing that reads as a scheme. Each entry has an action-first checklist that opens its PDF. The free PDF is a short guide (checklist first, then what to do and how); its last page points to the build-and-earn book in config/books.json once that book is live.",
+ "share": 0.33,
+ "builds": [
+  {
+   "id": "agentic-check-retry",
+   "n": 1,
+   "lang": "python",
+   "category": "Agentic AI",
+   "keyword": "AGENTLOOP",
+   "title": "Build #1: An agent loop that cleans data",
+   "hook": "3 bad rows slipped into our table",
+   "setup": "rows = [{'id': 1, 'amt': '120'}, {'id': 2, 'amt': '1,050'}, {'id': 3, 'amt': None}, {'id': 4, 'amt': '90'}, {'id': 5, 'amt': 'n/a'}]\ndef check(r):\n    return str(r['amt']).isdigit()\ndef repair(r):\n    return {**r, 'amt': str(r['amt']).replace(',', '')}\ndef naive(rows):\n    return list(rows)\ndef agent(rows, tries=2):\n    good, flagged = [], []\n    for r in rows:\n        for _ in range(tries):\n            if check(r):\n                good.append(r)\n                break\n            r = repair(r)\n        else:\n            flagged.append(r)\n    return good, flagged",
+   "bug": "sum(not check(r) for r in naive(rows))",
+   "fix": "sum(not check(r) for r in agent(rows)[0])",
+   "checklist": [
+    "Pick one step in your pipeline that sometimes lets bad rows through.",
+    "Write check(row): one rule that says True or False.",
+    "Write repair(row): the one fix you already do by hand.",
+    "Loop: do the step, check, repair, try again at most twice.",
+    "Send rows that still fail to a 'flagged' list, never into the table.",
+    "Run it on yesterday's data and count bad rows before and after."
+   ],
+   "scenes": [
+    {
+     "type": "hook",
+     "headline": "3 bad rows slipped into our table",
+     "items": [
+      "Build #1 · Agentic pipeline",
+      "Runnable in 20 lines"
+     ],
+     "narration": "Our pipeline loaded five rows and three of them were broken. No error, no warning. Here's the small agent loop that stops it."
+    },
+    {
+     "type": "code",
+     "headline": "The loop: do, check, fix, retry",
+     "code": [
+      "for r in rows:",
+      "  for _ in range(2):",
+      "    if check(r): good.append(r); break",
+      "    r = repair(r)",
+      "  else: flagged.append(r)"
+     ],
+     "narration": "An agent loop is simple. Do the step, check the result, fix what you can, try again, and flag what you can't fix.",
+     "items": []
+    },
+    {
+     "type": "compare",
+     "headline": "Fix what you can, flag the rest",
+     "items": [
+      "✓ '1,050' repaired to 1050",
+      "✗ None and 'n/a' flagged"
+     ],
+     "narration": "The comma gets repaired and loaded. The empty value and the 'n/a' go to a flagged list for a person, not into your table."
+    },
+    {
+     "type": "stat",
+     "headline": "Same rows, two pipelines",
+     "stat": "{bug} → {fix}",
+     "stat_label": "bad rows in the table",
+     "narration": "I ran both on the same five rows. The plain pipeline let {bug} bad rows in. The agent loop let in {fix}.",
+     "items": []
+    },
+    {
+     "type": "recap",
+     "headline": "Every step gets a checker",
+     "items": [
+      "Do, check, repair, retry",
+      "Flag what still fails",
+      "Comment {kw} for the free PDF"
+     ],
+     "narration": "Give every step a checker and a retry. Comment {kw} for the free PDF with the full code, and follow for build two."
+    }
+   ],
+   "hero": [
+    "Do",
+    "Check",
+    "Repair",
+    "Retry"
+   ],
+   "promise": "A small agent loop that keeps bad rows out of your tables, with the code."
+  },
+  {
+   "id": "idempotent-retry",
+   "n": 2,
+   "lang": "python",
+   "category": "Data Engineering",
+   "keyword": "RETRYSAFE",
+   "title": "Build #2: A retry that doubled revenue",
+   "hook": "A retry doubled our revenue to 300",
+   "setup": "log, table = [], {}\ndef load_append(batch):\n    log.extend(batch)\ndef load_upsert(batch):\n    for r in batch:\n        table[r['id']] = r\nbatch = [{'id': 1, 'amt': 100}, {'id': 2, 'amt': 50}]\nfor attempt in range(2):\n    load_append(batch)\n    load_upsert(batch)",
+   "bug": "sum(r['amt'] for r in log)",
+   "fix": "sum(r['amt'] for r in table.values())",
+   "checklist": [
+    "List every task in your DAG that writes data.",
+    "For each, ask: if it runs twice, do rows double?",
+    "Give each table a key (order id, date + id).",
+    "Load with MERGE or upsert on that key, or overwrite one partition.",
+    "Turn retries on only after the load is safe to repeat.",
+    "Test it: run the same day twice and compare the totals."
+   ],
+   "scenes": [
+    {
+     "type": "hook",
+     "headline": "A retry doubled our revenue to 300",
+     "items": [
+      "Build #2 · Airflow / any scheduler",
+      "Real code, real numbers"
+     ],
+     "narration": "The task failed halfway, the scheduler retried it, and the dashboard showed twice the revenue. Nobody changed a line of code."
+    },
+    {
+     "type": "code",
+     "headline": "The load just appends",
+     "code": [
+      "def load(batch):",
+      "  table.extend(batch)",
+      "",
+      "# retries=2 in the DAG"
+     ],
+     "narration": "Airflow and most schedulers retry a failed task. If the load only appends, the retried run writes the same rows again.",
+     "items": []
+    },
+    {
+     "type": "stat",
+     "headline": "Same batch, run twice",
+     "stat": "{bug} → {fix}",
+     "stat_label": "append vs upsert on id",
+     "narration": "I ran the same two-row batch twice. Appending gave a total of {bug}. Upserting on the id gave the real {fix}.",
+     "items": []
+    },
+    {
+     "type": "code",
+     "headline": "The fix: load by key",
+     "code": [
+      "MERGE INTO sales t",
+      "USING batch s ON t.id = s.id",
+      "WHEN MATCHED THEN UPDATE ...",
+      "WHEN NOT MATCHED THEN INSERT ..."
+     ],
+     "narration": "Make the load idempotent. Merge on a key, or overwrite that day's partition, so running it twice changes nothing.",
+     "items": []
+    },
+    {
+     "type": "recap",
+     "headline": "Safe to run twice, or no retries",
+     "items": [
+      "Append + retry = duplicates",
+      "Merge on a key",
+      "Comment {kw} for the free PDF"
+     ],
+     "narration": "Every task should be safe to run twice. Comment {kw} for the free PDF with the checklist, and follow for build three."
+    }
+   ],
+   "hero": [
+    "Find writes",
+    "Add a key",
+    "Merge",
+    "Test twice"
+   ],
+   "promise": "Make every pipeline task safe to run twice, so retries never double your numbers."
+  },
+  {
+   "id": "llm-json-validate",
+   "n": 3,
+   "lang": "python",
+   "category": "Agentic AI",
+   "keyword": "LLMJSON",
+   "title": "Build #3: Check AI output before you load it",
+   "hook": "Our AI step loaded 1 clean row out of 3",
+   "setup": "import json, re\nreplies = ['{\"name\": \"Ravi\", \"age\": 31}', '{\"name\": \"Anu\", \"age\": \"thirty\"}', 'Sure! Here it is: {\"name\": \"Sam\", \"age\": 27}']\ndef clean(r):\n    return isinstance(r.get('age'), int) and bool(r.get('name'))\ndef naive(replies):\n    out = []\n    for t in replies:\n        try:\n            out.append(json.loads(t))\n        except ValueError:\n            pass\n    return out\ndef checked(replies):\n    good, retry = [], []\n    for t in replies:\n        m = re.search(r'\\{.*\\}', t, re.S)\n        r = json.loads(m.group(0)) if m else {}\n        (good if clean(r) else retry).append(r)\n    return good, retry",
+   "bug": "sum(clean(r) for r in naive(replies))",
+   "fix": "len(checked(replies)[0])",
+   "checklist": [
+    "Ask the model for JSON with named fields, and give one example.",
+    "Pull out the {...} part before parsing; models add chatty text.",
+    "Check every field's type (age is a number, name not empty).",
+    "Send failures back to the model once with the error message.",
+    "Anything still failing goes to a review list, not the table.",
+    "Log how many rows pass, retry and fail each run."
+   ],
+   "scenes": [
+    {
+     "type": "hook",
+     "headline": "1 clean row out of 3",
+     "items": [
+      "Build #3 · AI in a pipeline",
+      "Run it in plain Python"
+     ],
+     "narration": "We used an AI model to turn messages into rows. It replied three times, and plain parsing gave us only one clean row."
+    },
+    {
+     "type": "code",
+     "headline": "What the model sent back",
+     "code": [
+      "{\"name\": \"Ravi\", \"age\": 31}",
+      "{\"name\": \"Anu\", \"age\": \"thirty\"}",
+      "Sure! Here it is: {...}"
+     ],
+     "narration": "One reply is fine. One has age as a word. One starts with a friendly sentence, so plain parsing throws it away.",
+     "items": []
+    },
+    {
+     "type": "code",
+     "headline": "Extract, check, then load",
+     "code": [
+      "m = re.search(r'{.*}', reply)",
+      "row = json.loads(m.group(0))",
+      "if clean(row): good.append(row)",
+      "else: retry.append(row)"
+     ],
+     "narration": "First pull out the JSON part. Then check each field's type. Only clean rows load; the rest go back for a retry.",
+     "items": []
+    },
+    {
+     "type": "stat",
+     "headline": "Same 3 replies",
+     "stat": "{bug} → {fix}",
+     "stat_label": "clean rows loaded",
+     "narration": "I ran both on the same three replies. Plain parsing kept {bug} clean row. Extract and check kept {fix}, and flagged one.",
+     "items": []
+    },
+    {
+     "type": "recap",
+     "headline": "Never load AI output unchecked",
+     "items": [
+      "Extract the JSON part",
+      "Check types, retry once",
+      "Comment {kw} for the free PDF"
+     ],
+     "narration": "Treat model output like user input. Comment {kw} for the free PDF with the code, and follow for build four."
+    }
+   ],
+   "hero": [
+    "Extract",
+    "Check types",
+    "Retry once",
+    "Load"
+   ],
+   "promise": "Check what an AI model sends back before it reaches your tables."
+  },
+  {
+   "id": "llm-cache",
+   "n": 4,
+   "lang": "python",
+   "category": "Agentic AI",
+   "keyword": "AICACHE",
+   "title": "Build #4: Stop paying twice for one answer",
+   "hook": "Our AI pipeline paid for 6 calls, not 3",
+   "setup": "calls = {'n': 0}\ncache = {}\ndef model(q):\n    calls['n'] += 1\n    return q.upper()\ndef cached(q):\n    key = ' '.join(q.lower().split())\n    if key not in cache:\n        cache[key] = model(q)\n    return cache[key]\nqs = ['What is ETL?', 'what is etl?', 'What is an API?', 'What is  ETL?', 'What is RAG?', 'what is rag?']\nfor q in qs:\n    model(q)\nplain = calls['n']\ncalls['n'] = 0\nfor q in qs:\n    cached(q)\nwith_cache = calls['n']",
+   "bug": "plain",
+   "fix": "with_cache",
+   "checklist": [
+    "Log every prompt your pipeline sends for one day.",
+    "Normalise each prompt: lower case, single spaces.",
+    "Store answers in a dict, file or table keyed by that text.",
+    "Check the store before calling the model.",
+    "Give cached answers an expiry if the facts can change.",
+    "Compare model calls per run before and after."
+   ],
+   "scenes": [
+    {
+     "type": "hook",
+     "headline": "6 model calls, but only 3 questions",
+     "items": [
+      "Build #4 · AI cost",
+      "Ten lines of Python"
+     ],
+     "narration": "Our AI step answered six questions. Half of them were the same question typed a little differently, and we paid for every one."
+    },
+    {
+     "type": "code",
+     "headline": "The same question, three ways",
+     "code": [
+      "'What is ETL?'",
+      "'what is etl?'",
+      "'What is  ETL?'"
+     ],
+     "narration": "Capital letters and an extra space make a new prompt, so the model gets called again for an answer we already have.",
+     "items": []
+    },
+    {
+     "type": "code",
+     "headline": "The fix: a cache with a clean key",
+     "code": [
+      "key = ' '.join(q.lower().split())",
+      "if key not in cache:",
+      "  cache[key] = model(q)",
+      "return cache[key]"
+     ],
+     "narration": "Clean the question into a key. If the key is already stored, return the saved answer. Only new questions reach the model.",
+     "items": []
+    },
+    {
+     "type": "stat",
+     "headline": "Same 6 questions",
+     "stat": "{bug} → {fix}",
+     "stat_label": "model calls",
+     "narration": "I ran both on the same six questions. Without a cache, {bug} model calls. With the cache, {fix}.",
+     "items": []
+    },
+    {
+     "type": "recap",
+     "headline": "Cache before you call",
+     "items": [
+      "Clean key, then look up",
+      "Expire answers that change",
+      "Comment {kw} for the free PDF"
+     ],
+     "narration": "Cache before you call the model. Comment {kw} for the free PDF with the code, and follow for the next build."
+    }
+   ],
+   "hero": [
+    "Clean key",
+    "Look up",
+    "Call model",
+    "Store"
+   ],
+   "promise": "Stop paying the model twice for the same answer, with ten lines of Python."
+  }
+ ],
+ "explainers": [
+  {
+   "n": 1,
+   "title": "Agentic workflow, explained with a head chef",
+   "keyword": "AGENTCHEF",
+   "hook": "What makes an AI workflow agentic?",
+   "checklist": [
+    "Write the goal in one sentence, like an order ticket.",
+    "List the tools the agent may use (search, SQL, a script).",
+    "Split the job into steps a planner can hand out.",
+    "Add a checker that tastes every result before it moves on.",
+    "Cap the retries and send failures to a person.",
+    "Start with one workflow you already do by hand every week."
+   ],
+   "steps": [
+    "Planner: an AI model reads the goal and writes the steps.",
+    "Tools: plain functions the model may call, each doing one thing.",
+    "Checker: code or a second model that tests each result.",
+    "Loop: if a check fails, the planner retries or changes the step.",
+    "Stop: a retry limit, then a human gets the flagged item."
+   ],
+   "mistakes": [
+    "Giving the agent every tool at once; give the few it needs.",
+    "No checker, so wrong answers flow straight through.",
+    "No retry limit, so a stuck agent runs up the bill."
+   ],
+   "scenes": [
+    {
+     "kind": "question",
+     "headline": "What makes it agentic?",
+     "narration": "Everyone says agentic now. But what actually makes an AI workflow agentic? Picture a busy restaurant kitchen.",
+     "visual": {
+      "icon": "plate",
+      "colour": 2
+     }
+    },
+    {
+     "kind": "flow",
+     "headline": "Order, plan, cook, taste",
+     "narration": "An order comes in. The head chef plans the dish, cooks use the right tools, and the chef tastes before it leaves.",
+     "visual": {
+      "stations": [
+       "Plan",
+       "Cook",
+       "Taste"
+      ],
+      "icons": [
+       "doc",
+       "person",
+       "plate",
+       "star"
+      ]
+     }
+    },
+    {
+     "kind": "map",
+     "headline": "That's an agent",
+     "narration": "The order is your goal. The chef is the planner model. The knives and ovens are tools. Tasting is the checker.",
+     "visual": {
+      "pairs": [
+       [
+        "Order ticket",
+        "Goal",
+        "doc"
+       ],
+       [
+        "Head chef",
+        "Planner",
+        "person"
+       ],
+       [
+        "Knives, oven",
+        "Tools",
+        "box"
+       ],
+       [
+        "Tasting",
+        "Checker",
+        "star"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "versus",
+     "headline": "No tasting, and...",
+     "narration": "A kitchen with no tasting sends out burnt plates. An AI with no checker sends out wrong answers, confidently.",
+     "visual": {
+      "left": {
+       "label": "No checker",
+       "icon": "plate",
+       "count": 3,
+       "shake": true,
+       "note": "Wrong answers"
+      },
+      "right": {
+       "label": "Checked",
+       "icon": "plate",
+       "count": 3,
+       "note": "Sent back, fixed"
+      }
+     }
+    },
+    {
+     "kind": "recap",
+     "headline": "Remember this",
+     "narration": "Agentic means plan, use tools, check, and retry until it's right. Start with one job you already do by hand.",
+     "visual": {
+      "rule": "Agent = planner + tools + checker + retry.",
+      "icons": [
+       "doc",
+       "box",
+       "star"
+      ]
+     }
+    }
+   ],
+   "hero": [
+    "Goal",
+    "Plan",
+    "Tools",
+    "Check"
+   ],
+   "promise": "What makes a workflow agentic, and how to build your first one."
+  },
+  {
+   "n": 2,
+   "title": "Your first data client, explained with a tea stall",
+   "keyword": "FIRSTCLIENT",
+   "hook": "Where do data freelancers find clients?",
+   "checklist": [
+    "List 10 small businesses you already buy from or know.",
+    "Pick one whose numbers live in a messy sheet or notebook.",
+    "Offer one small fix: a weekly sales sheet or one chart.",
+    "Agree in writing what you'll deliver and by when.",
+    "Show before and after, then ask if a weekly version helps.",
+    "Ask for a short testimonial and one introduction."
+   ],
+   "steps": [
+    "Start warm: people who already know you reply far more than strangers.",
+    "Lead with one problem you saw, not a list of your skills.",
+    "Deliver something small and finished within a week.",
+    "Turn the one-off fix into a repeating job only if they want it.",
+    "Use the finished work, with their permission, as your portfolio."
+   ],
+   "mistakes": [
+    "Sending the same message to hundreds of strangers; it reads as spam.",
+    "Promising results like '10x sales' instead of a clear deliverable.",
+    "Starting work before you both agree what 'done' means."
+   ],
+   "template": [
+    "Hi <name>, I buy from you every week.",
+    "I noticed you track sales in a notebook.",
+    "I could set up a simple sheet that shows your best days and items.",
+    "It would take me about a week. Would that help?"
+   ],
+   "scenes": [
+    {
+     "kind": "question",
+     "headline": "Where's your first client?",
+     "narration": "You've learned SQL and Python. So where does your first real data client come from? Think about your local tea stall.",
+     "visual": {
+      "icon": "person",
+      "colour": 1
+     }
+    },
+    {
+     "kind": "mess",
+     "headline": "Sales in a notebook",
+     "narration": "The owner writes every sale in a notebook. He has no idea which day or which snack sells best.",
+     "visual": {
+      "icon": "doc",
+      "count": 12,
+      "groups": 3,
+      "badge": "Which day sells best?",
+      "note": "messy!"
+     }
+    },
+    {
+     "kind": "sort",
+     "headline": "One small, finished fix",
+     "narration": "You offer one thing: a simple sheet that shows his best days and best items. Small, clear, done in a week.",
+     "visual": {
+      "icon": "doc",
+      "count": 12,
+      "groups": 3,
+      "labels": [
+       "Mon-Thu",
+       "Fri-Sat",
+       "Sunday"
+      ],
+      "pick": 2,
+      "badge": "Best day found"
+     }
+    },
+    {
+     "kind": "flow",
+     "headline": "Then it grows",
+     "narration": "If it helps, he asks for it every week, and tells the shop next door. That's how many first clients happen.",
+     "visual": {
+      "stations": [
+       "Small fix",
+       "Weekly job",
+       "Referral"
+      ],
+      "icons": [
+       "doc",
+       "doc",
+       "person",
+       "star"
+      ]
+     }
+    },
+    {
+     "kind": "recap",
+     "headline": "Remember this",
+     "narration": "Start with people who know you, fix one real problem, finish it fast, and let good work bring the next client.",
+     "visual": {
+      "rule": "One real problem, fixed and finished, beats 100 messages.",
+      "icons": [
+       "person",
+       "doc",
+       "star"
+      ]
+     }
+    }
+   ],
+   "hero": [
+    "Warm list",
+    "Small fix",
+    "Weekly job",
+    "Referral"
+   ],
+   "promise": "A simple, honest way to land your first data project."
+  },
+  {
+   "n": 3,
+   "title": "Pricing a data project, explained with a house painter",
+   "keyword": "SCOPEIT",
+   "hook": "Why do freelance data projects go wrong?",
+   "checklist": [
+    "Write down exactly what you'll deliver (files, dashboards, scripts).",
+    "Write what is not included, in one line.",
+    "Set one date for the first version and one for changes.",
+    "Price the outcome, not the hours, once you know the scope.",
+    "Agree how extra requests are handled before you start.",
+    "Send a short written summary and get a yes."
+   ],
+   "steps": [
+    "Scope: the list of rooms, so to speak; what is in and what is out.",
+    "Deliverables: things they can open and check, like a dashboard or a script.",
+    "Milestones: a first version, one round of changes, then hand-over.",
+    "Change requests: new rooms get a new quote, politely and in writing.",
+    "Hand-over: a short guide so they can run it without you."
+   ],
+   "mistakes": [
+    "Saying 'I'll build a dashboard' with no list of charts.",
+    "Unlimited changes, which quietly double the work.",
+    "No written summary, so nobody remembers what was agreed."
+   ],
+   "scenes": [
+    {
+     "kind": "question",
+     "headline": "Why do projects go wrong?",
+     "narration": "Most freelance data projects don't fail on code. They fail on one missing conversation. Think of hiring a house painter.",
+     "visual": {
+      "icon": "box",
+      "colour": 4
+     }
+    },
+    {
+     "kind": "versus",
+     "headline": "'Paint the house' vs a list",
+     "narration": "Say paint the house, and you'll argue later about the garage. List the rooms and colours, and everyone knows what done means.",
+     "visual": {
+      "left": {
+       "label": "Vague",
+       "icon": "box",
+       "count": 3,
+       "shake": true,
+       "note": "Endless changes"
+      },
+      "right": {
+       "label": "Room list",
+       "icon": "doc",
+       "count": 3,
+       "note": "Clear finish line"
+      }
+     }
+    },
+    {
+     "kind": "map",
+     "headline": "That's project scope",
+     "narration": "The room list is your scope. Colours are the deliverables. A new room later is a change request with its own quote.",
+     "visual": {
+      "pairs": [
+       [
+        "Room list",
+        "Scope",
+        "doc"
+       ],
+       [
+        "Colours chosen",
+        "Deliverables",
+        "star"
+       ],
+       [
+        "Extra room",
+        "Change request",
+        "box"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "headline": "Agree, build, check, hand over",
+     "narration": "Agree the list in writing, build the first version, do one round of changes, then hand it over with a short guide.",
+     "visual": {
+      "stations": [
+       "Agree",
+       "Build",
+       "Hand over"
+      ],
+      "icons": [
+       "doc",
+       "box",
+       "star",
+       "person"
+      ]
+     }
+    },
+    {
+     "kind": "recap",
+     "headline": "Remember this",
+     "narration": "Write down what's in, what's out and when it's done, before you write any code. It saves you and the client.",
+     "visual": {
+      "rule": "No written scope, no start.",
+      "icons": [
+       "doc",
+       "box",
+       "star"
+      ]
+     }
+    }
+   ],
+   "hero": [
+    "Scope",
+    "Build",
+    "Changes",
+    "Hand over"
+   ],
+   "promise": "Agree scope, deliverables and changes before you write any code."
+  },
+  {
+   "n": 4,
+   "title": "A data portfolio, explained with a bakery window",
+   "keyword": "PORTFOLIO",
+   "hook": "What gets you data projects with no experience?",
+   "checklist": [
+    "Pick one public dataset in a field you'd like to work in.",
+    "Ask one business question a real company would care about.",
+    "Build the full path: load, clean, model, one dashboard.",
+    "Record a 60-second screen video walking through it.",
+    "Write a short README: question, steps, result, what you'd do next.",
+    "Pin it on GitHub and your profile, and share what you learned."
+   ],
+   "steps": [
+    "One end-to-end project beats ten half-finished notebooks.",
+    "A real question makes it a case study, not homework.",
+    "A short video lets busy people see it work in a minute.",
+    "The README shows how you think, which is what clients buy.",
+    "Update it as you learn; an active project shows you keep going."
+   ],
+   "mistakes": [
+    "Copying a tutorial project everyone else has.",
+    "No README, so nobody knows what they're looking at.",
+    "Only code, no result or picture of what it does."
+   ],
+   "scenes": [
+    {
+     "kind": "question",
+     "headline": "No experience, no projects?",
+     "narration": "Clients want experience, but you need projects to get experience. So how do people break that loop? Look at a bakery.",
+     "visual": {
+      "icon": "jar",
+      "colour": 5
+     }
+    },
+    {
+     "kind": "versus",
+     "headline": "A menu vs a window",
+     "narration": "A bakery with only a menu gets few walk-ins. A window full of real cakes makes people stop. Seeing beats reading.",
+     "visual": {
+      "left": {
+       "label": "Skills list",
+       "icon": "doc",
+       "count": 3,
+       "note": "Easy to skip"
+      },
+      "right": {
+       "label": "Real work",
+       "icon": "star",
+       "count": 3,
+       "note": "People stop"
+      }
+     }
+    },
+    {
+     "kind": "flow",
+     "headline": "Bake one complete cake",
+     "narration": "Take one public dataset and one real question. Load it, clean it, model it, and finish with a dashboard.",
+     "visual": {
+      "stations": [
+       "Load",
+       "Clean",
+       "Dashboard"
+      ],
+      "icons": [
+       "database",
+       "jar",
+       "doc",
+       "star"
+      ]
+     }
+    },
+    {
+     "kind": "map",
+     "headline": "Put it in the window",
+     "narration": "Your GitHub is the window. A one-minute video is the smell from the door. The README is the price card.",
+     "visual": {
+      "pairs": [
+       [
+        "Shop window",
+        "GitHub",
+        "box"
+       ],
+       [
+        "The smell",
+        "60 s video",
+        "star"
+       ],
+       [
+        "Price card",
+        "README",
+        "doc"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "recap",
+     "headline": "Remember this",
+     "narration": "One finished, real project in the window beats a long list of skills. Build it once, show it everywhere.",
+     "visual": {
+      "rule": "Show one finished project, don't list ten skills.",
+      "icons": [
+       "database",
+       "doc",
+       "star"
+      ]
+     }
+    }
+   ],
+   "hero": [
+    "Dataset",
+    "Question",
+    "Dashboard",
+    "Video"
+   ],
+   "promise": "One finished project that shows clients what you can do."
+  },
+  {
+   "n": 5,
+   "title": "A reel that spreads, explained with a street magician",
+   "keyword": "REELMAGIC",
+   "hook": "Why do some tech reels spread and others die?",
+   "checklist": [
+    "Write the first line so it makes sense with the sound off.",
+    "Show the surprise or result in the first two seconds.",
+    "Teach one idea only; cut everything else.",
+    "Change the picture every few seconds.",
+    "End with one clear ask: save, follow or a comment keyword.",
+    "Check your saves and shares after 48 hours, not just likes."
+   ],
+   "steps": [
+    "Hook: a real surprise, a number or a mistake people make.",
+    "Hold: one idea, shown, not just said.",
+    "Payoff: the answer, so the reel is complete on its own.",
+    "Ask: one action, at the end.",
+    "Review: keep what got saves and shares, drop what didn't."
+   ],
+   "mistakes": [
+    "A slow intro: 'Hi guys, today we'll talk about...'.",
+    "Three ideas in one reel, so none of them land.",
+    "Promising money or shortcuts; it gets flagged and loses trust."
+   ],
+   "scenes": [
+    {
+     "kind": "question",
+     "headline": "Why do some reels spread?",
+     "narration": "Two reels teach the same thing. One spreads, one dies. Why? Watch how a street magician works a crowd.",
+     "visual": {
+      "icon": "star",
+      "colour": 0
+     }
+    },
+    {
+     "kind": "flow",
+     "headline": "Stop, hold, reveal",
+     "narration": "He does something strange in the first second so you stop. He keeps it to one trick. Then the big reveal.",
+     "visual": {
+      "stations": [
+       "Stop",
+       "Hold",
+       "Reveal"
+      ],
+      "icons": [
+       "star",
+       "person",
+       "puzzle",
+       "star"
+      ]
+     }
+    },
+    {
+     "kind": "map",
+     "headline": "That's a good reel",
+     "narration": "The strange first move is your hook. One trick is one idea. The reveal is the answer. The hat is your one ask.",
+     "visual": {
+      "pairs": [
+       [
+        "Strange move",
+        "Hook",
+        "star"
+       ],
+       [
+        "One trick",
+        "One idea",
+        "puzzle"
+       ],
+       [
+        "The reveal",
+        "Answer",
+        "doc"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "versus",
+     "headline": "Slow start vs fast start",
+     "narration": "Start with hi guys, today we'll talk about, and people scroll. Start with the surprise, and they stay to see the answer.",
+     "visual": {
+      "left": {
+       "label": "Slow intro",
+       "icon": "person",
+       "count": 3,
+       "shake": true,
+       "note": "Scrolled past"
+      },
+      "right": {
+       "label": "Surprise first",
+       "icon": "star",
+       "count": 3,
+       "note": "They stay"
+      }
+     }
+    },
+    {
+     "kind": "recap",
+     "headline": "Remember this",
+     "narration": "Hook in a second, one idea, a real answer, one ask. Then check saves and shares to learn what worked.",
+     "visual": {
+      "rule": "Hook, one idea, answer, one ask.",
+      "icons": [
+       "star",
+       "puzzle",
+       "doc"
+      ]
+     }
+    }
+   ],
+   "hero": [
+    "Hook",
+    "One idea",
+    "Answer",
+    "One ask"
+   ],
+   "promise": "How to make a tech reel people stop for, save and share."
+  }
+ ]
+}

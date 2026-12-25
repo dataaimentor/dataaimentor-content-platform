@@ -53,3 +53,12 @@ Owner: "we explain all things related to Data AI, not only SQL". The numbered se
 - Facts stay exact: name the source and the date on screen, and never exaggerate a number for the joke.
 - Never tag, mention or show another account's content unless the owner names it; never mock a real person.
 - @dataaimentor has no news slot today (08:00 Data Trap, 17:00 explainer). Use this style inside those reels when the topic is news, and ask the owner before adding a third daily slot.
+
+## Build and earn with Data & AI (owner, 25 Dec 2026)
+
+- A pillar inside the two daily slots, about 1 reel in 3 (`config/build_earn.json`, `src/content_platform/build_earn`): building agentic workflows and pipelines, which tools and how, finding and scoping client projects, a portfolio people trust, reels that spread.
+- 08:00 builds use the Data Trap format: a tiny runnable example, and the numbers on screen come from running it.
+- 17:00 explainers use an everyday picture (a head chef for an agent, a tea stall for a first client).
+- Practical steps and process only. No income figures, no "get rich", no earnings screenshots, no "quit your job", nothing that reads as a scheme.
+- Free PDF: checklist on page 1, then a short what-to-do and how. Its last page links the full book on Gumroad once `full_book.gumroad_url` is set; until then there's no link.
+- Analytics moves the share between 0.2 and 0.6 by comparing reach; `BUILD_EARN_SHARE` overrides, `BUILD_EARN=off` stops the pillar.

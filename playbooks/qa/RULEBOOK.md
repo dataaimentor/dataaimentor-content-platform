@@ -11,3 +11,5 @@
 - Block a reel whose claim or link can't be checked, or whose text is cut off in any scene's first, middle or last frame.
 
 - Block a voice that sounds flat (pitch spread under 1 semitone) or a sound effect that isn't in the sound library with a CC0, royalty-free or self-made licence.
+
+- Block any build-and-earn reel, caption or PDF that promises income, shows earnings or links a Gumroad page that isn't set in config.
