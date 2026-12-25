@@ -77,7 +77,7 @@ def run(mode: str, ref: Path, plan_file: Path, text_file: Path, out: Path, extra
                            capture_output=True, text=True, timeout=1900, env=env)
     except subprocess.TimeoutExpired:
         return f"{mode} timed out"
-    print(f"--- {mode} log ---\n" + (p.stdout + p.stderr)[-1500:], flush=True)
+    print(f"--- {mode} log ---\n" + (p.stdout + p.stderr)[-5000:], flush=True)
     return None if p.returncode == 0 and out.exists() else f"{mode} failed (exit {p.returncode})"
 
 

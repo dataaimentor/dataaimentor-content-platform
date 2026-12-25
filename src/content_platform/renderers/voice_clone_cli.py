@@ -159,7 +159,7 @@ def indicf5(text: str, ref: Path, out: Path, budget: float, max_wer: float,
             refs[mood] = refs[None]
         return refs[mood]
 
-    model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+    model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False)  # newer transformers build models on the "meta" device first, which IndicF5's own code can't run on
     pieces = []
     for i, (sent, mood, pause) in enumerate(_lines(text, plan, 200)):
         if time.monotonic() - started > budget:
