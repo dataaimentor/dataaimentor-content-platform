@@ -1,17 +1,6 @@
 {
   "events": [
     {
-      "timestamp": "2026-12-08T03:26:54.761656+00:00",
-      "event_type": "task_finished",
-      "source": "orchestrator",
-      "details": {
-        "task_id": "task-604e1fffbcbf",
-        "agent": "content_strategy_agent",
-        "status": "COMPLETED",
-        "used_fallback": false
-      }
-    },
-    {
       "timestamp": "2026-12-08T03:27:10.776089+00:00",
       "event_type": "task_created",
       "source": "orchestrator",
@@ -5689,6 +5678,16 @@
         "used_mock": false,
         "used_model_fallback": true,
         "fallback_reason": "Expecting value: line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T03:31:30.162939+00:00",
+      "event_type": "publishing_succeeded",
+      "source": "immediate",
+      "details": {
+        "content_id": "cnt-8e3e70d39c",
+        "provider": "meta",
+        "event_id": "pub-ev-5dc30623ac21"
       }
     }
   ],

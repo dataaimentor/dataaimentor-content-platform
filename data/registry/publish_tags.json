@@ -1,0 +1,18 @@
+{
+  "18130854376919464": {
+    "hook_pattern": "negative",
+    "archetype": "guides_lesson",
+    "layout": "guides_lesson_v1",
+    "cover_style": "negative",
+    "renderer": "guides-lesson-pillow-ffmpeg-v1",
+    "format": "guides_lesson",
+    "poster_seconds": "1.0",
+    "outro_seconds": "1.0",
+    "palette_bg": "#2b0d2a",
+    "palette_accent": "#45d411",
+    "palette_seed": "Data Trap #1: BETWEEN on timestamps|SQLTRAP1|This query loses a day of sales|1",
+    "content_id": "cnt-8e3e70d39c",
+    "keyword": "SQLTRAP1",
+    "published_at": "2026-12-25T03:31:17+0000"
+  }
+}
