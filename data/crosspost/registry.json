@@ -33,5 +33,71 @@
       "can_pin_via_api": false,
       "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
     }
+  },
+  "reel-2026-12-24-broken-avro-schema-causing-downstream-fa:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2026-12-24-broken-avro-schema-causing-downstream-fa:threads": {
+    "status": "published",
+    "id": "18134398480839293",
+    "tag": "reel-2026-12-24-broken-avro-schema-causing-downstream-fa",
+    "keyword": "BROKENAVRO",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-brokenavro.pdf",
+    "pinned_comment": {
+      "comment_id": "17946277560400321",
+      "pin_status": "manual_required",
+      "can_pin_via_api": false,
+      "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
+    }
+  },
+  "reel-2026-12-24-parquet-vs-avro-compression-and-schema:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2026-12-24-parquet-vs-avro-compression-and-schema:threads": {
+    "status": "published",
+    "id": "18111332495384525",
+    "tag": "reel-2026-12-24-parquet-vs-avro-compression-and-schema",
+    "keyword": "PARQUETAVRO",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-parquetavro.pdf",
+    "pinned_comment": {
+      "comment_id": "18033209960699307",
+      "pin_status": "manual_required",
+      "can_pin_via_api": false,
+      "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
+    }
+  },
+  "cp-cnt-477a0d7931:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "cp-cnt-477a0d7931:threads": {
+    "status": "published",
+    "id": "18661105057002325",
+    "tag": "cp-cnt-477a0d7931",
+    "keyword": "SNAPSHOTS"
+  },
+  "cp-cnt-8e3e70d39c:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "cp-cnt-8e3e70d39c:threads": {
+    "status": "published",
+    "id": "18161862523524403",
+    "tag": "cp-cnt-8e3e70d39c",
+    "keyword": "SQLTRAP1"
   }
 }
