@@ -66,7 +66,12 @@ def analytics_choice(records: list[dict], root: Path | None = None) -> dict[str,
     cover = max(cover_w, key=cover_w.get) if cover_w else None
     # 25 Dec 2026: own numbers first, then competitor outliers, then rotation.
     from .hook_bank import choose_pattern
-    picked = choose_pattern(weights, dead_h, root or Path("."))
+    tested: dict[str, int] = {}
+    for r in records:
+        if r.get("hook_pattern") and not r.get("insights_error"):
+            tested[str(r["hook_pattern"])] = tested.get(str(r["hook_pattern"]), 0) + 1
+    picked = choose_pattern(weights, dead_h, root or Path("."),
+                            tested_counts=tested)
     hook = picked["pattern"]
     return {
         "records": len(records),

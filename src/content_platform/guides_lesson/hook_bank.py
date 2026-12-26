@@ -9,6 +9,17 @@ Order of evidence:
 The templates replace the old "Stop breaking {topic} in production" fallback
 that opened most reels. Every template passes the lesson contract (a
 concrete number or a mistake word, under 48 characters).
+
+27 Dec 2026: four viral formula families adapted (structure only, original
+wording) from high-performing hook lists such as @marketingharry's 150
+hooks, translated to Data+AI traps: start_over (restart from zero),
+stopped_habit (quit a habit for 30 days), worst_advice (the worst advice
+you were given), result_no_extra (the result without extra work). They
+enter the same evidence loop as every pattern: judged on skip rate,
+comments and follows (analytics.pattern_weights), killed after 3
+underperformers, never judged on views alone. Until a viral pattern has
+2+ measured reels it gets an exploration slot every third day so the
+loop actually collects its numbers instead of starving it.
 """
 from __future__ import annotations
 
@@ -20,7 +31,10 @@ from typing import Any
 
 _DANGLING = {"vs", "vs.", "for", "with", "of", "and", "or", "the", "in", "on", "to", "a",
              "an", "that", "from", "by", "at", "into", "versus"}
-PATTERNS = ("mistake", "number", "question", "negative", "receipt")
+PATTERNS = ("mistake", "number", "question", "negative", "receipt",
+            "start_over", "stopped_habit", "worst_advice", "result_no_extra")
+VIRAL_PATTERNS = ("start_over", "stopped_habit", "worst_advice",
+                  "result_no_extra")
 
 TEMPLATES = {
     "mistake": ["Your {t} is wrong and nothing warns you",
@@ -35,7 +49,77 @@ TEMPLATES = {
                  "Stop trusting {t} like this"],
     "receipt": ["I ran it: {t} gave the wrong number",
                 "Same data, 2 answers: {t}"],
+    # Viral families, Data+AI trap translation. Each keeps a concrete
+    # signal (digit / stop / wrong / break) for the lesson contract and
+    # fits the 1s poster + first-3s spoken window (<=48 chars, <=9 words
+    # once the topic is clipped).
+    "start_over": ["Starting {t} from zero? Avoid this trap",
+                   "Day 1 of {t}: the mistake nobody warns you",
+                   "If I restarted {t}, I'd skip this trap first"],
+    "stopped_habit": ["I stopped this {t} habit for 30 days",
+                      "30 days without this {t} mistake",
+                      "Quit this {t} habit. Watch what breaks"],
+    "worst_advice": ["Worst {t} advice, and it was wrong",
+                     "This {t} advice is wrong. Stop using it",
+                     "Bad {t} advice breaks pipelines twice"],
+    "result_no_extra": ["Same {t} result, 0 extra queries",
+                        "Fix {t} without 1 extra tool",
+                        "Faster {t}, 0 extra cluster needed"],
 }
+
+# Signals that a hook actually uses its formula family (adapter uses this
+# to replace a model hook that ignores the chosen pattern).
+FORMULA_SIGNALS = {
+    "start_over": r"start|restart|zero|day 1|from scratch|beginner",
+    "stopped_habit": r"stopped|quit|30 days|without this",
+    "worst_advice": r"worst|bad .*advice|advice is wrong",
+    "result_no_extra": r"without|no extra|0 extra|same .*result|fewer",
+}
+
+
+def score_hook(hook: str, pattern: str = "", keyword: str = "") -> dict[str, Any]:
+    """First-3s hook score 0-100: poster fit, spoken length, concrete
+    signal, curiosity gap, formula match. Deterministic, no model call.
+    Used to reject model hooks that ignore the chosen pattern; the
+    pattern itself is judged later on skip/comments/follows."""
+    h = re.sub(r"\s+", " ", str(hook or "")).strip()
+    words = h.split()
+    reasons: list[str] = []
+    score = 0
+    if 0 < len(h) <= 48:
+        score += 25
+    else:
+        reasons.append("poster overflow >48 chars")
+    if 4 <= len(words) <= 9:  # speakable inside the first 3 seconds
+        score += 20
+    else:
+        reasons.append(f"{len(words)} words, want 4-9 for first 3s")
+    if re.search(r"\d|never|stop|wrong|break|fail|mistake|trap|worst", h, re.I):
+        score += 25
+    else:
+        reasons.append("no concrete mistake/number signal")
+    if re.search(r"\byou\b|\byour\b|\bI\b", h):
+        score += 10
+    else:
+        reasons.append("no person in the hook")
+    sig = FORMULA_SIGNALS.get(pattern or "")
+    formula_match = True
+    if sig:
+        if re.search(sig, h, re.I):
+            score += 20
+        else:
+            formula_match = False
+            reasons.append(f"does not use the {pattern} formula")
+    else:
+        score += 20
+    if keyword and keyword.upper() in h.upper():
+        score -= 40
+        reasons.append("keyword competes in opener")
+    if re.match(r"(why|what is|how to|learn|master)\b", h, re.I):
+        score -= 30
+        reasons.append("generic lesson-title opener")
+    return {"score": max(0, min(100, score)), "reasons": reasons,
+            "formula_match": formula_match}
 
 
 def _short(topic: str, room: int) -> str:
@@ -88,9 +172,22 @@ def competitor_patterns(root: Path) -> dict[str, float]:
 
 
 def choose_pattern(own_weights: dict[str, float], killed: list[str], root: Path,
-                   today: _dt.date | None = None) -> dict[str, Any]:
+                   today: _dt.date | None = None,
+                   tested_counts: dict[str, int] | None = None) -> dict[str, Any]:
     today = today or _dt.date.today()
-    usable = {p: w for p, w in (own_weights or {}).items() if p not in (killed or [])}
+    usable = {p: w for p, w in (own_weights or {}).items()
+              if p in PATTERNS and p not in (killed or [])}
+    # Exploration: a viral formula with <2 measured reels has no weight
+    # yet, so pure exploitation would starve it forever. Every third day
+    # it gets the slot; after 2 reels it competes on skip/comments/follows.
+    if tested_counts is not None and today.toordinal() % 3 == 0:
+        untested = [p for p in VIRAL_PATTERNS
+                    if p not in (killed or [])
+                    and int(tested_counts.get(p) or 0) < 2]
+        if untested:
+            pick = untested[today.toordinal() // 3 % len(untested)]
+            return {"pattern": pick, "source": "viral formula exploration",
+                    "weights": usable}
     if usable:
         best = max(usable, key=usable.get)
         return {"pattern": best, "source": "own analytics", "weights": usable}

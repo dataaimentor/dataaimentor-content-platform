@@ -45,6 +45,15 @@ def _hook(topic: str, raw: str, pattern: str | None = None, keyword: str = "") -
     weak = (not re.search(r"\d|never|stop|wrong|break|fail|slow|vs|mistake|trap", hook, re.I)
             or re.match(r"(why|what|how|learn|master)\b", hook, re.I) or len(hook) < 12
             or re.match(r"stop (breaking|getting)\b", hook, re.I))
+    if not weak and pattern:
+        # 27 Dec 2026: the chosen formula must be the poster + first-3s
+        # spoken hook, not a model hook that ignores it. Score <70
+        # (e.g. no formula signal) falls back to the hook bank.
+        from .hook_bank import VIRAL_PATTERNS, score_hook
+        scored = score_hook(hook, pattern, keyword)
+        if pattern in VIRAL_PATTERNS and (scored["score"] < 70
+                                          or not scored["formula_match"]):
+            weak = True
     if weak:
         # 25 Dec 2026: pattern chosen from analytics/competitors (hook_bank),
         # not the old "Stop breaking {topic} in production" for every reel.
