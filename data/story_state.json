@@ -5,19 +5,17 @@
       "slot": "13",
       "media_id": "17954261847084494",
       "story_id": "18166467307504193"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "18",
+      "media_id": "18137673292839880",
+      "story_id": "18086489693381209"
     }
   ],
   "guards": {
-    "2026-12-26:story:13": "18166467307504193"
+    "2026-12-26:story:13": "18166467307504193",
+    "2026-12-26:story:18": "18086489693381209"
   },
-  "pending": {
-    "2026-12-26:story:18": {
-      "media_id": "18137673292839880",
-      "image": "output/stories/2026-12-26-18.jpg",
-      "permalink": "https://www.instagram.com/reel/DhJ5p8VhPos/",
-      "hook": "Comment COSTTRAP and I'll DM you the free 10-page Cloud Data Warehouse Cost Traps Guide",
-      "keyword": "COSTTRAP",
-      "score": 15.0
-    }
-  }
+  "pending": {}
 }
