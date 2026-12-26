@@ -1,14 +1,14 @@
 {
-  "history": [],
-  "guards": {},
-  "pending": {
-    "2026-12-26:story:13": {
+  "history": [
+    {
+      "date": "2026-12-26",
+      "slot": "13",
       "media_id": "17954261847084494",
-      "image": "output/stories/2026-12-26-13.jpg",
-      "permalink": "https://www.instagram.com/reel/DhLJ3faBVal/",
-      "hook": "Comment CONTRACTS and I'll DM you the free 30-page Data Contracts & Testing Frameworks G",
-      "keyword": "CONTRACTS",
-      "score": 32.0
+      "story_id": "18166467307504193"
     }
-  }
+  ],
+  "guards": {
+    "2026-12-26:story:13": "18166467307504193"
+  },
+  "pending": {}
 }
