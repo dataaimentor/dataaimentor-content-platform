@@ -35,13 +35,13 @@ def _similar(a: str, b: str) -> bool:
 
 
 class CaptionGenerator:
-    """Generates Instagram captions with the hook first, then the PDF comment CTA and hashtags.
+    """Generates Instagram captions: keyword PDF CTA line 1, hook line 2,
+    save/follow line 3, then body, Gumroad, hashtags last (27 Dec 2026).
 
-    Instagram shows only the first line before "more", so that line is the hook. The
-    comment-keyword CTA ("📘 Comment KEYWORD and I'll DM you the free … PDF") follows
-    right after it. 24 Dec 2026 review: after the 18 Dec switch to CTA-first captions,
-    median reel reach fell from ~116 to ~71, skip rose from ~87% to ~92% and saves fell
-    from 35 to 6, so the user asked to put the hook back on line 1.
+    This restores the AGENTS.md §1.5 order after the 24 Dec hook-first
+    experiment, paired with viral-formula hooks on the poster/spoken
+    first 3s (the caption hook no longer carries the opening alone).
+    Judge the pair on skip rate, comments and follows, not views.
 
     Dec 2026 analytics (17 Nov-16 Dec): 125 saves and 47 shares against 75 likes and
     18 comments, with only 132 profile visits from 8,717 views. So the caption keeps a
@@ -72,23 +72,18 @@ class CaptionGenerator:
         hashtags = hashtags_for(category, pillar)
         guide = None if per_reel else LeadMagnetCatalog.load().for_topic(topic, category)
 
-        # CTA right after the hook: posts that offered a PDF for a keyword got almost every
-        # comment the account has received (comment_poller.py sends it). It is the caption's
-        # only comment ask; `question` stays in the returned dict for on-screen use.
+        # Line 1 keyword CTA (only comment ask), line 2 hook, line 3
+        # save/follow — no blank lines inside the first three, so all
+        # three survive the "more" fold. `question` stays in the
+        # returned dict for on-screen use.
         cta_line = per_reel_caption_cta(per_reel) if per_reel else LeadMagnetCatalog.caption_cta_for(guide)
-        # Line 2 must not restate the topic (21 Dec review: hook line
-        # duplicated the 📌 topic line, no curiosity gap). When
-        # hook ~= topic, drop the topic line; objective carries detail.
-        # Hook first (24 Dec 2026): line 1 is what decides whether people stay.
-        if _similar(hook, topic):
-            lines = [hook, "", cta_line]
-            if objective and not _similar(objective, hook):
-                lines += ["", objective]
-        else:
-            lines = [hook, "", cta_line, "", f"📌 {topic}"]
-            if objective:
-                lines.append(objective)
-        lines += ["", f"🔖 {save_line}", f"➕ {FOLLOW_CTA}", GUMROAD_LINE]
+        lines = [cta_line, hook, f"🔖 {save_line} ➕ {FOLLOW_CTA}"]
+        # Body must not restate the hook/topic (21 Dec review).
+        if not _similar(hook, topic):
+            lines += ["", f"📌 {topic}"]
+        if objective and not _similar(objective, hook):
+            lines += ["", objective] if _similar(hook, topic) else [objective]
+        lines += ["", GUMROAD_LINE]
         caption = "\n".join(lines) + "\n\n" + " ".join(hashtags)
         return {
             "caption": caption,
