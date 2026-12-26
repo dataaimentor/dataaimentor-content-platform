@@ -22,8 +22,8 @@ Source: the owner's analysis of a reference creator and his free-guide library (
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
-Updated 2026-12-25 from 51 measured reels (medians over the last 14).
-- Median views 74.0, skip rate 91.1%, average watch 2.4 s; 6 saves and 0 comments in total.
+Updated 2026-12-26 from 55 measured reels (medians over the last 14).
+- Median views 111.0, skip rate 90.4%, average watch 2.5 s; 17 saves and 0 comments in total.
 - Next hook pattern: versus (from own analytics).
 - Killed patterns (3 weak reels in a row): number, question.
 <!-- latest-numbers:end -->
