@@ -1,9 +1,12 @@
 name: Daily Standard Reels (08:00 IST)
 
 on:
-  schedule:
-    # 02:30 UTC = 08:00 IST daily
-    - cron: "30 2 * * *"
+  # Schedule off on 27 Dec 2026 (owner: one reel a day from this repo, in the
+  # evening; guides posts one in the morning). The evening slot is
+  # daily_song_reels.yml at 19:30 IST. Manual runs still work.
+  # schedule:
+  #   # 02:30 UTC = 08:00 IST daily
+  #   - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       topic:
