@@ -1,5 +1,5 @@
 {
-  "note": "Simple explainers (25 Dec 2026). Our own analogies and words. One a day at 17:00 IST, in order of n. Each must pass explainer.validate.",
+  "note": "Simple explainers (25 Dec 2026). Our own analogies and words. One a day at 19:30 IST, in order of n. Each must pass explainer.validate.",
   "explainers": [
     {"n": 1, "title": "Database index, explained with a box of books", "keyword": "INDEXBOOKS",
      "hook": "Why does one search take 10 seconds?",

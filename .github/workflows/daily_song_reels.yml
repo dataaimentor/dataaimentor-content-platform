@@ -1,9 +1,9 @@
-name: Daily Simple Explainer (17:00 IST)
+name: Daily Evening Reel (19:30 IST)
 
 on:
   schedule:
-    # 11:30 UTC = 17:00 IST daily
-    - cron: "30 11 * * *"
+    # 14:00 UTC = 19:30 IST daily: this repo's one reel a day (owner, 27 Dec 2026)
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       topic:
