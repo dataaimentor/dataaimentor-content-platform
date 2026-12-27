@@ -1,0 +1,41 @@
+name: Reel guardian
+
+# Owner, 27 Dec 2026: every scheduled reel must reach Instagram. After the
+# 7:30 PM IST slot this checks Instagram itself. With no new reel it starts the
+# evening reel workflow once more (one retry a day), and if that also ends
+# without a reel it opens one issue with the run links. It never posts itself,
+# so it cannot post a reel twice.
+on:
+  schedule:
+    - cron: "30 15 * * *"   # 21:00 IST
+    - cron: "0 17 * * *"    # 22:30 IST, checks the retry
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report what it would do"
+        type: boolean
+        default: true
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+concurrency:
+  group: reel-guardian
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Check the evening reel reached Instagram
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python scripts/post_guardian.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
