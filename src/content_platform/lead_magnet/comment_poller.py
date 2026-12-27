@@ -107,6 +107,19 @@ def default_url_check(url: str) -> bool:
         return False
 
 
+def _person_key(user_id) -> str:
+    """A one-way key for "same person", so no commenter id is stored."""
+    import hashlib
+    uid = str(user_id or "")
+    return hashlib.sha256(("dam|" + uid).encode()).hexdigest()[:16] if uid else ""
+
+
+def any_word() -> bool:
+    """27 Dec 2026 (owner): every comment on a reel that offers a PDF gets it,
+    whatever the words. COMMENT_ANY_WORD=off goes back to the keyword only."""
+    return os.environ.get("COMMENT_ANY_WORD", "on").strip().lower() not in ("off", "false", "0")
+
+
 @dataclass
 class PollResult:
     posts_with_offer: int = 0
@@ -234,6 +247,15 @@ class CommentKeywordPoller:
             data = self.get_json(url)
         return out
 
+
+    def _already_offered(self, who: str, media_id: str, cid: str) -> bool:
+        """Once per person per reel: a second comment from the same person on
+        the same reel gets no second DM (owner, 27 Dec: any comment counts)."""
+        for other_id, rec in self.state.records().items():
+            if other_id != cid and rec.get("from_id") == who and rec.get("media_id") == media_id \
+                    and rec.get("status") not in (None, "failed"):
+                return True
+        return False
 
     # ---- follow gate ----------------------------------------------------
     def _offer_from_record(self, rec: dict[str, Any]) -> dict[str, Any]:
@@ -412,10 +434,13 @@ class CommentKeywordPoller:
                 cid = str(c.get("id", ""))
                 if not cid or str((c.get("from") or {}).get("id", "")) == self.ig_user_id:
                     continue
-                if not self.catalog.comment_asks(c.get("text", ""), words):
+                if not (any_word() or self.catalog.comment_asks(c.get("text", ""), words)):
                     continue
                 res.matched += 1
                 prev = self.state.get(cid)
+                who = _person_key((c.get("from") or {}).get("id", ""))
+                if who and self._already_offered(who, post["id"], cid):
+                    continue
                 if prev.get("status") in ("sent", "expired", "already_replied",
                                           fg.DELIVERED, fg.WINDOW_MISSED,
                                           fg.PENDING_ACCESS, fg.AWAITING_FOLLOW) \
@@ -437,7 +462,7 @@ class CommentKeywordPoller:
                     if self.follow_gate:
                         text, quick = fg.access_prompt(offer, cid)
                         out = self.sender.send_private_reply(cid, text, quick_replies=quick)
-                        self.state.put(cid, media_id=post["id"], guide=offer["id"],
+                        self.state.put(cid, media_id=post["id"], guide=offer["id"], from_id=who,
                                        status=fg.PENDING_ACCESS, keyword=keyword,
                                        title=offer["title"], pages=offer.get("pages"),
                                        pdf_url=offer["url"], recipient_id=out.get("recipient_id"),
@@ -448,7 +473,7 @@ class CommentKeywordPoller:
                         dm = (self.catalog.dm_text(offer["guide"], offer["url"]) if offer.get("guide")
                               else per_reel_dm_text(offer))
                         out = self.sender.send_private_reply(cid, dm)
-                        self.state.put(cid, media_id=post["id"], guide=offer["id"], status="sent",
+                        self.state.put(cid, media_id=post["id"], guide=offer["id"], from_id=who, status="sent",
                                        attempts=int(prev.get("attempts", 0)) + 1, message_id=out.get("message_id"))
                     res.sent += 1
                     self.sleep_fn(1.0)

@@ -28,7 +28,8 @@ def test_trap_proof_and_contract(trap):
                     for s in lesson.scenes)
     assert "{" not in text and "}" not in text
     assert bug in text and fix in text
-    assert trap["keyword"] in lesson.scenes[-1].narration
+    last = lesson.scenes[-1].narration  # 27 Dec 2026 (owner): any comment gets the PDF
+    assert trap["keyword"] in last or "Comment any word" in last
 
 
 def test_null_shows_as_NULL():

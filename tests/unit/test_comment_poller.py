@@ -54,7 +54,8 @@ def test_catalog_reads_keyword_and_guide_from_captions():
     assert all(len(cat.pdf_urls(g)) == 2 and cat.pdf_urls(g)[0].endswith(".pdf") for g in cat.guides)
 
 
-def test_only_keyword_comments_get_one_reply_each(tmp_path):
+def test_only_keyword_comments_get_one_reply_each(tmp_path, monkeypatch):
+    monkeypatch.setenv("COMMENT_ANY_WORD", "off")  # the keyword-only mode stays available
     comments = {"p1": [
         {"id": "c1", "text": "SQL please!", "timestamp": ts(1), "from": {"id": "u1"}},
         {"id": "c2", "text": "great post", "timestamp": ts(1), "from": {"id": "u2"}},
@@ -131,3 +132,22 @@ def test_missing_meta_secrets_fail_loudly(tmp_path, monkeypatch):
         raise AssertionError("expected SystemExit")
     except SystemExit as exc:
         assert "META_IG_USER_ID" in str(exc) and "META_ACCESS_TOKEN" in str(exc)
+
+
+def test_any_comment_gets_the_pdf_once_per_person(tmp_path, monkeypatch):
+    """27 Dec 2026 (owner): any words count, so nobody is missed."""
+    monkeypatch.delenv("COMMENT_ANY_WORD", raising=False)
+    comments = {"p1": [
+        {"id": "c1", "text": "great post", "timestamp": ts(1), "from": {"id": "u1"}},
+        {"id": "c2", "text": "🔥🔥", "timestamp": ts(1), "from": {"id": "u2"}},
+        {"id": "c3", "text": "one more from me", "timestamp": ts(1), "from": {"id": "u1"}},  # same person
+        {"id": "c4", "text": "nice", "timestamp": ts(1), "from": {"id": IG}},  # our own comment
+    ]}
+    sender = FakeSender()
+    poller = make(tmp_path, [SQL_POST], comments, sender)
+    res = poller.run(send=True)
+    poller.state.save()
+    assert sorted(c for c, _ in sender.sent) == ["c1", "c2"]
+    assert res.sent == 2
+    assert "u1" not in (tmp_path / "s.json").read_text()  # still no commenter ids stored
+    assert make(tmp_path, [SQL_POST], comments, FakeSender()).run(send=True).sent == 0

@@ -129,7 +129,10 @@ def validate(spec: LessonSpec) -> list[str]:
     # spoken keyword: recap/end only, never opening narration
     if spec.scenes and spec.keyword.upper() in spec.scenes[0].narration.upper():
         b.append("keyword in opening narration competes with hook")
-    if spec.scenes and spec.keyword.upper() not in spec.scenes[-1].narration.upper():
+    # 27 Dec 2026 (owner): any comment gets the PDF, so "comment any word"
+    # is the spoken CTA as much as the keyword is.
+    last = spec.scenes[-1].narration.upper() if spec.scenes else ""
+    if spec.scenes and spec.keyword.upper() not in last and "COMMENT ANY WORD" not in last:
         b.append("recap narration must speak keyword CTA")
     blob = " ".join(s.headline + s.body for s in spec.scenes).upper()
     if "3 FIXES" in blob or "LOCKED" in blob:

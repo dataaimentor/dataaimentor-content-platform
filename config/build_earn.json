@@ -67,9 +67,9 @@
      "items": [
       "Do, check, repair, retry",
       "Flag what still fails",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Give every step a checker and a retry. Comment {kw} for the free PDF with the full code, and follow for build two."
+     "narration": "Give every step a checker and a retry. Comment any word for the free PDF with the full code, and follow for build two."
     }
    ],
    "hero": [
@@ -147,9 +147,9 @@
      "items": [
       "Append + retry = duplicates",
       "Merge on a key",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Every task should be safe to run twice. Comment {kw} for the free PDF with the checklist, and follow for build three."
+     "narration": "Every task should be safe to run twice. Comment any word for the free PDF with the checklist, and follow for build three."
     }
    ],
    "hero": [
@@ -226,9 +226,9 @@
      "items": [
       "Extract the JSON part",
       "Check types, retry once",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Treat model output like user input. Comment {kw} for the free PDF with the code, and follow for build four."
+     "narration": "Treat model output like user input. Comment any word for the free PDF with the code, and follow for build four."
     }
    ],
    "hero": [
@@ -305,9 +305,9 @@
      "items": [
       "Clean key, then look up",
       "Expire answers that change",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Cache before you call the model. Comment {kw} for the free PDF with the code, and follow for the next build."
+     "narration": "Cache before you call the model. Comment any word for the free PDF with the code, and follow for the next build."
     }
    ],
    "hero": [

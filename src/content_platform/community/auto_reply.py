@@ -25,7 +25,7 @@ from typing import Any, Callable
 
 from content_platform.crosspost.graph import GraphError, request
 
-WINDOW = timedelta(hours=72)
+WINDOW = timedelta(days=7)  # 27 Dec 2026 (owner): "so that we don't lose any one"
 MAX_REPLIES = 15
 SPAM = re.compile(r"https?://|www\.|\bdm me\b|promot|followers? for|crypto|bitcoin|forex|"
                   r"giveaway|check my (page|profile)|collab\?|\bsex\b|onlyfans", re.I)
@@ -72,6 +72,11 @@ def _ts(v: str) -> datetime | None:
         return None
 
 
+def offers_pdf(caption: str) -> bool:
+    from content_platform.lead_magnet.comment_poller import any_word
+    return any_word() and bool(re.search(r"\b[Cc]omment\s+[A-Z][A-Z0-9]{1,14}\b", caption or ""))
+
+
 def classify(text: str, keywords: set[str]) -> str | None:
     t = (text or "").strip()
     if not t or SPAM.search(t) or ABUSE.search(t):
@@ -114,7 +119,7 @@ class AutoReplier:
     def run(self, send: bool) -> list[tuple[str, str]]:
         out: list[tuple[str, str]] = []
         sent = 0
-        media = self._get(f"{self.ig}/media", fields="id,timestamp", limit=12).get("data", [])
+        media = self._get(f"{self.ig}/media", fields="id,timestamp,caption", limit=25).get("data", [])
         for m in media:
             if (self.now - (_ts(m.get("timestamp", "")) or self.now)) > WINDOW:
                 continue
@@ -132,6 +137,10 @@ class AutoReplier:
                 if (self.now - (_ts(c.get("timestamp", "")) or self.now)) > WINDOW:
                     continue
                 kind = classify(c.get("text", ""), self.keywords)
+                if kind is not None and offers_pdf(m.get("caption", "")):
+                    # Any comment on a PDF reel gets the PDF by DM (owner, 27 Dec),
+                    # so the public reply points to the DMs.
+                    kind = "dm"
                 if kind is None:
                     self.state[cid] = {"status": "skipped"}; continue
                 if sent >= MAX_REPLIES:

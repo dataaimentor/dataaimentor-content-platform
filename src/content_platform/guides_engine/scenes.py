@@ -32,7 +32,8 @@ def _filename(code: list[str]) -> str:
 
 
 def cta_line(keyword: str) -> str:
-    return _cut(f"Comment {keyword} for the free PDF", 36)
+    # 27 Dec 2026 (owner): any comment gets the PDF, so the reel says so.
+    return "Comment any word for the free PDF"
 
 
 def _cover(headline: str, kicker: str, style: str, sticker: str = "") -> dict:
@@ -80,7 +81,7 @@ def lesson_scene(s, i: int, keyword: str, series_label: str) -> tuple[str, dict]
                             "problem": _cut(parts[0], 90), "cause": _cut(parts[1], 90), "fix": _cut(parts[2], 90)}
     if t == "recap":
         keep = [x for x in items if not CTA_RE.search(x)] or _sentences(s.narration)[:2]
-        cta = next((x for x in items if CTA_RE.search(x)), "") or cta_line(keyword)
+        cta = cta_line(keyword)
         return "recap", {"headline": _cut(s.headline, 40), "items": [_cut(x, 56) for x in keep[:3]],
                          "cta": _cut(cta, 36)}
     if len(items) >= 2:

@@ -776,7 +776,7 @@ def caption_cta(offer: dict[str, Any]) -> str:
     """First caption line: specific keyword, specific title, actual page count."""
     pages = int(offer.get("pages") or 0)
     page_part = f"{pages}-page " if pages else ""
-    return f"📘 Comment {offer['keyword']} and I'll DM you the free {page_part}{offer['title']} PDF."
+    return f"📘 Comment {offer['keyword']} (any word works) and I'll DM you the free {page_part}{offer['title']} PDF."
 
 
 def dm_text(offer: dict[str, Any]) -> str:
