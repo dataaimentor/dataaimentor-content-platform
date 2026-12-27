@@ -77,7 +77,7 @@ jobs:
       - name: Install voice cloning (only when the VOICE_REF_B64 secret is set)
         env:
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
-          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'off' }}
         run: |
           if [ -z "$VOICE_REF_B64" ] || [ "$VOICE_CLONE" = "off" ]; then
             echo "Voice clone off (no VOICE_REF_B64 secret, or VOICE_CLONE=off): Kokoro voice."
@@ -116,7 +116,7 @@ jobs:
           VOICE_REF_CALM_B64: ${{ secrets.VOICE_REF_CALM_B64 }}
           VOICE_REF_SURPRISED_B64: ${{ secrets.VOICE_REF_SURPRISED_B64 }}
           VOICE_REF_SERIOUS_B64: ${{ secrets.VOICE_REF_SERIOUS_B64 }}
-          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'off' }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           EXPLAINERS: ${{ vars.EXPLAINERS || 'on' }}
         run: |
