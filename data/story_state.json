@@ -17,12 +17,19 @@
       "slot": "18",
       "media_id": "18139257742760974",
       "story_id": "18102545978445203"
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "21",
+      "media_id": "17999665260078955",
+      "story_id": "17877523932670132"
     }
   ],
   "guards": {
     "2026-12-26:story:13": "18166467307504193",
     "2026-12-26:story:18": "18086489693381209",
-    "2026-12-27:story:18": "18102545978445203"
+    "2026-12-27:story:18": "18102545978445203",
+    "2026-12-27:story:21": "17877523932670132"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -36,14 +43,6 @@
     "2026-12-27:story:13": {
       "media_id": "17999665260078955",
       "image": "output/stories/2026-12-27-13.jpg",
-      "permalink": "https://www.instagram.com/reel/DhaDRojRKtG/",
-      "hook": "Comment ROADMAP and I'll DM you the free 20-page Data Engineering Roadmap PDF.",
-      "keyword": "ROADMAP",
-      "score": 8.0
-    },
-    "2026-12-27:story:21": {
-      "media_id": "17999665260078955",
-      "image": "output/stories/2026-12-27-21.jpg",
       "permalink": "https://www.instagram.com/reel/DhaDRojRKtG/",
       "hook": "Comment ROADMAP and I'll DM you the free 20-page Data Engineering Roadmap PDF.",
       "keyword": "ROADMAP",
