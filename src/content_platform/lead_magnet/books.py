@@ -67,3 +67,22 @@ def section(topic: str, path: Path = CONFIG) -> tuple[str, list[str]] | None:
         f"Get it on Gumroad: {url}",
         "Start with the checklist and the steps here first. Get the book when you want every detail.",
     ])
+
+
+def offer_for(topic: str, path: Path = CONFIG) -> tuple[dict | None, dict | None]:
+    """(book, bundle) for the free guide's last pages (owner, 27 Dec 2026): the
+    book this reel's topic belongs to, as the free guide draws it, and the
+    series bundle that holds it, each only with a live Gumroad link."""
+    data = load(path)
+    slug = book_for(topic, path)
+    raw = data.get("books", {}).get(slug) or {}
+    url = live_url(raw)
+    book = {"key": slug, "title": raw.get("title") or "Our full guides", "chapters": list(raw.get("chapters") or raw.get("adds") or []),
+            "pages": raw.get("pages"), "price_inr": raw.get("price_inr") or 79,
+            "url": url or "", "status": "live" if url else "planned", "inside_only": not raw.get("chapters")}
+    bundle = None
+    for b in (data.get("bundles") or {}).values():
+        if slug in (b.get("books") or []) and live_url({"gumroad_url": b.get("url")}):
+            bundle = {"title": b.get("title"), "url": b["url"], "status": "live", "books": b["books"],
+                      "price_inr": b.get("price_inr") or 249}
+    return book, bundle

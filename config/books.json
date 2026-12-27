@@ -1,23 +1,96 @@
 {
- "note": "Owner's rule (25 Dec 2026): each series has 3-4 big books on Gumroad (50+ pages), each with its own title, never 'Vol.' or numbers. Each reel's free comment PDF is about 80% real content on that reel's topic and ends with one page (about 20%) pointing to the one book that covers it. A book's page is only printed once its gumroad_url is an https gumroad.com address, so there is never a dead link. Titles are working titles until each book is written (hadavidi channel) and published (opportunity channel).",
- "books": {
-  "sql-traps": {"title": "SQL Traps That Break Real Reports", "gumroad_url": "",
-                "adds": ["Every SQL trap with the setup, the wrong query and the fix", "Practice sets with answers", "Interview questions on each trap"]},
-  "python-data-traps": {"title": "Python and Pandas Traps in Real Data Work", "gumroad_url": "",
-                        "adds": ["Python, pandas and data-cleaning traps with runnable code", "How to spot each one in your own data", "Practice tasks with answers"]},
-  "ml-traps": {"title": "Machine Learning Traps That Fool Good Models", "gumroad_url": "",
-               "adds": ["Leakage, imbalance and metric traps with runnable code", "Checklists for every model you ship", "Interview questions with answers"]},
-  "data-ai-explained": {"title": "Data and AI, Explained with Everyday Things", "gumroad_url": "",
-                        "adds": ["Every concept from the explainer reels, in more depth", "The real tool behind each picture, with small examples", "One-page cheat sheets"]},
-  "build-and-earn": {"title": "Build and Earn with Data and AI", "gumroad_url": "",
-                     "adds": ["Each build with complete code and how to adapt it", "Templates for scoping, pricing and hand-over", "A portfolio plan, step by step"]},
-  "data-engineering-field-guide": {"title": "The Data Engineering Field Guide", "gumroad_url": "",
-                                   "adds": ["Pipelines, warehouses and orchestration end to end", "Production checklists", "Interview questions with answers"]}
- },
- "routes": {
-  "trap_category": {"SQL": "sql-traps", "Python": "python-data-traps", "Data Cleaning": "python-data-traps", "Machine Learning": "ml-traps"},
-  "explainer": "data-ai-explained",
-  "build_earn": "build-and-earn",
-  "default": "data-engineering-field-guide"
- }
+  "note": "Owner's rule (25 Dec 2026): each series has 3-4 big books on Gumroad (50+ pages), each with its own title, never 'Vol.' or numbers. Each reel's free comment PDF is about 80% real content on that reel's topic and ends with one page (about 20%) pointing to the one book that covers it. A book's page is only printed once its gumroad_url is an https gumroad.com address, so there is never a dead link. Titles are working titles until each book is written (hadavidi channel) and published (opportunity channel). 27 Dec 2026: the four trap books and the Data Trap bundle are live on Gumroad (they already existed in the shop), so reels on those topics reuse them instead of new books (owner).",
+  "books": {
+    "sql-traps": {
+      "title": "The SQL That Lied: Queries That Run Fine and Return the Wrong Answer",
+      "gumroad_url": "https://dataaimentor.gumroad.com/l/koyobu",
+      "adds": [
+        "Every SQL trap with the setup, the wrong query and the fix",
+        "Practice sets with answers",
+        "Interview questions on each trap"
+      ],
+      "price_inr": 99
+    },
+    "python-data-traps": {
+      "title": "Silent Python: Bugs That Never Throw an Error",
+      "gumroad_url": "https://dataaimentor.gumroad.com/l/utmpbz",
+      "adds": [
+        "Python, pandas and data-cleaning traps with runnable code",
+        "How to spot each one in your own data",
+        "Practice tasks with answers"
+      ],
+      "price_inr": 99
+    },
+    "ml-traps": {
+      "title": "Too Good to Be True: The Machine Learning Traps Behind Perfect Scores",
+      "gumroad_url": "https://dataaimentor.gumroad.com/l/vxhypf",
+      "adds": [
+        "Leakage, imbalance and metric traps with runnable code",
+        "Checklists for every model you ship",
+        "Interview questions with answers"
+      ],
+      "price_inr": 99
+    },
+    "data-ai-explained": {
+      "title": "Data and AI, Explained with Everyday Things",
+      "gumroad_url": "",
+      "adds": [
+        "Every concept from the explainer reels, in more depth",
+        "The real tool behind each picture, with small examples",
+        "One-page cheat sheets"
+      ]
+    },
+    "build-and-earn": {
+      "title": "Build and Earn with Data and AI",
+      "gumroad_url": "",
+      "adds": [
+        "Each build with complete code and how to adapt it",
+        "Templates for scoping, pricing and hand-over",
+        "A portfolio plan, step by step"
+      ]
+    },
+    "data-engineering-field-guide": {
+      "title": "The Data Engineering Field Guide",
+      "gumroad_url": "",
+      "adds": [
+        "Pipelines, warehouses and orchestration end to end",
+        "Production checklists",
+        "Interview questions with answers"
+      ]
+    },
+    "data-cleaning-traps": {
+      "title": "Dirty Data, Clean Lies: Cleaning Mistakes That Quietly Corrupt Your Numbers",
+      "gumroad_url": "https://dataaimentor.gumroad.com/l/gnuzdp",
+      "price_inr": 99,
+      "adds": [
+        "Every cleaning trap with the setup, the wrong step and the fix",
+        "Practice sets with answers",
+        "Interview questions on each trap"
+      ]
+    }
+  },
+  "routes": {
+    "trap_category": {
+      "SQL": "sql-traps",
+      "Python": "python-data-traps",
+      "Data Cleaning": "data-cleaning-traps",
+      "Machine Learning": "ml-traps"
+    },
+    "explainer": "data-ai-explained",
+    "build_earn": "build-and-earn",
+    "default": "data-engineering-field-guide"
+  },
+  "bundles": {
+    "data-traps": {
+      "title": "Data Trap Bundle: SQL, Python, ML and Data Cleaning Traps",
+      "url": "https://dataaimentor.gumroad.com/l/vnvjts",
+      "price_inr": 249,
+      "books": [
+        "sql-traps",
+        "python-data-traps",
+        "ml-traps",
+        "data-cleaning-traps"
+      ]
+    }
+  }
 }
