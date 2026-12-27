@@ -667,6 +667,41 @@ def render_guide_pdf(title: str, keyword: str, sections, category: str = "Data E
     return pdf
 
 
+def _recent_free_designs(n: int = 12) -> list[dict]:
+    from content_platform.lead_magnet import pdf_studio
+    out = []
+    for e in load_registry()[-(n + 1):]:
+        p = PDF_DIR / f"reel-{str(e.get('keyword', '')).lower()}.pdf"
+        try:
+            d = pdf_studio.read_design(p.read_bytes()) if p.exists() else None
+        except OSError:
+            d = None
+        if d:
+            out.append(d)
+    return out[-n:]
+
+
+def render_free_guide(title: str, keyword: str, sections, topic: str, category: str,
+                      chips: list[str] | None = None, question: str = "") -> bytes:
+    """The DMed free guide (owner, 27 Dec 2026): at most 5 pages, a fresh design
+    each time, the reel's content, and a button to the full guide on Gumroad."""
+    from content_platform.lead_magnet import books as _books, free_guide, pdf_studio
+    from content_platform.lead_magnet.premium_pdf import brand_problems
+    design = pdf_studio.pick_design(f"{keyword}|{title}", _recent_free_designs())
+    secs = [(h, items) for h, items in pdf_studio.blocks(sections) if items]
+    if question:
+        secs.append(("Your turn", [("q", "Q1 " + question),
+                                   ("p", "Answer it in the reel's comments. The full guide works through it step by step.")]))
+    book, bundle = _books.offer_for(topic)
+    lesson = {"id": keyword, "title": topic, "chips": list(chips or [])[:4], "_sections": secs}
+    offer = {"keyword": keyword, "title": title}
+    pdf = free_guide.build(lesson, offer, None, book, bundle, design, category=category)
+    probs = brand_problems(pdf)
+    if probs:
+        raise ValueError(f"free guide fails the brand rule: {probs}")
+    return pdf
+
+
 def pdf_page_count(pdf_bytes: bytes) -> int:
     m = re.search(rb"/Type /Pages /Kids \[.*?\] /Count (\d+)", pdf_bytes, re.S)
     return int(m.group(1)) if m else 0
@@ -746,16 +781,23 @@ def create_per_reel_lead_magnet(
             _chips, _promise = list(_pe.get("hero") or _chips), _pe.get("promise")
     except Exception:  # noqa: BLE001
         pass
-    try:  # owner (25 Dec): the last page points to the one Gumroad book for this topic, once live
-        from content_platform.lead_magnet import books as _books
-        _book = _books.section(topic)
-        if _book:
-            sections = sections + [_book]
-    except Exception as exc:  # noqa: BLE001 - never blocks the PDF
-        logger.warning("Book page skipped (%s).", exc)
-    pdf_bytes = render_guide_pdf(title, kw, sections,
-                                 category=str(spec.get("category") or (brief or {}).get("category") or "Data Engineering"),
-                                 chips=_chips, promise=_promise)
+    category = str(spec.get("category") or (brief or {}).get("category") or "Data Engineering")
+    pdf_bytes = None
+    if os.environ.get("PDF_STYLE", "free").strip().lower() == "free":
+        try:  # owner (27 Dec): a free guide of at most 5 pages that points to the full guide on Gumroad
+            pdf_bytes = render_free_guide(title, kw, sections, topic, category, _chips,
+                                          question=str(spec.get("question") or ""))
+        except Exception as exc:  # noqa: BLE001 - the older guide beats no PDF
+            logger.warning("Free guide failed (%s); using the older guide PDF.", exc)
+    if pdf_bytes is None:
+        try:  # owner (25 Dec): the last page points to the one Gumroad book for this topic, once live
+            from content_platform.lead_magnet import books as _books
+            _book = _books.section(topic)
+            if _book:
+                sections = sections + [_book]
+        except Exception as exc:  # noqa: BLE001 - never blocks the PDF
+            logger.warning("Book page skipped (%s).", exc)
+        pdf_bytes = render_guide_pdf(title, kw, sections, category=category, chips=_chips, promise=_promise)
     pages = pdf_page_count(pdf_bytes)
     pdf_path = root / "data" / "lead_magnet" / "pdfs" / f"reel-{kw.lower()}.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)

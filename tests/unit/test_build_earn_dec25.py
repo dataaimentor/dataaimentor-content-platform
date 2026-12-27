@@ -84,8 +84,12 @@ def test_each_reel_routes_to_its_book_and_no_dead_link(tmp_path):
     assert books.book_for(E.load()[0]["title"]) == "data-ai-explained"
     assert books.book_for("Some topic-bank reel") == "data-engineering-field-guide"
     cfg = json.loads(books.CONFIG.read_text())
-    assert all(not b["gumroad_url"] for b in cfg["books"].values())   # nothing live yet
-    assert books.section(T.load()[0]["title"]) is None
+    # 27 Dec 2026: the four trap books already live in the shop are reused; the rest are not live yet
+    live = {k for k, b in cfg["books"].items() if b.get("gumroad_url")}
+    assert live == {"sql-traps", "python-data-traps", "ml-traps", "data-cleaning-traps"}
+    assert all(books.live_url(cfg["books"][k]) for k in live)
+    assert books.section(T.load()[0]["title"]) is not None
+    assert books.section(E.load()[0]["title"]) is None
     for b in cfg["books"].values():
         assert "vol" not in b["title"].lower() and not any(ch.isdigit() for ch in b["title"])
     for url, shown in (("https://dataaimentor.gumroad.com/l/sql", True),
