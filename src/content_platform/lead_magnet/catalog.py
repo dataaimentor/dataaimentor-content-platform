@@ -112,7 +112,7 @@ class LeadMagnetCatalog:
 
     @staticmethod
     def caption_cta_for(guide: Guide) -> str:
-        return f"📘 Comment {guide.keyword} and I'll DM you the free 20-page {guide.title} PDF."
+        return f"📘 Comment {guide.keyword} (any word works) and I'll DM you the free 20-page {guide.title} PDF."
 
     def caption_cta(self, guide: Guide) -> str:
         return self.caption_cta_for(guide)

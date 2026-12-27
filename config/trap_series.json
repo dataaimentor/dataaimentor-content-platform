@@ -65,9 +65,9 @@
      "items": [
       "Dates: BETWEEN is fine",
       "Timestamps: >= start, < next start",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "BETWEEN is fine for dates, not timestamps. Comment {kw} for the free PDF, save this, and follow for trap two."
+     "narration": "BETWEEN is fine for dates, not timestamps. Comment any word for the free PDF, save this, and follow for trap two."
     }
    ],
    "keyword": "SQLTRAP1",
@@ -137,9 +137,9 @@
      "items": [
       "round() = half to even",
       "Money: Decimal + ROUND_HALF_UP",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Round half to even is the default. Comment {kw} for the free PDF, save this, and follow for trap three."
+     "narration": "Round half to even is the default. Comment any word for the free PDF, save this, and follow for trap three."
     }
    ],
    "n": 2,
@@ -209,9 +209,9 @@
      "items": [
       "NOT IN + NULL = no rows",
       "Use NOT EXISTS instead",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "One NULL in a NOT IN list returns nothing. Use NOT EXISTS. Comment {kw} for the free PDF, and follow for trap four."
+     "narration": "One NULL in a NOT IN list returns nothing. Use NOT EXISTS. Comment any word for the free PDF, and follow for trap four."
     }
    ],
    "keyword": "SQLTRAP2",
@@ -282,9 +282,9 @@
      "items": [
       "Rare class? Check recall",
       "And precision, per class",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "High accuracy can mean the model learned nothing. Comment {kw} for the free PDF, save this, and follow for trap five."
+     "narration": "High accuracy can mean the model learned nothing. Comment any word for the free PDF, save this, and follow for trap five."
     }
    ],
    "n": 4,
@@ -354,9 +354,9 @@
      "items": [
       "WHERE on right table = INNER",
       "Put the filter in ON",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "A WHERE filter on the right table turns a LEFT JOIN into an inner join. Comment {kw} for the free PDF, and follow for trap six."
+     "narration": "A WHERE filter on the right table turns a LEFT JOIN into an inner join. Comment any word for the free PDF, and follow for trap six."
     }
    ],
    "keyword": "SQLTRAP3",
@@ -429,9 +429,9 @@
      "items": [
       "Defaults run once",
       "Use None, create inside",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Mutable defaults are shared between calls. Comment {kw} for the free PDF, save this, and follow for trap seven."
+     "narration": "Mutable defaults are shared between calls. Comment any word for the free PDF, save this, and follow for trap seven."
     }
    ],
    "n": 6,
@@ -498,9 +498,9 @@
      "items": [
       "COUNT(*): all rows",
       "COUNT(col): non-NULL values",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "COUNT star counts rows. COUNT of a column skips NULLs. Comment {kw} for the free PDF, and follow for trap eight."
+     "narration": "COUNT star counts rows. COUNT of a column skips NULLs. Comment any word for the free PDF, and follow for trap eight."
     }
    ],
    "keyword": "SQLTRAP4",
@@ -572,9 +572,9 @@
      "items": [
       "Parse first, then sort",
       "Store as ISO: 2025-12-15",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Text dates sort by the first digits, not by time. Comment {kw} for the free PDF, save this, and follow for trap nine."
+     "narration": "Text dates sort by the first digits, not by time. Comment any word for the free PDF, save this, and follow for trap nine."
     }
    ],
    "n": 8,
@@ -643,9 +643,9 @@
      "items": [
       "Join to many = repeated rows",
       "Aggregate first, then join",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "A join to a many side repeats rows and inflates sums. Comment {kw} for the free PDF, and follow for trap ten."
+     "narration": "A join to a many side repeats rows and inflates sums. Comment any word for the free PDF, and follow for trap ten."
     }
    ],
    "keyword": "SQLTRAP5",
@@ -716,9 +716,9 @@
      "items": [
       "Money: Decimal or paise",
       "Floats: compare with tolerance",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "Floats are close, not exact. Comment {kw} for the free PDF, save this, and follow for trap eleven."
+     "narration": "Floats are close, not exact. Comment any word for the free PDF, save this, and follow for trap eleven."
     }
    ],
    "n": 10,
@@ -787,9 +787,9 @@
      "items": [
       "AND binds tighter than OR",
       "Bracket OR next to AND",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "AND runs before OR, so bracket your ORs. Comment {kw} for the free PDF, and follow for trap twelve."
+     "narration": "AND runs before OR, so bracket your ORs. Comment any word for the free PDF, and follow for trap twelve."
     }
    ],
    "keyword": "SQLTRAP6",
@@ -860,9 +860,9 @@
      "items": [
       "SUM of no rows = NULL",
       "COALESCE(SUM(x), 0)",
-      "Comment {kw} for the free PDF"
+      "Comment any word for the free PDF"
      ],
-     "narration": "SUM over no rows is NULL, so wrap it in COALESCE. Comment {kw} for the free PDF, and follow for trap thirteen."
+     "narration": "SUM over no rows is NULL, so wrap it in COALESCE. Comment any word for the free PDF, and follow for trap thirteen."
     }
    ],
    "keyword": "SQLTRAP7",

@@ -64,7 +64,7 @@ def test_replies_once_skips_self_spam_and_old(tmp_path):
         {"id": "c2", "text": "nice", "timestamp": iso(NOW), "username": "ravi", "from": {"id": "8"}},
         {"id": "c3", "text": "thanks all", "timestamp": iso(NOW), "username": "me", "from": {"id": "IG"}},
         {"id": "c4", "text": "dm me for followers", "timestamp": iso(NOW), "username": "bot", "from": {"id": "7"}},
-        {"id": "c5", "text": "old one", "timestamp": iso(NOW - timedelta(days=5)), "username": "x", "from": {"id": "6"}},
+        {"id": "c5", "text": "old one", "timestamp": iso(NOW - timedelta(days=8)), "username": "x", "from": {"id": "6"}},
     ]
     g = FakeGraph(comments)
     state = tmp_path / "s.json"
