@@ -74,7 +74,15 @@ def normalize(media: dict, vals: dict) -> dict[str, Any]:
         skip *= 100
     cap = (media.get("caption") or "").strip()
     hook = caption_hook(cap)
-    hp = ("question" if "?" in hook else
+    # Viral families first (27 Dec 2026): their hooks also contain digits
+    # and stop/wrong, so generic rules would mis-tag them and the formula
+    # weights would never populate. Caption hook is line 2 (keyword CTA
+    # line 1); caption_hook() already skips the CTA line.
+    hp = ("worst_advice" if re.search(r"worst|bad .*advice|advice is wrong", hook, re.I) else
+          "stopped_habit" if re.search(r"stopped|quit|30 days|without this .*habit", hook, re.I) else
+          "start_over" if re.search(r"start|restart|from zero|day 1|from scratch", hook, re.I) else
+          "result_no_extra" if re.search(r"without|no extra|0 extra|same .*result", hook, re.I) else
+          "question" if "?" in hook else
           "number" if re.search(r"\b\d+\b", hook) else
           "negative" if re.search(r"\b(stop|never|wrong|mistake|break)\b", hook, re.I) else
           "versus" if re.search(r"\bvs\.?\b|versus", hook, re.I) else "statement")
@@ -184,8 +192,12 @@ def pattern_weights(records: list[dict]) -> dict[str, float]:
         # hold: average watch time against a 30 s reel (FB/IG retention
         # showed people leaving by 4 s; watch time is the hold signal)
         hold = min((r.get("avg_watch_ms") or 0) / 30000, 1.0)
+        # Judged on skip + comments + follows (27 Dec 2026), saves/shares
+        # secondary. Graph has no per-Reel follows today (None -> 0); if a
+        # record ever carries follows it outweighs a comment.
         score = ((100 - (r.get("skip_rate") or 90)) / 100
                  + hold
+                 + 8 * (r.get("follows") or 0) / views * 100
                  + 5 * (r.get("comments") or 0) / views * 100
                  + 3 * (r.get("saves") or 0) / views * 100
                  + 3 * (r.get("shares") or 0) / views * 100)

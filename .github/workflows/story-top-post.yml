@@ -1,0 +1,36 @@
+name: Story top post (3x daily IST)
+on:
+  schedule:
+    - cron: "30 7 * * *"
+    - cron: "30 12 * * *"
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+    inputs:
+      slot: {type: choice, options: ["13","18","21"], default: "13"}
+permissions: {contents: write}
+concurrency: {group: story-top-post, cancel-in-progress: false}
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install Pillow
+      - name: Render
+        env: {META_IG_USER_ID: "${{ secrets.META_IG_USER_ID }}", META_ACCESS_TOKEN: "${{ secrets.META_ACCESS_TOKEN }}"}
+        run: python scripts/story_top_post.py ${{ inputs.slot && format('--slot {0}', inputs.slot) || '' }}
+      - name: Commit render
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/stories data/story_state.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Story top post render"
+          git push || (git pull --rebase && git push)
+      - name: Publish
+        env: {META_IG_USER_ID: "${{ secrets.META_IG_USER_ID }}", META_ACCESS_TOKEN: "${{ secrets.META_ACCESS_TOKEN }}", RAW_BASE_URL: "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}"}
+        run: python scripts/story_top_post.py --publish ${{ inputs.slot && format('--slot {0}', inputs.slot) || '' }}
+      - if: always()
+        run: |
+          git add data/story_state.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Story top post publish state"
+          git push || (git pull --rebase && git push)

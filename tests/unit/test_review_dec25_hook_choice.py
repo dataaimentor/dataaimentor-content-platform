@@ -43,7 +43,7 @@ def test_rotation_skips_killed_patterns(tmp_path):
     seen = {hb.choose_pattern({}, ["mistake"], tmp_path,
                               today=dt.date(2026, 12, 25) + dt.timedelta(d))["pattern"]
             for d in range(10)}
-    assert "mistake" not in seen and len(seen) == 4
+    assert "mistake" not in seen and len(seen) == len(hb.PATTERNS) - 1
 
 
 def test_old_fallback_is_gone():

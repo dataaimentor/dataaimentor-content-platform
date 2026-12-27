@@ -495,3 +495,14 @@ cadence, keyword/hook/format teardown, outliers, channel brief to
 hook/script/design/analytics. Own = Meta Graph insights primary (Windsor
 rejected). Instaloader/gallery-dl/yt-dlp fallback OFF, no login scraping.
 Docs: docs/COMPETITOR_INTEL.md. Guides untouched.
+
+### Viral hook formulas amendment (27 Dec 2026)
+Owner: adapt viral hook-list structure (e.g. @marketingharry 150 hooks),
+never verbatim. Four families in `guides_lesson/hook_bank.py`:
+start_over, stopped_habit (30 days), worst_advice, result_no_extra —
+Data+AI trap wording, poster + spoken first 3s, `score_hook()` >= 70 or
+bank template wins. Caption order locked: line 1 keyword PDF CTA, line 2
+hook, line 3 save/follow, body, Gumroad, hashtags last. Patterns judged
+on skip/comments/follows (`analytics.pattern_weights`), killed after 3
+underperformers; untested viral patterns explore every third day until
+2 measured reels. Brief: `prompts/hook_formulas.md`. Guides untouched.
