@@ -1,0 +1,63 @@
+{
+  "plan_id": "plan_db_index_books_001_34de59",
+  "topic": "Database index, explained with a box of books",
+  "brief_id": "db_index_books_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Most engineers get Database index, explained with a box of books wrong. Here is the check.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Database index, explained with a box of books.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Database index, explained with: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Database index, explained with: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Database index, explained with",
+        "body": "Proving Database index, explained with before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

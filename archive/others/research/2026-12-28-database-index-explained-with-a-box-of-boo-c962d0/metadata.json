@@ -1,0 +1,32 @@
+{
+  "content_id": "brief-03c962d0",
+  "title": "Database index, explained with a box of books",
+  "content_format": "research",
+  "topic": "Database index, explained with a box of books",
+  "category": "Data Engineering",
+  "created_at": "2026-12-28T15:13:16.433595+00:00",
+  "updated_at": "2026-12-28T15:13:16.433595+00:00",
+  "model_provider": "deterministic",
+  "model_name": "deterministic-fallback",
+  "model_info": {
+    "provider": "deterministic",
+    "model_id": "deterministic-fallback",
+    "requested_provider": null,
+    "requested_model_id": null,
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": true,
+    "fallback_reason": "Research topic mismatch: expected 'Database index, explained with a box of books', got 'Database index'"
+  },
+  "agent_execution_ids": [
+    "task-41dca806d9de"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-28-database-index-explained-with-a-box-of-boo-c962d0/research.md",
+      "size_bytes": 648,
+      "sha256": "e7e8218300d1e77e1c81a5f20282e6b1baf09a078d285ca88494c004fa709fb8"
+    }
+  ]
+}

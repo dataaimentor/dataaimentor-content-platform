@@ -1,0 +1,74 @@
+{
+  "plan_id": "plan_brief-03c962d0_146853",
+  "topic": "Database index, explained with a box of books",
+  "brief_id": "brief-03c962d0",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_to_technical",
+    "hook": "Does your index actually slow you down?",
+    "hook_type": "unpopular_opinion",
+    "target_audience": "Data Engineers",
+    "learning_objective": "Explain database indexing via a book analogy (inputs, state, outputs) and identify write-amplification as the primary edge case.",
+    "companion_formats": [
+      "Technical blog post on B-Tree internals",
+      "Cheat sheet: Index types vs. Workload patterns"
+    ],
+    "rework_rationale": "Converted a generic 'explanation' into a question-based hook per latest analytics. Replaced 'explained' with a performance-based pain point to reduce skip rates.",
+    "motion_cards": [
+      {
+        "title": "The Book Analogy",
+        "body": "Scanning every page is a Full Table Scan. The Index is the alphabetical glossary at the back pointing to page numbers.",
+        "terminal_lines": [
+          "SELECT * FROM books WHERE title = 'SQL';",
+          "-- Scan: O(N) | Index: O(log N)"
+        ]
+      },
+      {
+        "title": "The State Trade-off",
+        "body": "Indexes speed up reads but slow down writes. Every new book requires updating the glossary, not just the shelf.",
+        "terminal_lines": [
+          "CREATE INDEX idx_title ON books(title);",
+          "-- Read: Fast | Write: Slower"
+        ]
+      },
+      {
+        "title": "The Write Trap",
+        "body": "Test write-amplification first. Too many indexes on a high-ingest table will crash your pipeline throughput.",
+        "terminal_lines": [
+          "EXPLAIN ANALYZE INSERT INTO books...",
+          "-- Check: Index Maintenance Time"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "INDEXING"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research topic mismatch: expected 'Database index, explained with a box of books', got 'Database index'"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "google/gemma-4-31b-it:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research topic mismatch: expected 'Database index, explained with a box of books', got 'Database index'",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Database index, explained with a box of books'"
+  ]
+}

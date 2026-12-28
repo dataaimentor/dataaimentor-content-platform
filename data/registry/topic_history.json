@@ -943,6 +943,30 @@
       "learning_objective": "Understand the 'banker's rounding' behavior in Python to correctly predict the output of the round() function.",
       "concept_fingerprint": "29c414ed94db2439",
       "recorded_at": "2026-12-25T10:46:40.972122+00:00"
+    },
+    {
+      "content_id": "cnt-fb2c0396f8",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+      "concept_fingerprint": "8da53cef3f91ddf2",
+      "recorded_at": "2026-12-28T14:56:43.862501+00:00"
+    },
+    {
+      "content_id": "cnt-a75f5a947f",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how a database index speeds up data retrieval by organizing data similar to a catalog in a box of books.",
+      "concept_fingerprint": "d58ac873614efe87",
+      "recorded_at": "2026-12-28T15:06:50.337497+00:00"
+    },
+    {
+      "content_id": "cnt-fa06348278",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "learning_objective": "Explain Database index, explained with through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "0c5a467bcf6846eb",
+      "recorded_at": "2026-12-28T15:13:16.444193+00:00"
     }
   ],
   "version": "1.0"

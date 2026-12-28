@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_db_index_books_001_47684e",
+  "topic": "Database index, explained with a box of books",
+  "brief_id": "db_index_books_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_tutorial",
+    "hook": "Instead of full scans, use an index",
+    "hook_type": "flip_the_advice",
+    "target_audience": "Beginner data engineers & analysts",
+    "learning_objective": "Grasp how database indexes accelerate lookups via a box-of-books catalog analogy.",
+    "companion_formats": [
+      "carousel post",
+      "short thread",
+      "quick reference card"
+    ],
+    "rework_rationale": "No QA feedback supplied; all constraints validated against rulebook and hook/template requirements.",
+    "motion_cards": [
+      {
+        "title": "Create index SQL",
+        "body": "Speed up WHERE clauses instantly",
+        "terminal_lines": [
+          "CREATE INDEX idx ON table(col);"
+        ]
+      },
+      {
+        "title": "Explain scan pattern",
+        "body": "EXPLAIN reveals index usage",
+        "terminal_lines": [
+          "EXPLAIN SELECT * FROM t WHERE c='x';"
+        ]
+      },
+      {
+        "title": "Index maintenance",
+        "body": "Rebuild to keep performance high",
+        "terminal_lines": [
+          "ALTER INDEX ALL REBUILD;"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "INDEX"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

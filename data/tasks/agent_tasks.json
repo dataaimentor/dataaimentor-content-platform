@@ -22977,6 +22977,457 @@
       "max_retries": 0,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-d5b01d6c83f6",
+      "idempotency_key": "research_agent:research_topic:aa4154e4",
+      "created_at": "2026-12-28T14:49:01.687600+00:00",
+      "updated_at": "2026-12-28T14:50:32.222040+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "db_index_books_001",
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering",
+        "target_audience": "Beginners in Data Engineering and Database Management",
+        "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "database index",
+          "explained with a box of books",
+          "lookup efficiency",
+          "data structure"
+        ],
+        "technical_explanation": "A database index is a data structure that improves the speed of data retrieval operations on a database table. It is explained with a box of books by comparing a database table to a pile of books and the index to a catalog box. Just as a catalog box allows you to find a specific book instantly without searching the whole pile, a database index allows the database engine to locate a specific row instantly without scanning the entire table.",
+        "practical_example": {
+          "language": "python",
+          "code": "books = ['Book A', 'Book B', 'Book C']\nindex = {'Book A': 0, 'Book B': 1, 'Book C': 2}\n\n# Without index (Linear Search)\nfor book in books:\n    if book == 'Book B':\n        print('Found')\n\n# With index (Dictionary Lookup)\nprint(index.get('Book B'))",
+          "explanation": "This code demonstrates a dictionary (index) used to find a value by key instantly, mirroring how a database index speeds up queries."
+        },
+        "common_mistakes": [
+          "Creating too many indexes can slow down write operations",
+          "Assuming an index speeds up all queries (only helps WHERE/JOIN)"
+        ],
+        "official_references": [
+          {
+            "title": "PostgreSQL: Indexes",
+            "url": "https://www.postgresql.org/docs/current/indexes.html",
+            "checked_at": "2026-12-28"
+          },
+          {
+            "title": "MySQL: Optimizing Indexes",
+            "url": "https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html",
+            "checked_at": "2026-12-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "guide"
+        ],
+        "differentiation": "Uses the 'box of books' physical analogy to demystify the abstract concept of B-Trees or Hash Maps.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-ec885934de59",
+      "idempotency_key": "content_strategy_agent:plan_content:8914d446",
+      "created_at": "2026-12-28T14:50:32.263630+00:00",
+      "updated_at": "2026-12-28T14:56:43.817011+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "db_index_books_001",
+          "topic": "Database index, explained with a box of books",
+          "category": "Data Engineering",
+          "target_audience": "Beginners in Data Engineering and Database Management",
+          "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "database index",
+            "explained with a box of books",
+            "lookup efficiency",
+            "data structure"
+          ],
+          "technical_explanation": "A database index is a data structure that improves the speed of data retrieval operations on a database table. It is explained with a box of books by comparing a database table to a pile of books and the index to a catalog box. Just as a catalog box allows you to find a specific book instantly without searching the whole pile, a database index allows the database engine to locate a specific row instantly without scanning the entire table.",
+          "practical_example": {
+            "language": "python",
+            "code": "books = ['Book A', 'Book B', 'Book C']\nindex = {'Book A': 0, 'Book B': 1, 'Book C': 2}\n\n# Without index (Linear Search)\nfor book in books:\n    if book == 'Book B':\n        print('Found')\n\n# With index (Dictionary Lookup)\nprint(index.get('Book B'))",
+            "explanation": "This code demonstrates a dictionary (index) used to find a value by key instantly, mirroring how a database index speeds up queries."
+          },
+          "common_mistakes": [
+            "Creating too many indexes can slow down write operations",
+            "Assuming an index speeds up all queries (only helps WHERE/JOIN)"
+          ],
+          "official_references": [
+            {
+              "title": "PostgreSQL: Indexes",
+              "url": "https://www.postgresql.org/docs/current/indexes.html",
+              "checked_at": "2026-12-28"
+            },
+            {
+              "title": "MySQL: Optimizing Indexes",
+              "url": "https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html",
+              "checked_at": "2026-12-28"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "guide"
+          ],
+          "differentiation": "Uses the 'box of books' physical analogy to demystify the abstract concept of B-Trees or Hash Maps.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Database index, explained with a box of books wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Database index, explained with a box of books.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Database index, explained with: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Database index, explained with: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Database index, explained with",
+            "body": "Proving Database index, explained with before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-c20fb07a6881",
+      "idempotency_key": "research_agent:research_topic:84269539",
+      "created_at": "2026-12-28T14:57:03.096356+00:00",
+      "updated_at": "2026-12-28T14:58:30.230491+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "db_index_books_001",
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering",
+        "target_audience": "Beginners in Data Engineering and Database Management who need an intuitive understanding of performance optimization.",
+        "learning_objective": "Understand how a database index speeds up data retrieval by organizing data similar to a catalog in a box of books.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "database index",
+          "box of books",
+          "data retrieval speed",
+          "sorting"
+        ],
+        "technical_explanation": "A database index is a data structure that improves the speed of data retrieval operations on a database table. It is explained by comparing it to a box of books. Without an index, you must scan every book to find a specific title. With an index, you have a catalog that points directly to the specific book, allowing for instant access.",
+        "practical_example": {
+          "language": "python",
+          "code": "import sqlite3\n\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\n\n# Create a table of books\ncursor.execute('CREATE TABLE books (title TEXT, author TEXT)')\ncursor.execute('INSERT INTO books VALUES (?, ?)', ('The Great Gatsby', 'F. Scott Fitzgerald'))\ncursor.execute('INSERT INTO books VALUES (?, ?)', ('1984', 'George Orwell'))\n\n# Create an index (the catalog)\ncursor.execute('CREATE INDEX idx_title ON books(title)')\n\n# Query using the index\ncursor.execute('SELECT * FROM books WHERE title = ?', ('1984',))\nprint(cursor.fetchone())\nconn.close()",
+          "explanation": "This code creates a simple library database, inserts books, and creates an index on the 'title' column. The query then uses this index to find '1984' instantly, demonstrating how the index acts as a catalog in a box of books."
+        },
+        "common_mistakes": [
+          "Creating indexes on small tables, which can slow down write operations without providing significant read benefits.",
+          "Forgetting that indexes consume additional storage space."
+        ],
+        "official_references": [
+          {
+            "title": "SQLite Indexes",
+            "url": "https://www.sqlite.org/index.html",
+            "checked_at": "2026-12-28"
+          },
+          {
+            "title": "PostgreSQL Indexes",
+            "url": "https://www.postgresql.org/docs/current/indexes.html",
+            "checked_at": "2026-12-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel"
+        ],
+        "differentiation": "Uses the 'box of books' analogy to visualize B-Trees, making the concept of sorted data accessible to beginners without getting bogged down in binary tree mechanics.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-9816e947684e",
+      "idempotency_key": "content_strategy_agent:plan_content:2ced5567",
+      "created_at": "2026-12-28T14:58:30.269479+00:00",
+      "updated_at": "2026-12-28T15:06:50.300557+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "db_index_books_001",
+          "topic": "Database index, explained with a box of books",
+          "category": "Data Engineering",
+          "target_audience": "Beginners in Data Engineering and Database Management who need an intuitive understanding of performance optimization.",
+          "learning_objective": "Understand how a database index speeds up data retrieval by organizing data similar to a catalog in a box of books.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "database index",
+            "box of books",
+            "data retrieval speed",
+            "sorting"
+          ],
+          "technical_explanation": "A database index is a data structure that improves the speed of data retrieval operations on a database table. It is explained by comparing it to a box of books. Without an index, you must scan every book to find a specific title. With an index, you have a catalog that points directly to the specific book, allowing for instant access.",
+          "practical_example": {
+            "language": "python",
+            "code": "import sqlite3\n\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\n\n# Create a table of books\ncursor.execute('CREATE TABLE books (title TEXT, author TEXT)')\ncursor.execute('INSERT INTO books VALUES (?, ?)', ('The Great Gatsby', 'F. Scott Fitzgerald'))\ncursor.execute('INSERT INTO books VALUES (?, ?)', ('1984', 'George Orwell'))\n\n# Create an index (the catalog)\ncursor.execute('CREATE INDEX idx_title ON books(title)')\n\n# Query using the index\ncursor.execute('SELECT * FROM books WHERE title = ?', ('1984',))\nprint(cursor.fetchone())\nconn.close()",
+            "explanation": "This code creates a simple library database, inserts books, and creates an index on the 'title' column. The query then uses this index to find '1984' instantly, demonstrating how the index acts as a catalog in a box of books."
+          },
+          "common_mistakes": [
+            "Creating indexes on small tables, which can slow down write operations without providing significant read benefits.",
+            "Forgetting that indexes consume additional storage space."
+          ],
+          "official_references": [
+            {
+              "title": "SQLite Indexes",
+              "url": "https://www.sqlite.org/index.html",
+              "checked_at": "2026-12-28"
+            },
+            {
+              "title": "PostgreSQL Indexes",
+              "url": "https://www.postgresql.org/docs/current/indexes.html",
+              "checked_at": "2026-12-28"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel"
+          ],
+          "differentiation": "Uses the 'box of books' analogy to visualize B-Trees, making the concept of sorted data accessible to beginners without getting bogged down in binary tree mechanics.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_tutorial",
+        "hook": "Instead of full scans, use an index",
+        "hook_type": "flip_the_advice",
+        "target_audience": "Beginner data engineers & analysts",
+        "learning_objective": "Grasp how database indexes accelerate lookups via a box-of-books catalog analogy.",
+        "companion_formats": [
+          "carousel post",
+          "short thread",
+          "quick reference card"
+        ],
+        "rework_rationale": "No QA feedback supplied; all constraints validated against rulebook and hook/template requirements.",
+        "motion_cards": [
+          {
+            "title": "Create index SQL",
+            "body": "Speed up WHERE clauses instantly",
+            "terminal_lines": [
+              "CREATE INDEX idx ON table(col);"
+            ]
+          },
+          {
+            "title": "Explain scan pattern",
+            "body": "EXPLAIN reveals index usage",
+            "terminal_lines": [
+              "EXPLAIN SELECT * FROM t WHERE c='x';"
+            ]
+          },
+          {
+            "title": "Index maintenance",
+            "body": "Rebuild to keep performance high",
+            "terminal_lines": [
+              "ALTER INDEX ALL REBUILD;"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "INDEX"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-41dca806d9de",
+      "idempotency_key": "research_agent:research_topic:89f5cbf9",
+      "created_at": "2026-12-28T15:07:14.079072+00:00",
+      "updated_at": "2026-12-28T15:12:57.573754+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-03c962d0",
+        "topic": "Database index, explained with a box of books",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Database index, explained with through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Database index, explained with: inputs, state and outputs",
+          "Database index, explained with: the edge case that breaks first",
+          "Proving Database index, explained with before you ship it"
+        ],
+        "technical_explanation": "Database index, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Database index, explained with a box of books: run these checks on one real input\ncheck: Database index, explained with: inputs, state and outputs\ncheck: Database index, explained with: the edge case that breaks first\ncheck: Proving Database index, explained with before you ship it",
+          "explanation": "Run each Database index, explained with check on one real input and compare the result before shipping.",
+          "expected_output": "Each Database index, explained with check passes."
+        },
+        "common_mistakes": [
+          "Shipping Database index, explained with without testing its edge case on real input.",
+          "Copying a Database index, explained with snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Database index, explained with a box of books (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Database index, explained with on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Database index, explained with version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research topic mismatch: expected 'Database index, explained with a box of books', got 'Database index'"
+    },
+    {
+      "task_id": "task-5f3250146853",
+      "idempotency_key": "content_strategy_agent:plan_content:f2da4caf",
+      "created_at": "2026-12-28T15:12:57.613173+00:00",
+      "updated_at": "2026-12-28T15:13:16.396789+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-03c962d0",
+          "topic": "Database index, explained with a box of books",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Database index, explained with through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Database index, explained with: inputs, state and outputs",
+            "Database index, explained with: the edge case that breaks first",
+            "Proving Database index, explained with before you ship it"
+          ],
+          "technical_explanation": "Database index, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Database index, explained with a box of books: run these checks on one real input\ncheck: Database index, explained with: inputs, state and outputs\ncheck: Database index, explained with: the edge case that breaks first\ncheck: Proving Database index, explained with before you ship it",
+            "explanation": "Run each Database index, explained with check on one real input and compare the result before shipping.",
+            "expected_output": "Each Database index, explained with check passes."
+          },
+          "common_mistakes": [
+            "Shipping Database index, explained with without testing its edge case on real input.",
+            "Copying a Database index, explained with snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Database index, explained with on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Database index, explained with version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_to_technical",
+        "hook": "Does your index actually slow you down?",
+        "hook_type": "unpopular_opinion",
+        "target_audience": "Data Engineers",
+        "learning_objective": "Explain database indexing via a book analogy (inputs, state, outputs) and identify write-amplification as the primary edge case.",
+        "companion_formats": [
+          "Technical blog post on B-Tree internals",
+          "Cheat sheet: Index types vs. Workload patterns"
+        ],
+        "rework_rationale": "Converted a generic 'explanation' into a question-based hook per latest analytics. Replaced 'explained' with a performance-based pain point to reduce skip rates.",
+        "motion_cards": [
+          {
+            "title": "The Book Analogy",
+            "body": "Scanning every page is a Full Table Scan. The Index is the alphabetical glossary at the back pointing to page numbers.",
+            "terminal_lines": [
+              "SELECT * FROM books WHERE title = 'SQL';",
+              "-- Scan: O(N) | Index: O(log N)"
+            ]
+          },
+          {
+            "title": "The State Trade-off",
+            "body": "Indexes speed up reads but slow down writes. Every new book requires updating the glossary, not just the shelf.",
+            "terminal_lines": [
+              "CREATE INDEX idx_title ON books(title);",
+              "-- Read: Fast | Write: Slower"
+            ]
+          },
+          {
+            "title": "The Write Trap",
+            "body": "Test write-amplification first. Too many indexes on a high-ingest table will crash your pipeline throughput.",
+            "terminal_lines": [
+              "EXPLAIN ANALYZE INSERT INTO books...",
+              "-- Check: Index Maintenance Time"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "INDEXING"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

@@ -7506,6 +7506,109 @@
       "created_at": "2026-12-25T10:46:40.972122+00:00",
       "updated_at": "2026-12-25T10:58:28.181790+00:00",
       "published_at": "2026-12-25T10:58:18+0000"
+    },
+    {
+      "content_id": "cnt-fb2c0396f8",
+      "content_title": "Database index, explained with a box of books",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "To understand how a database index works using the analogy of a box of books to speed up data retrieval.",
+      "concept_fingerprint": "8da53cef3f91ddf2",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "PostgreSQL: Indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes.html",
+          "checked_at": "2026-12-28"
+        },
+        {
+          "title": "MySQL: Optimizing Indexes",
+          "url": "https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html",
+          "checked_at": "2026-12-28"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T14:56:43.862501+00:00",
+      "updated_at": "2026-12-28T14:56:43.862501+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-a75f5a947f",
+      "content_title": "Database index, explained with a box of books",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Understand how a database index speeds up data retrieval by organizing data similar to a catalog in a box of books.",
+      "concept_fingerprint": "d58ac873614efe87",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "SQLite Indexes",
+          "url": "https://www.sqlite.org/index.html",
+          "checked_at": "2026-12-28"
+        },
+        {
+          "title": "PostgreSQL Indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes.html",
+          "checked_at": "2026-12-28"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T15:06:50.337497+00:00",
+      "updated_at": "2026-12-28T15:06:50.337497+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-fa06348278",
+      "content_title": "Database index, explained with a box of books",
+      "topic": "Database index, explained with a box of books",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Explain Database index, explained with through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "0c5a467bcf6846eb",
+      "status": "researched",
+      "sources": [],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T15:13:16.444193+00:00",
+      "updated_at": "2026-12-28T15:13:16.444193+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"
