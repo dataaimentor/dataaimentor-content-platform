@@ -1,0 +1,70 @@
+{
+  "plan_id": "plan_DPJUICE001_a02d12",
+  "topic": "Data pipeline, explained with a juice shop",
+  "brief_id": "DPJUICE001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_bridge",
+    "hook": "Is your data pipeline just a mess?",
+    "hook_type": "story_open",
+    "target_audience": "beginner data engineers",
+    "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+    "companion_formats": [
+      "carousel (detailed mapping of juice shop steps to ETL tools)",
+      "blog post (technical implementation of a simple pipeline)"
+    ],
+    "rework_rationale": "Converted a generic 'explained' topic into a question-based hook per latest analytics. Replaced the 'juice shop' title with a pain-point question to reduce skip rates, moving the analogy to the payoff phase.",
+    "motion_cards": [
+      {
+        "title": "Ingestion: The Fruit Delivery",
+        "body": "Raw data arrives from various sources. Like crates of oranges, it's bulky and unorganized.",
+        "terminal_lines": [
+          "COPY raw_fruit FROM 's3://bucket/raw/'"
+        ]
+      },
+      {
+        "title": "Transformation: The Juicer",
+        "body": "Cleaning and filtering. Removing seeds (nulls) and peeling skins (formatting) to get pure juice.",
+        "terminal_lines": [
+          "SELECT clean_val FROM raw WHERE val IS NOT NULL"
+        ]
+      },
+      {
+        "title": "Loading: The Glass Bottle",
+        "body": "Storing the final product in a warehouse for the customer to consume easily.",
+        "terminal_lines": [
+          "INSERT INTO gold_table SELECT * FROM silver_table"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "PIPELINE"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "google/gemma-4-31b-it:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": false,
+      "fallback_reason": null
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out"
+  ]
+}

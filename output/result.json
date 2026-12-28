@@ -1,39 +1,39 @@
 {
-  "error": "Autonomous loop deadline 1200s hit after 3 attempts without a confirmed publish; last error: generate: ffmpeg encode failed: [out#0/mp4 @ 0x55d4bf18c640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-fa06348278/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
-  "topic": "Database index, explained with a box of books",
+  "error": "Autonomous loop deadline 1200s hit after 3 attempts without a confirmed publish; last error: generate: ffmpeg encode failed: [out#0/mp4 @ 0x55a8af661640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-553d24a89a/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+  "topic": "Data pipeline, explained with a juice shop",
   "loop_ledger": [
     {
       "attempt": 1,
       "stage": "research",
-      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x558041b0c640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-fb2c0396f8/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x562b8ffe6640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-9c5740875c/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
       "repair": "fast_renderer",
       "department": "research",
       "manager": "fact_check",
       "agent": "topic_scout",
       "failure_class": "render_error",
-      "at_seconds": 481.7
+      "at_seconds": 337.8
     },
     {
       "attempt": 2,
       "stage": "research",
-      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55f8fc01f640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-a75f5a947f/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x56196db32640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-b48b955b4a/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
       "repair": "simplified_spec",
       "department": "research",
       "manager": "fact_check",
       "agent": "topic_scout",
       "failure_class": "render_error",
-      "at_seconds": 1092.7
+      "at_seconds": 934.8
     },
     {
       "attempt": 3,
       "stage": "research",
-      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55d4bf18c640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-fa06348278/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55a8af661640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-553d24a89a/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
       "repair": "alternate_topic",
       "department": "research",
       "manager": "fact_check",
       "agent": "topic_scout",
       "failure_class": "render_error",
-      "at_seconds": 1470.5
+      "at_seconds": 1277.8
     }
   ],
   "items": []

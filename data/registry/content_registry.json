@@ -7609,6 +7609,109 @@
       "created_at": "2026-12-28T15:13:16.444193+00:00",
       "updated_at": "2026-12-28T15:13:16.444193+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-9c5740875c",
+      "content_title": "Data pipeline, explained with a juice shop",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+      "concept_fingerprint": "847232406ad0ccda",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Apache Airflow Documentation - Data Pipelines",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html",
+          "checked_at": "2026-12-28"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T16:27:13.809800+00:00",
+      "updated_at": "2026-12-28T16:27:13.809800+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-b48b955b4a",
+      "content_title": "Data pipeline, explained with a juice shop",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+      "concept_fingerprint": "73c6e8822332f6bd",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "Apache Airflow Documentation",
+          "url": "https://airflow.apache.org/docs/",
+          "checked_at": "2025-01-23"
+        },
+        {
+          "title": "Apache Beam Programming Guide",
+          "url": "https://beam.apache.org/docs/",
+          "checked_at": "2025-01-23"
+        },
+        {
+          "title": "dbt Labs Documentation",
+          "url": "https://docs.getdbt.com/",
+          "checked_at": "2025-01-23"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T16:37:12.593422+00:00",
+      "updated_at": "2026-12-28T16:37:12.593422+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-553d24a89a",
+      "content_title": "Data pipeline, explained with a juice shop",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "intermediate",
+      "learning_objective": "Explain Data pipeline, explained with through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "d86c4b763d5bc086",
+      "status": "researched",
+      "sources": [],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-28T16:42:55.847581+00:00",
+      "updated_at": "2026-12-28T16:42:55.847581+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"

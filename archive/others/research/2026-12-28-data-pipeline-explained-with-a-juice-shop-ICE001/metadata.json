@@ -1,0 +1,32 @@
+{
+  "content_id": "DPJUICE001",
+  "title": "Data pipeline, explained with a juice shop",
+  "content_format": "research",
+  "topic": "Data pipeline, explained with a juice shop",
+  "category": "Data Engineering",
+  "created_at": "2026-12-28T16:27:13.802885+00:00",
+  "updated_at": "2026-12-28T16:27:13.802885+00:00",
+  "model_provider": "openrouter",
+  "model_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "model_info": {
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "requested_provider": "mock",
+    "requested_model_id": "mock-reasoning-v1",
+    "used_mock": false,
+    "used_model_fallback": true,
+    "used_deterministic_fallback": false,
+    "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+  },
+  "agent_execution_ids": [
+    "task-add3a0fab109"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-28-data-pipeline-explained-with-a-juice-shop-ICE001/research.md",
+      "size_bytes": 734,
+      "sha256": "1bad59e76898851b92664488f3dae0a50d35d6a6b6f1a32d885e6e4661f63b69"
+    }
+  ]
+}

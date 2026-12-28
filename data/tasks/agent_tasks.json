@@ -23428,6 +23428,463 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-add3a0fab109",
+      "idempotency_key": "research_agent:research_topic:507c533e",
+      "created_at": "2026-12-28T16:21:59.022997+00:00",
+      "updated_at": "2026-12-28T16:27:01.103063+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "DPJUICE001",
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering",
+        "target_audience": "beginners learning data engineering",
+        "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "data collection and transport in a juice shop pipeline",
+          "processing steps of the data pipeline explained with a juice shop example"
+        ],
+        "technical_explanation": "The data pipeline explained with a juice shop shows how raw ingredients (data) are gathered, mixed, and served, illustrating each stage of the pipeline in a familiar juice shop workflow.",
+        "practical_example": {
+          "language": "python",
+          "code": "def collect_ingredients():\n    return [\"apple\", \"orange\"]\n\ndef mix_drink(ingredients):\n    return \"smoothie\"\n\ndef serve_drink(drink):\n    print(\"Juice served:\", drink)\n\n# pipeline stages\ningredients = collect_ingredients()\ndrink = mix_drink(ingredients)\nserve_drink(drink)",
+          "explanation": "The code models a juice shop pipeline: collecting ingredients (data), mixing them (processing), and serving the drink (output), mirroring a data pipeline flow."
+        },
+        "common_mistakes": [
+          "Skipping validation between pipeline stages"
+        ],
+        "official_references": [
+          {
+            "title": "Apache Airflow Documentation - Data Pipelines",
+            "url": "https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html",
+            "checked_at": "2026-12-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Using a juice shop analogy makes abstract pipeline concepts concrete and memorable for beginners.",
+        "confidence_level": "high",
+        "version_caveats": [
+          "The juice shop analogy is illustrative and may not cover all pipeline complexities."
+        ],
+        "checked_at": "2026-12-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-149378a02d12",
+      "idempotency_key": "content_strategy_agent:plan_content:b0dbfacc",
+      "created_at": "2026-12-28T16:27:01.146561+00:00",
+      "updated_at": "2026-12-28T16:27:13.766632+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "DPJUICE001",
+          "topic": "Data pipeline, explained with a juice shop",
+          "category": "Data Engineering",
+          "target_audience": "beginners learning data engineering",
+          "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "data collection and transport in a juice shop pipeline",
+            "processing steps of the data pipeline explained with a juice shop example"
+          ],
+          "technical_explanation": "The data pipeline explained with a juice shop shows how raw ingredients (data) are gathered, mixed, and served, illustrating each stage of the pipeline in a familiar juice shop workflow.",
+          "practical_example": {
+            "language": "python",
+            "code": "def collect_ingredients():\n    return [\"apple\", \"orange\"]\n\ndef mix_drink(ingredients):\n    return \"smoothie\"\n\ndef serve_drink(drink):\n    print(\"Juice served:\", drink)\n\n# pipeline stages\ningredients = collect_ingredients()\ndrink = mix_drink(ingredients)\nserve_drink(drink)",
+            "explanation": "The code models a juice shop pipeline: collecting ingredients (data), mixing them (processing), and serving the drink (output), mirroring a data pipeline flow."
+          },
+          "common_mistakes": [
+            "Skipping validation between pipeline stages"
+          ],
+          "official_references": [
+            {
+              "title": "Apache Airflow Documentation - Data Pipelines",
+              "url": "https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html",
+              "checked_at": "2026-12-28"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Using a juice shop analogy makes abstract pipeline concepts concrete and memorable for beginners.",
+          "confidence_level": "high",
+          "version_caveats": [
+            "The juice shop analogy is illustrative and may not cover all pipeline complexities."
+          ],
+          "checked_at": "2026-12-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_bridge",
+        "hook": "Is your data pipeline just a mess?",
+        "hook_type": "story_open",
+        "target_audience": "beginner data engineers",
+        "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+        "companion_formats": [
+          "carousel (detailed mapping of juice shop steps to ETL tools)",
+          "blog post (technical implementation of a simple pipeline)"
+        ],
+        "rework_rationale": "Converted a generic 'explained' topic into a question-based hook per latest analytics. Replaced the 'juice shop' title with a pain-point question to reduce skip rates, moving the analogy to the payoff phase.",
+        "motion_cards": [
+          {
+            "title": "Ingestion: The Fruit Delivery",
+            "body": "Raw data arrives from various sources. Like crates of oranges, it's bulky and unorganized.",
+            "terminal_lines": [
+              "COPY raw_fruit FROM 's3://bucket/raw/'"
+            ]
+          },
+          {
+            "title": "Transformation: The Juicer",
+            "body": "Cleaning and filtering. Removing seeds (nulls) and peeling skins (formatting) to get pure juice.",
+            "terminal_lines": [
+              "SELECT clean_val FROM raw WHERE val IS NOT NULL"
+            ]
+          },
+          {
+            "title": "Loading: The Glass Bottle",
+            "body": "Storing the final product in a warehouse for the customer to consume easily.",
+            "terminal_lines": [
+              "INSERT INTO gold_table SELECT * FROM silver_table"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "PIPELINE"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-3514cbef0811",
+      "idempotency_key": "research_agent:research_topic:4337a77a",
+      "created_at": "2026-12-28T16:27:36.232599+00:00",
+      "updated_at": "2026-12-28T16:31:07.596066+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "dpjs-001",
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering",
+        "target_audience": "Aspiring data engineers and analysts who learn best through concrete analogies.",
+        "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "data ingestion",
+          "pipeline orchestration",
+          "juice shop use case",
+          "explained workflows",
+          "shop data flow"
+        ],
+        "technical_explanation": "A data pipeline explained with a juice shop metaphor models how customer juice orders flow as data records through staged processing: extraction from point-of-sale, transformation of sizes and flavors, and loading into analytics storage, illustrating core engineering patterns of reliability, scalability, and observability.",
+        "practical_example": {
+          "language": "python",
+          "code": "def process_juice_order(order):\\n    validated = order.get('size') and order.get('flavor')\\n    transformed = validated.upper()\\n    stored = {'status': 'saved', 'order': transformed}\\n    return stored\\n\\nresult = process_juice_order({'size': 'large', 'flavor': 'mango'})",
+          "explanation": "Shows how a single juice order flows through validation, transformation, and storage stages, mirroring a minimal data pipeline."
+        },
+        "common_mistakes": [
+          "ignoring error handling at pipeline stages",
+          "hardcoding paths instead of using configs",
+          "skipping schema validation before transformation"
+        ],
+        "official_references": [
+          {
+            "title": "Apache Airflow Documentation",
+            "url": "https://airflow.apache.org/docs/",
+            "checked_at": "2025-01-23"
+          },
+          {
+            "title": "Apache Beam Programming Guide",
+            "url": "https://beam.apache.org/docs/",
+            "checked_at": "2025-01-23"
+          },
+          {
+            "title": "dbt Labs Documentation",
+            "url": "https://docs.getdbt.com/",
+            "checked_at": "2025-01-23"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Frames pipeline concepts through a relatable juice shop narrative, lowering barrier to entry while preserving technical accuracy.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-01-23"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-d19a6eb307b7",
+      "idempotency_key": "content_strategy_agent:plan_content:6308c42c",
+      "created_at": "2026-12-28T16:31:07.636047+00:00",
+      "updated_at": "2026-12-28T16:37:12.550668+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dpjs-001",
+          "topic": "Data pipeline, explained with a juice shop",
+          "category": "Data Engineering",
+          "target_audience": "Aspiring data engineers and analysts who learn best through concrete analogies.",
+          "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "data ingestion",
+            "pipeline orchestration",
+            "juice shop use case",
+            "explained workflows",
+            "shop data flow"
+          ],
+          "technical_explanation": "A data pipeline explained with a juice shop metaphor models how customer juice orders flow as data records through staged processing: extraction from point-of-sale, transformation of sizes and flavors, and loading into analytics storage, illustrating core engineering patterns of reliability, scalability, and observability.",
+          "practical_example": {
+            "language": "python",
+            "code": "def process_juice_order(order):\\n    validated = order.get('size') and order.get('flavor')\\n    transformed = validated.upper()\\n    stored = {'status': 'saved', 'order': transformed}\\n    return stored\\n\\nresult = process_juice_order({'size': 'large', 'flavor': 'mango'})",
+            "explanation": "Shows how a single juice order flows through validation, transformation, and storage stages, mirroring a minimal data pipeline."
+          },
+          "common_mistakes": [
+            "ignoring error handling at pipeline stages",
+            "hardcoding paths instead of using configs",
+            "skipping schema validation before transformation"
+          ],
+          "official_references": [
+            {
+              "title": "Apache Airflow Documentation",
+              "url": "https://airflow.apache.org/docs/",
+              "checked_at": "2025-01-23"
+            },
+            {
+              "title": "Apache Beam Programming Guide",
+              "url": "https://beam.apache.org/docs/",
+              "checked_at": "2025-01-23"
+            },
+            {
+              "title": "dbt Labs Documentation",
+              "url": "https://docs.getdbt.com/",
+              "checked_at": "2025-01-23"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Frames pipeline concepts through a relatable juice shop narrative, lowering barrier to entry while preserving technical accuracy.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-01-23"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "mistake_vs_correct",
+        "hook": "Most engineers get Data pipeline, explained with a juice shop wrong. Here is the check.",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+        "companion_formats": [
+          "carousel",
+          "guide"
+        ],
+        "rationale": "Topic-specific checks for Data pipeline, explained with a juice shop.",
+        "motion_cards": [
+          {
+            "title": "Inputs, state and outputs",
+            "body": "Data pipeline, explained with: inputs, state and outputs. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "The edge case that breaks first",
+            "body": "Data pipeline, explained with: the edge case that breaks first. Test it on one real input and compare the output.",
+            "kind": "concept"
+          },
+          {
+            "title": "Proving Data pipeline, explained with",
+            "body": "Proving Data pipeline, explained with before you ship it. Test it on one real input and compare the output.",
+            "kind": "concept"
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-310382a42593",
+      "idempotency_key": "research_agent:research_topic:6087daa7",
+      "created_at": "2026-12-28T16:37:33.219127+00:00",
+      "updated_at": "2026-12-28T16:39:04.080836+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-9db9d4ff",
+        "topic": "Data pipeline, explained with a juice shop",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Data pipeline, explained with through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data pipeline, explained with: inputs, state and outputs",
+          "Data pipeline, explained with: the edge case that breaks first",
+          "Proving Data pipeline, explained with before you ship it"
+        ],
+        "technical_explanation": "Data pipeline, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data pipeline, explained with a juice shop: run these checks on one real input\ncheck: Data pipeline, explained with: inputs, state and outputs\ncheck: Data pipeline, explained with: the edge case that breaks first\ncheck: Proving Data pipeline, explained with before you ship it",
+          "explanation": "Run each Data pipeline, explained with check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data pipeline, explained with check passes."
+        },
+        "common_mistakes": [
+          "Shipping Data pipeline, explained with without testing its edge case on real input.",
+          "Copying a Data pipeline, explained with snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data pipeline, explained with a juice shop (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-28"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data pipeline, explained with on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data pipeline, explained with version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-28"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    {
+      "task_id": "task-1f26aec94575",
+      "idempotency_key": "content_strategy_agent:plan_content:80ac104d",
+      "created_at": "2026-12-28T16:39:04.121808+00:00",
+      "updated_at": "2026-12-28T16:42:55.805965+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-9db9d4ff",
+          "topic": "Data pipeline, explained with a juice shop",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Data pipeline, explained with through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data pipeline, explained with: inputs, state and outputs",
+            "Data pipeline, explained with: the edge case that breaks first",
+            "Proving Data pipeline, explained with before you ship it"
+          ],
+          "technical_explanation": "Data pipeline, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data pipeline, explained with a juice shop: run these checks on one real input\ncheck: Data pipeline, explained with: inputs, state and outputs\ncheck: Data pipeline, explained with: the edge case that breaks first\ncheck: Proving Data pipeline, explained with before you ship it",
+            "explanation": "Run each Data pipeline, explained with check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data pipeline, explained with check passes."
+          },
+          "common_mistakes": [
+            "Shipping Data pipeline, explained with without testing its edge case on real input.",
+            "Copying a Data pipeline, explained with snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data pipeline, explained with on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data pipeline, explained with version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-28"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "case_study",
+        "hook": "Your juice shop's PIPELINE is leaking!",
+        "target_audience": "Data engineers, ops managers, small‑business owners",
+        "learning_objective": "Describe a data pipeline via juice‑shop supply flow, list inputs, states, outputs, and name the edge‑case failure.",
+        "companion_formats": [
+          "PDF cheat sheet",
+          "Python/SQL snippets",
+          "Live walkthrough"
+        ],
+        "rework_rationale": "First version was a generic title and 9 words; rewritten as bold claim ≤8 words, added uppercase keyword PIPELINE, and set reel length 20–35 s.",
+        "motion_cards": [
+          {
+            "title": "Validate Input Schema",
+            "body": "Scan raw CSV for nulls and bad columns before loading.",
+            "terminal_lines": [
+              "cat raw.csv | wc -l",
+              "grep -c ,,, raw.csv"
+            ]
+          },
+          {
+            "title": "Retry Failed Jobs",
+            "body": "Automate automatic retries for downstream API calls.",
+            "terminal_lines": [
+              "aws ssm send-command --name R --input '{}'",
+              "sleep 30"
+            ]
+          },
+          {
+            "title": "Alert Anomalies",
+            "body": "Push failures to Slack for instant response.",
+            "terminal_lines": [
+              "curl -X POST -d @msg https://hooks.slack.com/abc",
+              "echo DONE"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "PIPELINE",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

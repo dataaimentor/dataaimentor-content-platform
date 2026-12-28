@@ -1,0 +1,32 @@
+{
+  "content_id": "brief-9db9d4ff",
+  "title": "Data pipeline, explained with a juice shop",
+  "content_format": "research",
+  "topic": "Data pipeline, explained with a juice shop",
+  "category": "Data Engineering",
+  "created_at": "2026-12-28T16:42:55.840331+00:00",
+  "updated_at": "2026-12-28T16:42:55.840331+00:00",
+  "model_provider": "deterministic",
+  "model_name": "deterministic-fallback",
+  "model_info": {
+    "provider": "deterministic",
+    "model_id": "deterministic-fallback",
+    "requested_provider": null,
+    "requested_model_id": null,
+    "used_mock": false,
+    "used_model_fallback": false,
+    "used_deterministic_fallback": true,
+    "fallback_reason": "Research content is not grounded in the requested topic; missing topic terms: explained"
+  },
+  "agent_execution_ids": [
+    "task-310382a42593"
+  ],
+  "file_manifest": [
+    {
+      "filename": "research.md",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-28-data-pipeline-explained-with-a-juice-shop-b9d4ff/research.md",
+      "size_bytes": 640,
+      "sha256": "6da71994e1ec667cacd46b8b04a3f943406702678d8912b535de4e655e6feb3d"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_brief-9db9d4ff_c94575",
+  "topic": "Data pipeline, explained with a juice shop",
+  "brief_id": "brief-9db9d4ff",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "case_study",
+    "hook": "Your juice shop's PIPELINE is leaking!",
+    "target_audience": "Data engineers, ops managers, small‑business owners",
+    "learning_objective": "Describe a data pipeline via juice‑shop supply flow, list inputs, states, outputs, and name the edge‑case failure.",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "Python/SQL snippets",
+      "Live walkthrough"
+    ],
+    "rework_rationale": "First version was a generic title and 9 words; rewritten as bold claim ≤8 words, added uppercase keyword PIPELINE, and set reel length 20–35 s.",
+    "motion_cards": [
+      {
+        "title": "Validate Input Schema",
+        "body": "Scan raw CSV for nulls and bad columns before loading.",
+        "terminal_lines": [
+          "cat raw.csv | wc -l",
+          "grep -c ,,, raw.csv"
+        ]
+      },
+      {
+        "title": "Retry Failed Jobs",
+        "body": "Automate automatic retries for downstream API calls.",
+        "terminal_lines": [
+          "aws ssm send-command --name R --input '{}'",
+          "sleep 30"
+        ]
+      },
+      {
+        "title": "Alert Anomalies",
+        "body": "Push failures to Slack for instant response.",
+        "terminal_lines": [
+          "curl -X POST -d @msg https://hooks.slack.com/abc",
+          "echo DONE"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "PIPELINE",
+    "hook_type": "bold_claim"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research content is not grounded in the requested topic; missing topic terms: explained",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Data pipeline, explained with a juice shop'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/liquid/lfm-3-1.7b:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

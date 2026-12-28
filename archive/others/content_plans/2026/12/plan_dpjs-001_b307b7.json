@@ -1,0 +1,63 @@
+{
+  "plan_id": "plan_dpjs-001_b307b7",
+  "topic": "Data pipeline, explained with a juice shop",
+  "brief_id": "dpjs-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "mistake_vs_correct",
+    "hook": "Most engineers get Data pipeline, explained with a juice shop wrong. Here is the check.",
+    "target_audience": "Data and AI engineers preparing for interviews and production work",
+    "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+    "companion_formats": [
+      "carousel",
+      "guide"
+    ],
+    "rationale": "Topic-specific checks for Data pipeline, explained with a juice shop.",
+    "motion_cards": [
+      {
+        "title": "Inputs, state and outputs",
+        "body": "Data pipeline, explained with: inputs, state and outputs. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "The edge case that breaks first",
+        "body": "Data pipeline, explained with: the edge case that breaks first. Test it on one real input and compare the output.",
+        "kind": "concept"
+      },
+      {
+        "title": "Proving Data pipeline, explained with",
+        "body": "Proving Data pipeline, explained with before you ship it. Test it on one real input and compare the output.",
+        "kind": "concept"
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "mock",
+      "model_id": "mock-reasoning-v1",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": true,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=mock/mock-reasoning-v1 reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

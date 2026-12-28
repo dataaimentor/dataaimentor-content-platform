@@ -967,6 +967,30 @@
       "learning_objective": "Explain Database index, explained with through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "0c5a467bcf6846eb",
       "recorded_at": "2026-12-28T15:13:16.444193+00:00"
+    },
+    {
+      "content_id": "cnt-9c5740875c",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "learning_objective": "Grasp the essential steps of a data pipeline by visualizing them as a juice shop workflow.",
+      "concept_fingerprint": "847232406ad0ccda",
+      "recorded_at": "2026-12-28T16:27:13.809800+00:00"
+    },
+    {
+      "content_id": "cnt-b48b955b4a",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "learning_objective": "Grasp fundamental data pipeline stages by mapping them to juice shop operations.",
+      "concept_fingerprint": "73c6e8822332f6bd",
+      "recorded_at": "2026-12-28T16:37:12.593422+00:00"
+    },
+    {
+      "content_id": "cnt-553d24a89a",
+      "topic": "Data pipeline, explained with a juice shop",
+      "category": "Data Engineering",
+      "learning_objective": "Explain Data pipeline, explained with through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "d86c4b763d5bc086",
+      "recorded_at": "2026-12-28T16:42:55.847581+00:00"
     }
   ],
   "version": "1.0"
