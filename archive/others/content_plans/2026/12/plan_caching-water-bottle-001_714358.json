@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_caching-water-bottle-001_714358",
+  "topic": "Caching, explained with a water bottle",
+  "brief_id": "caching-water-bottle-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "build-and-earn",
+    "hook": "Stop fetching water",
+    "target_audience": "Data Engineering Beginners",
+    "learning_objective": "Understand caching as a water bottle storing frequent data.",
+    "companion_formats": [
+      "blog_post",
+      "pdf_cheatsheet"
+    ],
+    "rework_rationale": "",
+    "motion_cards": [
+      {
+        "title": "The Water Bottle Fix",
+        "body": "Store frequent queries in memory.",
+        "terminal_lines": [
+          "cache.set('user', data)"
+        ]
+      },
+      {
+        "title": "Avoid the Well",
+        "body": "Don't query the DB every time.",
+        "terminal_lines": [
+          "if not cache.get('user'): ..."
+        ]
+      },
+      {
+        "title": "Speed Boost",
+        "body": "Access drops from 500ms to 1ms.",
+        "terminal_lines": [
+          "print(cache.get('user'))"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "CACHING",
+    "hook_type": "unusual_routine",
+    "hook_text": "My unusual routine for caching is carrying a water bottle."
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=zai/glm-4.7-flash reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_brief-04e6f347_51dba8",
+  "topic": "Caching, explained with a water bottle",
+  "brief_id": "brief-04e6f347",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "numbered-fix tutorial",
+    "hook": "Your cache TTL is just a bottle cap",
+    "hook_type": "bold_claim",
+    "target_audience": "Intermediate data engineers building caching layers",
+    "learning_objective": "Explain caching through its inputs, state and outputs using a water bottle analogy, and name the edge case to test first",
+    "companion_formats": [
+      "carousel",
+      "thread",
+      "short-video"
+    ],
+    "lead_magnet_keyword": "STALENESS",
+    "rework_rationale": "Hook uses bold_claim type with concrete water bottle metaphor; pays off staleness keyword in first 3 seconds; three motion cards walk key design, TTL visualization, and the stale-read trap with runnable Redis snippets.",
+    "motion_cards": [
+      {
+        "title": "Fix Cache Key Design",
+        "body": "Key must include all query params; missing param causes cross-user leaks",
+        "terminal_lines": [
+          "cache_key = f'{user_id}:{query_hash}'",
+          "redis.setex(key, ttl, result)"
+        ]
+      },
+      {
+        "title": "Tool: TTL Water Bottle",
+        "body": "Visualize TTL as bottle cap; water level = freshness, sip = hit",
+        "terminal_lines": [
+          "ttl_remaining = redis.ttl(key)",
+          "if ttl_remaining < 0: refresh()"
+        ]
+      },
+      {
+        "title": "Trap: Stale Read Window",
+        "body": "Race between TTL expiry and refresh serves stale data; test this first",
+        "terminal_lines": [
+          "while redis.ttl(key) > 0: read()",
+          "# Stale read occurs here"
+        ]
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    "strategy": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research content is not grounded in the requested topic; missing topic terms: explained",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Caching, explained with a water bottle'",
+    "Content strategy is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

@@ -23885,6 +23885,449 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-53da6f7f12e5",
+      "idempotency_key": "research_agent:research_topic:30d462c3",
+      "created_at": "2026-12-29T21:05:24.431195+00:00",
+      "updated_at": "2026-12-29T21:07:05.331651+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "caching-water-bottle-001",
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers, software developers, and students learning system design",
+        "learning_objective": "Understand the core concept of caching by visualizing it as a water bottle that stores frequently needed data for quick access.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "caching",
+          "explained",
+          "water",
+          "bottle",
+          "cache hit",
+          "cache miss",
+          "TTL",
+          "eviction policy"
+        ],
+        "technical_explanation": "Caching is a technique that stores copies of frequently accessed data in a faster storage layer so future requests can be served more quickly. Explained with a water bottle: imagine you are hiking (your application) and you need water (data) often. Instead of walking back to the stream (database) every time, you carry a water bottle (cache) that holds a limited supply. When you need a drink, you first check the bottle — if it has water, that's a cache hit and you drink instantly. If the bottle is empty, that's a cache miss and you must go to the stream, refill the bottle, and then drink. The bottle's size represents cache capacity, and how long you keep water before replacing it mirrors TTL (time-to-live) and eviction policies like LRU.",
+        "practical_example": {
+          "language": "python",
+          "code": "from functools import lru_cache\nimport time\n\n@lru_cache(maxsize=32)\ndef fetch_user_profile(user_id: int) -> dict:\n    # Simulate expensive database call\n    time.sleep(0.5)\n    return {\"id\": user_id, \"name\": f\"User {user_id}\", \"email\": f\"user{user_id}@example.com\"}\n\n# First call — cache miss, takes ~0.5s\nstart = time.time()\nprint(fetch_user_profile(42))\nprint(f\"First call: {time.time() - start:.2f}s\")\n\n# Second call — cache hit, near instant\nstart = time.time()\nprint(fetch_user_profile(42))\nprint(f\"Second call: {time.time() - start:.4f}s\")",
+          "explanation": "This example uses Python's built-in lru_cache decorator to memoize the fetch_user_profile function. The first call for user_id 42 simulates a slow database query (cache miss). The second call returns immediately from the cache (cache hit), demonstrating how caching avoids repeated expensive operations."
+        },
+        "common_mistakes": [
+          "Setting no TTL or eviction policy, causing stale data to persist indefinitely",
+          "Caching too much data, leading to memory pressure and eviction thrashing",
+          "Ignoring cache invalidation when source data changes, serving outdated results"
+        ],
+        "official_references": [
+          {
+            "title": "Redis Caching Patterns and Best Practices",
+            "url": "https://redis.io/docs/latest/develop/use/patterns/caching/",
+            "checked_at": "2026-12-29"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a tangible water bottle analogy to make caching intuitive for beginners, linking each technical term (hit, miss, TTL, eviction) to a physical action.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-29"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-2920b7714358",
+      "idempotency_key": "content_strategy_agent:plan_content:6d4c6b7c",
+      "created_at": "2026-12-29T21:07:05.372385+00:00",
+      "updated_at": "2026-12-29T21:11:56.177954+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "caching-water-bottle-001",
+          "topic": "Caching, explained with a water bottle",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers, software developers, and students learning system design",
+          "learning_objective": "Understand the core concept of caching by visualizing it as a water bottle that stores frequently needed data for quick access.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "caching",
+            "explained",
+            "water",
+            "bottle",
+            "cache hit",
+            "cache miss",
+            "TTL",
+            "eviction policy"
+          ],
+          "technical_explanation": "Caching is a technique that stores copies of frequently accessed data in a faster storage layer so future requests can be served more quickly. Explained with a water bottle: imagine you are hiking (your application) and you need water (data) often. Instead of walking back to the stream (database) every time, you carry a water bottle (cache) that holds a limited supply. When you need a drink, you first check the bottle — if it has water, that's a cache hit and you drink instantly. If the bottle is empty, that's a cache miss and you must go to the stream, refill the bottle, and then drink. The bottle's size represents cache capacity, and how long you keep water before replacing it mirrors TTL (time-to-live) and eviction policies like LRU.",
+          "practical_example": {
+            "language": "python",
+            "code": "from functools import lru_cache\nimport time\n\n@lru_cache(maxsize=32)\ndef fetch_user_profile(user_id: int) -> dict:\n    # Simulate expensive database call\n    time.sleep(0.5)\n    return {\"id\": user_id, \"name\": f\"User {user_id}\", \"email\": f\"user{user_id}@example.com\"}\n\n# First call — cache miss, takes ~0.5s\nstart = time.time()\nprint(fetch_user_profile(42))\nprint(f\"First call: {time.time() - start:.2f}s\")\n\n# Second call — cache hit, near instant\nstart = time.time()\nprint(fetch_user_profile(42))\nprint(f\"Second call: {time.time() - start:.4f}s\")",
+            "explanation": "This example uses Python's built-in lru_cache decorator to memoize the fetch_user_profile function. The first call for user_id 42 simulates a slow database query (cache miss). The second call returns immediately from the cache (cache hit), demonstrating how caching avoids repeated expensive operations."
+          },
+          "common_mistakes": [
+            "Setting no TTL or eviction policy, causing stale data to persist indefinitely",
+            "Caching too much data, leading to memory pressure and eviction thrashing",
+            "Ignoring cache invalidation when source data changes, serving outdated results"
+          ],
+          "official_references": [
+            {
+              "title": "Redis Caching Patterns and Best Practices",
+              "url": "https://redis.io/docs/latest/develop/use/patterns/caching/",
+              "checked_at": "2026-12-29"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a tangible water bottle analogy to make caching intuitive for beginners, linking each technical term (hit, miss, TTL, eviction) to a physical action.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-29"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "build-and-earn",
+        "hook": "Stop fetching water",
+        "target_audience": "Data Engineering Beginners",
+        "learning_objective": "Understand caching as a water bottle storing frequent data.",
+        "companion_formats": [
+          "blog_post",
+          "pdf_cheatsheet"
+        ],
+        "rework_rationale": "",
+        "motion_cards": [
+          {
+            "title": "The Water Bottle Fix",
+            "body": "Store frequent queries in memory.",
+            "terminal_lines": [
+              "cache.set('user', data)"
+            ]
+          },
+          {
+            "title": "Avoid the Well",
+            "body": "Don't query the DB every time.",
+            "terminal_lines": [
+              "if not cache.get('user'): ..."
+            ]
+          },
+          {
+            "title": "Speed Boost",
+            "body": "Access drops from 500ms to 1ms.",
+            "terminal_lines": [
+              "print(cache.get('user'))"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "CACHING",
+        "hook_type": "unusual_routine",
+        "hook_text": "My unusual routine for caching is carrying a water bottle."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-412781a17deb",
+      "idempotency_key": "research_agent:research_topic:4ecdc8eb",
+      "created_at": "2026-12-29T21:12:17.832990+00:00",
+      "updated_at": "2026-12-29T21:13:28.793520+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-04e6f347",
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Caching, explained with a: inputs, state and outputs",
+          "Caching, explained with a: the edge case that breaks first",
+          "Proving Caching, explained with a before you ship it"
+        ],
+        "technical_explanation": "Caching, explained with a comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Caching, explained with a water bottle: run these checks on one real input\ncheck: Caching, explained with a: inputs, state and outputs\ncheck: Caching, explained with a: the edge case that breaks first\ncheck: Proving Caching, explained with a before you ship it",
+          "explanation": "Run each Caching, explained with a check on one real input and compare the result before shipping.",
+          "expected_output": "Each Caching, explained with a check passes."
+        },
+        "common_mistakes": [
+          "Shipping Caching, explained with a without testing its edge case on real input.",
+          "Copying a Caching, explained with a snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Caching, explained with a water bottle (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-29"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Caching, explained with a on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Caching, explained with a version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-29"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    {
+      "task_id": "task-7efd069f9578",
+      "idempotency_key": "content_strategy_agent:plan_content:b8f11537",
+      "created_at": "2026-12-29T21:13:28.829715+00:00",
+      "updated_at": "2026-12-29T21:18:33.827362+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-04e6f347",
+          "topic": "Caching, explained with a water bottle",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Caching, explained with a: inputs, state and outputs",
+            "Caching, explained with a: the edge case that breaks first",
+            "Proving Caching, explained with a before you ship it"
+          ],
+          "technical_explanation": "Caching, explained with a comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Caching, explained with a water bottle: run these checks on one real input\ncheck: Caching, explained with a: inputs, state and outputs\ncheck: Caching, explained with a: the edge case that breaks first\ncheck: Proving Caching, explained with a before you ship it",
+            "explanation": "Run each Caching, explained with a check on one real input and compare the result before shipping.",
+            "expected_output": "Each Caching, explained with a check passes."
+          },
+          "common_mistakes": [
+            "Shipping Caching, explained with a without testing its edge case on real input.",
+            "Copying a Caching, explained with a snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Caching, explained with a on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Caching, explained with a version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-29"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "The Fixer",
+        "hook": "I poured water twice",
+        "hook_type": "story_open",
+        "target_audience": "Data Engineers",
+        "learning_objective": "Explain Caching via inputs, state, and outputs; identify the edge case (stale data).",
+        "companion_formats": "Blog post, Cheat Sheet",
+        "rework_rationale": "No QA feedback provided. Strategy derived from topic constraints: hook is concrete and under 48 chars, motion cards follow numbered-fix structure, and keyword 'CACHING' is integrated early.",
+        "motion_cards": [
+          {
+            "title": "The Input",
+            "body": "Pour water in the bottle.",
+            "terminal_lines": "SELECT * FROM cache;"
+          },
+          {
+            "title": "The Trap",
+            "body": "Bottle stays full (stale).",
+            "terminal_lines": "SELECT * FROM cache WHERE ts > now();"
+          },
+          {
+            "title": "The Fix",
+            "body": "Check timestamp before use.",
+            "terminal_lines": "DELETE FROM cache WHERE ts < now();"
+          }
+        ],
+        "lead_magnet_keyword": "INVALIDATION"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-d95458cc87da",
+      "idempotency_key": "research_agent:research_topic:eeb02f3a",
+      "created_at": "2026-12-29T21:18:53.678190+00:00",
+      "updated_at": "2026-12-29T21:20:17.764641+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-04e6f347",
+        "topic": "Caching, explained with a water bottle",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Caching, explained with a: inputs, state and outputs",
+          "Caching, explained with a: the edge case that breaks first",
+          "Proving Caching, explained with a before you ship it"
+        ],
+        "technical_explanation": "Caching, explained with a comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Caching, explained with a water bottle: run these checks on one real input\ncheck: Caching, explained with a: inputs, state and outputs\ncheck: Caching, explained with a: the edge case that breaks first\ncheck: Proving Caching, explained with a before you ship it",
+          "explanation": "Run each Caching, explained with a check on one real input and compare the result before shipping.",
+          "expected_output": "Each Caching, explained with a check passes."
+        },
+        "common_mistakes": [
+          "Shipping Caching, explained with a without testing its edge case on real input.",
+          "Copying a Caching, explained with a snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Caching, explained with a water bottle (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-29"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Caching, explained with a on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Caching, explained with a version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-29"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    {
+      "task_id": "task-ce26d651dba8",
+      "idempotency_key": "content_strategy_agent:plan_content:290e6b55",
+      "created_at": "2026-12-29T21:20:17.821377+00:00",
+      "updated_at": "2026-12-29T21:25:22.500179+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-04e6f347",
+          "topic": "Caching, explained with a water bottle",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Caching, explained with a: inputs, state and outputs",
+            "Caching, explained with a: the edge case that breaks first",
+            "Proving Caching, explained with a before you ship it"
+          ],
+          "technical_explanation": "Caching, explained with a comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Caching, explained with a water bottle: run these checks on one real input\ncheck: Caching, explained with a: inputs, state and outputs\ncheck: Caching, explained with a: the edge case that breaks first\ncheck: Proving Caching, explained with a before you ship it",
+            "explanation": "Run each Caching, explained with a check on one real input and compare the result before shipping.",
+            "expected_output": "Each Caching, explained with a check passes."
+          },
+          "common_mistakes": [
+            "Shipping Caching, explained with a without testing its edge case on real input.",
+            "Copying a Caching, explained with a snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Caching, explained with a on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Caching, explained with a version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-29"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "numbered-fix tutorial",
+        "hook": "Your cache TTL is just a bottle cap",
+        "hook_type": "bold_claim",
+        "target_audience": "Intermediate data engineers building caching layers",
+        "learning_objective": "Explain caching through its inputs, state and outputs using a water bottle analogy, and name the edge case to test first",
+        "companion_formats": [
+          "carousel",
+          "thread",
+          "short-video"
+        ],
+        "lead_magnet_keyword": "STALENESS",
+        "rework_rationale": "Hook uses bold_claim type with concrete water bottle metaphor; pays off staleness keyword in first 3 seconds; three motion cards walk key design, TTL visualization, and the stale-read trap with runnable Redis snippets.",
+        "motion_cards": [
+          {
+            "title": "Fix Cache Key Design",
+            "body": "Key must include all query params; missing param causes cross-user leaks",
+            "terminal_lines": [
+              "cache_key = f'{user_id}:{query_hash}'",
+              "redis.setex(key, ttl, result)"
+            ]
+          },
+          {
+            "title": "Tool: TTL Water Bottle",
+            "body": "Visualize TTL as bottle cap; water level = freshness, sip = hit",
+            "terminal_lines": [
+              "ttl_remaining = redis.ttl(key)",
+              "if ttl_remaining < 0: refresh()"
+            ]
+          },
+          {
+            "title": "Trap: Stale Read Window",
+            "body": "Race between TTL expiry and refresh serves stale data; test this first",
+            "terminal_lines": [
+              "while redis.ttl(key) > 0: read()",
+              "# Stale read occurs here"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

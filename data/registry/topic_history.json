@@ -991,6 +991,30 @@
       "learning_objective": "Explain Data pipeline, explained with through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "d86c4b763d5bc086",
       "recorded_at": "2026-12-28T16:42:55.847581+00:00"
+    },
+    {
+      "content_id": "cnt-af2b6b339e",
+      "topic": "Caching, explained with a water bottle",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the core concept of caching by visualizing it as a water bottle that stores frequently needed data for quick access.",
+      "concept_fingerprint": "b65de585ae43918e",
+      "recorded_at": "2026-12-29T21:11:56.217225+00:00"
+    },
+    {
+      "content_id": "cnt-54d85b0934",
+      "topic": "Caching, explained with a water bottle",
+      "category": "Data Engineering",
+      "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "4c33c27501f70d21",
+      "recorded_at": "2026-12-29T21:18:33.864959+00:00"
+    },
+    {
+      "content_id": "cnt-f813e0adda",
+      "topic": "Caching, explained with a water bottle",
+      "category": "Data Engineering",
+      "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "4c33c27501f70d21",
+      "recorded_at": "2026-12-29T21:25:22.535581+00:00"
     }
   ],
   "version": "1.0"
