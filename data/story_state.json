@@ -35,6 +35,12 @@
       "slot": "18",
       "media_id": "17921539263515038",
       "story_id": "18122780852610895"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "21",
+      "media_id": "18137800393806612",
+      "story_id": "18380514532245754"
     }
   ],
   "guards": {
@@ -43,7 +49,8 @@
     "2026-12-27:story:18": "18102545978445203",
     "2026-12-27:story:21": "17877523932670132",
     "2026-12-28:story:13": "18106861307379113",
-    "2026-12-28:story:18": "18122780852610895"
+    "2026-12-28:story:18": "18122780852610895",
+    "2026-12-29:story:21": "18380514532245754"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -65,14 +72,6 @@
     "2026-12-28:story:21": {
       "media_id": "18137800393806612",
       "image": "output/stories/2026-12-28-21.jpg",
-      "permalink": "https://www.instagram.com/reel/DhdJ36ZPJ_5/",
-      "hook": "Comment LOWCOST and I'll DM you the free 30-page Low\u2011cost archival with occasional ad\u2011ho",
-      "keyword": "LOWCOST",
-      "score": 4.0
-    },
-    "2026-12-29:story:21": {
-      "media_id": "18137800393806612",
-      "image": "output/stories/2026-12-29-21.jpg",
       "permalink": "https://www.instagram.com/reel/DhdJ36ZPJ_5/",
       "hook": "Comment LOWCOST and I'll DM you the free 30-page Low\u2011cost archival with occasional ad\u2011ho",
       "keyword": "LOWCOST",
