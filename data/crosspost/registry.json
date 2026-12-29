@@ -157,5 +157,43 @@
       "error": "HTTP 400 code=24 subcode=4279009: The requested resource does not exist",
       "pin_status": "manual_required"
     }
+  },
+  "reel-2026-12-29-immutable-storage-for-raw-data:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2026-12-29-immutable-storage-for-raw-data:threads": {
+    "status": "published",
+    "id": "18112262062966859",
+    "tag": "reel-2026-12-29-immutable-storage-for-raw-data",
+    "keyword": "IMMUTABLE",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-immutable.pdf",
+    "pinned_comment": {
+      "status": "failed",
+      "error": "HTTP 400 code=24 subcode=4279009: The requested resource does not exist",
+      "pin_status": "manual_required"
+    }
+  },
+  "reel-2026-12-28-billions-of-small-files-hdfs-vs-s3:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2026-12-28-billions-of-small-files-hdfs-vs-s3:threads": {
+    "status": "published",
+    "id": "17967245046000818",
+    "tag": "reel-2026-12-28-billions-of-small-files-hdfs-vs-s3",
+    "keyword": "BILLIONS",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-billions.pdf",
+    "pinned_comment": {
+      "status": "failed",
+      "error": "HTTP 400 code=24 subcode=4279009: The requested resource does not exist",
+      "pin_status": "manual_required"
+    }
   }
 }
