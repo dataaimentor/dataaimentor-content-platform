@@ -53,6 +53,12 @@
       "slot": "21",
       "media_id": "17893895127622449",
       "story_id": "17922979749264654"
+    },
+    {
+      "date": "2026-12-31",
+      "slot": "13",
+      "media_id": "18140120804498474",
+      "story_id": "17896591827458196"
     }
   ],
   "guards": {
@@ -64,7 +70,8 @@
     "2026-12-28:story:18": "18122780852610895",
     "2026-12-29:story:21": "18380514532245754",
     "2026-12-30:story:13": "18162058543535224",
-    "2026-12-30:story:21": "17922979749264654"
+    "2026-12-30:story:21": "17922979749264654",
+    "2026-12-31:story:13": "17896591827458196"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -90,14 +97,6 @@
       "hook": "Comment LOWCOST and I'll DM you the free 30-page Low\u2011cost archival with occasional ad\u2011ho",
       "keyword": "LOWCOST",
       "score": 4.0
-    },
-    "2026-12-31:story:13": {
-      "media_id": "18140120804498474",
-      "image": "output/stories/2026-12-31-13.jpg",
-      "permalink": "https://www.instagram.com/reel/Dhh6dltykl3/",
-      "hook": "Comment IMMUTABLE and I'll DM you the free 30-page Immutable storage for raw data Guide",
-      "keyword": "IMMUTABLE",
-      "score": 2.0
     }
   }
 }
