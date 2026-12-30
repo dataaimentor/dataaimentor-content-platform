@@ -1,0 +1,75 @@
+{
+  "plan_id": "plan_chef_workflow_001_ee0c5a",
+  "topic": "Agentic workflow, explained with a head chef",
+  "brief_id": "chef_workflow_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "metaphor_breakdown",
+    "hook": "Stop treating agents like line cooks",
+    "hook_type": "flip_the_advice",
+    "target_audience": "Data engineers building LLM pipelines",
+    "learning_objective": "Understand how an agentic workflow functions by comparing autonomous agents to a head chef managing a kitchen.",
+    "companion_formats": [
+      "carousel",
+      "newsletter",
+      "cheatsheet"
+    ],
+    "lead_magnet_keyword": "CHEF",
+    "motion_cards": [
+      {
+        "title": "Define Agent Roles",
+        "body": "Assign each agent a station like a kitchen brigade",
+        "terminal_lines": [
+          "agent.role = \"sous_chef\"",
+          "agent.specialty = \"prep\""
+        ]
+      },
+      {
+        "title": "Build Orchestration Layer",
+        "body": "Head chef coordinates tickets, not individual tasks",
+        "terminal_lines": [
+          "orchestrator.delegate(ticket)",
+          "orchestrator.track_progress()"
+        ]
+      },
+      {
+        "title": "Add Quality Gates",
+        "body": "Expeditor checks plates before they leave the pass",
+        "terminal_lines": [
+          "quality_gate.verify(output)",
+          "if fail: return_to_station()"
+        ]
+      }
+    ],
+    "rework_rationale": ""
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_brief-e05f6df2_0d896d",
+  "topic": "Agentic workflow, explained with a head chef",
+  "brief_id": "brief-e05f6df2",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Head Chef Agent Playbook",
+    "hook": "Don’t script calls; let an AGENT run them.",
+    "target_audience": "Intermediate data engineers building ETL pipelines who want automated agent workflows.",
+    "learning_objective": "Explain agentic workflow: describe inputs, state, outputs, and name the edge‑case to test first (missing API credentials).",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "Jupyter notebook",
+      "LinkedIn carousel"
+    ],
+    "rework_rationale": "Original hook and structure stay consistent with latest platform metrics (median 114 views, 87.5% skip) and avoid repeating the three killed weak‑reel patterns; no new data needed.",
+    "motion_cards": [
+      {
+        "title": "Define Clear Input Schema",
+        "body": "Specify expected columns and types up front.",
+        "terminal_lines": [
+          "cat schema.json",
+          "jq '.required' schema.json"
+        ]
+      },
+      {
+        "title": "Wrap Call in Try/Catch",
+        "body": "Catch runtime errors so the agent retries gracefully.",
+        "terminal_lines": [
+          "try: agent.run() except Exception as e: log(e)",
+          "print('Error:', e)"
+        ]
+      },
+      {
+        "title": "Handle Missing Keys",
+        "body": "Give defaults for optional fields to stop crashes.",
+        "terminal_lines": [
+          "payload.get('k', 'd')",
+          "p.setdefault('k','f')"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "AGENT",
+    "hook_type": "flip_the_advice"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research content is not grounded in the requested topic; missing topic terms: explained",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Agentic workflow, explained with a head chef'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/liquid/lfm-3-1.7b:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

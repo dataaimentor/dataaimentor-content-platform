@@ -1015,6 +1015,38 @@
       "learning_objective": "Explain Caching, explained with a through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "4c33c27501f70d21",
       "recorded_at": "2026-12-29T21:25:22.535581+00:00"
+    },
+    {
+      "content_id": "cnt-23955d504f",
+      "topic": "Agentic workflow, explained with a head chef",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how agentic workflows automate complex data tasks by comparing them to a head chef coordinating a kitchen brigade.",
+      "concept_fingerprint": "b1a5f0f1b632a913",
+      "recorded_at": "2026-12-30T20:40:12.702294+00:00"
+    },
+    {
+      "content_id": "cnt-6c9d84c906",
+      "topic": "Agentic workflow, explained with a head chef",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how agentic workflows enable autonomous, adaptive data pipeline orchestration through the analogy of a head chef managing a kitchen.",
+      "concept_fingerprint": "830b745e93a45d9c",
+      "recorded_at": "2026-12-30T20:45:55.412128+00:00"
+    },
+    {
+      "content_id": "cnt-ec2b848879",
+      "topic": "Agentic workflow, explained with a head chef",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how an agentic workflow functions by comparing autonomous agents to a head chef managing a kitchen.",
+      "concept_fingerprint": "a93d9991071ee080",
+      "recorded_at": "2026-12-30T20:52:03.712605+00:00"
+    },
+    {
+      "content_id": "cnt-5197052393",
+      "topic": "Agentic workflow, explained with a head chef",
+      "category": "Data Engineering",
+      "learning_objective": "Explain Agentic workflow, explained with through its inputs, state and outputs, and name the edge case to test first.",
+      "concept_fingerprint": "28f44e495e17ffa3",
+      "recorded_at": "2026-12-30T20:55:44.703701+00:00"
     }
   ],
   "version": "1.0"

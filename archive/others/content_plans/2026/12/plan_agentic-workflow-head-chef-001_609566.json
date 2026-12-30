@@ -1,0 +1,75 @@
+{
+  "plan_id": "plan_agentic-workflow-head-chef-001_609566",
+  "topic": "Agentic workflow, explained with a head chef",
+  "brief_id": "agentic-workflow-head-chef-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_tutorial",
+    "hook": "Orchestrators are line cooks, not chefs",
+    "hook_type": "flip_the_advice",
+    "target_audience": "Data engineers building autonomous pipelines",
+    "learning_objective": "Understand how agentic workflows enable autonomous, adaptive data pipeline orchestration through the analogy of a head chef managing a kitchen.",
+    "companion_formats": [
+      "carousel",
+      "thread",
+      "short_video"
+    ],
+    "lead_magnet_keyword": "AGENTIC",
+    "motion_cards": [
+      {
+        "title": "Define Agent Roles",
+        "body": "Assign each agent a kitchen station like prep, cook, plate.",
+        "terminal_lines": [
+          "class PrepAgent(Agent):",
+          "    def run(self): ingest()"
+        ]
+      },
+      {
+        "title": "Delegate Dynamically",
+        "body": "Head chef routes tasks based on load and specialty.",
+        "terminal_lines": [
+          "router = ChefRouter(agents)",
+          "router.dispatch(order)"
+        ]
+      },
+      {
+        "title": "Auto-Remediate Failures",
+        "body": "Burnt dish? Chef replates instantly without manager call.",
+        "terminal_lines": [
+          "try: cook(order)",
+          "except: fallback.replate()"
+        ]
+      }
+    ],
+    "rework_rationale": "Initial strategy aligned with analogy-driven tutorial format."
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

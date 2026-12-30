@@ -1,0 +1,104 @@
+{
+  "plan_id": "plan_agentic-workflow-head-chef-001_e5c351",
+  "topic": "Agentic workflow, explained with a head chef",
+  "brief_id": "agentic-workflow-head-chef-001",
+  "strategy": {
+    "recommended_format": "Instagram Reel (30 sec)",
+    "archetype": "Flip the Advice / Contrarian How-To",
+    "hook": "STOP AGENTIC FOLLOWING OLD RECIPES!",
+    "target_audience": "Data engineers, junior analysts, and anyone who thinks a head chef’s kitchen equals a data pipeline.",
+    "learning_objective": "Understand how agentic workflows automate complex data tasks by comparing them to a head chef coordinating a kitchen brigade.",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "GitHub code snippets",
+      "LinkedIn article",
+      "Live workshop video"
+    ],
+    "rewrite_rationale": "Added the keyword AGENTIC in all‑caps within the first three seconds, flipped the conventional “stick to existing scripts” advice, and removed neutral lesson‑title fluff.",
+    "motion_cards": [
+      {
+        "title": "Install Agent SDK",
+        "body": "Run pip install agent-sdk to add the orchestration library.",
+        "terminal_lines": [
+          "pip install agent-sdk",
+          "python -m agent init"
+        ]
+      },
+      {
+        "title": "Define Task Graph",
+        "body": "Create YAML describing sources, transforms, and sinks.",
+        "terminal_lines": [
+          "cat task.yaml | agent load"
+        ]
+      },
+      {
+        "title": "Launch Workflow",
+        "body": "Execute agent run to trigger automated pipelines end-to-end.",
+        "terminal_lines": [
+          "agent run --config prod.yml"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "AGENTIC",
+    "hook_type": "flip_the_advice",
+    "seven_scene_outline": [
+      {
+        "type": "story_open",
+        "example": "A data engineer finds a chaotic CSV import that takes hours."
+      },
+      {
+        "type": "unpopular_opinion",
+        "example": "Some teams brag about AI auto-cleaning, but results are spotty."
+      },
+      {
+        "type": "bold_claim",
+        "example": "Agentic pipelines slash processing time and error rates dramatically."
+      },
+      {
+        "type": "blunt_confession",
+        "example": "Legacy ETL scripts quietly corrupt data behind the scenes."
+      },
+      {
+        "type": "flip_the_advice",
+        "example": "Stop copying old recipes; let agents rewrite them automatically."
+      },
+      {
+        "type": "just_changed",
+        "example": "Adding one config flag makes nightly runs reliable."
+      },
+      {
+        "type": "unusual_routine",
+        "example": "Scheduling agents via cron triggers midnight batch jobs."
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/liquid/lfm-3-1.7b:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

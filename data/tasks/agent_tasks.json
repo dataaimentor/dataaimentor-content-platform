@@ -24328,6 +24328,667 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-35acd0299027",
+      "idempotency_key": "research_agent:research_topic:5c9d1b3f",
+      "created_at": "2026-12-30T20:35:23.322033+00:00",
+      "updated_at": "2026-12-30T20:36:30.790267+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "agentic-workflow-head-chef-001",
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers and ML engineers learning about AI agent orchestration",
+        "learning_objective": "Understand how agentic workflows automate complex data tasks by comparing them to a head chef coordinating a kitchen brigade.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "agentic workflow",
+          "head chef analogy",
+          "explained via metaphor",
+          "autonomous task planning",
+          "tool use and iteration"
+        ],
+        "technical_explanation": "An agentic workflow uses an LLM-powered agent to autonomously plan, execute, and iterate on tasks, similar to how a head chef designs a menu, delegates stations, tastes dishes, and adjusts recipes in real time. This agentic workflow is explained by comparing it to a head chef who receives a high-level goal (e.g., 'build a daily sales dashboard'), breaks it into subtasks (extract, transform, validate, load), selects appropriate tools (SQL, Python, API calls), executes them, observes results, and self-corrects until the objective is met. This pattern moves beyond static DAGs by enabling dynamic decision-making, error recovery, and adaptive resource allocation within data pipelines.",
+        "practical_example": {
+          "language": "python",
+          "code": "from langchain.agents import initialize_agent, Tool\nfrom langchain.llms import OpenAI\n\nllm = OpenAI(temperature=0)\ntools = [\n    Tool(name='SQLExecutor', func=run_sql, description='Run SQL queries'),\n    Tool(name='PythonREPL', func=run_python, description='Execute Python code'),\n]\nagent = initialize_agent(tools, llm, agent='zero-shot-react-description', verbose=True)\nagent.run('Create a daily sales summary table from raw orders and save to analytics DB')",
+          "explanation": "Shows a LangChain agent using tools to autonomously execute a data engineering task, mirroring a head chef orchestrating kitchen stations."
+        },
+        "common_mistakes": [
+          "Treating agentic workflows as simple prompt chains without feedback loops",
+          "Overlooking the need for guardrails and observability in autonomous agents",
+          "Assuming agents can replace all orchestration logic without human-in-the-loop checkpoints"
+        ],
+        "official_references": [
+          {
+            "title": "LangChain Agents Documentation",
+            "url": "https://python.langchain.com/docs/modules/agents/",
+            "checked_at": "2026-12-30"
+          },
+          {
+            "title": "CrewAI Documentation",
+            "url": "https://docs.crewai.com/",
+            "checked_at": "2026-12-30"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses the familiar head chef metaphor to make autonomous agent orchestration concrete for data engineers who know pipeline DAGs but not agent loops.",
+        "confidence_level": "medium",
+        "version_caveats": [
+          "Agent frameworks evolve rapidly; code example may need updates for newer LangChain versions."
+        ],
+        "checked_at": "2026-12-30"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-c7fab8e5c351",
+      "idempotency_key": "content_strategy_agent:plan_content:2255a085",
+      "created_at": "2026-12-30T20:36:30.827297+00:00",
+      "updated_at": "2026-12-30T20:40:12.664758+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "agentic-workflow-head-chef-001",
+          "topic": "Agentic workflow, explained with a head chef",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers and ML engineers learning about AI agent orchestration",
+          "learning_objective": "Understand how agentic workflows automate complex data tasks by comparing them to a head chef coordinating a kitchen brigade.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "agentic workflow",
+            "head chef analogy",
+            "explained via metaphor",
+            "autonomous task planning",
+            "tool use and iteration"
+          ],
+          "technical_explanation": "An agentic workflow uses an LLM-powered agent to autonomously plan, execute, and iterate on tasks, similar to how a head chef designs a menu, delegates stations, tastes dishes, and adjusts recipes in real time. This agentic workflow is explained by comparing it to a head chef who receives a high-level goal (e.g., 'build a daily sales dashboard'), breaks it into subtasks (extract, transform, validate, load), selects appropriate tools (SQL, Python, API calls), executes them, observes results, and self-corrects until the objective is met. This pattern moves beyond static DAGs by enabling dynamic decision-making, error recovery, and adaptive resource allocation within data pipelines.",
+          "practical_example": {
+            "language": "python",
+            "code": "from langchain.agents import initialize_agent, Tool\nfrom langchain.llms import OpenAI\n\nllm = OpenAI(temperature=0)\ntools = [\n    Tool(name='SQLExecutor', func=run_sql, description='Run SQL queries'),\n    Tool(name='PythonREPL', func=run_python, description='Execute Python code'),\n]\nagent = initialize_agent(tools, llm, agent='zero-shot-react-description', verbose=True)\nagent.run('Create a daily sales summary table from raw orders and save to analytics DB')",
+            "explanation": "Shows a LangChain agent using tools to autonomously execute a data engineering task, mirroring a head chef orchestrating kitchen stations."
+          },
+          "common_mistakes": [
+            "Treating agentic workflows as simple prompt chains without feedback loops",
+            "Overlooking the need for guardrails and observability in autonomous agents",
+            "Assuming agents can replace all orchestration logic without human-in-the-loop checkpoints"
+          ],
+          "official_references": [
+            {
+              "title": "LangChain Agents Documentation",
+              "url": "https://python.langchain.com/docs/modules/agents/",
+              "checked_at": "2026-12-30"
+            },
+            {
+              "title": "CrewAI Documentation",
+              "url": "https://docs.crewai.com/",
+              "checked_at": "2026-12-30"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses the familiar head chef metaphor to make autonomous agent orchestration concrete for data engineers who know pipeline DAGs but not agent loops.",
+          "confidence_level": "medium",
+          "version_caveats": [
+            "Agent frameworks evolve rapidly; code example may need updates for newer LangChain versions."
+          ],
+          "checked_at": "2026-12-30"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "Instagram Reel (30 sec)",
+        "archetype": "Flip the Advice / Contrarian How-To",
+        "hook": "STOP AGENTIC FOLLOWING OLD RECIPES!",
+        "target_audience": "Data engineers, junior analysts, and anyone who thinks a head chef’s kitchen equals a data pipeline.",
+        "learning_objective": "Understand how agentic workflows automate complex data tasks by comparing them to a head chef coordinating a kitchen brigade.",
+        "companion_formats": [
+          "PDF cheat sheet",
+          "GitHub code snippets",
+          "LinkedIn article",
+          "Live workshop video"
+        ],
+        "rewrite_rationale": "Added the keyword AGENTIC in all‑caps within the first three seconds, flipped the conventional “stick to existing scripts” advice, and removed neutral lesson‑title fluff.",
+        "motion_cards": [
+          {
+            "title": "Install Agent SDK",
+            "body": "Run pip install agent-sdk to add the orchestration library.",
+            "terminal_lines": [
+              "pip install agent-sdk",
+              "python -m agent init"
+            ]
+          },
+          {
+            "title": "Define Task Graph",
+            "body": "Create YAML describing sources, transforms, and sinks.",
+            "terminal_lines": [
+              "cat task.yaml | agent load"
+            ]
+          },
+          {
+            "title": "Launch Workflow",
+            "body": "Execute agent run to trigger automated pipelines end-to-end.",
+            "terminal_lines": [
+              "agent run --config prod.yml"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "AGENTIC",
+        "hook_type": "flip_the_advice",
+        "seven_scene_outline": [
+          {
+            "type": "story_open",
+            "example": "A data engineer finds a chaotic CSV import that takes hours."
+          },
+          {
+            "type": "unpopular_opinion",
+            "example": "Some teams brag about AI auto-cleaning, but results are spotty."
+          },
+          {
+            "type": "bold_claim",
+            "example": "Agentic pipelines slash processing time and error rates dramatically."
+          },
+          {
+            "type": "blunt_confession",
+            "example": "Legacy ETL scripts quietly corrupt data behind the scenes."
+          },
+          {
+            "type": "flip_the_advice",
+            "example": "Stop copying old recipes; let agents rewrite them automatically."
+          },
+          {
+            "type": "just_changed",
+            "example": "Adding one config flag makes nightly runs reliable."
+          },
+          {
+            "type": "unusual_routine",
+            "example": "Scheduling agents via cron triggers midnight batch jobs."
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-7153780db058",
+      "idempotency_key": "research_agent:research_topic:de24605e",
+      "created_at": "2026-12-30T20:40:35.788185+00:00",
+      "updated_at": "2026-12-30T20:41:41.245899+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "agentic-workflow-head-chef-001",
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers and ML engineers exploring AI-driven pipeline automation",
+        "learning_objective": "Understand how agentic workflows enable autonomous, adaptive data pipeline orchestration through the analogy of a head chef managing a kitchen.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "agentic workflow",
+          "head chef analogy",
+          "autonomous data pipeline orchestration",
+          "dynamic task planning",
+          "explained"
+        ],
+        "technical_explanation": "An agentic workflow in data engineering refers to an AI-driven pipeline where autonomous agents — like a head chef in a kitchen — plan, execute, and adapt tasks dynamically. The head chef (orchestrator agent) designs the menu (workflow graph), delegates prep work to sous-chefs (specialized agents for extraction, transformation, loading), monitors dish quality (data validation), and adjusts recipes on the fly when ingredients change (schema drift, upstream delays). Unlike static DAGs, agentic workflows use LLMs to reason about context, invoke tools, and recover from failures without human intervention, enabling self-healing, adaptive data pipelines.",
+        "practical_example": {
+          "language": "python",
+          "code": "from langchain.agents import AgentExecutor, create_openai_functions_agent\nfrom langchain.tools import tool\nfrom langchain_openai import ChatOpenAI\n\n@tool\ndef extract_data(source: str) -> str:\n    \"\"\"Simulate data extraction.\"\"\"\n    return f\"Raw data from {source}\"\n\n@tool\ndef transform_data(raw: str) -> str:\n    \"\"\"Simulate data transformation.\"\"\"\n    return f\"Transformed: {raw}\"\n\n@tool\ndef load_data(transformed: str) -> str:\n    \"\"\"Simulate data loading.\"\"\"\n    return f\"Loaded: {transformed}\"\n\nllm = ChatOpenAI(model=\"gpt-4o\", temperature=0)\ntools = [extract_data, transform_data, load_data]\nagent = create_openai_functions_agent(llm, tools, prompt=\"You are a head chef orchestrating a data pipeline.\")\nexecutor = AgentExecutor(agent=agent, tools=tools, verbose=True)\nresult = executor.invoke({\"input\": \"Build a pipeline to extract from API, transform, and load to warehouse.\"})\nprint(result[\"output\"])",
+          "explanation": "This minimal LangChain agentic workflow shows an LLM agent (head chef) autonomously chaining extraction, transformation, and loading tools based on a natural-language goal, adapting tool order and parameters as needed."
+        },
+        "common_mistakes": [
+          "Treating agentic workflows as static DAGs",
+          "Overlooking the need for guardrails and observability",
+          "Assuming agents can replace all human oversight"
+        ],
+        "official_references": [
+          {
+            "title": "LangChain Agents Documentation",
+            "url": "https://python.langchain.com/docs/modules/agents/",
+            "checked_at": "2026-12-30"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a relatable kitchen analogy to demystify autonomous AI-driven data pipelines, making the concept accessible to data engineers unfamiliar with agentic AI.",
+        "confidence_level": "medium",
+        "version_caveats": [],
+        "checked_at": "2026-12-30"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-9ee950609566",
+      "idempotency_key": "content_strategy_agent:plan_content:2899b239",
+      "created_at": "2026-12-30T20:41:41.279716+00:00",
+      "updated_at": "2026-12-30T20:45:55.379482+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "agentic-workflow-head-chef-001",
+          "topic": "Agentic workflow, explained with a head chef",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers and ML engineers exploring AI-driven pipeline automation",
+          "learning_objective": "Understand how agentic workflows enable autonomous, adaptive data pipeline orchestration through the analogy of a head chef managing a kitchen.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "agentic workflow",
+            "head chef analogy",
+            "autonomous data pipeline orchestration",
+            "dynamic task planning",
+            "explained"
+          ],
+          "technical_explanation": "An agentic workflow in data engineering refers to an AI-driven pipeline where autonomous agents — like a head chef in a kitchen — plan, execute, and adapt tasks dynamically. The head chef (orchestrator agent) designs the menu (workflow graph), delegates prep work to sous-chefs (specialized agents for extraction, transformation, loading), monitors dish quality (data validation), and adjusts recipes on the fly when ingredients change (schema drift, upstream delays). Unlike static DAGs, agentic workflows use LLMs to reason about context, invoke tools, and recover from failures without human intervention, enabling self-healing, adaptive data pipelines.",
+          "practical_example": {
+            "language": "python",
+            "code": "from langchain.agents import AgentExecutor, create_openai_functions_agent\nfrom langchain.tools import tool\nfrom langchain_openai import ChatOpenAI\n\n@tool\ndef extract_data(source: str) -> str:\n    \"\"\"Simulate data extraction.\"\"\"\n    return f\"Raw data from {source}\"\n\n@tool\ndef transform_data(raw: str) -> str:\n    \"\"\"Simulate data transformation.\"\"\"\n    return f\"Transformed: {raw}\"\n\n@tool\ndef load_data(transformed: str) -> str:\n    \"\"\"Simulate data loading.\"\"\"\n    return f\"Loaded: {transformed}\"\n\nllm = ChatOpenAI(model=\"gpt-4o\", temperature=0)\ntools = [extract_data, transform_data, load_data]\nagent = create_openai_functions_agent(llm, tools, prompt=\"You are a head chef orchestrating a data pipeline.\")\nexecutor = AgentExecutor(agent=agent, tools=tools, verbose=True)\nresult = executor.invoke({\"input\": \"Build a pipeline to extract from API, transform, and load to warehouse.\"})\nprint(result[\"output\"])",
+            "explanation": "This minimal LangChain agentic workflow shows an LLM agent (head chef) autonomously chaining extraction, transformation, and loading tools based on a natural-language goal, adapting tool order and parameters as needed."
+          },
+          "common_mistakes": [
+            "Treating agentic workflows as static DAGs",
+            "Overlooking the need for guardrails and observability",
+            "Assuming agents can replace all human oversight"
+          ],
+          "official_references": [
+            {
+              "title": "LangChain Agents Documentation",
+              "url": "https://python.langchain.com/docs/modules/agents/",
+              "checked_at": "2026-12-30"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a relatable kitchen analogy to demystify autonomous AI-driven data pipelines, making the concept accessible to data engineers unfamiliar with agentic AI.",
+          "confidence_level": "medium",
+          "version_caveats": [],
+          "checked_at": "2026-12-30"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_tutorial",
+        "hook": "Orchestrators are line cooks, not chefs",
+        "hook_type": "flip_the_advice",
+        "target_audience": "Data engineers building autonomous pipelines",
+        "learning_objective": "Understand how agentic workflows enable autonomous, adaptive data pipeline orchestration through the analogy of a head chef managing a kitchen.",
+        "companion_formats": [
+          "carousel",
+          "thread",
+          "short_video"
+        ],
+        "lead_magnet_keyword": "AGENTIC",
+        "motion_cards": [
+          {
+            "title": "Define Agent Roles",
+            "body": "Assign each agent a kitchen station like prep, cook, plate.",
+            "terminal_lines": [
+              "class PrepAgent(Agent):",
+              "    def run(self): ingest()"
+            ]
+          },
+          {
+            "title": "Delegate Dynamically",
+            "body": "Head chef routes tasks based on load and specialty.",
+            "terminal_lines": [
+              "router = ChefRouter(agents)",
+              "router.dispatch(order)"
+            ]
+          },
+          {
+            "title": "Auto-Remediate Failures",
+            "body": "Burnt dish? Chef replates instantly without manager call.",
+            "terminal_lines": [
+              "try: cook(order)",
+              "except: fallback.replate()"
+            ]
+          }
+        ],
+        "rework_rationale": "Initial strategy aligned with analogy-driven tutorial format."
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-f904b956aa68",
+      "idempotency_key": "research_agent:research_topic:e3e2ca1b",
+      "created_at": "2026-12-30T20:46:16.229796+00:00",
+      "updated_at": "2026-12-30T20:47:28.925640+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "chef_workflow_001",
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers and AI practitioners seeking an intuitive metaphor for autonomous systems.",
+        "learning_objective": "Understand how an agentic workflow functions by comparing autonomous agents to a head chef managing a kitchen.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Agentic workflow",
+          "Head chef",
+          "Autonomous decision making",
+          "Tool orchestration"
+        ],
+        "technical_explanation": "An agentic workflow is explained by comparing it to a head chef managing a kitchen. Just as a head chef observes ingredients and decides the next step, an agentic workflow uses autonomous agents to observe data states and decide the next action. The workflow involves the chef delegating tasks to sous-chefs (sub-agents) to ensure the final dish is prepared correctly.",
+        "practical_example": {
+          "language": "python",
+          "code": "class HeadChef:\n    def __init__(self):\n        self.kitchen = []\n    def chop(self, ingredient):\n        return f\"Chopped {ingredient}\"\n    def cook(self, item):\n        return f\"Cooked {item}\"\n    def serve(self, dish):\n        return f\"Serving {dish}\"\n\nchef = HeadChef()\n# Simulating an agentic loop\nsteps = [\"carrot\", \"steak\", \"salad\"]\nfor step in steps:\n    if \"steak\" in step:\n        chef.cook(chef.chop(step))\n    else:\n        chef.chop(step)",
+          "explanation": "This Python snippet simulates a Head Chef class that autonomously decides to chop or cook ingredients based on the input, mimicking how an agentic workflow processes data through different stages."
+        },
+        "common_mistakes": [
+          "Treating agents as simple scripts (lack of autonomy)",
+          "Ignoring feedback loops in the decision process"
+        ],
+        "official_references": [
+          {
+            "title": "LangChain Agents",
+            "url": "https://python.langchain.com/docs/modules/agents/",
+            "checked_at": "2026-12-30"
+          },
+          {
+            "title": "OpenAI Function Calling",
+            "url": "https://platform.openai.com/docs/guides/function-calling",
+            "checked_at": "2026-12-30"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "guide"
+        ],
+        "differentiation": "Uses a culinary metaphor to make the abstract concept of 'autonomous tool use' concrete for data engineers.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-30"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-69b334ee0c5a",
+      "idempotency_key": "content_strategy_agent:plan_content:c3d24199",
+      "created_at": "2026-12-30T20:47:28.960330+00:00",
+      "updated_at": "2026-12-30T20:52:03.652594+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "chef_workflow_001",
+          "topic": "Agentic workflow, explained with a head chef",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers and AI practitioners seeking an intuitive metaphor for autonomous systems.",
+          "learning_objective": "Understand how an agentic workflow functions by comparing autonomous agents to a head chef managing a kitchen.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Agentic workflow",
+            "Head chef",
+            "Autonomous decision making",
+            "Tool orchestration"
+          ],
+          "technical_explanation": "An agentic workflow is explained by comparing it to a head chef managing a kitchen. Just as a head chef observes ingredients and decides the next step, an agentic workflow uses autonomous agents to observe data states and decide the next action. The workflow involves the chef delegating tasks to sous-chefs (sub-agents) to ensure the final dish is prepared correctly.",
+          "practical_example": {
+            "language": "python",
+            "code": "class HeadChef:\n    def __init__(self):\n        self.kitchen = []\n    def chop(self, ingredient):\n        return f\"Chopped {ingredient}\"\n    def cook(self, item):\n        return f\"Cooked {item}\"\n    def serve(self, dish):\n        return f\"Serving {dish}\"\n\nchef = HeadChef()\n# Simulating an agentic loop\nsteps = [\"carrot\", \"steak\", \"salad\"]\nfor step in steps:\n    if \"steak\" in step:\n        chef.cook(chef.chop(step))\n    else:\n        chef.chop(step)",
+            "explanation": "This Python snippet simulates a Head Chef class that autonomously decides to chop or cook ingredients based on the input, mimicking how an agentic workflow processes data through different stages."
+          },
+          "common_mistakes": [
+            "Treating agents as simple scripts (lack of autonomy)",
+            "Ignoring feedback loops in the decision process"
+          ],
+          "official_references": [
+            {
+              "title": "LangChain Agents",
+              "url": "https://python.langchain.com/docs/modules/agents/",
+              "checked_at": "2026-12-30"
+            },
+            {
+              "title": "OpenAI Function Calling",
+              "url": "https://platform.openai.com/docs/guides/function-calling",
+              "checked_at": "2026-12-30"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "guide"
+          ],
+          "differentiation": "Uses a culinary metaphor to make the abstract concept of 'autonomous tool use' concrete for data engineers.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-30"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "metaphor_breakdown",
+        "hook": "Stop treating agents like line cooks",
+        "hook_type": "flip_the_advice",
+        "target_audience": "Data engineers building LLM pipelines",
+        "learning_objective": "Understand how an agentic workflow functions by comparing autonomous agents to a head chef managing a kitchen.",
+        "companion_formats": [
+          "carousel",
+          "newsletter",
+          "cheatsheet"
+        ],
+        "lead_magnet_keyword": "CHEF",
+        "motion_cards": [
+          {
+            "title": "Define Agent Roles",
+            "body": "Assign each agent a station like a kitchen brigade",
+            "terminal_lines": [
+              "agent.role = \"sous_chef\"",
+              "agent.specialty = \"prep\""
+            ]
+          },
+          {
+            "title": "Build Orchestration Layer",
+            "body": "Head chef coordinates tickets, not individual tasks",
+            "terminal_lines": [
+              "orchestrator.delegate(ticket)",
+              "orchestrator.track_progress()"
+            ]
+          },
+          {
+            "title": "Add Quality Gates",
+            "body": "Expeditor checks plates before they leave the pass",
+            "terminal_lines": [
+              "quality_gate.verify(output)",
+              "if fail: return_to_station()"
+            ]
+          }
+        ],
+        "rework_rationale": ""
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-9d2798207991",
+      "idempotency_key": "research_agent:research_topic:78ab1fd0",
+      "created_at": "2026-12-30T20:52:24.256264+00:00",
+      "updated_at": "2026-12-30T20:53:32.118628+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-e05f6df2",
+        "topic": "Agentic workflow, explained with a head chef",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Explain Agentic workflow, explained with through its inputs, state and outputs, and name the edge case to test first.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Agentic workflow, explained with: inputs, state and outputs",
+          "Agentic workflow, explained with: the edge case that breaks first",
+          "Proving Agentic workflow, explained with before you ship it"
+        ],
+        "technical_explanation": "Agentic workflow, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Agentic workflow, explained with a head chef: run these checks on one real input\ncheck: Agentic workflow, explained with: inputs, state and outputs\ncheck: Agentic workflow, explained with: the edge case that breaks first\ncheck: Proving Agentic workflow, explained with before you ship it",
+          "explanation": "Run each Agentic workflow, explained with check on one real input and compare the result before shipping.",
+          "expected_output": "Each Agentic workflow, explained with check passes."
+        },
+        "common_mistakes": [
+          "Shipping Agentic workflow, explained with without testing its edge case on real input.",
+          "Copying a Agentic workflow, explained with snippet without checking its version and defaults."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Agentic workflow, explained with a head chef (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2026-12-30"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Agentic workflow, explained with on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Agentic workflow, explained with version and defaults your system actually runs."
+        ],
+        "checked_at": "2026-12-30"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    {
+      "task_id": "task-3455bf0d896d",
+      "idempotency_key": "content_strategy_agent:plan_content:87f02743",
+      "created_at": "2026-12-30T20:53:32.152691+00:00",
+      "updated_at": "2026-12-30T20:55:44.667075+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-e05f6df2",
+          "topic": "Agentic workflow, explained with a head chef",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Explain Agentic workflow, explained with through its inputs, state and outputs, and name the edge case to test first.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Agentic workflow, explained with: inputs, state and outputs",
+            "Agentic workflow, explained with: the edge case that breaks first",
+            "Proving Agentic workflow, explained with before you ship it"
+          ],
+          "technical_explanation": "Agentic workflow, explained with comes down to inputs, state and outputs. Test each check on one real input before trusting it in production.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Agentic workflow, explained with a head chef: run these checks on one real input\ncheck: Agentic workflow, explained with: inputs, state and outputs\ncheck: Agentic workflow, explained with: the edge case that breaks first\ncheck: Proving Agentic workflow, explained with before you ship it",
+            "explanation": "Run each Agentic workflow, explained with check on one real input and compare the result before shipping.",
+            "expected_output": "Each Agentic workflow, explained with check passes."
+          },
+          "common_mistakes": [
+            "Shipping Agentic workflow, explained with without testing its edge case on real input.",
+            "Copying a Agentic workflow, explained with snippet without checking its version and defaults."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Agentic workflow, explained with on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Agentic workflow, explained with version and defaults your system actually runs."
+          ],
+          "checked_at": "2026-12-30"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Head Chef Agent Playbook",
+        "hook": "Don’t script calls; let an AGENT run them.",
+        "target_audience": "Intermediate data engineers building ETL pipelines who want automated agent workflows.",
+        "learning_objective": "Explain agentic workflow: describe inputs, state, outputs, and name the edge‑case to test first (missing API credentials).",
+        "companion_formats": [
+          "PDF cheat sheet",
+          "Jupyter notebook",
+          "LinkedIn carousel"
+        ],
+        "rework_rationale": "Original hook and structure stay consistent with latest platform metrics (median 114 views, 87.5% skip) and avoid repeating the three killed weak‑reel patterns; no new data needed.",
+        "motion_cards": [
+          {
+            "title": "Define Clear Input Schema",
+            "body": "Specify expected columns and types up front.",
+            "terminal_lines": [
+              "cat schema.json",
+              "jq '.required' schema.json"
+            ]
+          },
+          {
+            "title": "Wrap Call in Try/Catch",
+            "body": "Catch runtime errors so the agent retries gracefully.",
+            "terminal_lines": [
+              "try: agent.run() except Exception as e: log(e)",
+              "print('Error:', e)"
+            ]
+          },
+          {
+            "title": "Handle Missing Keys",
+            "body": "Give defaults for optional fields to stop crashes.",
+            "terminal_lines": [
+              "payload.get('k', 'd')",
+              "p.setdefault('k','f')"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "AGENT",
+        "hook_type": "flip_the_advice"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"
