@@ -1297,16 +1297,37 @@
       "format": "reel",
       "archetype": "reel",
       "timestamp": "2026-12-29T10:58:53+0000",
-      "views": 2.0,
-      "reach": 1.0,
+      "views": 99.0,
+      "reach": 81.0,
+      "likes": 1.0,
+      "comments": 0,
+      "shares": 1.0,
+      "saves": 0.0,
+      "avg_watch_ms": 1767.0,
+      "watch_total_ms": 160864.0,
+      "total_interactions": 2.0,
+      "skip_rate": 91.2,
+      "follows": null,
+      "profile_visits": null,
+      "source": "meta_graph"
+    },
+    {
+      "media_id": "18135530539837152",
+      "permalink": "https://www.instagram.com/reel/DhkdKo_NCl4/",
+      "hook_pattern": "negative",
+      "format": "reel",
+      "archetype": "reel",
+      "timestamp": "2026-12-30T10:41:14+0000",
+      "views": 3.0,
+      "reach": 0.0,
       "likes": 0.0,
       "comments": 0,
       "shares": 0.0,
       "saves": 0.0,
-      "avg_watch_ms": 704.0,
-      "watch_total_ms": 1409.0,
+      "avg_watch_ms": 0.0,
+      "watch_total_ms": 0.0,
       "total_interactions": 0.0,
-      "skip_rate": 100.0,
+      "skip_rate": 0.0,
       "follows": null,
       "profile_visits": null,
       "source": "meta_graph"
@@ -1367,6 +1388,14 @@
       "media_count": 148,
       "profile_views": 4,
       "follows_delta": 1
+    },
+    {
+      "ts": "2026-12-30T11:16:49.276278+00:00",
+      "source": "meta_graph",
+      "followers_count": 66,
+      "media_count": 149,
+      "profile_views": 3,
+      "follows_delta": 0
     }
   ]
 }
