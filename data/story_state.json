@@ -47,6 +47,12 @@
       "slot": "13",
       "media_id": "18119749031125371",
       "story_id": "18162058543535224"
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "21",
+      "media_id": "17893895127622449",
+      "story_id": "17922979749264654"
     }
   ],
   "guards": {
@@ -57,7 +63,8 @@
     "2026-12-28:story:13": "18106861307379113",
     "2026-12-28:story:18": "18122780852610895",
     "2026-12-29:story:21": "18380514532245754",
-    "2026-12-30:story:13": "18162058543535224"
+    "2026-12-30:story:13": "18162058543535224",
+    "2026-12-30:story:21": "17922979749264654"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -82,14 +89,6 @@
       "permalink": "https://www.instagram.com/reel/DhdJ36ZPJ_5/",
       "hook": "Comment LOWCOST and I'll DM you the free 30-page Low\u2011cost archival with occasional ad\u2011ho",
       "keyword": "LOWCOST",
-      "score": 4.0
-    },
-    "2026-12-30:story:21": {
-      "media_id": "17893895127622449",
-      "image": "output/stories/2026-12-30-21.jpg",
-      "permalink": "https://www.instagram.com/reel/DhSmOfHBxwa/",
-      "hook": "Comment SNAPSHOTS and I'll DM you the free 10-page dbt Snapshots vs Incremental Models f",
-      "keyword": "SNAPSHOTS",
       "score": 4.0
     }
   }
