@@ -2,17 +2,17 @@
   "analyses": [
     {
       "username": "thepromptshub",
-      "followers": 226834,
-      "media_count": 113,
-      "followers_per_post": 2007.38,
+      "followers": 226519,
+      "media_count": 108,
+      "followers_per_post": 2097.4,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 21.88,
-      "median_views": 10468.5,
-      "median_likes": 137,
-      "median_comments": 38,
-      "engagement_rate_pct": 0.077,
+      "cadence_per_week": 15.91,
+      "median_views": 11122,
+      "median_likes": 160,
+      "median_comments": 45,
+      "engagement_rate_pct": 0.091,
       "views_per_follower": 0.05,
       "keyword_cta_rate": 0.84,
       "keywords": [
@@ -29,19 +29,19 @@
         "SLEEP"
       ],
       "hook_patterns": {
-        "statement": 20,
+        "statement": 21,
         "versus": 1,
-        "number": 4
+        "number": 3
       },
       "formats": {
-        "reel": 24,
-        "carousel": 1
+        "carousel": 2,
+        "reel": 23
       },
       "outlier_posts": [
         {
           "hook": "Comment \u201cGUIDE\u201d to get the complete workflow! \ud83c\udfac",
-          "views": 74202,
-          "comments": 45,
+          "views": 77633,
+          "comments": 48,
           "keyword": "GUIDE",
           "permalink": "https://www.instagram.com/reel/DhQkW8ehf1l/"
         }
@@ -49,91 +49,79 @@
       "top_by_comments": [
         {
           "hook": "Lime Ink Identity Prompt \ud83d\udfe2\ud83d\udcf8",
-          "comments": 619,
+          "comments": 665,
           "keyword": "PROMPT",
           "permalink": "https://www.instagram.com/p/DhTRjhymBYc/"
         },
         {
-          "hook": "Comment \u201cMANGA\u201d and I\u2019ll DM the prompt and full guide to create your very own anime ",
-          "comments": 104,
-          "keyword": "MANGA",
-          "permalink": "https://www.instagram.com/reel/DhQ_VJYBzvY/"
+          "hook": "Party Flash Edition Prompt \ud83d\udcf8",
+          "comments": 181,
+          "keyword": "PROMPT",
+          "permalink": "https://www.instagram.com/p/DhkdMfbGAGM/"
         },
         {
-          "hook": "\ud83d\udd25 He was losing and then the villain insulted his master.",
-          "comments": 95,
+          "hook": "Comment \u201cMANGA\u201d and I\u2019ll DM the prompt and full guide to create your very own anime ",
+          "comments": 128,
           "keyword": "MANGA",
-          "permalink": "https://www.instagram.com/reel/DhNwyUrhwQh/"
+          "permalink": "https://www.instagram.com/reel/DhQ_VJYBzvY/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:24.294097+00:00"
+      "fetched_at": "2026-12-31T11:51:58.830574+00:00"
     },
     {
       "username": "datawithkrishna",
-      "followers": 142629,
-      "media_count": 112,
-      "followers_per_post": 1273.47,
+      "followers": 143276,
+      "media_count": 116,
+      "followers_per_post": 1235.14,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 9.72,
-      "median_views": 33129,
-      "median_likes": 842,
-      "median_comments": 497,
-      "engagement_rate_pct": 0.939,
-      "views_per_follower": 0.23,
+      "cadence_per_week": 10.94,
+      "median_views": 47677,
+      "median_likes": 923,
+      "median_comments": 427,
+      "engagement_rate_pct": 0.942,
+      "views_per_follower": 0.33,
       "keyword_cta_rate": 0.6,
       "keywords": [
+        "BELOW",
         "FOR",
         "QUIZ",
         "SWIGGY"
       ],
       "hook_patterns": {
-        "number": 3,
-        "statement": 22
+        "number": 9,
+        "statement": 16
       },
       "formats": {
-        "reel": 19,
-        "image": 6
+        "reel": 21,
+        "image": 4
       },
       "outlier_posts": [
         {
           "hook": "Infosys Internships",
-          "views": 171040,
-          "comments": 1392,
+          "views": 173394,
+          "comments": 1393,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/DhQKS7ZBBBA/"
         },
         {
           "hook": "SBI Mass Hiring.",
-          "views": 176705,
-          "comments": 2179,
+          "views": 182457,
+          "comments": 2266,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/DhF0DenhjcT/"
         },
         {
           "hook": "SWIGGY  INTERNSHIP 2026 \u2013 \u20b950,000/MONTH STIPEND!",
-          "views": 283711,
+          "views": 284646,
           "comments": 2561,
           "keyword": "SWIGGY",
           "permalink": "https://www.instagram.com/reel/Dg7kL5toe5t/"
-        },
-        {
-          "hook": "Delliote is hiring",
-          "views": 105931,
-          "comments": 1508,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/Dg4mONNh5j2/"
         }
       ],
       "top_by_comments": [
-        {
-          "hook": "\ud83d\udea8 Data Analyst job for Freshers ",
-          "comments": 3735,
-          "keyword": "FOR",
-          "permalink": "https://www.instagram.com/p/Dgt00tONJdy/"
-        },
         {
           "hook": "SWIGGY  INTERNSHIP 2026 \u2013 \u20b950,000/MONTH STIPEND!",
           "comments": 2561,
@@ -142,34 +130,41 @@
         },
         {
           "hook": "SBI Mass Hiring.",
-          "comments": 2179,
+          "comments": 2266,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/DhF0DenhjcT/"
+        },
+        {
+          "hook": "\ud83d\udea8Deloitte is sending direct test mails and the test scheduled on 5th January 2027 from 10AM",
+          "comments": 1645,
+          "keyword": "BELOW",
+          "permalink": "https://www.instagram.com/reel/DhkJxBWh0I-/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:26.067992+00:00"
+      "fetched_at": "2026-12-31T11:52:00.808811+00:00"
     },
     {
       "username": "ultra.skills",
-      "followers": 18512,
-      "media_count": 74,
-      "followers_per_post": 250.16,
+      "followers": 18643,
+      "media_count": 76,
+      "followers_per_post": 245.3,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 19.44,
-      "median_views": 1760,
-      "median_likes": 22,
+      "cadence_per_week": 14.58,
+      "median_views": 1796,
+      "median_likes": 27,
       "median_comments": 2,
-      "engagement_rate_pct": 0.13,
+      "engagement_rate_pct": 0.156,
       "views_per_follower": 0.1,
-      "keyword_cta_rate": 0.92,
+      "keyword_cta_rate": 0.88,
       "keywords": [
         "CAPCUT",
         "CLAUDE",
         "COUCH",
         "LINK",
+        "MAKEOVER",
         "MOVIELOOK",
         "PIPELINE",
         "SEO",
@@ -182,8 +177,8 @@
         "WIFI"
       ],
       "hook_patterns": {
-        "number": 2,
-        "statement": 21,
+        "statement": 20,
+        "number": 3,
         "question": 2
       },
       "formats": {
@@ -191,60 +186,67 @@
       },
       "outlier_posts": [
         {
+          "hook": "Comment \"MAKEOVER\" to get the full Styles \ud83d\udc47",
+          "views": 73977,
+          "comments": 210,
+          "keyword": "MAKEOVER",
+          "permalink": "https://www.instagram.com/reel/Dhjsro9hlIa/"
+        },
+        {
           "hook": "Comment \"MOVIELOOK\" to get the full guide and the installation steps \ud83d\udc47",
-          "views": 6497,
-          "comments": 111,
+          "views": 113603,
+          "comments": 160,
           "keyword": "MOVIELOOK",
           "permalink": "https://www.instagram.com/reel/DhbfCbnh9Nn/"
         }
       ],
       "top_by_comments": [
         {
+          "hook": "Comment \"MAKEOVER\" to get the full Styles \ud83d\udc47",
+          "comments": 210,
+          "keyword": "MAKEOVER",
+          "permalink": "https://www.instagram.com/reel/Dhjsro9hlIa/"
+        },
+        {
           "hook": "Comment \"MOVIELOOK\" to get the full guide and the installation steps \ud83d\udc47",
-          "comments": 111,
+          "comments": 160,
           "keyword": "MOVIELOOK",
           "permalink": "https://www.instagram.com/reel/DhbfCbnh9Nn/"
         },
         {
           "hook": "Comment \"WEAVE\" to get the full guide and the installation steps \ud83d\ude80",
-          "comments": 36,
+          "comments": 40,
           "keyword": "WEAVE",
           "permalink": "https://www.instagram.com/reel/DhGiCwaTM_l/"
-        },
-        {
-          "hook": "Comment PIPELINE to steal my entire system \ud83d\ude80",
-          "comments": 27,
-          "keyword": "PIPELINE",
-          "permalink": "https://www.instagram.com/reel/DhJOXW9OzT5/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:27.771951+00:00"
+      "fetched_at": "2026-12-31T11:52:02.842957+00:00"
     },
     {
       "username": "techinseconds_daily",
-      "followers": 514,
-      "media_count": 32,
-      "followers_per_post": 16.06,
+      "followers": 542,
+      "media_count": 34,
+      "followers_per_post": 15.94,
       "low_posts_high_followers": false,
       "efficiency_outlier": false,
       "posts_sampled": 25,
       "cadence_per_week": 7.0,
-      "median_views": 2228,
+      "median_views": 2496,
       "median_likes": 47,
       "median_comments": 2,
-      "engagement_rate_pct": 9.533,
-      "views_per_follower": 4.33,
-      "keyword_cta_rate": 0.24,
+      "engagement_rate_pct": 9.041,
+      "views_per_follower": 4.61,
+      "keyword_cta_rate": 0.16,
       "keywords": [
         "KARO",
         "SQL",
         "YOUR"
       ],
       "hook_patterns": {
+        "number": 7,
         "question": 2,
-        "statement": 17,
-        "number": 5,
+        "statement": 15,
         "negative": 1
       },
       "formats": {
@@ -254,7 +256,7 @@
       "outlier_posts": [
         {
           "hook": "SQL Interview Question: Saare employees ki average salary nikaal ke dikhao, missing salary ko zero consider karte hue! \ud83d\udcbb",
-          "views": 26523,
+          "views": 26838,
           "comments": 14,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/Dg2U2bFT_8O/"
@@ -281,22 +283,22 @@
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:29.516229+00:00"
+      "fetched_at": "2026-12-31T11:52:05.336620+00:00"
     },
     {
       "username": "wdf_ai",
-      "followers": 257316,
-      "media_count": 146,
-      "followers_per_post": 1762.44,
+      "followers": 257362,
+      "media_count": 148,
+      "followers_per_post": 1738.93,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
       "cadence_per_week": 3.8,
-      "median_views": 70893.5,
-      "median_likes": 837,
-      "median_comments": 684,
-      "engagement_rate_pct": 0.591,
-      "views_per_follower": 0.28,
+      "median_views": 80054.5,
+      "median_likes": 1026,
+      "median_comments": 604,
+      "engagement_rate_pct": 0.633,
+      "views_per_follower": 0.31,
       "keyword_cta_rate": 0.92,
       "keywords": [
         "AGENT",
@@ -305,22 +307,21 @@
         "AWS",
         "CALENDAR",
         "CAPSULE",
+        "CHECK",
         "CODE",
-        "FIX",
         "MYTHOS",
         "NEWS",
         "PLUS",
-        "PRIVACY",
         "PROMPT",
         "RUST",
-        "SECURE",
+        "SAFE",
         "SYSTEM",
         "THE",
         "VISUAL"
       ],
       "hook_patterns": {
-        "number": 8,
-        "statement": 16,
+        "statement": 15,
+        "number": 9,
         "question": 1
       },
       "formats": {
@@ -329,23 +330,30 @@
       },
       "outlier_posts": [
         {
+          "hook": "A New Year WhatsApp scam can empty your bank account.",
+          "views": 367148,
+          "comments": 139,
+          "keyword": "SAFE",
+          "permalink": "https://www.instagram.com/reel/DhkrKZEtNv1/"
+        },
+        {
           "hook": "ChatGPT Go costs \u20b9399/month. Google AI Plus is \u20b90 for 12 months.",
-          "views": 285972,
-          "comments": 2408,
+          "views": 298180,
+          "comments": 2599,
           "keyword": "PLUS",
           "permalink": "https://www.instagram.com/reel/DgkQeKgN75W/"
         },
         {
           "hook": "This Agentic AI job pays \u20b945-50 LPA, and most developers have never learned the skill.",
-          "views": 311472,
-          "comments": 5702,
+          "views": 319488,
+          "comments": 5910,
           "keyword": "AGENT",
           "permalink": "https://www.instagram.com/reel/DgjxGE2oM75/"
         },
         {
           "hook": "Nvidia and AMD couldn\u2019t look more different this week: Nvidia\u2019s CEO just resigned, and AMD wants to build your AI career.",
-          "views": 492240,
-          "comments": 15021,
+          "views": 493535,
+          "comments": 15037,
           "keyword": "AMD",
           "permalink": "https://www.instagram.com/reel/DfuM3DOtA7h/"
         }
@@ -353,41 +361,41 @@
       "top_by_comments": [
         {
           "hook": "Nvidia and AMD couldn\u2019t look more different this week: Nvidia\u2019s CEO just resigned, and AMD wants to build your AI career.",
-          "comments": 15021,
+          "comments": 15037,
           "keyword": "AMD",
           "permalink": "https://www.instagram.com/reel/DfuM3DOtA7h/"
         },
         {
           "hook": "Skip the long courses. These 3 sites show you how AI actually works.",
-          "comments": 5918,
+          "comments": 6184,
           "keyword": "VISUAL",
           "permalink": "https://www.instagram.com/reel/Dg42ycst4-a/"
         },
         {
           "hook": "This Agentic AI job pays \u20b945-50 LPA, and most developers have never learned the skill.",
-          "comments": 5702,
+          "comments": 5910,
           "keyword": "AGENT",
           "permalink": "https://www.instagram.com/reel/DgjxGE2oM75/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:31.310137+00:00"
+      "fetched_at": "2026-12-31T11:52:07.164326+00:00"
     },
     {
       "username": "reach.ai_",
-      "followers": 113159,
-      "media_count": 594,
-      "followers_per_post": 190.5,
+      "followers": 113306,
+      "media_count": 598,
+      "followers_per_post": 189.47,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 5.15,
-      "median_views": 18325,
-      "median_likes": 331,
-      "median_comments": 17,
-      "engagement_rate_pct": 0.308,
-      "views_per_follower": 0.16,
-      "keyword_cta_rate": 0.72,
+      "cadence_per_week": 6.25,
+      "median_views": 15504,
+      "median_likes": 310,
+      "median_comments": 21,
+      "engagement_rate_pct": 0.292,
+      "views_per_follower": 0.14,
+      "keyword_cta_rate": 0.84,
       "keywords": [
         "AI",
         "AKOOL",
@@ -395,264 +403,255 @@
         "CAVEMAN",
         "FIGHT",
         "FIREGOAT",
+        "HAPPY",
         "PICSART",
         "SEEDANCE",
         "SHIVA",
         "SUBWAY",
+        "TEMPLE",
         "TOPVIEW"
       ],
       "hook_patterns": {
+        "statement": 20,
+        "negative": 2,
         "question": 1,
-        "statement": 21,
-        "number": 2,
-        "negative": 1
+        "number": 2
       },
       "formats": {
         "reel": 25
       },
       "outlier_posts": [
         {
+          "hook": "#ElevenCreativeCPP What if Lord Hanuman was the one to stop the Incursion? \ud83e\ude90\ud83d\udea9",
+          "views": 98161,
+          "comments": 54,
+          "keyword": "AI",
+          "permalink": "https://www.instagram.com/reel/Dhc1AZoSdj3/"
+        },
+        {
           "hook": "Comment \u201cAKOOL\u201d and I\u2019ll DM you the link to create videos like this! \ud83d\udd25",
-          "views": 453011,
-          "comments": 58,
+          "views": 490156,
+          "comments": 67,
           "keyword": "AKOOL",
           "permalink": "https://www.instagram.com/reel/DhYjGRWyVr5/"
         },
         {
           "hook": "When Shiva dances, even mountains tremble. \ud83d\udd25",
-          "views": 133225,
-          "comments": 48,
+          "views": 138906,
+          "comments": 51,
           "keyword": "AI",
           "permalink": "https://www.instagram.com/reel/DhQqJvby9OL/"
         },
         {
           "hook": "Even when he sleeps, his protector never does. \u2764\ufe0f",
-          "views": 2361227,
-          "comments": 965,
+          "views": 2500352,
+          "comments": 1056,
           "keyword": "AI",
           "permalink": "https://www.instagram.com/reel/DhOSF7hSi3_/"
         },
         {
           "hook": "The Secret of Mount Kailash \ud83d\udd49\ufe0f",
-          "views": 115035,
-          "comments": 123,
+          "views": 118981,
+          "comments": 129,
           "keyword": "AI",
           "permalink": "https://www.instagram.com/reel/DhLbIBWyDzw/"
         },
         {
+          "hook": "One arrow.",
+          "views": 50581,
+          "comments": 17,
+          "keyword": "SHIVA",
+          "permalink": "https://www.instagram.com/reel/DhCuB5ZyGq2/"
+        },
+        {
           "hook": "Comment \u201cAl\" and I\u2019ll send you the full prompt. \ud83d\udc47",
-          "views": 117199,
-          "comments": 69,
+          "views": 118550,
+          "comments": 70,
           "keyword": "AL",
           "permalink": "https://www.instagram.com/reel/Dgt8FrqyfT_/"
         },
         {
           "hook": "Comment \u201cSHIVA\u201d and I\u2019ll send you my full workflow \u2014 character sheets, prompts and every step. \ud83d\udc47",
-          "views": 192860,
-          "comments": 249,
+          "views": 194046,
+          "comments": 250,
           "keyword": "SHIVA",
           "permalink": "https://www.instagram.com/reel/DgooiOIJG4h/"
         },
         {
           "hook": "We see the sun. Little Hanuman sees a ripe mango just waiting to be picked. \ud83e\udd6d\u2600\ufe0f",
-          "views": 197006,
+          "views": 197133,
           "comments": 12,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/Dgf5Dpqh5Oq/"
-        },
-        {
-          "hook": "Even a peacock this powerful bows its head when Lord Murugan reaches out. \ud83e\udd9a\ud83d\ude4f",
-          "views": 376225,
-          "comments": 130,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DgJ0RcCym9z/"
-        },
-        {
-          "hook": "WHEN DARKNESS DARED TO DISTURB KAILASH\u2026 \ud83d\udd31\ud83d\udd25",
-          "views": 194184,
-          "comments": 56,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DgEaZAwy4U9/"
         }
       ],
       "top_by_comments": [
         {
           "hook": "Even when he sleeps, his protector never does. \u2764\ufe0f",
-          "comments": 965,
+          "comments": 1056,
           "keyword": "AI",
           "permalink": "https://www.instagram.com/reel/DhOSF7hSi3_/"
         },
         {
           "hook": "Comment \u201cSHIVA\u201d and I\u2019ll send you my full workflow \u2014 character sheets, prompts and every step. \ud83d\udc47",
-          "comments": 249,
+          "comments": 250,
           "keyword": "SHIVA",
           "permalink": "https://www.instagram.com/reel/DgooiOIJG4h/"
         },
         {
-          "hook": "Even a peacock this powerful bows its head when Lord Murugan reaches out. \ud83e\udd9a\ud83d\ude4f",
-          "comments": 130,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DgJ0RcCym9z/"
+          "hook": "The Secret of Mount Kailash \ud83d\udd49\ufe0f",
+          "comments": 129,
+          "keyword": "AI",
+          "permalink": "https://www.instagram.com/reel/DhLbIBWyDzw/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:33.253414+00:00"
+      "fetched_at": "2026-12-31T11:52:09.467633+00:00"
     },
     {
       "username": "abhi_techhub",
-      "followers": 86985,
-      "media_count": 379,
-      "followers_per_post": 229.51,
+      "followers": 87204,
+      "media_count": 381,
+      "followers_per_post": 228.88,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 9.21,
-      "median_views": 12860.5,
-      "median_likes": 169,
-      "median_comments": 162,
-      "engagement_rate_pct": 0.381,
-      "views_per_follower": 0.15,
+      "cadence_per_week": 9.72,
+      "median_views": 12637,
+      "median_likes": 191,
+      "median_comments": 155,
+      "engagement_rate_pct": 0.397,
+      "views_per_follower": 0.14,
       "keyword_cta_rate": 1.0,
       "keywords": [
         "AGENTIC",
         "AI",
         "AWS",
         "BACKEND",
-        "BE",
         "BOOK",
         "CN",
         "DESIGN",
         "DOCKER",
-        "DRIVE",
         "DSA",
         "GIT",
         "MCP",
-        "PART2",
         "PY",
         "PYTHON",
         "SDE",
         "SQL",
-        "SYSTEM",
-        "TO"
+        "SYSTEM"
       ],
       "hook_patterns": {
         "statement": 21,
-        "number": 3,
-        "negative": 1
+        "number": 4
       },
       "formats": {
-        "carousel": 19,
-        "reel": 6
+        "reel": 9,
+        "carousel": 16
       },
       "outlier_posts": [],
       "top_by_comments": [
         {
           "hook": "Comment \u201cpy\u201d to get complete pdf in your DM",
-          "comments": 978,
+          "comments": 1120,
           "keyword": "PY",
           "permalink": "https://www.instagram.com/p/DhHvKoCEjaP/"
         },
         {
-          "hook": "Comment \u201cdesign\u201d to get the pdf in your DM",
-          "comments": 786,
-          "keyword": "DESIGN",
-          "permalink": "https://www.instagram.com/p/DgrOZk-ksZS/"
+          "hook": "Comment \u201cCN\u201d to get the pdf in your DM",
+          "comments": 467,
+          "keyword": "CN",
+          "permalink": "https://www.instagram.com/p/DhFdsWcpBzG/"
         },
         {
-          "hook": "Comment \u201cBE\u201d to get the pdf in your DM",
-          "comments": 717,
-          "keyword": "BE",
-          "permalink": "https://www.instagram.com/p/Dgt44vBlkNV/"
+          "hook": "Comment \u201cagentic\u201d to get the complete Q&A pdf in your DM",
+          "comments": 363,
+          "keyword": "AGENTIC",
+          "permalink": "https://www.instagram.com/p/DhLLzirpALC/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:34.795521+00:00"
+      "fetched_at": "2026-12-31T11:52:11.058200+00:00"
     },
     {
       "username": "githubprojects",
-      "followers": 353236,
-      "media_count": 2057,
-      "followers_per_post": 171.72,
+      "followers": 358734,
+      "media_count": 2068,
+      "followers_per_post": 173.47,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
       "cadence_per_week": 29.17,
-      "median_views": 26037,
-      "median_likes": 267,
-      "median_comments": 3,
-      "engagement_rate_pct": 0.076,
-      "views_per_follower": 0.07,
+      "median_views": 28735.0,
+      "median_likes": 389,
+      "median_comments": 4,
+      "engagement_rate_pct": 0.11,
+      "views_per_follower": 0.08,
       "keyword_cta_rate": 0.0,
       "keywords": [],
       "hook_patterns": {
-        "statement": 19,
-        "number": 4,
-        "negative": 1,
-        "question": 1
+        "statement": 16,
+        "number": 6,
+        "question": 2,
+        "negative": 1
       },
       "formats": {
-        "reel": 15,
-        "image": 10
+        "reel": 14,
+        "image": 10,
+        "carousel": 1
       },
-      "outlier_posts": [
-        {
-          "hook": "An open-source Windows voice assistant that answers only your voice and can take over your mouse.",
-          "views": 180254,
-          "comments": 20,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DhVekrTvv2q/"
-        }
-      ],
+      "outlier_posts": [],
       "top_by_comments": [
         {
-          "hook": "Swapping out your Windows shell doesn't have to mean a one-way trip.",
-          "comments": 21,
+          "hook": "Linus Torvalds v57.0 released today. \ud83d\udc27",
+          "comments": 58,
           "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DhcaGTgNjw6/"
-        },
-        {
-          "hook": "An open-source Windows voice assistant that answers only your voice and can take over your mouse.",
-          "comments": 20,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/DhVekrTvv2q/"
+          "permalink": "https://www.instagram.com/p/DhfofXwpUpJ/"
         },
         {
           "hook": "From a market hunch to a tested answer, without leaving your terminal.",
-          "comments": 14,
+          "comments": 26,
           "keyword": null,
           "permalink": "https://www.instagram.com/p/DhbFM19SHgv/"
+        },
+        {
+          "hook": "Swapping out your Windows shell doesn't have to mean a one-way trip.",
+          "comments": 22,
+          "keyword": null,
+          "permalink": "https://www.instagram.com/reel/DhcaGTgNjw6/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:36.531343+00:00"
+      "fetched_at": "2026-12-31T11:52:12.817989+00:00"
     },
     {
       "username": "frontend_champs",
-      "followers": 200104,
-      "media_count": 944,
-      "followers_per_post": 211.97,
+      "followers": 199994,
+      "media_count": 947,
+      "followers_per_post": 211.19,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
       "cadence_per_week": 10.94,
-      "median_views": 99328.0,
-      "median_likes": 1611.0,
-      "median_comments": 2,
-      "engagement_rate_pct": 0.806,
-      "views_per_follower": 0.5,
-      "keyword_cta_rate": 0.28,
+      "median_views": 110290,
+      "median_likes": 1216,
+      "median_comments": 3,
+      "engagement_rate_pct": 0.61,
+      "views_per_follower": 0.55,
+      "keyword_cta_rate": 0.32,
       "keywords": [
+        "CAPCUT",
         "DREAMINA"
       ],
       "hook_patterns": {
-        "statement": 15,
+        "statement": 14,
+        "question": 6,
         "negative": 1,
-        "number": 4,
-        "question": 5
+        "number": 4
       },
       "formats": {
-        "carousel": 11,
-        "reel": 14
+        "reel": 13,
+        "carousel": 12
       },
       "outlier_posts": [],
       "top_by_comments": [
@@ -663,120 +662,143 @@
           "permalink": "https://www.instagram.com/reel/DhIfSQoIhkk/"
         },
         {
-          "hook": "From a simple city reference to a cinematic masterpiece! \ud83e\udd2f",
-          "comments": 12,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/Dg4yyCvIaof/"
-        },
-        {
           "hook": "What if your sofa suddenly started growing fur? \ud83d\ude02",
           "comments": 11,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/Dg7WaPKoEf9/"
+        },
+        {
+          "hook": "Forgot to film an important product shot? You might not need another photoshoot! \ud83d\udc40",
+          "comments": 9,
+          "keyword": null,
+          "permalink": "https://www.instagram.com/reel/DhH9VPIo8w_/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:38.161803+00:00"
+      "fetched_at": "2026-12-31T11:52:15.600614+00:00"
     },
     {
       "username": "sanskarr.tiwari",
-      "followers": 70411,
-      "media_count": 948,
-      "followers_per_post": 74.27,
+      "followers": 70566,
+      "media_count": 953,
+      "followers_per_post": 74.05,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 43.75,
-      "median_views": 2512,
-      "median_likes": 25,
-      "median_comments": 1,
-      "engagement_rate_pct": 0.037,
-      "views_per_follower": 0.04,
-      "keyword_cta_rate": 0.56,
+      "cadence_per_week": 175.0,
+      "median_views": 136,
+      "median_likes": 0,
+      "median_comments": 0,
+      "engagement_rate_pct": 0.0,
+      "views_per_follower": 0.0,
+      "keyword_cta_rate": 0.96,
       "keywords": [
-        "BUILD",
+        "CLAUDE",
         "LINK",
-        "LINKEDIN",
         "RANK"
       ],
       "hook_patterns": {
-        "negative": 1,
-        "statement": 17,
-        "number": 6,
-        "question": 1
+        "statement": 24,
+        "negative": 1
       },
       "formats": {
-        "reel": 23,
-        "image": 1,
-        "carousel": 1
+        "reel": 25
       },
       "outlier_posts": [
         {
-          "hook": "Ahrefs and Semrush charge you every month for this.",
-          "views": 13008,
-          "comments": 27,
+          "hook": "If you let Claude run ads for your lab-grown diamond store, this is what the whole job looks like: one message.",
+          "views": 730,
+          "comments": 0,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/DhkrthysDGr/"
+        },
+        {
+          "hook": "I'm building CueEditio so you can schedule all your content just by chatting with Claude or ChatGPT.",
+          "views": 2073,
+          "comments": 6,
           "keyword": "LINK",
-          "permalink": "https://www.instagram.com/reel/DhcErSvOooV/"
+          "permalink": "https://www.instagram.com/reel/DhiMEX-hEMw/"
         },
         {
-          "hook": "Comment \"RANK\" and I'll send you the steps.",
-          "views": 20006,
-          "comments": 73,
-          "keyword": "RANK",
-          "permalink": "https://www.instagram.com/reel/DhaySZ1hZ0p/"
+          "hook": "If you let Claude run ads for your solar company, this is what the whole job looks like: one message.",
+          "views": 864,
+          "comments": 1,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/DhiG7Zqhwtn/"
         },
         {
-          "hook": "365 sites to launch your app on \ud83e\udd2f",
-          "views": 15071,
-          "comments": 202,
-          "keyword": "LINK",
-          "permalink": "https://www.instagram.com/reel/Dhadrg9h0JL/"
+          "hook": "If you let Claude run ads for your jewellery shop, this is what the whole job looks like: one message.",
+          "views": 675,
+          "comments": 2,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/Dhh1wFoICVQ/"
         },
         {
-          "hook": "Anthropic's new language Rattle is only a few days old, and people are already rebuilding big tools with it.",
-          "views": 10344,
+          "hook": "If you let Claude run ads for your barbershop, this is what the whole job looks like: one message.",
+          "views": 536,
+          "comments": 0,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/DhhtKs4Omq3/"
+        },
+        {
+          "hook": "If you let Claude run ads for your real estate project, this is what the whole job looks like: one message.",
+          "views": 481,
+          "comments": 0,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/Dhhklbghqh3/"
+        },
+        {
+          "hook": "Your Instagram posts can rank on Google. Most people never set them up for it.",
+          "views": 5873,
           "comments": 5,
-          "keyword": "LINK",
-          "permalink": "https://www.instagram.com/reel/DhW7FjpS3gb/"
+          "keyword": "RANK",
+          "permalink": "https://www.instagram.com/reel/DhhORZBq-0u/"
+        },
+        {
+          "hook": "The most important line in my bedtime prompt is \u201cDo not delete the failing test.\u201d \ud83d\ude02",
+          "views": 1431,
+          "comments": 0,
+          "keyword": null,
+          "permalink": "https://www.instagram.com/reel/Dhf73tVTjVM/"
         }
       ],
       "top_by_comments": [
         {
-          "hook": "365 sites to launch your app on \ud83e\udd2f",
-          "comments": 202,
+          "hook": "I'm building CueEditio so you can schedule all your content just by chatting with Claude or ChatGPT.",
+          "comments": 6,
           "keyword": "LINK",
-          "permalink": "https://www.instagram.com/reel/Dhadrg9h0JL/"
+          "permalink": "https://www.instagram.com/reel/DhiMEX-hEMw/"
         },
         {
-          "hook": "Comment \"RANK\" and I'll send you the steps.",
-          "comments": 73,
+          "hook": "Your Instagram posts can rank on Google. Most people never set them up for it.",
+          "comments": 5,
           "keyword": "RANK",
-          "permalink": "https://www.instagram.com/reel/DhaySZ1hZ0p/"
+          "permalink": "https://www.instagram.com/reel/DhhORZBq-0u/"
         },
         {
-          "hook": "6 Claude systems you can build this weekend \ud83d\udc47",
-          "comments": 51,
-          "keyword": "BUILD",
-          "permalink": "https://www.instagram.com/reel/DhS9CIYxnja/"
+          "hook": "If you let Claude run ads for your jewellery shop, this is what the whole job looks like: one message.",
+          "comments": 2,
+          "keyword": "CLAUDE",
+          "permalink": "https://www.instagram.com/reel/Dhh1wFoICVQ/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:39.978153+00:00"
+      "fetched_at": "2026-12-31T11:52:17.486970+00:00"
     },
     {
       "username": "makstudiohq",
-      "followers": 220,
-      "media_count": 30,
-      "followers_per_post": 7.33,
+      "followers": 224,
+      "media_count": 33,
+      "followers_per_post": 6.79,
       "low_posts_high_followers": false,
       "efficiency_outlier": false,
       "posts_sampled": 25,
-      "cadence_per_week": 7.95,
+      "cadence_per_week": 7.0,
       "median_views": 316.0,
       "median_likes": 6,
       "median_comments": 0,
-      "engagement_rate_pct": 2.727,
-      "views_per_follower": 1.44,
+      "engagement_rate_pct": 2.679,
+      "views_per_follower": 1.41,
       "keyword_cta_rate": 0.96,
       "keywords": [
         "AGENTS",
@@ -801,11 +823,11 @@
         "WINDOW"
       ],
       "hook_patterns": {
-        "number": 18,
-        "statement": 4,
-        "question": 1,
-        "how_why": 1,
-        "versus": 1
+        "statement": 5,
+        "versus": 2,
+        "question": 2,
+        "number": 15,
+        "how_why": 1
       },
       "formats": {
         "reel": 24,
@@ -814,28 +836,28 @@
       "outlier_posts": [
         {
           "hook": "9 data modeling concepts, explained in one picture each \ud83d\udc47",
-          "views": 3155,
+          "views": 3169,
           "comments": 18,
           "keyword": "CONCEPTS",
           "permalink": "https://www.instagram.com/reel/Dg-MrniukPy/"
         },
         {
           "hook": "9 Databricks commands you'll use every single day \ud83d\udc47",
-          "views": 4848,
+          "views": 4860,
           "comments": 37,
           "keyword": "DATABRICKS",
           "permalink": "https://www.instagram.com/reel/Dg7o1dgurAd/"
         },
         {
           "hook": "9 Spark tricks that'll always speed up your jobs \ud83d\udc47",
-          "views": 3227,
+          "views": 3238,
           "comments": 24,
           "keyword": "SPARK",
           "permalink": "https://www.instagram.com/reel/Dg5DjB5OIdG/"
         },
         {
           "hook": "15 lines of PySpark, then what Spark actually did with every row.",
-          "views": 2026,
+          "views": 2033,
           "comments": 9,
           "keyword": "SPARK",
           "permalink": "https://www.instagram.com/reel/Dg1rE8NuJPK/"
@@ -853,13 +875,6 @@
           "comments": 0,
           "keyword": "WINDOW",
           "permalink": "https://www.instagram.com/reel/DgkYYthudsD/"
-        },
-        {
-          "hook": "9 data engineering concepts, each in one picture.",
-          "views": 2263,
-          "comments": 0,
-          "keyword": "CONCEPTS",
-          "permalink": "https://www.instagram.com/reel/Dgj8P47OY-h/"
         }
       ],
       "top_by_comments": [
@@ -883,22 +898,22 @@
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:41.607080+00:00"
+      "fetched_at": "2026-12-31T11:52:20.058855+00:00"
     },
     {
       "username": "balasagar.webdesigner",
-      "followers": 11859,
-      "media_count": 141,
-      "followers_per_post": 84.11,
+      "followers": 12250,
+      "media_count": 153,
+      "followers_per_post": 80.07,
       "low_posts_high_followers": false,
       "efficiency_outlier": true,
       "posts_sampled": 25,
       "cadence_per_week": 12.5,
-      "median_views": 3168,
-      "median_likes": 31,
-      "median_comments": 66,
-      "engagement_rate_pct": 0.818,
-      "views_per_follower": 0.27,
+      "median_views": 3009,
+      "median_likes": 19,
+      "median_comments": 43,
+      "engagement_rate_pct": 0.506,
+      "views_per_follower": 0.25,
       "keyword_cta_rate": 1.0,
       "keywords": [
         "CARTOON",
@@ -906,19 +921,22 @@
         "GITHUB",
         "GUIDE",
         "JOB",
+        "LINKEDIN",
         "LO",
         "PDF",
         "SETUP",
+        "SKILL",
         "SOCIAL",
         "STACK",
         "STUDIO",
         "ULTRON",
-        "WAN"
+        "WAN",
+        "WIKI"
       ],
       "hook_patterns": {
-        "question": 9,
-        "statement": 7,
         "number": 8,
+        "statement": 10,
+        "question": 6,
         "negative": 1
       },
       "formats": {
@@ -927,74 +945,76 @@
       "outlier_posts": [
         {
           "hook": "Paata Android phone ammeyakandi! \ud83d\udcf1 Computer ki plug chesi, Claude ki link ivvandi, adi set up chestundi.",
-          "views": 22986,
-          "comments": 136,
+          "views": 43808,
+          "comments": 272,
           "keyword": "LO",
           "permalink": "https://www.instagram.com/reel/Dhdd8TpBfWa/"
         },
         {
+          "hook": "9 Paid Apps for Free GitHub Ones in Telugu",
+          "views": 10001,
+          "comments": 291,
+          "keyword": "GITHUB",
+          "permalink": "https://www.instagram.com/reel/DhSqMeGz_lt/"
+        },
+        {
           "hook": "Wan 2.2 Free Video AI Into Claude in Telugu",
-          "views": 40875,
-          "comments": 1952,
+          "views": 43556,
+          "comments": 2080,
           "keyword": "WAN",
           "permalink": "https://www.instagram.com/reel/DhQGYHQT7J4/"
         },
         {
           "hook": "Your Gemini Plan Hides a GPU Worth Lakhs in Telugu",
-          "views": 11414,
-          "comments": 249,
+          "views": 12459,
+          "comments": 273,
           "keyword": "PDF",
           "permalink": "https://www.instagram.com/reel/DhK9gBMTzX2/"
-        },
-        {
-          "hook": "Your File Explorer Is Slow? This Rusty Files App Is 17x Faster in Telugu",
-          "views": 12770,
-          "comments": 432,
-          "keyword": "PDF",
-          "permalink": "https://www.instagram.com/reel/Dg-Cww2zist/"
         }
       ],
       "top_by_comments": [
         {
           "hook": "Wan 2.2 Free Video AI Into Claude in Telugu",
-          "comments": 1952,
+          "comments": 2080,
           "keyword": "WAN",
           "permalink": "https://www.instagram.com/reel/DhQGYHQT7J4/"
         },
         {
-          "hook": "Your File Explorer Is Slow? This Rusty Files App Is 17x Faster in Telugu",
-          "comments": 432,
-          "keyword": "PDF",
-          "permalink": "https://www.instagram.com/reel/Dg-Cww2zist/"
+          "hook": "9 Paid Apps for Free GitHub Ones in Telugu",
+          "comments": 291,
+          "keyword": "GITHUB",
+          "permalink": "https://www.instagram.com/reel/DhSqMeGz_lt/"
         },
         {
-          "hook": "The Free AI That Hunts Jobs but Never Applies in Telugu",
-          "comments": 258,
-          "keyword": "JOB",
-          "permalink": "https://www.instagram.com/reel/DhNi7JnTR2c/"
+          "hook": "One folder, one line, one finished reel. This is the Claude setup nobody explains \ud83d\udc47",
+          "comments": 288,
+          "keyword": "SETUP",
+          "permalink": "https://www.instagram.com/reel/DhVOWSxztH_/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:44.688429+00:00"
+      "fetched_at": "2026-12-31T11:52:24.136747+00:00"
     },
     {
       "username": "elevatedecodes",
-      "followers": 17864,
-      "media_count": 45,
-      "followers_per_post": 396.98,
+      "followers": 19389,
+      "media_count": 47,
+      "followers_per_post": 412.53,
       "low_posts_high_followers": true,
       "efficiency_outlier": true,
       "posts_sampled": 25,
-      "cadence_per_week": 4.61,
-      "median_views": 9132,
-      "median_likes": 125,
-      "median_comments": 22,
-      "engagement_rate_pct": 0.823,
-      "views_per_follower": 0.51,
-      "keyword_cta_rate": 0.72,
+      "cadence_per_week": 4.49,
+      "median_views": 11915,
+      "median_likes": 126,
+      "median_comments": 26,
+      "engagement_rate_pct": 0.784,
+      "views_per_follower": 0.61,
+      "keyword_cta_rate": 0.76,
       "keywords": [
+        "AI",
         "CHATGPT",
         "DATA",
+        "EUROPE",
         "GITHUB",
         "GOOGLE",
         "JOBS",
@@ -1006,9 +1026,9 @@
         "STREAM"
       ],
       "hook_patterns": {
-        "statement": 8,
-        "number": 10,
-        "versus": 4,
+        "number": 12,
+        "statement": 7,
+        "versus": 3,
         "how_why": 1,
         "question": 2
       },
@@ -1017,70 +1037,70 @@
       },
       "outlier_posts": [
         {
+          "hook": "Comment \u201cEUROPE\u201d and I\u2019ll DM you all 33 job portals! \ud83c\uddea\ud83c\uddfa",
+          "views": 340439,
+          "comments": 2965,
+          "keyword": "EUROPE",
+          "permalink": "https://www.instagram.com/reel/DhjA7qcSyUm/"
+        },
+        {
           "hook": "Comment \u201cSQL\u201d and I\u2019ll DM you both free course links. \ud83d\ude80",
-          "views": 41300,
-          "comments": 149,
+          "views": 42513,
+          "comments": 172,
           "keyword": "SQL",
           "permalink": "https://www.instagram.com/reel/DhGjbyWStWz/"
         },
         {
           "hook": "Comment \u201cGOOGLE\u201d and I\u2019ll DM you Google\u2019s free 21-video course to build and deploy production-ready AI agents in just 2 hours! \ud83d\ude80",
-          "views": 230674,
-          "comments": 3879,
+          "views": 235175,
+          "comments": 4172,
           "keyword": "GOOGLE",
           "permalink": "https://www.instagram.com/reel/Dg-76c2yJMj/"
         },
         {
           "hook": "Comment \"DATA\" and I\u2019ll send you all 20 free video tutorials! \ud83d\ude80",
-          "views": 69161,
-          "comments": 575,
+          "views": 70290,
+          "comments": 592,
           "keyword": "DATA",
           "permalink": "https://www.instagram.com/reel/Dg5PjtRywJd/"
         },
         {
           "hook": "TCP vs UDP : Explained",
-          "views": 64843,
+          "views": 65970,
           "comments": 0,
           "keyword": null,
           "permalink": "https://www.instagram.com/reel/Dgsm9Ovyk8O/"
         },
         {
           "hook": "Comment \u201cData\u201d and I\u2019ll send you the complete Data Engineering roadmap with all 60 YouTube links, in learning order \ud83d\udce9",
-          "views": 101202,
-          "comments": 517,
+          "views": 101584,
+          "comments": 524,
           "keyword": "DATA",
           "permalink": "https://www.instagram.com/reel/Dga39SOzpPJ/"
-        },
-        {
-          "hook": "Topic : Data Pipeline Explained ",
-          "views": 100666,
-          "comments": 2,
-          "keyword": null,
-          "permalink": "https://www.instagram.com/reel/Df5YKvlRCkO/"
         }
       ],
       "top_by_comments": [
         {
           "hook": "Comment \u201cGOOGLE\u201d and I\u2019ll DM you Google\u2019s free 21-video course to build and deploy production-ready AI agents in just 2 hours! \ud83d\ude80",
-          "comments": 3879,
+          "comments": 4172,
           "keyword": "GOOGLE",
           "permalink": "https://www.instagram.com/reel/Dg-76c2yJMj/"
         },
         {
-          "hook": "Comment \"DATA\" and I\u2019ll send you all 20 free video tutorials! \ud83d\ude80",
-          "comments": 575,
-          "keyword": "DATA",
-          "permalink": "https://www.instagram.com/reel/Dg5PjtRywJd/"
+          "hook": "Comment \u201cEUROPE\u201d and I\u2019ll DM you all 33 job portals! \ud83c\uddea\ud83c\uddfa",
+          "comments": 2965,
+          "keyword": "EUROPE",
+          "permalink": "https://www.instagram.com/reel/DhjA7qcSyUm/"
         },
         {
-          "hook": "Comment \u201cData\u201d and I\u2019ll send you the complete Data Engineering roadmap with all 60 YouTube links, in learning order \ud83d\udce9",
-          "comments": 517,
+          "hook": "Comment \"DATA\" and I\u2019ll send you all 20 free video tutorials! \ud83d\ude80",
+          "comments": 592,
           "keyword": "DATA",
-          "permalink": "https://www.instagram.com/reel/Dga39SOzpPJ/"
+          "permalink": "https://www.instagram.com/reel/Dg5PjtRywJd/"
         }
       ],
       "source": "meta_business_discovery",
-      "fetched_at": "2026-12-28T04:57:46.655915+00:00"
+      "fetched_at": "2026-12-31T11:52:26.234693+00:00"
     }
   ],
   "errors": [
@@ -1090,9 +1110,9 @@
     }
   ],
   "own": {
-    "records": 60,
+    "records": 64,
     "followers": null,
-    "median_views": 122.0,
+    "median_views": 121.0,
     "median_skip_rate": 89.7,
     "median_comments": 0,
     "median_saves": 1.0,
