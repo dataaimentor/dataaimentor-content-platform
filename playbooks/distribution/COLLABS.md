@@ -10,7 +10,7 @@ If he ever picks a partner, what makes a collab work (from the collabs skill in 
 - Pitch the next rung only once we have one reel with clearly above-median views to show.
 
 <!-- collab-targets:start -->
-Updated 2026-12-30 from the competitor snapshot; we have about 0 followers.
+Updated 2026-12-31 from the competitor snapshot; we have about 0 followers.
 
 **Pitch now (up to 5x our size)**
 - @makstudiohq: 220 followers, engagement 2.727%, median views 316
