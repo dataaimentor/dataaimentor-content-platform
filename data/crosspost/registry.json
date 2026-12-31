@@ -215,5 +215,24 @@
       "can_pin_via_api": false,
       "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
     }
+  },
+  "reel-2026-12-31-acid-vs-base-for-analytics-workloads:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2026-12-31-acid-vs-base-for-analytics-workloads:threads": {
+    "status": "published",
+    "id": "18084715823726297",
+    "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
+    "keyword": "ACID",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-acid.pdf",
+    "pinned_comment": {
+      "status": "failed",
+      "error": "HTTP 400 code=24 subcode=4279009: The requested resource does not exist",
+      "pin_status": "manual_required"
+    }
   }
 }
