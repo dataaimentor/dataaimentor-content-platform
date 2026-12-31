@@ -59,6 +59,12 @@
       "slot": "13",
       "media_id": "18140120804498474",
       "story_id": "17896591827458196"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "13",
+      "media_id": "17962944516336500",
+      "story_id": "18102644720694041"
     }
   ],
   "guards": {
@@ -71,7 +77,8 @@
     "2026-12-29:story:21": "18380514532245754",
     "2026-12-30:story:13": "18162058543535224",
     "2026-12-30:story:21": "17922979749264654",
-    "2026-12-31:story:13": "17896591827458196"
+    "2026-12-31:story:13": "17896591827458196",
+    "2027-01-01:story:13": "18102644720694041"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -101,14 +108,6 @@
     "2026-12-31:story:21": {
       "media_id": "17962944516336500",
       "image": "output/stories/2026-12-31-21.jpg",
-      "permalink": "https://www.instagram.com/reel/DhakQOgSFt4/",
-      "hook": "Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.",
-      "keyword": "NULL2",
-      "score": 2.0
-    },
-    "2027-01-01:story:13": {
-      "media_id": "17962944516336500",
-      "image": "output/stories/2027-01-01-13.jpg",
       "permalink": "https://www.instagram.com/reel/DhakQOgSFt4/",
       "hook": "Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.",
       "keyword": "NULL2",
