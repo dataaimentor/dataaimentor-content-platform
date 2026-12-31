@@ -1047,6 +1047,46 @@
       "learning_objective": "Explain Agentic workflow, explained with through its inputs, state and outputs, and name the edge case to test first.",
       "concept_fingerprint": "28f44e495e17ffa3",
       "recorded_at": "2026-12-30T20:55:44.703701+00:00"
+    },
+    {
+      "content_id": "cnt-978214f002",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+      "concept_fingerprint": "66327d09528324bf",
+      "recorded_at": "2026-12-31T20:52:44.839958+00:00"
+    },
+    {
+      "content_id": "cnt-fdaf95c0d6",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "learning_objective": "Understand how an API works by mapping its components to a familiar restaurant waiter interaction.",
+      "concept_fingerprint": "64a4dbfb85c279f3",
+      "recorded_at": "2026-12-31T20:57:05.848039+00:00"
+    },
+    {
+      "content_id": "cnt-a62383b18b",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "learning_objective": "To understand the role of an API as an intermediary (waiter) that facilitates communication between a client and a server.",
+      "concept_fingerprint": "f1c43ba9f302e2a3",
+      "recorded_at": "2026-12-31T21:02:04.048198+00:00"
+    },
+    {
+      "content_id": "cnt-036d4f80b2",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+      "concept_fingerprint": "10c472cb4f540651",
+      "recorded_at": "2026-12-31T21:06:19.468262+00:00"
+    },
+    {
+      "content_id": "cnt-42826a5b8e",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "learning_objective": "To understand how an API acts as an intermediary waiter to facilitate communication and data exchange between a client and a server.",
+      "concept_fingerprint": "6bdf462b2bff38f3",
+      "recorded_at": "2026-12-31T21:11:08.534364+00:00"
     }
   ],
   "version": "1.0"

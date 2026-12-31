@@ -7935,6 +7935,186 @@
       "created_at": "2026-12-30T20:55:44.703701+00:00",
       "updated_at": "2026-12-30T20:55:44.703701+00:00",
       "published_at": null
+    },
+    {
+      "content_id": "cnt-978214f002",
+      "content_title": "API, explained with a restaurant waiter",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+      "concept_fingerprint": "66327d09528324bf",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "MDN Web Docs: What is an API?",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+          "checked_at": "2026-12-31"
+        },
+        {
+          "title": "REST API Tutorial: Restaurant Analogy",
+          "url": "https://restfulapi.net/rest-api-design-tutorial-with-example/",
+          "checked_at": "2026-12-31"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-31T20:52:44.839958+00:00",
+      "updated_at": "2026-12-31T20:52:44.839958+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-fdaf95c0d6",
+      "content_title": "API, explained with a restaurant waiter",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Understand how an API works by mapping its components to a familiar restaurant waiter interaction.",
+      "concept_fingerprint": "64a4dbfb85c279f3",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "MDN Web Docs - What is an API?",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+          "checked_at": "2026-12-31"
+        },
+        {
+          "title": "REST API Tutorial - RESTful Concepts",
+          "url": "https://restfulapi.net/",
+          "checked_at": "2026-12-31"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-31T20:57:05.848039+00:00",
+      "updated_at": "2026-12-31T20:57:05.848039+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-a62383b18b",
+      "content_title": "API, explained with a restaurant waiter",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "To understand the role of an API as an intermediary (waiter) that facilitates communication between a client and a server.",
+      "concept_fingerprint": "f1c43ba9f302e2a3",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "API",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+          "checked_at": "2026-12-31"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-31T21:02:04.048198+00:00",
+      "updated_at": "2026-12-31T21:02:04.048198+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-036d4f80b2",
+      "content_title": "API, explained with a restaurant waiter",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+      "concept_fingerprint": "10c472cb4f540651",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "MDN Web Docs - What is an API?",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+          "checked_at": "2026-12-31"
+        },
+        {
+          "title": "REST API Tutorial - RESTful Concepts",
+          "url": "https://restfulapi.net/",
+          "checked_at": "2026-12-31"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-31T21:06:19.468262+00:00",
+      "updated_at": "2026-12-31T21:06:19.468262+00:00",
+      "published_at": null
+    },
+    {
+      "content_id": "cnt-42826a5b8e",
+      "content_title": "API, explained with a restaurant waiter",
+      "topic": "API, explained with a restaurant waiter",
+      "category": "Data Engineering",
+      "pillar": "Data Engineering",
+      "format": "reel",
+      "content_format": "reel",
+      "difficulty": "beginner",
+      "learning_objective": "To understand how an API acts as an intermediary waiter to facilitate communication and data exchange between a client and a server.",
+      "concept_fingerprint": "6bdf462b2bff38f3",
+      "status": "researched",
+      "sources": [
+        {
+          "title": "OpenAPI Specification 3.0.0",
+          "url": "https://spec.openapis.org/oas/v3.0.0",
+          "checked_at": "2026-12-31"
+        }
+      ],
+      "qa_score": null,
+      "qa_history": [],
+      "assets": {},
+      "instagram_media_id": null,
+      "associated_guide_id": null,
+      "associated_pdf_filename": null,
+      "associated_pdf_path": null,
+      "associated_pdf_url": null,
+      "lead_magnet_enabled": false,
+      "comment_trigger_enabled": false,
+      "created_at": "2026-12-31T21:11:08.534364+00:00",
+      "updated_at": "2026-12-31T21:11:08.534364+00:00",
+      "published_at": null
     }
   ],
   "version": "1.0"

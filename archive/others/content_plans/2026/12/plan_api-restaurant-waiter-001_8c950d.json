@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_api-restaurant-waiter-001_8c950d",
+  "topic": "API, explained with a restaurant waiter",
+  "brief_id": "api-restaurant-waiter-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_explainer",
+    "hook": "Waiter, where's my JSON?",
+    "target_audience": "Beginner data engineers and analysts learning API basics",
+    "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "pdf_cheat_sheet"
+    ],
+    "rework_rationale": "No QA feedback supplied; hook uses the next question pattern in a story_open frame and avoids banned statement/number openings.",
+    "hook_type": "story_open",
+    "lead_magnet_keyword": "API",
+    "motion_cards": [
+      {
+        "title": "Use GET to read data",
+        "body": "GET fetches data, like asking the waiter for the menu.",
+        "terminal_lines": [
+          "curl https://api.example.com/v1/customers"
+        ]
+      },
+      {
+        "title": "POST sends new orders",
+        "body": "POST creates data, like ordering food for the kitchen.",
+        "terminal_lines": [
+          "curl -X POST https://api.example.com/orders"
+        ]
+      },
+      {
+        "title": "Read status codes first",
+        "body": "200 means served; 404 means the kitchen lost your order.",
+        "terminal_lines": [
+          "curl -I https://api.example.com/menu"
+        ]
+      }
+    ]
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

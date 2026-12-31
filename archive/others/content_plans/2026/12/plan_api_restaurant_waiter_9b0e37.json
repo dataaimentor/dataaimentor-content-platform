@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_api_restaurant_waiter_9b0e37",
+  "topic": "API, explained with a restaurant waiter",
+  "brief_id": "api_restaurant_waiter",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "waiter_analogy_explainer",
+    "hook": "Who brings your food to the table?",
+    "hook_type": "story_open",
+    "target_audience": "Beginner data engineers and analysts",
+    "learning_objective": "Understand an API as a client-server intermediary using the restaurant waiter analogy",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "keyword_pdf"
+    ],
+    "rework_rationale": "No QA feedback supplied; plan uses a question hook per current pattern and avoids killed number/statement openings.",
+    "motion_cards": [
+      {
+        "title": "Add timeout to requests",
+        "body": "Hang forever without a timeout; set one on every client call.",
+        "terminal_lines": [
+          "curl --max-time 10 https://api.example.com/data"
+        ]
+      },
+      {
+        "title": "Validate JSON schema",
+        "body": "Bad payloads break pipelines; validate structure before loading to warehouse.",
+        "terminal_lines": [
+          "python -m json.tool response.json"
+        ]
+      },
+      {
+        "title": "Handle 429 rate limits",
+        "body": "Respect retry-after headers or your IP gets blocked by the server.",
+        "terminal_lines": [
+          "curl -s -o /dev/null -w \"%{http_code}\" localhost:8080"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "API"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

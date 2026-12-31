@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_api-restaurant-waiter-001_2dbba7",
+  "topic": "API, explained with a restaurant waiter",
+  "brief_id": "api-restaurant-waiter-001",
+  "strategy": {
+    "recommended_format": "9:16 vertical reel, 20–35 seconds, one analogy beat per scene",
+    "archetype": "Waiter-as-API analogy explainer",
+    "hook": "Waiter dropped the order—API down?",
+    "hook_type": "story_open",
+    "target_audience": "Beginner data engineers and analysts who call APIs but have never designed one",
+    "learning_objective": "Map API request, endpoint, response, and status code to a waiter taking an order, delivering food, and returning a check so the concept is intuitive before writing code.",
+    "companion_formats": [
+      "LinkedIn carousel: waiter-to-API component map",
+      "Notion cheat sheet: HTTP methods as menu actions",
+      "DuckDB JSON API read demo"
+    ],
+    "rework_rationale": "No QA feedback supplied; original strategy retained with question-led story hook per current analytics.",
+    "motion_cards": [
+      {
+        "title": "Missing endpoint",
+        "body": "Waiter without a table equals API without a route; request goes nowhere.",
+        "terminal_lines": [
+          "curl -i https://api.example.com/orders"
+        ]
+      },
+      {
+        "title": "Wrong HTTP method",
+        "body": "Using DELETE to order a burger confuses the kitchen like a bad API call.",
+        "terminal_lines": [
+          "curl -X POST -d '{\"item\":\"burger\"}' /api/order"
+        ]
+      },
+      {
+        "title": "No response code",
+        "body": "Waiter never returns; your app hangs waiting for JSON that never arrives.",
+        "terminal_lines": [
+          "curl -s -o /dev/null -w \"%{http_code}\" /api/health"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "ENDPOINT"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

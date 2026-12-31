@@ -1,0 +1,75 @@
+{
+  "plan_id": "plan_api-restaurant-waiter-001_50711e",
+  "topic": "API, explained with a restaurant waiter",
+  "brief_id": "api-restaurant-waiter-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "concept_analogy",
+    "hook": "I thought waiters cooked the food",
+    "target_audience": "beginner data engineers",
+    "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "thread"
+    ],
+    "rework_rationale": "No QA feedback supplied; hook uses the blunt_confession template, stays under 8 words, excludes the lead keyword, and defers the API reveal to seconds 2–3.",
+    "motion_cards": [
+      {
+        "title": "Fix 1: Hardcoded URLs",
+        "body": "Move endpoints to env vars, not source code.",
+        "terminal_lines": [
+          "export API_BASE=\"https://api.internal/v1\"",
+          "curl -s \"$API_BASE/users\""
+        ]
+      },
+      {
+        "title": "Fix 2: Ignore status codes",
+        "body": "Check HTTP status before parsing any JSON body.",
+        "terminal_lines": [
+          "curl -s -o /dev/null -w \"%{http_code}\" \"$URL\"",
+          "test \"$CODE\" = \"200\" || exit 1"
+        ]
+      },
+      {
+        "title": "Fix 3: No timeout set",
+        "body": "Add --max-time so hung calls fail fast.",
+        "terminal_lines": [
+          "curl --max-time 10 -s \"$URL\"",
+          "export REQUEST_TIMEOUT=10"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "API",
+    "hook_type": "blunt_confession"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

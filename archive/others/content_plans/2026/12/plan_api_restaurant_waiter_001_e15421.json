@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_api_restaurant_waiter_001_e15421",
+  "topic": "API, explained with a restaurant waiter",
+  "brief_id": "api_restaurant_waiter_001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_explainer",
+    "hook": "Who let the waiter near your data?",
+    "target_audience": "Beginner data engineers and analytics engineers learning API basics",
+    "learning_objective": "Understand an API as a waiter that carries client requests to a server and returns responses, visualizing the request-response flow.",
+    "companion_formats": [
+      "PDF cheat sheet",
+      "Instagram carousel",
+      "LinkedIn article"
+    ],
+    "rework_rationale": "No QA feedback supplied; using story_open question hook per current analytics, avoiding killed number/statement patterns, and keeping the lead magnet keyword out of the opening line.",
+    "motion_cards": [
+      {
+        "title": "Call the endpoint",
+        "body": "The client asks the API for data, like a diner ordering from a menu.",
+        "terminal_lines": [
+          "curl https://api.example.com/v1/users"
+        ]
+      },
+      {
+        "title": "Waiter fetches from kitchen",
+        "body": "The API talks to the server or database and brings back the result.",
+        "terminal_lines": [
+          "curl -s https://api.example.com/v1/users"
+        ]
+      },
+      {
+        "title": "Serve the response",
+        "body": "The app displays the JSON data to the user, just like food at the table.",
+        "terminal_lines": [
+          "curl https://api.example.com/v1/users | jq '.'"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "API",
+    "hook_type": "story_open"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

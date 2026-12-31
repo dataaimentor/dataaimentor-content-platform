@@ -24989,6 +24989,797 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-b8d1d33a6d16",
+      "idempotency_key": "research_agent:research_topic:a01481bc",
+      "created_at": "2026-12-31T20:48:19.445028+00:00",
+      "updated_at": "2026-12-31T20:49:22.483187+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "api-restaurant-waiter-001",
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering",
+        "target_audience": "Junior data engineers, analysts, and developers new to API concepts",
+        "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "api",
+          "explained",
+          "restaurant",
+          "waiter",
+          "request",
+          "response",
+          "endpoint",
+          "client",
+          "server"
+        ],
+        "technical_explanation": "An API (Application Programming Interface) is a set of rules that allows one software application to interact with another. The restaurant waiter analogy makes this concrete: the customer (client) reads a menu (documentation) and places an order (request) with the waiter (API). The waiter takes the order to the kitchen (server), which prepares the dish (processes the request) and returns the plated meal (response) to the customer via the waiter. In this mapping, the menu corresponds to the API's endpoint definitions and expected parameters, the order is the HTTP request with method, headers, and payload, the kitchen is the backend logic and database, and the meal is the structured data (usually JSON) returned in the HTTP response. The waiter also handles errors — if the kitchen is out of an ingredient, the waiter communicates that back (HTTP error codes). This analogy covers the full request–response cycle, authentication (the waiter checking a reservation), rate limiting (kitchen capacity), and versioning (menu revisions).",
+        "practical_example": {
+          "language": "python",
+          "code": "import requests\n\n# Customer places an order via the API (waiter)\nresponse = requests.get(\n    'https://api.example.com/menu/items/42',\n    headers={'Authorization': 'Bearer YOUR_TOKEN'}\n)\n\n# Waiter delivers the response\nif response.status_code == 200:\n    dish = response.json()\n    print(f\"Enjoy your {dish['name']}!\")\nelse:\n    print(f\"Sorry, the kitchen returned an error: {response.status_code}\")",
+          "explanation": "This snippet shows a client making an HTTP GET request to an API endpoint (the menu item), including an authentication header (reservation check). The response is parsed as JSON (the plated dish) on success, or an error status is handled (kitchen issue)."
+        },
+        "common_mistakes": [
+          "Treating the API as the database itself rather than the interface to it.",
+          "Assuming the waiter (API) decides what the kitchen (server) can cook; the API only relays requests and responses.",
+          "Ignoring error handling — not checking HTTP status codes before using the response data."
+        ],
+        "official_references": [
+          {
+            "title": "MDN Web Docs: What is an API?",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+            "checked_at": "2026-12-31"
+          },
+          {
+            "title": "REST API Tutorial: Restaurant Analogy",
+            "url": "https://restfulapi.net/rest-api-design-tutorial-with-example/",
+            "checked_at": "2026-12-31"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a universally understood restaurant scenario to demystify the abstract client–server contract, making the request–response cycle, authentication, and error handling memorable for data engineering newcomers.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-31"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-7f9a8250711e",
+      "idempotency_key": "content_strategy_agent:plan_content:ffdd9fad",
+      "created_at": "2026-12-31T20:49:22.509800+00:00",
+      "updated_at": "2026-12-31T20:52:44.812468+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "api-restaurant-waiter-001",
+          "topic": "API, explained with a restaurant waiter",
+          "category": "Data Engineering",
+          "target_audience": "Junior data engineers, analysts, and developers new to API concepts",
+          "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "api",
+            "explained",
+            "restaurant",
+            "waiter",
+            "request",
+            "response",
+            "endpoint",
+            "client",
+            "server"
+          ],
+          "technical_explanation": "An API (Application Programming Interface) is a set of rules that allows one software application to interact with another. The restaurant waiter analogy makes this concrete: the customer (client) reads a menu (documentation) and places an order (request) with the waiter (API). The waiter takes the order to the kitchen (server), which prepares the dish (processes the request) and returns the plated meal (response) to the customer via the waiter. In this mapping, the menu corresponds to the API's endpoint definitions and expected parameters, the order is the HTTP request with method, headers, and payload, the kitchen is the backend logic and database, and the meal is the structured data (usually JSON) returned in the HTTP response. The waiter also handles errors — if the kitchen is out of an ingredient, the waiter communicates that back (HTTP error codes). This analogy covers the full request–response cycle, authentication (the waiter checking a reservation), rate limiting (kitchen capacity), and versioning (menu revisions).",
+          "practical_example": {
+            "language": "python",
+            "code": "import requests\n\n# Customer places an order via the API (waiter)\nresponse = requests.get(\n    'https://api.example.com/menu/items/42',\n    headers={'Authorization': 'Bearer YOUR_TOKEN'}\n)\n\n# Waiter delivers the response\nif response.status_code == 200:\n    dish = response.json()\n    print(f\"Enjoy your {dish['name']}!\")\nelse:\n    print(f\"Sorry, the kitchen returned an error: {response.status_code}\")",
+            "explanation": "This snippet shows a client making an HTTP GET request to an API endpoint (the menu item), including an authentication header (reservation check). The response is parsed as JSON (the plated dish) on success, or an error status is handled (kitchen issue)."
+          },
+          "common_mistakes": [
+            "Treating the API as the database itself rather than the interface to it.",
+            "Assuming the waiter (API) decides what the kitchen (server) can cook; the API only relays requests and responses.",
+            "Ignoring error handling — not checking HTTP status codes before using the response data."
+          ],
+          "official_references": [
+            {
+              "title": "MDN Web Docs: What is an API?",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+              "checked_at": "2026-12-31"
+            },
+            {
+              "title": "REST API Tutorial: Restaurant Analogy",
+              "url": "https://restfulapi.net/rest-api-design-tutorial-with-example/",
+              "checked_at": "2026-12-31"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a universally understood restaurant scenario to demystify the abstract client–server contract, making the request–response cycle, authentication, and error handling memorable for data engineering newcomers.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-31"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "concept_analogy",
+        "hook": "I thought waiters cooked the food",
+        "target_audience": "beginner data engineers",
+        "learning_objective": "Understand what an API is and how it works by mapping its components to a familiar restaurant interaction.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "thread"
+        ],
+        "rework_rationale": "No QA feedback supplied; hook uses the blunt_confession template, stays under 8 words, excludes the lead keyword, and defers the API reveal to seconds 2–3.",
+        "motion_cards": [
+          {
+            "title": "Fix 1: Hardcoded URLs",
+            "body": "Move endpoints to env vars, not source code.",
+            "terminal_lines": [
+              "export API_BASE=\"https://api.internal/v1\"",
+              "curl -s \"$API_BASE/users\""
+            ]
+          },
+          {
+            "title": "Fix 2: Ignore status codes",
+            "body": "Check HTTP status before parsing any JSON body.",
+            "terminal_lines": [
+              "curl -s -o /dev/null -w \"%{http_code}\" \"$URL\"",
+              "test \"$CODE\" = \"200\" || exit 1"
+            ]
+          },
+          {
+            "title": "Fix 3: No timeout set",
+            "body": "Add --max-time so hung calls fail fast.",
+            "terminal_lines": [
+              "curl --max-time 10 -s \"$URL\"",
+              "export REQUEST_TIMEOUT=10"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "API",
+        "hook_type": "blunt_confession"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-da8d14f9dd0c",
+      "idempotency_key": "research_agent:research_topic:891c8d55",
+      "created_at": "2026-12-31T20:52:44.947717+00:00",
+      "updated_at": "2026-12-31T20:53:51.613878+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "api-restaurant-waiter-001",
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers, analysts, and developers new to API concepts",
+        "learning_objective": "Understand how an API works by mapping its components to a familiar restaurant waiter interaction.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "api",
+          "explained",
+          "restaurant",
+          "waiter",
+          "request-response cycle",
+          "endpoints"
+        ],
+        "technical_explanation": "An api acts like a waiter in a restaurant: the customer (client) gives an order (request) to the waiter (api), the waiter takes it to the kitchen (server), the kitchen prepares the dish (processes the request), and the waiter brings back the food (response). This analogy explains the request-response cycle, endpoints as menu items, parameters as customizations, and status codes as the waiter confirming or reporting issues. The api abstracts the kitchen's complexity, just as a waiter shields the customer from cooking details.",
+        "practical_example": {
+          "language": "python",
+          "code": "import requests\n\n# Call a public API endpoint (like a menu item)\nresponse = requests.get('https://api.github.com/users/octocat')\n\n# Check the status code (waiter's confirmation)\nif response.status_code == 200:\n    data = response.json()\n    print(f\"User: {data['login']}, Public repos: {data['public_repos']}\")\nelse:\n    print(f\"Error: {response.status_code}\")",
+          "explanation": "This snippet shows a client making a GET request to an API endpoint, handling the response status code, and parsing JSON data — mirroring the waiter bringing back the ordered dish or an error message."
+        },
+        "common_mistakes": [
+          "Treating the API as the database itself rather than the intermediary",
+          "Ignoring HTTP status codes and error handling",
+          "Hardcoding API keys or secrets in client-side code"
+        ],
+        "official_references": [
+          {
+            "title": "MDN Web Docs - What is an API?",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+            "checked_at": "2026-12-31"
+          },
+          {
+            "title": "REST API Tutorial - RESTful Concepts",
+            "url": "https://restfulapi.net/",
+            "checked_at": "2026-12-31"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses the universally understood restaurant waiter analogy to make abstract API mechanics concrete for beginners, linking each technical term to a familiar role.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-31"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-6e0e642dbba7",
+      "idempotency_key": "content_strategy_agent:plan_content:96305481",
+      "created_at": "2026-12-31T20:53:51.640271+00:00",
+      "updated_at": "2026-12-31T20:57:05.820701+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "api-restaurant-waiter-001",
+          "topic": "API, explained with a restaurant waiter",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers, analysts, and developers new to API concepts",
+          "learning_objective": "Understand how an API works by mapping its components to a familiar restaurant waiter interaction.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "api",
+            "explained",
+            "restaurant",
+            "waiter",
+            "request-response cycle",
+            "endpoints"
+          ],
+          "technical_explanation": "An api acts like a waiter in a restaurant: the customer (client) gives an order (request) to the waiter (api), the waiter takes it to the kitchen (server), the kitchen prepares the dish (processes the request), and the waiter brings back the food (response). This analogy explains the request-response cycle, endpoints as menu items, parameters as customizations, and status codes as the waiter confirming or reporting issues. The api abstracts the kitchen's complexity, just as a waiter shields the customer from cooking details.",
+          "practical_example": {
+            "language": "python",
+            "code": "import requests\n\n# Call a public API endpoint (like a menu item)\nresponse = requests.get('https://api.github.com/users/octocat')\n\n# Check the status code (waiter's confirmation)\nif response.status_code == 200:\n    data = response.json()\n    print(f\"User: {data['login']}, Public repos: {data['public_repos']}\")\nelse:\n    print(f\"Error: {response.status_code}\")",
+            "explanation": "This snippet shows a client making a GET request to an API endpoint, handling the response status code, and parsing JSON data — mirroring the waiter bringing back the ordered dish or an error message."
+          },
+          "common_mistakes": [
+            "Treating the API as the database itself rather than the intermediary",
+            "Ignoring HTTP status codes and error handling",
+            "Hardcoding API keys or secrets in client-side code"
+          ],
+          "official_references": [
+            {
+              "title": "MDN Web Docs - What is an API?",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+              "checked_at": "2026-12-31"
+            },
+            {
+              "title": "REST API Tutorial - RESTful Concepts",
+              "url": "https://restfulapi.net/",
+              "checked_at": "2026-12-31"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses the universally understood restaurant waiter analogy to make abstract API mechanics concrete for beginners, linking each technical term to a familiar role.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-31"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "9:16 vertical reel, 20–35 seconds, one analogy beat per scene",
+        "archetype": "Waiter-as-API analogy explainer",
+        "hook": "Waiter dropped the order—API down?",
+        "hook_type": "story_open",
+        "target_audience": "Beginner data engineers and analysts who call APIs but have never designed one",
+        "learning_objective": "Map API request, endpoint, response, and status code to a waiter taking an order, delivering food, and returning a check so the concept is intuitive before writing code.",
+        "companion_formats": [
+          "LinkedIn carousel: waiter-to-API component map",
+          "Notion cheat sheet: HTTP methods as menu actions",
+          "DuckDB JSON API read demo"
+        ],
+        "rework_rationale": "No QA feedback supplied; original strategy retained with question-led story hook per current analytics.",
+        "motion_cards": [
+          {
+            "title": "Missing endpoint",
+            "body": "Waiter without a table equals API without a route; request goes nowhere.",
+            "terminal_lines": [
+              "curl -i https://api.example.com/orders"
+            ]
+          },
+          {
+            "title": "Wrong HTTP method",
+            "body": "Using DELETE to order a burger confuses the kitchen like a bad API call.",
+            "terminal_lines": [
+              "curl -X POST -d '{\"item\":\"burger\"}' /api/order"
+            ]
+          },
+          {
+            "title": "No response code",
+            "body": "Waiter never returns; your app hangs waiting for JSON that never arrives.",
+            "terminal_lines": [
+              "curl -s -o /dev/null -w \"%{http_code}\" /api/health"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "ENDPOINT"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-aba5d995f61a",
+      "idempotency_key": "research_agent:research_topic:6edd431f",
+      "created_at": "2026-12-31T20:57:05.911134+00:00",
+      "updated_at": "2026-12-31T20:58:30.866205+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "api_restaurant_waiter_001",
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering",
+        "target_audience": "Beginners in data engineering or software development who need a conceptual understanding of APIs.",
+        "learning_objective": "To understand the role of an API as an intermediary (waiter) that facilitates communication between a client and a server.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "The waiter acts as an API",
+          "The customer is the client",
+          "The kitchen is the server",
+          "The menu is the documentation"
+        ],
+        "technical_explanation": "An API, explained with a restaurant waiter, is a set of rules that allows one software application to communicate with another. Just as a waiter takes an order from a customer and brings it to the kitchen, an API takes a request from a client and sends it to a server. The waiter ensures the order is correct and brings the food back to the customer, just as the API returns the data requested.",
+        "practical_example": {
+          "language": "python",
+          "code": "import requests\n\n# The client (customer) sends a request\nresponse = requests.get('https://api.github.com')\n\n# The API (waiter) returns the data (food)\nprint(f\"Status Code: {response.status_code}\")",
+          "explanation": "This Python script represents the customer. It sends a request to GitHub's API (the waiter) to get data, and receives a status code (the food) back."
+        },
+        "common_mistakes": [
+          "Confusing the API with the server itself",
+          "Assuming the API is the data source"
+        ],
+        "official_references": [
+          {
+            "title": "API",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+            "checked_at": "2026-12-31"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "guide"
+        ],
+        "differentiation": "Using the waiter analogy makes the abstract concept of a 'middleman' interface concrete and relatable for beginners.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-31"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-398f60e15421",
+      "idempotency_key": "content_strategy_agent:plan_content:df3111b6",
+      "created_at": "2026-12-31T20:58:30.896282+00:00",
+      "updated_at": "2026-12-31T21:02:04.004261+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "api_restaurant_waiter_001",
+          "topic": "API, explained with a restaurant waiter",
+          "category": "Data Engineering",
+          "target_audience": "Beginners in data engineering or software development who need a conceptual understanding of APIs.",
+          "learning_objective": "To understand the role of an API as an intermediary (waiter) that facilitates communication between a client and a server.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "The waiter acts as an API",
+            "The customer is the client",
+            "The kitchen is the server",
+            "The menu is the documentation"
+          ],
+          "technical_explanation": "An API, explained with a restaurant waiter, is a set of rules that allows one software application to communicate with another. Just as a waiter takes an order from a customer and brings it to the kitchen, an API takes a request from a client and sends it to a server. The waiter ensures the order is correct and brings the food back to the customer, just as the API returns the data requested.",
+          "practical_example": {
+            "language": "python",
+            "code": "import requests\n\n# The client (customer) sends a request\nresponse = requests.get('https://api.github.com')\n\n# The API (waiter) returns the data (food)\nprint(f\"Status Code: {response.status_code}\")",
+            "explanation": "This Python script represents the customer. It sends a request to GitHub's API (the waiter) to get data, and receives a status code (the food) back."
+          },
+          "common_mistakes": [
+            "Confusing the API with the server itself",
+            "Assuming the API is the data source"
+          ],
+          "official_references": [
+            {
+              "title": "API",
+              "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+              "checked_at": "2026-12-31"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "guide"
+          ],
+          "differentiation": "Using the waiter analogy makes the abstract concept of a 'middleman' interface concrete and relatable for beginners.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-31"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_explainer",
+        "hook": "Who let the waiter near your data?",
+        "target_audience": "Beginner data engineers and analytics engineers learning API basics",
+        "learning_objective": "Understand an API as a waiter that carries client requests to a server and returns responses, visualizing the request-response flow.",
+        "companion_formats": [
+          "PDF cheat sheet",
+          "Instagram carousel",
+          "LinkedIn article"
+        ],
+        "rework_rationale": "No QA feedback supplied; using story_open question hook per current analytics, avoiding killed number/statement patterns, and keeping the lead magnet keyword out of the opening line.",
+        "motion_cards": [
+          {
+            "title": "Call the endpoint",
+            "body": "The client asks the API for data, like a diner ordering from a menu.",
+            "terminal_lines": [
+              "curl https://api.example.com/v1/users"
+            ]
+          },
+          {
+            "title": "Waiter fetches from kitchen",
+            "body": "The API talks to the server or database and brings back the result.",
+            "terminal_lines": [
+              "curl -s https://api.example.com/v1/users"
+            ]
+          },
+          {
+            "title": "Serve the response",
+            "body": "The app displays the JSON data to the user, just like food at the table.",
+            "terminal_lines": [
+              "curl https://api.example.com/v1/users | jq '.'"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "API",
+        "hook_type": "story_open"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-36e5ca43663e",
+      "idempotency_key": "research_agent:research_topic:03ca9a29",
+      "created_at": "2026-12-31T21:02:04.112187+00:00",
+      "updated_at": "2026-12-31T21:03:18.086179+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "api-restaurant-waiter-001",
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering",
+        "target_audience": "Data engineering beginners and analysts who need to understand how APIs work in data pipelines",
+        "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "API",
+          "explained with a restaurant waiter",
+          "request-response cycle",
+          "endpoint",
+          "HTTP methods"
+        ],
+        "technical_explanation": "An API (Application Programming Interface) is explained using a restaurant waiter analogy: the client (you) places an order (request) with the waiter (API), the waiter takes the order to the kitchen (server), the kitchen prepares the dish (processes the request), and the waiter brings back the food (response). In technical terms, an API defines endpoints (menu items) and HTTP methods (actions like GET, POST) that allow software systems to communicate over a network. The waiter abstracts the kitchen's complexity, just as an API hides backend implementation details, enabling data engineers to fetch or send data without knowing the internal database schema or business logic.",
+        "practical_example": {
+          "language": "python",
+          "code": "import requests\n\nresponse = requests.get('https://jsonplaceholder.typicode.com/posts/1')\nif response.status_code == 200:\n    data = response.json()\n    print(f\"Title: {data['title']}\")\nelse:\n    print(f\"Error: {response.status_code}\")",
+          "explanation": "This snippet shows a simple GET request to a public REST API endpoint, mirroring the 'waiter' fetching a specific dish (resource) from the kitchen (server) and returning it to the client."
+        },
+        "common_mistakes": [
+          "Treating an API as a direct database connection and expecting SQL-like query flexibility",
+          "Ignoring HTTP status codes and error handling, leading to silent failures in pipelines",
+          "Over-fetching data by not using query parameters or pagination, causing performance issues"
+        ],
+        "official_references": [
+          {
+            "title": "MDN Web Docs - What is an API?",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+            "checked_at": "2026-12-31"
+          },
+          {
+            "title": "REST API Tutorial - RESTful Concepts",
+            "url": "https://restfulapi.net/",
+            "checked_at": "2026-12-31"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a familiar real-world analogy to demystify abstract API concepts for data engineering beginners, making the request-response cycle tangible and memorable.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-31"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-d027568c950d",
+      "idempotency_key": "content_strategy_agent:plan_content:62c52704",
+      "created_at": "2026-12-31T21:03:18.117338+00:00",
+      "updated_at": "2026-12-31T21:06:19.442230+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "api-restaurant-waiter-001",
+          "topic": "API, explained with a restaurant waiter",
+          "category": "Data Engineering",
+          "target_audience": "Data engineering beginners and analysts who need to understand how APIs work in data pipelines",
+          "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "API",
+            "explained with a restaurant waiter",
+            "request-response cycle",
+            "endpoint",
+            "HTTP methods"
+          ],
+          "technical_explanation": "An API (Application Programming Interface) is explained using a restaurant waiter analogy: the client (you) places an order (request) with the waiter (API), the waiter takes the order to the kitchen (server), the kitchen prepares the dish (processes the request), and the waiter brings back the food (response). In technical terms, an API defines endpoints (menu items) and HTTP methods (actions like GET, POST) that allow software systems to communicate over a network. The waiter abstracts the kitchen's complexity, just as an API hides backend implementation details, enabling data engineers to fetch or send data without knowing the internal database schema or business logic.",
+          "practical_example": {
+            "language": "python",
+            "code": "import requests\n\nresponse = requests.get('https://jsonplaceholder.typicode.com/posts/1')\nif response.status_code == 200:\n    data = response.json()\n    print(f\"Title: {data['title']}\")\nelse:\n    print(f\"Error: {response.status_code}\")",
+            "explanation": "This snippet shows a simple GET request to a public REST API endpoint, mirroring the 'waiter' fetching a specific dish (resource) from the kitchen (server) and returning it to the client."
+          },
+          "common_mistakes": [
+            "Treating an API as a direct database connection and expecting SQL-like query flexibility",
+            "Ignoring HTTP status codes and error handling, leading to silent failures in pipelines",
+            "Over-fetching data by not using query parameters or pagination, causing performance issues"
+          ],
+          "official_references": [
+            {
+              "title": "MDN Web Docs - What is an API?",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction",
+              "checked_at": "2026-12-31"
+            },
+            {
+              "title": "REST API Tutorial - RESTful Concepts",
+              "url": "https://restfulapi.net/",
+              "checked_at": "2026-12-31"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a familiar real-world analogy to demystify abstract API concepts for data engineering beginners, making the request-response cycle tangible and memorable.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-31"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_explainer",
+        "hook": "Waiter, where's my JSON?",
+        "target_audience": "Beginner data engineers and analysts learning API basics",
+        "learning_objective": "Understand the core concept of an API by mapping it to a familiar restaurant waiter interaction.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "pdf_cheat_sheet"
+        ],
+        "rework_rationale": "No QA feedback supplied; hook uses the next question pattern in a story_open frame and avoids banned statement/number openings.",
+        "hook_type": "story_open",
+        "lead_magnet_keyword": "API",
+        "motion_cards": [
+          {
+            "title": "Use GET to read data",
+            "body": "GET fetches data, like asking the waiter for the menu.",
+            "terminal_lines": [
+              "curl https://api.example.com/v1/customers"
+            ]
+          },
+          {
+            "title": "POST sends new orders",
+            "body": "POST creates data, like ordering food for the kitchen.",
+            "terminal_lines": [
+              "curl -X POST https://api.example.com/orders"
+            ]
+          },
+          {
+            "title": "Read status codes first",
+            "body": "200 means served; 404 means the kitchen lost your order.",
+            "terminal_lines": [
+              "curl -I https://api.example.com/menu"
+            ]
+          }
+        ]
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-307815eba46a",
+      "idempotency_key": "research_agent:research_topic:6546a667",
+      "created_at": "2026-12-31T21:06:19.526207+00:00",
+      "updated_at": "2026-12-31T21:07:53.608740+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "api_restaurant_waiter",
+        "topic": "API, explained with a restaurant waiter",
+        "category": "Data Engineering",
+        "target_audience": "Beginners in data engineering or software development who need a conceptual understanding of system communication.",
+        "learning_objective": "To understand how an API acts as an intermediary waiter to facilitate communication and data exchange between a client and a server.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "API as a waiter",
+          "Client-Server interaction",
+          "Data transfer protocol",
+          "Restaurant analogy"
+        ],
+        "technical_explanation": "An API, explained with a restaurant waiter, illustrates how a waiter (the API) takes an order (request) from a customer (client) and delivers it to the kitchen (server), then brings back the food (response). In data engineering, this means the API is the intermediary layer that allows different software systems to communicate and exchange data without needing to know the internal details of each other.",
+        "practical_example": {
+          "language": "python",
+          "code": "import requests\n\n# The client (customer) sends a request to the API (waiter)\nresponse = requests.get('https://api.example.com/data')\n\n# The API (waiter) fetches data from the server (kitchen)\ndata = response.()\n\nprint(data)",
+          "explanation": "This Python code demonstrates a client sending a GET request to an API endpoint. The API acts as the waiter, fetching the data from the server and returning it to the client."
+        },
+        "common_mistakes": [
+          "Confusing the API with the database or the server itself."
+        ],
+        "official_references": [
+          {
+            "title": "OpenAPI Specification 3.0.0",
+            "url": "https://spec.openapis.org/oas/v3.0.0",
+            "checked_at": "2026-12-31"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "This angle uses the waiter analogy specifically within the context of Data Engineering to highlight the flow of data payloads (orders) rather than just general software usage.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2026-12-31"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-2eceec9b0e37",
+      "idempotency_key": "content_strategy_agent:plan_content:35e7b1d9",
+      "created_at": "2026-12-31T21:07:53.639838+00:00",
+      "updated_at": "2026-12-31T21:11:08.477834+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "api_restaurant_waiter",
+          "topic": "API, explained with a restaurant waiter",
+          "category": "Data Engineering",
+          "target_audience": "Beginners in data engineering or software development who need a conceptual understanding of system communication.",
+          "learning_objective": "To understand how an API acts as an intermediary waiter to facilitate communication and data exchange between a client and a server.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "API as a waiter",
+            "Client-Server interaction",
+            "Data transfer protocol",
+            "Restaurant analogy"
+          ],
+          "technical_explanation": "An API, explained with a restaurant waiter, illustrates how a waiter (the API) takes an order (request) from a customer (client) and delivers it to the kitchen (server), then brings back the food (response). In data engineering, this means the API is the intermediary layer that allows different software systems to communicate and exchange data without needing to know the internal details of each other.",
+          "practical_example": {
+            "language": "python",
+            "code": "import requests\n\n# The client (customer) sends a request to the API (waiter)\nresponse = requests.get('https://api.example.com/data')\n\n# The API (waiter) fetches data from the server (kitchen)\ndata = response.()\n\nprint(data)",
+            "explanation": "This Python code demonstrates a client sending a GET request to an API endpoint. The API acts as the waiter, fetching the data from the server and returning it to the client."
+          },
+          "common_mistakes": [
+            "Confusing the API with the database or the server itself."
+          ],
+          "official_references": [
+            {
+              "title": "OpenAPI Specification 3.0.0",
+              "url": "https://spec.openapis.org/oas/v3.0.0",
+              "checked_at": "2026-12-31"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "This angle uses the waiter analogy specifically within the context of Data Engineering to highlight the flow of data payloads (orders) rather than just general software usage.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2026-12-31"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "waiter_analogy_explainer",
+        "hook": "Who brings your food to the table?",
+        "hook_type": "story_open",
+        "target_audience": "Beginner data engineers and analysts",
+        "learning_objective": "Understand an API as a client-server intermediary using the restaurant waiter analogy",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "keyword_pdf"
+        ],
+        "rework_rationale": "No QA feedback supplied; plan uses a question hook per current pattern and avoids killed number/statement openings.",
+        "motion_cards": [
+          {
+            "title": "Add timeout to requests",
+            "body": "Hang forever without a timeout; set one on every client call.",
+            "terminal_lines": [
+              "curl --max-time 10 https://api.example.com/data"
+            ]
+          },
+          {
+            "title": "Validate JSON schema",
+            "body": "Bad payloads break pipelines; validate structure before loading to warehouse.",
+            "terminal_lines": [
+              "python -m json.tool response.json"
+            ]
+          },
+          {
+            "title": "Handle 429 rate limits",
+            "body": "Respect retry-after headers or your IP gets blocked by the server.",
+            "terminal_lines": [
+              "curl -s -o /dev/null -w \"%{http_code}\" localhost:8080"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "API"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"
