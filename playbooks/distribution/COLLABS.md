@@ -10,21 +10,21 @@ If he ever picks a partner, what makes a collab work (from the collabs skill in 
 - Pitch the next rung only once we have one reel with clearly above-median views to show.
 
 <!-- collab-targets:start -->
-Updated 2026-12-31 from the competitor snapshot; we have about 0 followers.
+Updated 2027-01-01 from the competitor snapshot; we have about 0 followers.
 
 **Pitch now (up to 5x our size)**
-- @makstudiohq: 220 followers, engagement 2.727%, median views 316
+- @makstudiohq: 224 followers, engagement 2.679%, median views 316
 
 **Pitch after a breakout reel (up to 50x)**
-- @techinseconds_daily: 514 followers, engagement 9.533%, median views 2228
+- @techinseconds_daily: 542 followers, engagement 9.041%, median views 2496
 
 **Learn from, don't pitch**
-- @datawithkrishna: 142,629 followers, engagement 0.939%, median views 33129
-- @elevatedecodes: 17,864 followers, engagement 0.823%, median views 9132
-- @balasagar.webdesigner: 11,859 followers, engagement 0.818%, median views 3168
-- @frontend_champs: 200,104 followers, engagement 0.806%, median views 99328
-- @wdf_ai: 257,316 followers, engagement 0.591%, median views 70893
-- @abhi_techhub: 86,985 followers, engagement 0.381%, median views 12860
-- @reach.ai_: 113,159 followers, engagement 0.308%, median views 18325
-- @ultra.skills: 18,512 followers, engagement 0.13%, median views 1760
+- @datawithkrishna: 143,276 followers, engagement 0.942%, median views 47677
+- @elevatedecodes: 19,389 followers, engagement 0.784%, median views 11915
+- @wdf_ai: 257,362 followers, engagement 0.633%, median views 80054
+- @frontend_champs: 199,994 followers, engagement 0.61%, median views 110290
+- @balasagar.webdesigner: 12,250 followers, engagement 0.506%, median views 3009
+- @abhi_techhub: 87,204 followers, engagement 0.397%, median views 12637
+- @reach.ai_: 113,306 followers, engagement 0.292%, median views 15504
+- @ultra.skills: 18,643 followers, engagement 0.156%, median views 1796
 <!-- collab-targets:end -->

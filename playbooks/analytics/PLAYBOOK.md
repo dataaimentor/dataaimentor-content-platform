@@ -19,8 +19,8 @@ Source: the owner's analysis of a reference creator and his free-guide library (
 ## Latest numbers (written by the workflow)
 
 <!-- latest-numbers:start -->
-Updated 2026-12-31 from 64 measured reels (medians over the last 14).
-- Median views 114.0, skip rate 87.5%, average watch 2.5 s; 22 saves and 1 comments in total.
+Updated 2027-01-01 from 65 measured reels (medians over the last 14).
+- Median views 114.0, skip rate 87.5%, average watch 2.4 s; 20 saves and 1 comments in total.
 - Next hook pattern: question (from own analytics).
 - Killed patterns (3 weak reels in a row): number, statement.
 - Longest-watched recent reels: statement 12.4 s (72.0 views) https://www.instagram.com/reel/DhSmOfHBxwa/; question 4.4 s (123.0 views) https://www.instagram.com/reel/DhXffTZSVf8/; statement 4.1 s (53.0 views) https://www.instagram.com/reel/DhS5MspB9nN/
