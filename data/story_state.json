@@ -65,6 +65,12 @@
       "slot": "13",
       "media_id": "17962944516336500",
       "story_id": "18102644720694041"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "21",
+      "media_id": "18021258623976123",
+      "story_id": "18113544472969831"
     }
   ],
   "guards": {
@@ -78,7 +84,8 @@
     "2026-12-30:story:13": "18162058543535224",
     "2026-12-30:story:21": "17922979749264654",
     "2026-12-31:story:13": "17896591827458196",
-    "2027-01-01:story:13": "18102644720694041"
+    "2027-01-01:story:13": "18102644720694041",
+    "2027-01-01:story:21": "18113544472969831"
   },
   "pending": {
     "2026-12-26:story:21": {
@@ -111,14 +118,6 @@
       "permalink": "https://www.instagram.com/reel/DhakQOgSFt4/",
       "hook": "Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.",
       "keyword": "NULL2",
-      "score": 2.0
-    },
-    "2027-01-01:story:21": {
-      "media_id": "18021258623976123",
-      "image": "output/stories/2027-01-01-21.jpg",
-      "permalink": "https://www.instagram.com/reel/DhppZ9RhMmi/",
-      "hook": "Comment DIMENSIONAL (any word works) and I'll DM you the free 5-page Dimensional model i",
-      "keyword": "DIMENSIONAL",
       "score": 2.0
     }
   }
