@@ -234,5 +234,25 @@
       "error": "HTTP 400 code=24 subcode=4279009: The requested resource does not exist",
       "pin_status": "manual_required"
     }
+  },
+  "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo:facebook": {
+    "status": "failed",
+    "error": "HTTP 403 code=200 subcode=None: (#200) Subject does not have permission to post videos on this target, due to lack of pages_show_list permission. -> the Page token is missing a permission this call needs",
+    "code": 200,
+    "attempts": 1,
+    "retry": false
+  },
+  "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo:threads": {
+    "status": "published",
+    "id": "18125642707970817",
+    "tag": "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo",
+    "keyword": "DIMENSIONAL",
+    "pdf_url": "https://dataaimentor.github.io/guides/reel-dimensional.pdf",
+    "pinned_comment": {
+      "comment_id": "17908512663610416",
+      "pin_status": "manual_required",
+      "can_pin_via_api": false,
+      "note": "Reply via threads container reply_to_id (threads_manage_replies); no pin endpoint."
+    }
   }
 }
