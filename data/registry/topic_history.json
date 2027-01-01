@@ -1087,6 +1087,46 @@
       "learning_objective": "To understand how an API acts as an intermediary waiter to facilitate communication and data exchange between a client and a server.",
       "concept_fingerprint": "6bdf462b2bff38f3",
       "recorded_at": "2026-12-31T21:11:08.534364+00:00"
+    },
+    {
+      "content_id": "cnt-c9cac20850",
+      "topic": "Data lake vs data warehouse, explained with a storeroom",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the core differences between a data lake and a data warehouse by mapping each to a familiar storeroom analogy.",
+      "concept_fingerprint": "85058978c22f29c5",
+      "recorded_at": "2027-01-01T21:14:22.333964+00:00"
+    },
+    {
+      "content_id": "cnt-746aab5a87",
+      "topic": "Data lake vs data warehouse, explained with a storeroom",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the core differences between a data lake and a data warehouse using a storeroom analogy so you can decide which fits your analytics workload.",
+      "concept_fingerprint": "7770dba533792372",
+      "recorded_at": "2027-01-01T21:18:04.696000+00:00"
+    },
+    {
+      "content_id": "cnt-14a551d512",
+      "topic": "Data lake vs data warehouse, explained with a storeroom",
+      "category": "Data Engineering",
+      "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "df0fcdbf7d61a46c",
+      "recorded_at": "2027-01-01T21:24:59.521050+00:00"
+    },
+    {
+      "content_id": "cnt-a3a20a3d9b",
+      "topic": "Data lake vs data warehouse, explained with a storeroom",
+      "category": "Data Engineering",
+      "learning_objective": "Understand the fundamental differences between a data lake and a data warehouse using a storeroom analogy to decide when to use each.",
+      "concept_fingerprint": "c3c5999adfd6ee35",
+      "recorded_at": "2027-01-01T21:30:22.318740+00:00"
+    },
+    {
+      "content_id": "cnt-9d385c4341",
+      "topic": "Data lake vs data warehouse, explained with a storeroom",
+      "category": "Data Engineering",
+      "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+      "concept_fingerprint": "df0fcdbf7d61a46c",
+      "recorded_at": "2027-01-01T21:35:02.419410+00:00"
     }
   ],
   "version": "1.0"

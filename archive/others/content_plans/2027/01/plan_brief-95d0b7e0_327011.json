@@ -1,0 +1,76 @@
+{
+  "plan_id": "plan_brief-95d0b7e0_327011",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
+  "brief_id": "brief-95d0b7e0",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "storeroom_analogy",
+    "hook": "Lakes keep everything, warehouses filter",
+    "target_audience": "Data engineers and analytics engineers deciding where to land raw files versus structured tables.",
+    "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "sql_gist"
+    ],
+    "rework_rationale": "No QA feedback supplied; original brief proceeds unchanged. Hook uses the bold_claim template with a lake/warehouse contrast, and STOREROOM is withheld until the closing CTA.",
+    "motion_cards": [
+      {
+        "title": "Schema-on-read trap",
+        "body": "Lakes accept any shape; queries fail at runtime if types drift.",
+        "terminal_lines": [
+          "SELECT * FROM raw_events;",
+          "-- cast before you join"
+        ]
+      },
+      {
+        "title": "Strict schema reject",
+        "body": "Warehouses drop malformed rows; land clean data or use staging.",
+        "terminal_lines": [
+          "COPY INTO orders FROM stage;",
+          "-- validate JSON first"
+        ]
+      },
+      {
+        "title": "Label every file",
+        "body": "Tag source, date, and format before data enters the lake.",
+        "terminal_lines": [
+          "aws s3 cp file s3://lake/raw/",
+          "-- partition by ingest_date"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "STOREROOM",
+    "hook_type": "bold_claim"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research topic mismatch: expected 'Data lake vs data warehouse, explained with a storeroom', got ''"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research topic mismatch: expected 'Data lake vs data warehouse, explained with a storeroom', got ''",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Data lake vs data warehouse, explained with a storeroom'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

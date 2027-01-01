@@ -1,0 +1,73 @@
+{
+  "plan_id": "plan_brief-95d0b7e0_6524cb",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
+  "brief_id": "brief-95d0b7e0",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "Analogy showdown",
+    "hook": "Shelves collapsed—dump or sort?",
+    "target_audience": "Intermediate data engineers choosing between raw and structured storage",
+    "learning_objective": "Predict how a data lake and data warehouse handle the same input, including schema and edge cases, before running the pipeline",
+    "companion_formats": [
+      "Carousel: storeroom schema rules",
+      "Blog: lake vs warehouse edge cases",
+      "DuckDB notebook: lakehouse side-by-side"
+    ],
+    "rework_rationale": "No QA feedback supplied; building directly from brief.",
+    "motion_cards": [
+      {
+        "title": "Enforce schema on write",
+        "body": "Warehouse rejects bad rows before they land.",
+        "terminal_lines": [
+          "CREATE TABLE orders (id INT, ts TIMESTAMP);"
+        ]
+      },
+      {
+        "title": "Dump raw files first",
+        "body": "Lake stores blobs; structure arrives at query time.",
+        "terminal_lines": [
+          "COPY raw FROM 's3://lake/events/';"
+        ]
+      },
+      {
+        "title": "Query with schema on read",
+        "body": "Parse JSON after landing; no upfront modeling.",
+        "terminal_lines": [
+          "SELECT json_extract(data, '$.user') FROM raw;"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "STOREROOM",
+    "hook_type": "story_open"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "deterministic",
+      "model_id": "deterministic-fallback",
+      "requested_provider": null,
+      "requested_model_id": null,
+      "used_mock": false,
+      "used_model_fallback": false,
+      "used_deterministic_fallback": true,
+      "fallback_reason": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=deterministic/deterministic-fallback requested=None/None reason=Research content is not grounded in the requested topic; missing topic terms: explained",
+    "Sanitized stock/filler brief fields ['official_references'] into topic-specific content for 'Data lake vs data warehouse, explained with a storeroom'",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

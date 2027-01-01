@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_dl-dw-storeroom-001_d20741",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
+  "brief_id": "dl-dw-storeroom-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_explainer",
+    "hook": "Stop calling your lake a warehouse",
+    "target_audience": "Junior data engineers and analytics teams choosing storage",
+    "learning_objective": "Understand the core differences between a data lake and a data warehouse using a storeroom analogy so you can decide which fits your analytics workload.",
+    "companion_formats": [
+      "carousel",
+      "blog_post",
+      "shorts"
+    ],
+    "rework_rationale": "No QA feedback supplied; hook and storeroom analogy already meet beginner and content-rule constraints.",
+    "motion_cards": [
+      {
+        "title": "Lake: dump raw files",
+        "body": "Land CSVs and JSON without schema; explore later.",
+        "terminal_lines": [
+          "SELECT * FROM read_csv_auto('s3://raw/*');"
+        ]
+      },
+      {
+        "title": "Warehouse: load clean tables",
+        "body": "Transform and enforce schema before business users query.",
+        "terminal_lines": [
+          "COPY INTO warehouse FROM 's3://clean/parquet/';"
+        ]
+      },
+      {
+        "title": "Match tool to workload",
+        "body": "Lake for raw discovery, warehouse for dashboards.",
+        "terminal_lines": [
+          "SELECT * FROM lake WHERE event_date > '2026-01-01';"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "STOREROOM",
+    "hook_type": "flip_the_advice"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

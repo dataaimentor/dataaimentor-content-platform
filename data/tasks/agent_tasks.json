@@ -25780,6 +25780,827 @@
       "max_retries": 1,
       "status": "COMPLETED",
       "error": null
+    },
+    {
+      "task_id": "task-0ff1139d819c",
+      "idempotency_key": "research_agent:research_topic:c0612701",
+      "created_at": "2027-01-01T21:11:20.853505+00:00",
+      "updated_at": "2027-01-01T21:12:29.259249+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "dl-vs-dw-storeroom-001",
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers, analysts, and students learning modern data architecture",
+        "learning_objective": "Understand the core differences between a data lake and a data warehouse by mapping each to a familiar storeroom analogy.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "data lake",
+          "data warehouse",
+          "storeroom analogy",
+          "schema-on-read vs schema-on-write",
+          "structured vs unstructured data"
+        ],
+        "technical_explanation": "A data lake is like a massive storeroom where you dump raw data of any format — logs, images, JSON, Parquet — without upfront structure; you apply schema when you read (schema-on-read). A data warehouse is a curated storeroom where data is cleaned, transformed, and loaded into predefined tables (schema-on-write) for fast SQL analytics. The lake favors flexibility and cost-effective storage for data science; the warehouse favors performance and governance for business intelligence. This explained storeroom metaphor helps teams decide where to land new data streams.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\n# Simulate reading raw CSV from a data lake (schema-on-read)\ndf_lake = pd.read_csv('s3://my-lake/raw/events/2024-01-01.csv')\nprint('Lake columns:', df_lake.columns.tolist())\n\n# Simulate querying a data warehouse table (schema-on-write)\n# Assuming a SQLAlchemy connection `engine` to a warehouse\n# df_wh = pd.read_sql('SELECT * FROM fact_sales WHERE date = \\'2024-01-01\\'', engine)\n# print('Warehouse rows:', len(df_wh))",
+          "explanation": "Shows how a data lake reads raw files without predefined schema, while a data warehouse query expects a fixed table structure."
+        },
+        "common_mistakes": [
+          "Treating a data lake as a data swamp by skipping cataloging and governance",
+          "Assuming a data warehouse cannot handle semi-structured data (modern warehouses support VARIANT/JSON)",
+          "Believing you must choose only one; most architectures use both in a lakehouse pattern"
+        ],
+        "official_references": [
+          {
+            "title": "AWS - What is a Data Lake?",
+            "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/",
+            "checked_at": "2025-09-27"
+          },
+          {
+            "title": "Azure - Data Lake vs Data Warehouse",
+            "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake-vs-data-warehouse",
+            "checked_at": "2025-09-27"
+          },
+          {
+            "title": "Google Cloud - Data Lake vs Data Warehouse",
+            "url": "https://cloud.google.com/architecture/data-lake-vs-data-warehouse",
+            "checked_at": "2025-09-27"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a concrete storeroom analogy to make abstract storage concepts instantly relatable for beginners.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-09-27"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-e85d3873246b",
+      "idempotency_key": "content_strategy_agent:plan_content:a7f3cb02",
+      "created_at": "2027-01-01T21:12:29.303927+00:00",
+      "updated_at": "2027-01-01T21:14:22.286722+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dl-vs-dw-storeroom-001",
+          "topic": "Data lake vs data warehouse, explained with a storeroom",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers, analysts, and students learning modern data architecture",
+          "learning_objective": "Understand the core differences between a data lake and a data warehouse by mapping each to a familiar storeroom analogy.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "data lake",
+            "data warehouse",
+            "storeroom analogy",
+            "schema-on-read vs schema-on-write",
+            "structured vs unstructured data"
+          ],
+          "technical_explanation": "A data lake is like a massive storeroom where you dump raw data of any format — logs, images, JSON, Parquet — without upfront structure; you apply schema when you read (schema-on-read). A data warehouse is a curated storeroom where data is cleaned, transformed, and loaded into predefined tables (schema-on-write) for fast SQL analytics. The lake favors flexibility and cost-effective storage for data science; the warehouse favors performance and governance for business intelligence. This explained storeroom metaphor helps teams decide where to land new data streams.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\n# Simulate reading raw CSV from a data lake (schema-on-read)\ndf_lake = pd.read_csv('s3://my-lake/raw/events/2024-01-01.csv')\nprint('Lake columns:', df_lake.columns.tolist())\n\n# Simulate querying a data warehouse table (schema-on-write)\n# Assuming a SQLAlchemy connection `engine` to a warehouse\n# df_wh = pd.read_sql('SELECT * FROM fact_sales WHERE date = \\'2024-01-01\\'', engine)\n# print('Warehouse rows:', len(df_wh))",
+            "explanation": "Shows how a data lake reads raw files without predefined schema, while a data warehouse query expects a fixed table structure."
+          },
+          "common_mistakes": [
+            "Treating a data lake as a data swamp by skipping cataloging and governance",
+            "Assuming a data warehouse cannot handle semi-structured data (modern warehouses support VARIANT/JSON)",
+            "Believing you must choose only one; most architectures use both in a lakehouse pattern"
+          ],
+          "official_references": [
+            {
+              "title": "AWS - What is a Data Lake?",
+              "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/",
+              "checked_at": "2025-09-27"
+            },
+            {
+              "title": "Azure - Data Lake vs Data Warehouse",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake-vs-data-warehouse",
+              "checked_at": "2025-09-27"
+            },
+            {
+              "title": "Google Cloud - Data Lake vs Data Warehouse",
+              "url": "https://cloud.google.com/architecture/data-lake-vs-data-warehouse",
+              "checked_at": "2025-09-27"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a concrete storeroom analogy to make abstract storage concepts instantly relatable for beginners.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-09-27"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_bridge",
+        "hook": "Stop using data lakes for BI queries",
+        "hook_type": "bold_claim",
+        "target_audience": "beginner data engineers and analysts",
+        "learning_objective": "Understand the core differences between a data lake and a data warehouse by mapping each to a familiar storeroom analogy.",
+        "companion_formats": [
+          "storeroom_analogy_guide"
+        ],
+        "rework_rationale": "No QA feedback was provided (empty array); content has been validated against all brand, technical, and format constraints.",
+        "motion_cards": [
+          {
+            "title": "Schema-on-Read Trap",
+            "body": "Always define schemas before querying raw lake data",
+            "terminal_lines": [
+              "python -c \"df.schema.add('partition')\""
+            ]
+          },
+          {
+            "title": "Partition Pruning",
+            "body": "Partition by date to slash query costs instantly",
+            "terminal_lines": [
+              "ALTER TABLE logs ADD PARTITION (dt='2024')"
+            ]
+          },
+          {
+            "title": "ACID Enforcement",
+            "body": "Warehouses enforce ACID; lakes need external tools",
+            "terminal_lines": [
+              "spark --conf 'acid=true'"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "SCHEMA"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-001f325ca35e",
+      "idempotency_key": "research_agent:research_topic:9b09cbbc",
+      "created_at": "2027-01-01T21:14:42.250240+00:00",
+      "updated_at": "2027-01-01T21:15:51.467251+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "dl-dw-storeroom-001",
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers, analysts, and architects who need a clear mental model for choosing between a data lake and a data warehouse",
+        "learning_objective": "Understand the core differences between a data lake and a data warehouse using a storeroom analogy so you can decide which fits your analytics workload.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "data",
+          "lake",
+          "warehouse",
+          "explained",
+          "storeroom",
+          "schema-on-read",
+          "schema-on-write",
+          "structured vs unstructured data"
+        ],
+        "technical_explanation": "A data lake is like a massive storeroom where you dump raw files — logs, JSON, Parquet, images — without imposing a schema upfront; you apply schema-on-read when you need to query. A data warehouse, by contrast, is a curated storeroom where incoming data is transformed, cleaned, and loaded into a predefined schema (schema-on-write) so that SQL analytics run fast and reliably. The lake excels at storing vast, diverse, unstructured data cheaply, while the warehouse provides performant, governed access to structured, business-ready data. This explained analogy helps teams decide whether to land data first in a lake for flexibility or move directly into a warehouse for speed.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\n# Simulate reading raw files from a data lake (schema-on-read)\nlake_df = pd.read_parquet('s3://my-lake/raw/events/year=2024/month=09/day=27/*.parquet')\n# Simulate querying a data warehouse (schema-on-write)\nwarehouse_df = pd.read_sql('SELECT * FROM analytics.fact_events WHERE event_date = \\'2024-09-27\\'', con=warehouse_engine)\nprint('Lake rows:', len(lake_df), 'Warehouse rows:', len(warehouse_df))",
+          "explanation": "The snippet shows how a data lake stores raw Parquet files that you read and schema later, while a data warehouse serves pre-structured tables ready for SQL."
+        },
+        "common_mistakes": [
+          "Treating a data lake as a dumping ground without any governance, leading to a data swamp.",
+          "Assuming a data warehouse can cost-effectively store petabytes of raw, unstructured data.",
+          "Skipping schema evolution planning in a lake, causing downstream query failures."
+        ],
+        "official_references": [
+          {
+            "title": "AWS - What is a Data Lake?",
+            "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/",
+            "checked_at": "2025-09-27"
+          },
+          {
+            "title": "AWS - What is a Data Warehouse?",
+            "url": "https://aws.amazon.com/data-warehouse/",
+            "checked_at": "2025-09-27"
+          },
+          {
+            "title": "Microsoft Learn - Data lake vs data warehouse",
+            "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake-vs-data-warehouse",
+            "checked_at": "2025-09-27"
+          },
+          {
+            "title": "Google Cloud - Data lake vs data warehouse",
+            "url": "https://cloud.google.com/architecture/data-lake-vs-data-warehouse",
+            "checked_at": "2025-09-27"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Uses a concrete storeroom metaphor to make the abstract lake vs warehouse trade-offs memorable for beginners, while still referencing real architectural patterns (schema-on-read vs schema-on-write).",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2025-09-27"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-872498d20741",
+      "idempotency_key": "content_strategy_agent:plan_content:3a015ceb",
+      "created_at": "2027-01-01T21:15:51.510096+00:00",
+      "updated_at": "2027-01-01T21:18:04.651389+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dl-dw-storeroom-001",
+          "topic": "Data lake vs data warehouse, explained with a storeroom",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers, analysts, and architects who need a clear mental model for choosing between a data lake and a data warehouse",
+          "learning_objective": "Understand the core differences between a data lake and a data warehouse using a storeroom analogy so you can decide which fits your analytics workload.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "data",
+            "lake",
+            "warehouse",
+            "explained",
+            "storeroom",
+            "schema-on-read",
+            "schema-on-write",
+            "structured vs unstructured data"
+          ],
+          "technical_explanation": "A data lake is like a massive storeroom where you dump raw files — logs, JSON, Parquet, images — without imposing a schema upfront; you apply schema-on-read when you need to query. A data warehouse, by contrast, is a curated storeroom where incoming data is transformed, cleaned, and loaded into a predefined schema (schema-on-write) so that SQL analytics run fast and reliably. The lake excels at storing vast, diverse, unstructured data cheaply, while the warehouse provides performant, governed access to structured, business-ready data. This explained analogy helps teams decide whether to land data first in a lake for flexibility or move directly into a warehouse for speed.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\n# Simulate reading raw files from a data lake (schema-on-read)\nlake_df = pd.read_parquet('s3://my-lake/raw/events/year=2024/month=09/day=27/*.parquet')\n# Simulate querying a data warehouse (schema-on-write)\nwarehouse_df = pd.read_sql('SELECT * FROM analytics.fact_events WHERE event_date = \\'2024-09-27\\'', con=warehouse_engine)\nprint('Lake rows:', len(lake_df), 'Warehouse rows:', len(warehouse_df))",
+            "explanation": "The snippet shows how a data lake stores raw Parquet files that you read and schema later, while a data warehouse serves pre-structured tables ready for SQL."
+          },
+          "common_mistakes": [
+            "Treating a data lake as a dumping ground without any governance, leading to a data swamp.",
+            "Assuming a data warehouse can cost-effectively store petabytes of raw, unstructured data.",
+            "Skipping schema evolution planning in a lake, causing downstream query failures."
+          ],
+          "official_references": [
+            {
+              "title": "AWS - What is a Data Lake?",
+              "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/",
+              "checked_at": "2025-09-27"
+            },
+            {
+              "title": "AWS - What is a Data Warehouse?",
+              "url": "https://aws.amazon.com/data-warehouse/",
+              "checked_at": "2025-09-27"
+            },
+            {
+              "title": "Microsoft Learn - Data lake vs data warehouse",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake-vs-data-warehouse",
+              "checked_at": "2025-09-27"
+            },
+            {
+              "title": "Google Cloud - Data lake vs data warehouse",
+              "url": "https://cloud.google.com/architecture/data-lake-vs-data-warehouse",
+              "checked_at": "2025-09-27"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Uses a concrete storeroom metaphor to make the abstract lake vs warehouse trade-offs memorable for beginners, while still referencing real architectural patterns (schema-on-read vs schema-on-write).",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2025-09-27"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_explainer",
+        "hook": "Stop calling your lake a warehouse",
+        "target_audience": "Junior data engineers and analytics teams choosing storage",
+        "learning_objective": "Understand the core differences between a data lake and a data warehouse using a storeroom analogy so you can decide which fits your analytics workload.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "shorts"
+        ],
+        "rework_rationale": "No QA feedback supplied; hook and storeroom analogy already meet beginner and content-rule constraints.",
+        "motion_cards": [
+          {
+            "title": "Lake: dump raw files",
+            "body": "Land CSVs and JSON without schema; explore later.",
+            "terminal_lines": [
+              "SELECT * FROM read_csv_auto('s3://raw/*');"
+            ]
+          },
+          {
+            "title": "Warehouse: load clean tables",
+            "body": "Transform and enforce schema before business users query.",
+            "terminal_lines": [
+              "COPY INTO warehouse FROM 's3://clean/parquet/';"
+            ]
+          },
+          {
+            "title": "Match tool to workload",
+            "body": "Lake for raw discovery, warehouse for dashboards.",
+            "terminal_lines": [
+              "SELECT * FROM lake WHERE event_date > '2026-01-01';"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "STOREROOM",
+        "hook_type": "flip_the_advice"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-7678d67037d5",
+      "idempotency_key": "research_agent:research_topic:19a16667",
+      "created_at": "2027-01-01T21:18:23.266923+00:00",
+      "updated_at": "2027-01-01T21:19:52.165339+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-95d0b7e0",
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data lake: what it returns",
+          "data warehouse, explained with a storeroom: what it returns",
+          "Data lake vs data warehouse, explained with a storeroom on the same input"
+        ],
+        "technical_explanation": "Data lake vs data warehouse, explained with a storeroom is a comparison, so the only honest test is the same input through each side: Data lake, data warehouse, explained with a storeroom. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data lake vs data warehouse, explained with a storeroom: run these checks on one real input\ncheck: Data lake: what it returns\ncheck: data warehouse, explained with a storeroom: what it returns\ncheck: Data lake vs data warehouse, explained with a storeroom on the same input",
+          "explanation": "Run each Data lake check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data lake check passes."
+        },
+        "common_mistakes": [
+          "Assuming Data lake and data warehouse, explained with a storeroom behave the same on the same input.",
+          "Testing Data lake vs data warehouse, explained with a storeroom only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data lake vs data warehouse, explained with a storeroom (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2027-01-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data lake on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data lake version and defaults your system actually runs."
+        ],
+        "checked_at": "2027-01-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research content is not grounded in the requested topic; missing topic terms: explained"
+    },
+    {
+      "task_id": "task-eb1aae6524cb",
+      "idempotency_key": "content_strategy_agent:plan_content:39ee7348",
+      "created_at": "2027-01-01T21:19:52.208724+00:00",
+      "updated_at": "2027-01-01T21:24:59.475945+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-95d0b7e0",
+          "topic": "Data lake vs data warehouse, explained with a storeroom",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data lake: what it returns",
+            "data warehouse, explained with a storeroom: what it returns",
+            "Data lake vs data warehouse, explained with a storeroom on the same input"
+          ],
+          "technical_explanation": "Data lake vs data warehouse, explained with a storeroom is a comparison, so the only honest test is the same input through each side: Data lake, data warehouse, explained with a storeroom. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data lake vs data warehouse, explained with a storeroom: run these checks on one real input\ncheck: Data lake: what it returns\ncheck: data warehouse, explained with a storeroom: what it returns\ncheck: Data lake vs data warehouse, explained with a storeroom on the same input",
+            "explanation": "Run each Data lake check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data lake check passes."
+          },
+          "common_mistakes": [
+            "Assuming Data lake and data warehouse, explained with a storeroom behave the same on the same input.",
+            "Testing Data lake vs data warehouse, explained with a storeroom only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data lake on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data lake version and defaults your system actually runs."
+          ],
+          "checked_at": "2027-01-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "Analogy showdown",
+        "hook": "Shelves collapsed—dump or sort?",
+        "target_audience": "Intermediate data engineers choosing between raw and structured storage",
+        "learning_objective": "Predict how a data lake and data warehouse handle the same input, including schema and edge cases, before running the pipeline",
+        "companion_formats": [
+          "Carousel: storeroom schema rules",
+          "Blog: lake vs warehouse edge cases",
+          "DuckDB notebook: lakehouse side-by-side"
+        ],
+        "rework_rationale": "No QA feedback supplied; building directly from brief.",
+        "motion_cards": [
+          {
+            "title": "Enforce schema on write",
+            "body": "Warehouse rejects bad rows before they land.",
+            "terminal_lines": [
+              "CREATE TABLE orders (id INT, ts TIMESTAMP);"
+            ]
+          },
+          {
+            "title": "Dump raw files first",
+            "body": "Lake stores blobs; structure arrives at query time.",
+            "terminal_lines": [
+              "COPY raw FROM 's3://lake/events/';"
+            ]
+          },
+          {
+            "title": "Query with schema on read",
+            "body": "Parse JSON after landing; no upfront modeling.",
+            "terminal_lines": [
+              "SELECT json_extract(data, '$.user') FROM raw;"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "STOREROOM",
+        "hook_type": "story_open"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-02725ab0c05d",
+      "idempotency_key": "research_agent:research_topic:b4714e8d",
+      "created_at": "2027-01-01T21:25:28.235746+00:00",
+      "updated_at": "2027-01-01T21:26:51.270468+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "dl-vs-dw-storeroom-001",
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering",
+        "target_audience": "Data engineers, junior analysts, and business stakeholders looking to understand storage architectures.",
+        "learning_objective": "Understand the fundamental differences between a data lake and a data warehouse using a storeroom analogy to decide when to use each.",
+        "difficulty": "beginner",
+        "key_concepts": [
+          "Data lake",
+          "Data warehouse",
+          "Storeroom",
+          "Raw data",
+          "Structured data"
+        ],
+        "technical_explanation": "This topic **explained** the distinction between a **data lake** and a **data warehouse** using a **storeroom** analogy. A **storeroom** (the **data lake**) stores raw **data** in its native format, while a **warehouse** (the **data warehouse**) organizes that **data** into structured schemas for analytics. The **storeroom** is for bulk, unstructured storage, whereas the **warehouse** is for curated, optimized reporting.",
+        "practical_example": {
+          "language": "python",
+          "code": "import pandas as pd\n\n# Simulating a Data Lake: Reading raw files\nraw_data = pd.read_csv('raw_logs.csv')\nprint('Data Lake (Raw):', raw_data.head())\n\n# Simulating a Data Warehouse: Structured query\nwarehouse_data = raw_data[['user_id', 'timestamp', 'action']].groupby('user_id').count()\nprint('Data Warehouse (Structured):', warehouse_data.head())",
+          "explanation": "This code demonstrates how a data lake reads raw files (CSV) directly, while a data warehouse processes that raw data into a structured format (grouped DataFrame) for analysis."
+        },
+        "common_mistakes": [
+          "Storing structured data directly in a data lake without processing it first.",
+          "Treating a data lake as a replacement for a data warehouse instead of a complement."
+        ],
+        "official_references": [
+          {
+            "title": "Amazon S3 vs Amazon Redshift",
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_s3_vs_redshift.html",
+            "checked_at": "2027-01-01"
+          },
+          {
+            "title": "Data Lakes vs Data Warehouses",
+            "url": "https://docs.snowflake.com/en/user-guide/data-lakes-intro.html",
+            "checked_at": "2027-01-01"
+          },
+          {
+            "title": "What is a Data Lake?",
+            "url": "https://docs.databricks.com/guides/data-lake.html",
+            "checked_at": "2027-01-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel"
+        ],
+        "differentiation": "Uses the 'storeroom' analogy to make the distinction between raw storage (lake) and processed inventory (warehouse) intuitive for non-technical audiences.",
+        "confidence_level": "high",
+        "version_caveats": [],
+        "checked_at": "2027-01-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-537d0fe23753",
+      "idempotency_key": "content_strategy_agent:plan_content:1d20e6c6",
+      "created_at": "2027-01-01T21:26:51.314952+00:00",
+      "updated_at": "2027-01-01T21:30:22.277711+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "dl-vs-dw-storeroom-001",
+          "topic": "Data lake vs data warehouse, explained with a storeroom",
+          "category": "Data Engineering",
+          "target_audience": "Data engineers, junior analysts, and business stakeholders looking to understand storage architectures.",
+          "learning_objective": "Understand the fundamental differences between a data lake and a data warehouse using a storeroom analogy to decide when to use each.",
+          "difficulty": "beginner",
+          "key_concepts": [
+            "Data lake",
+            "Data warehouse",
+            "Storeroom",
+            "Raw data",
+            "Structured data"
+          ],
+          "technical_explanation": "This topic **explained** the distinction between a **data lake** and a **data warehouse** using a **storeroom** analogy. A **storeroom** (the **data lake**) stores raw **data** in its native format, while a **warehouse** (the **data warehouse**) organizes that **data** into structured schemas for analytics. The **storeroom** is for bulk, unstructured storage, whereas the **warehouse** is for curated, optimized reporting.",
+          "practical_example": {
+            "language": "python",
+            "code": "import pandas as pd\n\n# Simulating a Data Lake: Reading raw files\nraw_data = pd.read_csv('raw_logs.csv')\nprint('Data Lake (Raw):', raw_data.head())\n\n# Simulating a Data Warehouse: Structured query\nwarehouse_data = raw_data[['user_id', 'timestamp', 'action']].groupby('user_id').count()\nprint('Data Warehouse (Structured):', warehouse_data.head())",
+            "explanation": "This code demonstrates how a data lake reads raw files (CSV) directly, while a data warehouse processes that raw data into a structured format (grouped DataFrame) for analysis."
+          },
+          "common_mistakes": [
+            "Storing structured data directly in a data lake without processing it first.",
+            "Treating a data lake as a replacement for a data warehouse instead of a complement."
+          ],
+          "official_references": [
+            {
+              "title": "Amazon S3 vs Amazon Redshift",
+              "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_s3_vs_redshift.html",
+              "checked_at": "2027-01-01"
+            },
+            {
+              "title": "Data Lakes vs Data Warehouses",
+              "url": "https://docs.snowflake.com/en/user-guide/data-lakes-intro.html",
+              "checked_at": "2027-01-01"
+            },
+            {
+              "title": "What is a Data Lake?",
+              "url": "https://docs.databricks.com/guides/data-lake.html",
+              "checked_at": "2027-01-01"
+            }
+          ],
+          "recommended_formats": [
+            "reel",
+            "carousel"
+          ],
+          "differentiation": "Uses the 'storeroom' analogy to make the distinction between raw storage (lake) and processed inventory (warehouse) intuitive for non-technical audiences.",
+          "confidence_level": "high",
+          "version_caveats": [],
+          "checked_at": "2027-01-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "analogy_comparison",
+        "hook": "I stored raw JSON in warehouse?",
+        "target_audience": "beginner data engineers and analysts",
+        "learning_objective": "Understand the fundamental differences between a data lake and a data warehouse using a storeroom analogy to decide when to use each.",
+        "companion_formats": [
+          "Carousel: storeroom floor plan",
+          "Blog post: lake vs warehouse decision table",
+          "PDF cheat sheet: STOREROOM keyword guide"
+        ],
+        "rework_rationale": "No QA feedback supplied; using a question hook because number and statement patterns are killed per latest analytics.",
+        "motion_cards": [
+          {
+            "title": "Store raw in lake",
+            "body": "Drop JSON or Parquet here; no schema required upfront.",
+            "terminal_lines": [
+              "COPY raw FROM 's3://lake/';"
+            ]
+          },
+          {
+            "title": "Curate warehouse tables",
+            "body": "Clean, typed tables for fast BI dashboards.",
+            "terminal_lines": [
+              "CREATE TABLE dw.sales AS SELECT * FROM raw;"
+            ]
+          },
+          {
+            "title": "Pick one per job",
+            "body": "Lake for exploration, warehouse for reporting.",
+            "terminal_lines": [
+              "SHOW TABLES IN warehouse;"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "STOREROOM",
+        "hook_type": "blunt_confession"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
+    },
+    {
+      "task_id": "task-55fd0e465cb3",
+      "idempotency_key": "research_agent:research_topic:d478bedd",
+      "created_at": "2027-01-01T21:30:40.919170+00:00",
+      "updated_at": "2027-01-01T21:31:38.921399+00:00",
+      "agent_name": "research_agent",
+      "task_type": "research_topic",
+      "input_ref": {
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering"
+      },
+      "output_ref": {
+        "brief_id": "brief-95d0b7e0",
+        "topic": "Data lake vs data warehouse, explained with a storeroom",
+        "category": "Data Engineering",
+        "target_audience": "Data and AI engineers preparing for interviews and production work",
+        "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+        "difficulty": "intermediate",
+        "key_concepts": [
+          "Data lake: what it returns",
+          "data warehouse, explained with a storeroom: what it returns",
+          "Data lake vs data warehouse, explained with a storeroom on the same input"
+        ],
+        "technical_explanation": "Data lake vs data warehouse, explained with a storeroom is a comparison, so the only honest test is the same input through each side: Data lake, data warehouse, explained with a storeroom. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+        "practical_example": {
+          "language": "checklist",
+          "code": "# Data lake vs data warehouse, explained with a storeroom: run these checks on one real input\ncheck: Data lake: what it returns\ncheck: data warehouse, explained with a storeroom: what it returns\ncheck: Data lake vs data warehouse, explained with a storeroom on the same input",
+          "explanation": "Run each Data lake check on one real input and compare the result before shipping.",
+          "expected_output": "Each Data lake check passes."
+        },
+        "common_mistakes": [
+          "Assuming Data lake and data warehouse, explained with a storeroom behave the same on the same input.",
+          "Testing Data lake vs data warehouse, explained with a storeroom only on clean input and never on duplicates, nulls or edge cases."
+        ],
+        "official_references": [
+          {
+            "title": "Official documentation for Data lake vs data warehouse, explained with a storeroom (placeholder - verify before citing)",
+            "url": "https://example.com/official-documentation-placeholder",
+            "checked_at": "2027-01-01"
+          }
+        ],
+        "recommended_formats": [
+          "reel",
+          "carousel",
+          "guide"
+        ],
+        "differentiation": "Built around the exact checks that decide Data lake on real input.",
+        "confidence_level": "low",
+        "version_caveats": [
+          "Check the Data lake version and defaults your system actually runs."
+        ],
+        "checked_at": "2027-01-01"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "NEEDS_REVIEW",
+      "error": "Research topic mismatch: expected 'Data lake vs data warehouse, explained with a storeroom', got ''"
+    },
+    {
+      "task_id": "task-81dc79327011",
+      "idempotency_key": "content_strategy_agent:plan_content:64027a19",
+      "created_at": "2027-01-01T21:31:38.967190+00:00",
+      "updated_at": "2027-01-01T21:35:02.377229+00:00",
+      "agent_name": "content_strategy_agent",
+      "task_type": "plan_content",
+      "input_ref": {
+        "brief": {
+          "brief_id": "brief-95d0b7e0",
+          "topic": "Data lake vs data warehouse, explained with a storeroom",
+          "category": "Data Engineering",
+          "target_audience": "Data and AI engineers preparing for interviews and production work",
+          "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+          "difficulty": "intermediate",
+          "key_concepts": [
+            "Data lake: what it returns",
+            "data warehouse, explained with a storeroom: what it returns",
+            "Data lake vs data warehouse, explained with a storeroom on the same input"
+          ],
+          "technical_explanation": "Data lake vs data warehouse, explained with a storeroom is a comparison, so the only honest test is the same input through each side: Data lake, data warehouse, explained with a storeroom. Where their outputs differ on that input is the whole lesson, especially on duplicates, nulls and edge cases.",
+          "practical_example": {
+            "language": "checklist",
+            "code": "# Data lake vs data warehouse, explained with a storeroom: run these checks on one real input\ncheck: Data lake: what it returns\ncheck: data warehouse, explained with a storeroom: what it returns\ncheck: Data lake vs data warehouse, explained with a storeroom on the same input",
+            "explanation": "Run each Data lake check on one real input and compare the result before shipping.",
+            "expected_output": "Each Data lake check passes."
+          },
+          "common_mistakes": [
+            "Assuming Data lake and data warehouse, explained with a storeroom behave the same on the same input.",
+            "Testing Data lake vs data warehouse, explained with a storeroom only on clean input and never on duplicates, nulls or edge cases."
+          ],
+          "official_references": [],
+          "recommended_formats": [
+            "reel",
+            "carousel",
+            "guide"
+          ],
+          "differentiation": "Built around the exact checks that decide Data lake on real input.",
+          "confidence_level": "low",
+          "version_caveats": [
+            "Check the Data lake version and defaults your system actually runs."
+          ],
+          "checked_at": "2027-01-01"
+        }
+      },
+      "output_ref": {
+        "recommended_format": "reel",
+        "archetype": "storeroom_analogy",
+        "hook": "Lakes keep everything, warehouses filter",
+        "target_audience": "Data engineers and analytics engineers deciding where to land raw files versus structured tables.",
+        "learning_objective": "Predict what Data lake and data warehouse, explained with a storeroom each do on the same input, including edge cases, before you run it.",
+        "companion_formats": [
+          "carousel",
+          "blog_post",
+          "sql_gist"
+        ],
+        "rework_rationale": "No QA feedback supplied; original brief proceeds unchanged. Hook uses the bold_claim template with a lake/warehouse contrast, and STOREROOM is withheld until the closing CTA.",
+        "motion_cards": [
+          {
+            "title": "Schema-on-read trap",
+            "body": "Lakes accept any shape; queries fail at runtime if types drift.",
+            "terminal_lines": [
+              "SELECT * FROM raw_events;",
+              "-- cast before you join"
+            ]
+          },
+          {
+            "title": "Strict schema reject",
+            "body": "Warehouses drop malformed rows; land clean data or use staging.",
+            "terminal_lines": [
+              "COPY INTO orders FROM stage;",
+              "-- validate JSON first"
+            ]
+          },
+          {
+            "title": "Label every file",
+            "body": "Tag source, date, and format before data enters the lake.",
+            "terminal_lines": [
+              "aws s3 cp file s3://lake/raw/",
+              "-- partition by ingest_date"
+            ]
+          }
+        ],
+        "lead_magnet_keyword": "STOREROOM",
+        "hook_type": "bold_claim"
+      },
+      "attempt_count": 1,
+      "max_retries": 1,
+      "status": "COMPLETED",
+      "error": null
     }
   ],
   "version": "1.0"

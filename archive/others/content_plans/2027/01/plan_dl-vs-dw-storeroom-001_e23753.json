@@ -1,0 +1,72 @@
+{
+  "plan_id": "plan_dl-vs-dw-storeroom-001_e23753",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
+  "brief_id": "dl-vs-dw-storeroom-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_comparison",
+    "hook": "I stored raw JSON in warehouse?",
+    "target_audience": "beginner data engineers and analysts",
+    "learning_objective": "Understand the fundamental differences between a data lake and a data warehouse using a storeroom analogy to decide when to use each.",
+    "companion_formats": [
+      "Carousel: storeroom floor plan",
+      "Blog post: lake vs warehouse decision table",
+      "PDF cheat sheet: STOREROOM keyword guide"
+    ],
+    "rework_rationale": "No QA feedback supplied; using a question hook because number and statement patterns are killed per latest analytics.",
+    "motion_cards": [
+      {
+        "title": "Store raw in lake",
+        "body": "Drop JSON or Parquet here; no schema required upfront.",
+        "terminal_lines": [
+          "COPY raw FROM 's3://lake/';"
+        ]
+      },
+      {
+        "title": "Curate warehouse tables",
+        "body": "Clean, typed tables for fast BI dashboards.",
+        "terminal_lines": [
+          "CREATE TABLE dw.sales AS SELECT * FROM raw;"
+        ]
+      },
+      {
+        "title": "Pick one per job",
+        "body": "Lake for exploration, warehouse for reporting.",
+        "terminal_lines": [
+          "SHOW TABLES IN warehouse;"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "STOREROOM",
+    "hook_type": "blunt_confession"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "zai",
+      "model_id": "glm-4.7-flash",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=zai/glm-4.7-flash requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-super-vl:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

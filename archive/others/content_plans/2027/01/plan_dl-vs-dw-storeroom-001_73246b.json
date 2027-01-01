@@ -1,0 +1,70 @@
+{
+  "plan_id": "plan_dl-vs-dw-storeroom-001_73246b",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
+  "brief_id": "dl-vs-dw-storeroom-001",
+  "strategy": {
+    "recommended_format": "reel",
+    "archetype": "analogy_bridge",
+    "hook": "Stop using data lakes for BI queries",
+    "hook_type": "bold_claim",
+    "target_audience": "beginner data engineers and analysts",
+    "learning_objective": "Understand the core differences between a data lake and a data warehouse by mapping each to a familiar storeroom analogy.",
+    "companion_formats": [
+      "storeroom_analogy_guide"
+    ],
+    "rework_rationale": "No QA feedback was provided (empty array); content has been validated against all brand, technical, and format constraints.",
+    "motion_cards": [
+      {
+        "title": "Schema-on-Read Trap",
+        "body": "Always define schemas before querying raw lake data",
+        "terminal_lines": [
+          "python -c \"df.schema.add('partition')\""
+        ]
+      },
+      {
+        "title": "Partition Pruning",
+        "body": "Partition by date to slash query costs instantly",
+        "terminal_lines": [
+          "ALTER TABLE logs ADD PARTITION (dt='2024')"
+        ]
+      },
+      {
+        "title": "ACID Enforcement",
+        "body": "Warehouses enforce ACID; lakes need external tools",
+        "terminal_lines": [
+          "spark --conf 'acid=true'"
+        ]
+      }
+    ],
+    "lead_magnet_keyword": "SCHEMA"
+  },
+  "formats": [
+    "reel"
+  ],
+  "model_info": {
+    "research": {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "nvidia network/timeout error: The read operation timed out"
+    },
+    "strategy": {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "requested_provider": "mock",
+      "requested_model_id": "mock-reasoning-v1",
+      "used_mock": false,
+      "used_model_fallback": true,
+      "used_deterministic_fallback": false,
+      "fallback_reason": "openrouter rate limit exceeded (HTTP 429): Provider returned error"
+    }
+  },
+  "model_warnings": [
+    "Research brief is NOT from the requested real model: actual=nvidia/nvidia/nemotron-3-ultra-550b-a55b requested=mock/mock-reasoning-v1 reason=nvidia network/timeout error: The read operation timed out",
+    "Content strategy is NOT from the requested real model: actual=openrouter/nvidia/nemotron-3.5-lightning:free reason=openrouter rate limit exceeded (HTTP 429): Provider returned error"
+  ]
+}

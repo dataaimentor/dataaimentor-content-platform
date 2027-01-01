@@ -1,61 +1,61 @@
 {
-  "error": "Autonomous loop exhausted 5 attempts without a confirmed Instagram publish; last error: generate: guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'. Ops monitor playbooks must rerun the workflow \u2014 slot must not stay empty.",
-  "topic": "API, explained with a restaurant waiter",
+  "error": "Autonomous loop exhausted 5 attempts without a confirmed Instagram publish; last error: generate: ffmpeg encode failed: [out#0/mp4 @ 0x55856a249640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-9d385c4341/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n. Ops monitor playbooks must rerun the workflow \u2014 slot must not stay empty.",
+  "topic": "Data lake vs data warehouse, explained with a storeroom",
   "loop_ledger": [
     {
       "attempt": 1,
       "stage": "research",
-      "message": "guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'",
-      "repair": "design_rework",
-      "department": "design+editing+qa",
-      "manager": "palette_agent+analytics_feedback",
-      "agent": "visual_director+frame_qa_critic",
-      "failure_class": "visual_qa",
-      "at_seconds": 266.1
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x557e9fe72640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-c9cac20850/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "repair": "fast_renderer",
+      "department": "research",
+      "manager": "fact_check",
+      "agent": "topic_scout",
+      "failure_class": "render_error",
+      "at_seconds": 201.9
     },
     {
       "attempt": 2,
       "stage": "research",
-      "message": "guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'",
-      "repair": "reroll_uniqueness",
-      "department": "design+editing+qa",
-      "manager": "palette_agent+analytics_feedback",
-      "agent": "visual_director+frame_qa_critic",
-      "failure_class": "visual_qa",
-      "at_seconds": 527.0
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55bbce4ed640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-746aab5a87/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "repair": "simplified_spec",
+      "department": "research",
+      "manager": "fact_check",
+      "agent": "topic_scout",
+      "failure_class": "render_error",
+      "at_seconds": 422.9
     },
     {
       "attempt": 3,
       "stage": "research",
-      "message": "guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'",
-      "repair": "alternate_format",
-      "department": "design+editing+qa",
-      "manager": "palette_agent+analytics_feedback",
-      "agent": "visual_director+frame_qa_critic",
-      "failure_class": "visual_qa",
-      "at_seconds": 825.2
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55e2c7b2d640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-14a551d512/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
+      "repair": "alternate_topic",
+      "department": "research",
+      "manager": "fact_check",
+      "agent": "topic_scout",
+      "failure_class": "render_error",
+      "at_seconds": 847.9
     },
     {
       "attempt": 4,
       "stage": "research",
-      "message": "guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'",
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x56144ccf7640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-a3a20a3d9b/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
       "repair": "alternate_topic",
-      "department": "design+editing+qa",
-      "manager": "palette_agent+analytics_feedback",
-      "agent": "visual_director+frame_qa_critic",
-      "failure_class": "visual_qa",
-      "at_seconds": 1080.6
+      "department": "research",
+      "manager": "fact_check",
+      "agent": "topic_scout",
+      "failure_class": "render_error",
+      "at_seconds": 1160.5
     },
     {
       "attempt": 5,
       "stage": "research",
-      "message": "guides-lesson contract: generic hook banned: 'Which API, explained is wrong: A or B?'",
+      "message": "ffmpeg encode failed: [out#0/mp4 @ 0x55856a249640] Output file does not contain any stream\nError opening output file /home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/output/reel/cnt-9d385c4341/attempt_1/guides_look/_video.mp4.\nError opening output files: Invalid argument\n",
       "repair": "alternate_topic",
-      "department": "design+editing+qa",
-      "manager": "palette_agent+analytics_feedback",
-      "agent": "visual_director+frame_qa_critic",
-      "failure_class": "visual_qa",
-      "at_seconds": 1369.7
+      "department": "research",
+      "manager": "fact_check",
+      "agent": "topic_scout",
+      "failure_class": "render_error",
+      "at_seconds": 1440.5
     }
   ],
   "items": []

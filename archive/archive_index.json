@@ -902,6 +902,31 @@
       "plan_id": "plan_api_restaurant_waiter_9b0e37",
       "created_at": "2026-12-31T21:11:08.532006+00:00",
       "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2026/12/plan_api_restaurant_waiter_9b0e37.json"
+    },
+    {
+      "plan_id": "plan_dl-vs-dw-storeroom-001_73246b",
+      "created_at": "2027-01-01T21:14:22.330536+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2027/01/plan_dl-vs-dw-storeroom-001_73246b.json"
+    },
+    {
+      "plan_id": "plan_dl-dw-storeroom-001_d20741",
+      "created_at": "2027-01-01T21:18:04.692578+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2027/01/plan_dl-dw-storeroom-001_d20741.json"
+    },
+    {
+      "plan_id": "plan_brief-95d0b7e0_6524cb",
+      "created_at": "2027-01-01T21:24:59.517720+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2027/01/plan_brief-95d0b7e0_6524cb.json"
+    },
+    {
+      "plan_id": "plan_dl-vs-dw-storeroom-001_e23753",
+      "created_at": "2027-01-01T21:30:22.315309+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2027/01/plan_dl-vs-dw-storeroom-001_e23753.json"
+    },
+    {
+      "plan_id": "plan_brief-95d0b7e0_327011",
+      "created_at": "2027-01-01T21:35:02.415862+00:00",
+      "path": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/content_plans/2027/01/plan_brief-95d0b7e0_327011.json"
     }
   ],
   "research": [
@@ -1576,6 +1601,18 @@
       "title": "API, explained with a restaurant waiter",
       "created_at": "2026-12-31T21:11:08.528333+00:00",
       "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2026-12-31-api-explained-with-a-restaurant-waiter-waiter"
+    },
+    {
+      "content_id": "dl-vs-dw-storeroom-001",
+      "title": "Data lake vs data warehouse, explained with a storeroom",
+      "created_at": "2027-01-01T21:14:22.325562+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2027-01-01-data-lake-vs-data-warehouse-explained-with-om-001"
+    },
+    {
+      "content_id": "brief-95d0b7e0",
+      "title": "Data lake vs data warehouse, explained with a storeroom",
+      "created_at": "2027-01-01T21:24:59.512907+00:00",
+      "archive_dir": "/home/runner/work/dataaimentor-content-platform/dataaimentor-content-platform/archive/others/research/2027-01-01-data-lake-vs-data-warehouse-explained-with-d0b7e0"
     }
   ],
   "carousels": [
@@ -2900,6 +2937,6 @@
       ]
     }
   ],
-  "updated_at": "2026-12-31T21:11:08.532331+00:00",
+  "updated_at": "2027-01-01T21:35:02.416403+00:00",
   "version": "1.0"
 }
