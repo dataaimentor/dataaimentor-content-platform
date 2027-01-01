@@ -119,6 +119,14 @@
       "hook": "Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.",
       "keyword": "NULL2",
       "score": 2.0
+    },
+    "2027-01-02:story:13": {
+      "media_id": "17993097300120705",
+      "image": "output/stories/2027-01-02-13.jpg",
+      "permalink": "https://www.instagram.com/reel/DhnB2pNh3Fz/",
+      "hook": "Comment ACID (any word works) and I'll DM you the free 5-page ACID vs BASE for analytics",
+      "keyword": "ACID",
+      "score": 0.0
     }
   }
 }
