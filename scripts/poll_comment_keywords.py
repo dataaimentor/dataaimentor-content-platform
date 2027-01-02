@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from content_platform.lead_magnet.comment_poller import GraphReadError, build_from_env
+from content_platform.lead_magnet.datatrap import ensure_datatrap_from_env
 
 STATE = Path(__file__).resolve().parents[1] / "data" / "lead_magnet" / "private_replies.json"
 
@@ -18,6 +19,7 @@ def main() -> int:
     parser.add_argument("--send", action="store_true", help="Send private replies (default: dry run, read only)")
     parser.add_argument("--state", default=str(STATE))
     args = parser.parse_args()
+    ensure_datatrap_from_env()  # DATATRAP backfill: register + self-host PDF in Actions
     poller = build_from_env(Path(args.state), send=args.send)
     try:
         result = poller.run(send=args.send)
