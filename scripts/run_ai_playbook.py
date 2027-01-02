@@ -82,15 +82,53 @@ def build(day: date, skip_reel: bool = False) -> dict:
     return manifest
 
 
+def pick_manifest(day: date, fmt: str) -> Path | None:
+    """Today's post if it is built and not yet posted, else the earliest stock post
+    (built ahead for a later date) that is not posted and suits the format."""
+    todays = OUT_ROOT / day.isoformat() / "manifest.json"
+    candidates = [todays] + sorted(p for p in OUT_ROOT.glob("*/manifest.json") if p.parent.name > day.isoformat())
+    for mp in candidates:
+        if not mp.exists():
+            continue
+        m = json.loads(mp.read_text())
+        if m.get("published"):
+            continue
+        if fmt == "reel" and not m.get("reel"):
+            continue
+        if mp != todays:
+            warn(f"Today's post is missing or already out; posting stock post {mp.parent.name} instead")
+        return mp
+    return None
+
+
+def stock(day: date, ahead: int, most: int) -> int:
+    """Build posts for the coming days so a day never goes empty."""
+    made = 0
+    for i in range(1, ahead + 1):
+        if made >= most:
+            break
+        d = day + timedelta(days=i)
+        if (OUT_ROOT / d.isoformat() / "manifest.json").exists():
+            continue
+        try:
+            build(d)
+            made += 1
+        except (SystemExit, writer.PostError, Exception) as exc:  # one bad day must not stop the rest
+            warn(f"Stock build for {d} failed: {exc}")
+    ready = sum(1 for p in OUT_ROOT.glob("*/manifest.json")
+                if p.parent.name > day.isoformat() and not json.loads(p.read_text()).get("published"))
+    print(f"Built {made} stock posts; {ready} ready for later days")
+    return made
+
+
 def publish(day: date, fmt: str) -> dict:
     from content_platform.publishing.meta_adapter import MetaPublishingAdapter
     if os.environ.get("AUTO_PUBLISH", "").lower() != "true":
         raise SystemExit("Refusing to publish: AUTO_PUBLISH must be true.")
-    mpath = OUT_ROOT / day.isoformat() / "manifest.json"
+    mpath = pick_manifest(day, fmt)
+    if mpath is None:
+        raise writer.PostError("nothing built for today and no stock post left")
     m = json.loads(mpath.read_text())
-    if m.get("published"):
-        print(f"Already published: {m['published']}")
-        return m
     if not per_reel.registry_entry_for(m["keyword"]):
         raise SystemExit(f"Keyword {m['keyword']} is not registered; the DM would have no PDF.")
     meta = MetaPublishingAdapter()
@@ -113,7 +151,9 @@ def publish(day: date, fmt: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["build", "publish"])
+    ap.add_argument("step", choices=["build", "publish", "stock"])
+    ap.add_argument("--ahead", type=int, default=14, help="stock: days ahead to keep built")
+    ap.add_argument("--most", type=int, default=3, help="stock: most posts to build this run")
     ap.add_argument("--date", default="", help="YYYY-MM-DD (default: today in IST)")
     ap.add_argument("--format", default=os.environ.get("AI_PLAYBOOK_FORMAT", "reel"), choices=["reel", "carousel"])
     ap.add_argument("--skip-reel", action="store_true")
@@ -122,6 +162,8 @@ def main() -> None:
     try:
         if a.step == "build":
             build(day, skip_reel=a.skip_reel or a.format == "carousel")
+        elif a.step == "stock":
+            stock(day, a.ahead, a.most)
         else:
             publish(day, a.format)
     except writer.PostError as exc:
