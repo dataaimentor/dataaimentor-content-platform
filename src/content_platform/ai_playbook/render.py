@@ -446,16 +446,18 @@ def idea_slide(post: dict[str, Any], i: int, look: Look) -> Canvas:
     p = cv.p
     idea = post["ideas"][i]
     acc = ACCENTS[(i + look.fonts) % len(ACCENTS)]
+    # accent used as text: darken bright accents on light pages so they stay readable
+    tacc = acc if p["dark"] or sum(acc) < 420 else darken(acc, .42)
     cv.brand()
     num = f"{i + 1:02d}"
     nf = cv.disp(170)
-    cv.text(M, 140, num, nf, acc, "number")
+    cv.text(M, 140, num, nf, tacc, "number")
     nx = M + cv.tw(num, nf) + 26
     cv.para(nx, 170, idea["name"], cv.disp(54), p["ink"], W - M - nx, lh=1.1, max_lines=3)
     y = 380
     y = cv.para(M, y, idea["tag"], cv.body(33), p["soft"], W - 2 * M, max_lines=3) + 22
     cv.rr([M, y, W - M, y + 74], 20, fill=p["card"])
-    cv.text(M + 26, y + 20, "Who pays:", cv.body(28, True), acc if not p["dark"] else acc)
+    cv.text(M + 26, y + 20, "Who pays:", cv.body(28, True), tacc)
     wx = M + 26 + cv.tw("Who pays: ", cv.body(28, True))
     cv.para(wx, y + 20, idea["who"], cv.body(28), p["ink"], W - M - 26 - wx, max_lines=1)
     y += 104
@@ -478,9 +480,9 @@ def idea_slide(post: dict[str, Any], i: int, look: Look) -> Canvas:
         cv.text(x + 20, y + 11, name, tf, tcol)
         x += tw_ + 14
     y += 86
-    box_top = max(y, H - 250)
-    cv.rr([M, box_top, W - M, H - 80], 22, outline=acc, width=3)
-    cv.text(M + 26, box_top + 20, "Watch out", cv.body(26, True), acc)
+    box_top = min(y + 10, H - 250)
+    cv.rr([M, box_top, W - M, box_top + 170], 22, outline=tacc, width=3)
+    cv.text(M + 26, box_top + 20, "Watch out", cv.body(26, True), tacc)
     cv.para(M + 26, box_top + 60, idea["watch"], cv.body(27), p["ink"], W - 2 * M - 52, max_lines=3)
     return cv
 

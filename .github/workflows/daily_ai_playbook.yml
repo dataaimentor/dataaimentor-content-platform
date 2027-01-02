@@ -1,4 +1,4 @@
-name: Daily AI Businesses Post (11:30 IST)
+name: Daily AI Businesses Post (reel 11:30 IST, carousel every 2 days 16:30 IST)
 
 # "N AI businesses you can start in <year>, with the exact tools" (owner ask, 2 Jan 2027).
 # Builds slides, a Kokoro-voiced reel and a free starter-guide PDF, registers the
@@ -9,8 +9,12 @@ name: Daily AI Businesses Post (11:30 IST)
 
 on:
   schedule:
-    # 06:00 UTC = 11:30 IST, the midday opportunity slot in CADENCE.md
+    # 06:00 UTC = 11:30 IST, the midday opportunity slot in CADENCE.md: daily reel
     - cron: "0 6 * * *"
+    # 11:00 UTC = 16:30 IST every other day: carousel with its own angle, keyword and PDF
+    # (owner ask, 2 Jan 2027). Clear of the 08:30, 11:30 and 19:30 IST reels.
+    # Posts only once config/ai_playbook.json has "carousel_live": true.
+    - cron: "0 11 */2 * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -26,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-ai-playbook
+  group: daily-ai-playbook-${{ github.event.schedule || inputs.format || 'reel' }}
   cancel-in-progress: false
 
 jobs:
@@ -36,7 +40,8 @@ jobs:
     timeout-minutes: 40
     env:
       PYTHONPATH: src
-      AI_PLAYBOOK_FORMAT: ${{ inputs.format || vars.AI_PLAYBOOK_FORMAT || 'reel' }}
+      AI_PLAYBOOK_FORMAT: ${{ inputs.format || (github.event.schedule == '0 11 */2 * *' && 'carousel') || 'reel' }}
+      SCHEDULED: ${{ github.event_name == 'schedule' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
