@@ -29,6 +29,7 @@ from content_platform.crosspost.graph import GRAPH, GraphError, request  # noqa:
 
 IST = timezone(timedelta(hours=5, minutes=30))
 WORKFLOW = "daily_song_reels.yml"
+FALLBACK = "daily_ai_playbook.yml"
 SLOT_IST = (19, 30)
 
 
@@ -101,6 +102,13 @@ def main() -> int:
                                                              for r in runs))
                 gh("POST", "issues", {"title": title, "body": body, "labels": ["guardian"]})
                 print("guardian: opened an issue")
+            # Owner, 2 Jan 2027: a day must never go empty. Post a stock reel through
+            # the AI businesses workflow, once a day; it picks an unposted stock post.
+            fb = gh("GET", f"actions/workflows/{FALLBACK}/runs?created=%3E%3D{day0}&event=workflow_dispatch&per_page=5")
+            if not fb.get("workflow_runs"):
+                gh("POST", f"actions/workflows/{FALLBACK}/dispatches",
+                   {"ref": "main", "inputs": {"publish": "true", "format": "reel"}})
+                print("guardian: started the stock reel fallback")
     except OSError as exc:
         print(f"::warning::guardian step failed ({exc})")
     return 0

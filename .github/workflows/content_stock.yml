@@ -1,0 +1,59 @@
+name: Content stock (builds posts ahead)
+
+# Owner, 2 Jan 2027: make as many reels, carousels and PDFs as possible, keep
+# them in GitHub and post from that stock, so posting never depends on a Claude
+# session. Each night this builds up to three future days of the AI businesses
+# post (slides for the carousel, the voiced reel, the free guide PDF and its
+# comment keyword) until two weeks are ready. daily_ai_playbook.yml posts the
+# day's own post, and falls back to this stock when a build fails.
+# Nothing is posted here.
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # 03:00 IST, away from the posting slots
+  workflow_dispatch:
+    inputs:
+      most:
+        description: "Most posts to build in this run"
+        type: string
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-playbook
+  cancel-in-progress: false
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Build stock posts
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_PLAYBOOK_MODEL: ${{ vars.AI_PLAYBOOK_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/run_ai_playbook.py stock --ahead 14 --most "${{ inputs.most || '3' }}"
+      - name: Commit stock
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add output/storage/ai_playbook data/ai_playbook data/lead_magnet/registry.json data/lead_magnet/pdfs
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(stock): build posts ahead [skip ci]"
+          git pull --rebase origin main || { PYTHONPATH=src python scripts/merge_concurrent_json.py $(git diff --name-only --diff-filter=U) && git add -A && GIT_EDITOR=true git rebase --continue; }
+          git push

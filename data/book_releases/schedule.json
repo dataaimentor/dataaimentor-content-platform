@@ -1,0 +1,205 @@
+{
+  "note": "Queue of paid books. book_releases.yml publishes the next ready one (draft made, PDF attached) each weekday at 10:30 IST. Paid PDFs never live in this public repo; they are attached in Gumroad.",
+  "books": [
+    {
+      "slug": "pipelines-on-google-cloud",
+      "title": "Pipelines on Google Cloud",
+      "permalink": "myrpkc",
+      "product_id": "a8zAWOLyvcOXOgb0oJDPKQ==",
+      "price_inr": 79,
+      "pages": 111,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "model-garden-to-production",
+      "title": "Model Garden to Production",
+      "permalink": "acxmum",
+      "product_id": "wb42p1EIwc_vFK7EKM_rrQ==",
+      "price_inr": 79,
+      "pages": 86,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "bigquery-without-the-bill-shock",
+      "title": "BigQuery Without the Bill Shock",
+      "permalink": "dkjpxq",
+      "product_id": "1oAq_PPQbtKjAdEcMwU0uA==",
+      "price_inr": 79,
+      "pages": 76,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "the-lakehouse-field-guide",
+      "title": "The Lakehouse Field Guide",
+      "permalink": "mqnzwx",
+      "product_id": "G5hDXLBT2h9YOranEZigyg==",
+      "price_inr": 79,
+      "pages": 65,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "snowflake-in-practice",
+      "title": "Snowflake in Practice",
+      "permalink": "knahs",
+      "product_id": "dsPiOA8bZI-s_zZgtF0kbw==",
+      "price_inr": 79,
+      "pages": 63,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "models-you-can-trust",
+      "title": "Models You Can Trust",
+      "permalink": "fzdjh",
+      "product_id": "u0fPM3YHTKcj9FegwV0DyA==",
+      "price_inr": 79,
+      "pages": 86,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "streams-not-batches",
+      "title": "Streams, Not Batches",
+      "permalink": "jefvst",
+      "product_id": "XZa5cxVPyia3uId9bW6a5Q==",
+      "price_inr": 79,
+      "pages": 65,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "make-spark-fast",
+      "title": "Make Spark Fast",
+      "permalink": "migpgb",
+      "product_id": "1MfJKb7IxKR525evlOplmg==",
+      "price_inr": 79,
+      "pages": 60,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "data-engineering-on-aws",
+      "title": "Data Engineering on AWS",
+      "permalink": "onsdml",
+      "product_id": "qF9SifY6o0m7tCV4THzF9A==",
+      "price_inr": 79,
+      "pages": 56,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "shape-the-data",
+      "title": "Shape the Data",
+      "permalink": "vttkhv",
+      "product_id": "e_CfmCvfsXU-Ov1CcYNX2w==",
+      "price_inr": 79,
+      "pages": 61,
+      "pdf_attached": true,
+      "released": null
+    },
+    {
+      "slug": "when-data-breaks",
+      "title": "When Data Breaks at 3 AM",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 59,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "data-system-design-interviews",
+      "title": "Data System Design Interviews",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 51,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "window-functions-and-beyond",
+      "title": "Window Functions and Beyond",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 62,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "statistics-you-actually-use",
+      "title": "Statistics You Actually Use at Work",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 52,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "mlops-notebook-to-production",
+      "title": "MLOps from Notebook to Production",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 51,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "fast-data-on-one-laptop",
+      "title": "Fast Data on One Laptop",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 48,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "forecasting-that-holds-up",
+      "title": "Forecasting That Holds Up",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 45,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "data-contracts-and-schema-changes",
+      "title": "Data Contracts and Schema Changes",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 42,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "recommendations-from-purchases",
+      "title": "Recommendations from Real Purchases",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 39,
+      "pdf_attached": false,
+      "released": null
+    },
+    {
+      "slug": "data-engineering-quick-revision",
+      "title": "Data Engineering Quick Revision",
+      "permalink": null,
+      "product_id": null,
+      "price_inr": 79,
+      "pages": 56,
+      "pdf_attached": false,
+      "released": null
+    }
+  ]
+}

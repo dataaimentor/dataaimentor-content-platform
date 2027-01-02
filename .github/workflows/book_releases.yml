@@ -1,0 +1,58 @@
+name: Book releases (weekdays 10:30 IST)
+
+# Owner, 2 Jan 2027: "create around 20 books and publish them", scheduled so
+# the store is not flooded, with no Claude session needed. Each weekday this
+# publishes the next book in data/book_releases/schedule.json that has a
+# Gumroad draft with its PDF attached, so five go out a week.
+# Pause: set the repository variable BOOK_RELEASES_LIVE to false.
+
+on:
+  schedule:
+    - cron: "0 5 * * 1-5"   # 10:30 IST, Monday to Friday
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what it would publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: book-releases
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || vars.BOOK_RELEASES_LIVE != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Publish the next ready book
+        id: rel
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: python scripts/release_books.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Save the queue and log
+        if: github.event_name == 'schedule' || !inputs.dry_run
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add data/book_releases/schedule.json data/book_releases/log.md
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(books): release log [skip ci]"
+          git pull --rebase origin main && git push
+      - name: Open a reminder when nothing was ready
+        if: steps.rel.outputs.stuck == 'true' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Book release skipped: no ready book"
+          if gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then exit 0; fi
+          { echo "Today's book release found nothing ready to publish."; echo; cat /tmp/book_release_skips.txt; echo; echo "Attach the PDF in the Gumroad editor, then tick pdf_attached in data/book_releases/schedule.json (or just wait: Gumroad file info is checked each run)."; } > body.md
+          gh issue create --title "$title" --body-file body.md
