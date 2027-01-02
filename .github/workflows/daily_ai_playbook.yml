@@ -3,8 +3,9 @@ name: Daily AI Businesses Post (11:30 IST)
 # "N AI businesses you can start in <year>, with the exact tools" (owner ask, 2 Jan 2027).
 # Builds slides, a Kokoro-voiced reel and a free starter-guide PDF, registers the
 # comment keyword for comment_to_pdf.yml, then posts.
-# Nothing posts until the repository variable AI_PLAYBOOK_LIVE is set to true
-# (owner's yes). Manual runs build only, unless "publish" is ticked.
+# Owner said yes on 2 Jan 2027 ("Turn it on"), so the schedule posts once this is on main.
+# To pause it, set the repository variable AI_PLAYBOOK_LIVE to false.
+# Manual runs build only, unless "publish" is ticked.
 
 on:
   schedule:
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Post to Instagram after building (needs AI_PLAYBOOK_LIVE=true or this box)"
+        description: "Post to Instagram after building"
         type: boolean
         default: false
       format:
@@ -30,7 +31,7 @@ concurrency:
 
 jobs:
   post:
-    if: github.event_name == 'workflow_dispatch' || vars.AI_PLAYBOOK_LIVE == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.AI_PLAYBOOK_LIVE != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -71,7 +72,7 @@ jobs:
           git pull --rebase origin main || { PYTHONPATH=src python scripts/merge_concurrent_json.py $(git diff --name-only --diff-filter=U) && git add -A && GIT_EDITOR=true git rebase --continue; }
           git push
       - name: Post to Instagram
-        if: (github.event_name == 'schedule' && vars.AI_PLAYBOOK_LIVE == 'true') || inputs.publish
+        if: (github.event_name == 'schedule' && vars.AI_PLAYBOOK_LIVE != 'false') || inputs.publish
         env:
           AUTO_PUBLISH: "true"
           META_LOGIN_FLOW: unified_login

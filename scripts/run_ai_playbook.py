@@ -4,7 +4,7 @@
   build    research today's tools, write the post, render slides + reel + PDF,
            register the comment keyword. Writes output/storage/ai_playbook/<date>/.
   publish  post the built reel (or carousel) through the Meta Graph API. Needs
-           AUTO_PUBLISH=true; the workflow only runs it when AI_PLAYBOOK_LIVE=true.
+           AUTO_PUBLISH=true; the workflow skips it when AI_PLAYBOOK_LIVE=false.
 
 The workflow commits between the two steps so the media and PDF have public
 raw.githubusercontent.com URLs before Instagram fetches them.

@@ -16,8 +16,8 @@ existing comment poller DMs to anyone who comments the post's keyword.
   palette, fonts and 3D object; data/ai_playbook/history.json keeps the last
   combinations and every angle, keyword and tool set used, so nothing repeats.
 
-AI_PLAYBOOK_LIVE (repository variable) gates the schedule; nothing posts until
-the owner says yes. Manual runs default to a dry run that only builds files.
+The owner turned the schedule on (2 Jan 2027). Setting the repository variable
+AI_PLAYBOOK_LIVE=false pauses it. Manual runs build only unless "publish" is ticked.
 """
 from __future__ import annotations
 
