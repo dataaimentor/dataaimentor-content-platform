@@ -1,0 +1,91 @@
+name: Daily AI Businesses Post (11:30 IST)
+
+# "N AI businesses you can start in <year>, with the exact tools" (owner ask, 2 Jan 2027).
+# Builds slides, a Kokoro-voiced reel and a free starter-guide PDF, registers the
+# comment keyword for comment_to_pdf.yml, then posts.
+# Owner said yes on 2 Jan 2027 ("Turn it on"), so the schedule posts once this is on main.
+# To pause it, set the repository variable AI_PLAYBOOK_LIVE to false.
+# Manual runs build only, unless "publish" is ticked.
+
+on:
+  schedule:
+    # 06:00 UTC = 11:30 IST, the midday opportunity slot in CADENCE.md
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Post to Instagram after building"
+        type: boolean
+        default: false
+      format:
+        description: "reel or carousel"
+        type: string
+        default: "reel"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-playbook
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || vars.AI_PLAYBOOK_LIVE != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src
+      AI_PLAYBOOK_FORMAT: ${{ inputs.format || vars.AI_PLAYBOOK_FORMAT || 'reel' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Build today's post, reel and PDF
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_PLAYBOOK_MODEL: ${{ vars.AI_PLAYBOOK_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/run_ai_playbook.py build --format "$AI_PLAYBOOK_FORMAT"
+      - name: Upload build (for review)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-playbook-${{ github.run_id }}
+          path: |
+            output/storage/ai_playbook/
+            data/lead_magnet/pdfs/
+          if-no-files-found: ignore
+      - name: Commit media, PDF and keyword so their URLs are public
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add output/storage/ai_playbook data/ai_playbook data/lead_magnet/registry.json data/lead_magnet/pdfs
+          git diff --cached --quiet || git commit -m "chore(ai-playbook): build daily post [skip ci]"
+          git pull --rebase origin main || { PYTHONPATH=src python scripts/merge_concurrent_json.py $(git diff --name-only --diff-filter=U) && git add -A && GIT_EDITOR=true git rebase --continue; }
+          git push
+      - name: Post to Instagram
+        if: (github.event_name == 'schedule' && vars.AI_PLAYBOOK_LIVE != 'false') || inputs.publish
+        env:
+          AUTO_PUBLISH: "true"
+          META_LOGIN_FLOW: unified_login
+          META_API_VERSION: v27.0
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: |
+          sleep 60  # give raw.githubusercontent.com a minute to serve the new files
+          python scripts/run_ai_playbook.py publish --format "$AI_PLAYBOOK_FORMAT"
+      - name: Commit publish record
+        if: always()
+        run: |
+          git add data/ai_playbook output/storage/ai_playbook
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(ai-playbook): publish record [skip ci]"
+          git pull --rebase origin main && git push
