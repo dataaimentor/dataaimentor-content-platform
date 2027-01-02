@@ -108,3 +108,24 @@ def test_only_free_models(monkeypatch):
     chain = writer.model_chain()
     assert all(m.endswith(":free") or m == "openrouter/free" or p == "groq" for p, m in chain)
     assert ("openrouter", "google/gemini-3.8-flash") not in chain
+
+
+def test_carousel_slot_is_its_own_post_and_off_until_owner_says_yes(monkeypatch, capsys):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("runner", Path(__file__).parents[2] / "scripts" / "run_ai_playbook.py")
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    day = date(2027, 1, 3)
+    assert runner.folder(day, "reel") == "2027-01-03"
+    assert runner.folder(day, "carousel") == "2027-01-03-carousel"
+    hist = {"posts": []}
+    angles = {writer.pick_angle(hist, date(2027, 1, d), "carousel") != writer.pick_angle(hist, date(2027, 1, d))
+              for d in range(1, 11)}
+    assert True in angles  # the carousel seed picks its own angle
+    assert research.load_config()["carousel_live"] is False
+    monkeypatch.setenv("SCHEDULED", "true")
+    monkeypatch.setattr("sys.argv", ["run_ai_playbook.py", "build", "--format", "carousel"])
+    monkeypatch.setattr(runner, "build", lambda *a, **k: (_ for _ in ()).throw(AssertionError("built")))
+    runner.main()
+    assert "Carousel slot is off" in capsys.readouterr().out

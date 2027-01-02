@@ -47,14 +47,14 @@ def save_history(hist: dict[str, Any]) -> None:
     HISTORY_PATH.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def pick_angle(hist: dict[str, Any], day: date) -> str:
+def pick_angle(hist: dict[str, Any], day: date, seed: str = "") -> str:
     cfg = load_config()
     used = {p["angle"] for p in hist.get("posts", [])}
     free = [a for a in cfg["angles"] if a not in used]
     if not free:  # every angle used once: reuse the oldest, tools and ideas still differ
         order = [p["angle"] for p in hist["posts"]]
         free = sorted(cfg["angles"], key=lambda a: order.index(a) if a in order else -1)[:5]
-    return random.Random(day.isoformat()).choice(free)
+    return random.Random(day.isoformat() + seed).choice(free)
 
 
 def model_chain() -> list[tuple[str, str]]:
@@ -177,11 +177,12 @@ def validate(post: dict[str, Any], tools: list[dict[str, Any]], n: int, hist: di
 
 
 def write_post(day: date, tools: list[dict[str, Any]], hist: dict[str, Any],
-               chat: Chat = free_chat) -> dict[str, Any]:
+               chat: Chat = free_chat, seed: str = "") -> dict[str, Any]:
+    """seed keeps the reel and the every-other-day carousel on the same date apart."""
     cfg = load_config()
     lo, hi = cfg["ideas_per_post"]
-    n = random.Random("n" + day.isoformat()).randint(lo, hi)
-    angle = pick_angle(hist, day)
+    n = random.Random("n" + day.isoformat() + seed).randint(lo, hi)
+    angle = pick_angle(hist, day, seed)
     prompt = build_prompt(angle, tools, hist, n)
     err = None
     for _ in range(3):
@@ -197,8 +198,9 @@ def write_post(day: date, tools: list[dict[str, Any]], hist: dict[str, Any],
     raise PostError(f"no valid draft after 3 tries: {err}")
 
 
-def caption(post: dict[str, Any]) -> str:
+def caption(post: dict[str, Any], carousel: bool = False) -> str:
     n, kw = post["n"], post["keyword"]
+    swipe = "Swipe through all of them, then save this post. " if carousel else ""
     tools = ", ".join(t["name"] for t in post["tools_used"][:5])
     return (f"📘 Comment {kw} and I'll DM you the free starter guide PDF for all {n} ideas.\n\n"
             f"{post['hook']}\n\n"
@@ -206,5 +208,5 @@ def caption(post: dict[str, Any]) -> str:
             "No big budget and no get-rich-quick promises. Each idea has a first step you can take "
             "this week, who pays, and one thing to watch out for.\n\n"
             f"{post['question']} 👇\n\n"
-            "Save this for later and follow @dataaimentor for more ways to build with Data & AI.\n\n"
+            f"{swipe}Save this for later and follow @dataaimentor for more ways to build with Data & AI.\n\n"
             "#aibusiness #aitools #sidehustleindia #dataaimentor #buildwithai")
